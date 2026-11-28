@@ -877,6 +877,10 @@ const actions = {
   },
   statsModesReset() { S.statsModes = ['501']; render(); },
   theme(el) { S.prefs.design = el.dataset.v; S.prefs.neon = el.dataset.v === '2'; render(); }, // Einstellungen › Design 1 (Standard) · 2 (Neon) · 3 (Hell)
+  dblSort(el) { // Doppel-Tabelle: nach Spalte sortieren, gleiche Spalte nochmal = Richtung umdrehen
+    const k = el.dataset.v, cur = ui.dblSort || { k: 'rate', dir: -1 };
+    ui.dblSort = cur.k === k ? { k, dir: -cur.dir } : { k, dir: k === 'k' ? 1 : -1 }; render();
+  },
   ovMore() { ui.ovMore = !ui.ovMore; render(); }, // Überblick: Top 10, Auffällig, High Finish erst nach „Mehr“
   statsParty() { // Partyspiele (alle X01-Varianten) an/aus
     const extra = availableModes(S.matches, S.mainId).filter((k) => k !== '501');

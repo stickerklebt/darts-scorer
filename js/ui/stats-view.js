@@ -168,7 +168,12 @@ export function doublesBlock(st, sel, withList = true) {
   const fields = st.doubles.fields, rating = doubleRating(st.doubles);
   const rows = Object.entries(fields).map(([k, v]) => ({ k, ...v, rate: v.hits / v.attempts }));
   const rated = (r) => (r.attempts >= MIN_ATTEMPTS ? 1 : 0);
-  rows.sort((a, b) => rated(b) - rated(a) || b.rate - a.rate || b.attempts - a.attempts); // immer: beste zuerst
+  // Sortierung: Standard „beste zuerst“; Kopf antippen sortiert nach Feld · Versuche · Treffer · Quote (nochmal tippen = andersherum)
+  const so = ui.dblSort || null, num = (k) => (k === 'Bull' ? 25 : Number(k.slice(1)));
+  if (!so) rows.sort((a, b) => rated(b) - rated(a) || b.rate - a.rate || b.attempts - a.attempts);
+  else rows.sort((a, b) => so.dir * ((so.k === 'k' ? num(a.k) - num(b.k) : a[so.k] - b[so.k]) || (b.rate - a.rate)));
+  const th = (k, l) => { const on = so ? so.k === k : k === 'rate'; const dir = so ? so.dir : -1;
+    return `<th class="${on ? 'sorted' : ''}" data-act="dblSort" data-v="${k}"><div>${l}${on ? `<i class="sort-ar">${dir < 0 ? '▾' : '▴'}</i>` : ''}</div></th>`; };
   const dot = (k) => { const c = ratingColor(rating[k]); return `<i class="dot ${c ? '' : 'none'}" ${c ? `style="background:${c}"` : ''}></i>`; };
   return `<div class="${withList ? 'dbl-layout' : ''}">${withList ? DBL_SCALE : ''}<div class="heat">
       <div class="heat-board ${withList && spotOverlay(st, sel) ? 'has-spot' : ''} ${withList && sel && !spotOverlay(st, sel) && !fields[sel] ? 'has-none' : ''}">${heatBoard(fields, sel || null, rating)}${withList ? spotOverlay(st, sel) : ''}${withList && sel && !spotOverlay(st, sel) && !fields[sel] ? `<div class="hb-none">${dblInfo(st, sel)}</div>` : ''}</div>
@@ -177,7 +182,7 @@ export function doublesBlock(st, sel, withList = true) {
     ${withList ? `<div class="dbl-right">
 ` : ''}
     ${withList && rows.length ? `<div class="dbl-head"><h2 class="label">Deine Doppel</h2></div>
-      <div class="sbtable-wrap dbl-scroll"><table class="sbtable dbl"><tr><th><div>Feld</div></th><th><div>Versuche</div></th><th><div>Treffer</div></th><th><div>Quote</div></th></tr>
+      <div class="sbtable-wrap dbl-scroll"><table class="sbtable dbl"><tr>${th('k', 'Feld')}${th('attempts', 'Versuche')}${th('hits', 'Treffer')}${th('rate', 'Quote')}</tr>
       ${rows.map((r, i) => `<tr class="${r.k === sel ? 'sel' : ''}" data-act="heat" data-v="${r.k}" style="--k:${i}"><td>${dot(r.k)}${r.k}</td><td>${r.attempts}</td><td>${r.hits}</td><td>${pct(r.rate)}</td></tr>`).join('')}</table></div>` : ''}
     ${withList ? '</div>' : ''}</div>`;
 }

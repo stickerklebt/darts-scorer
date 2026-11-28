@@ -548,3 +548,4 @@ Offen: E-Mail-Bestätigung.
 - Lange auf „Stats“: Fenster mit **Zeitraum** (Gesamt · Letztes Jahr · 30 Tage · 7 Tage) und Schalter **Partyspiele mitzählen**.
 - **Design 3 · Hell** (`prefs.design` '1' | '2' | '3', alt `prefs.neon` = 2; `html.theme-light`): invert(1) + hue-rotate(180deg) auf .page/.game/.tabs/.sheet …, Bilder (img/video) zurückgedreht, Hintergrund #f3f4f6.
 - Match-Details (Historie, Statistik › Match): ganz oben Spielstand `matchScore` (result.js, Legs bzw. Sets je Seite). Überblick: Doppelquote als Rekord-Karte wie Höchstes Checkout. Hover (Maus): Kästen hellen auf, 501/Partyspiele stark (brightness 1.55).
+- Doppel-Tabelle: Kopf antippen sortiert nach Feld/Versuche/Treffer/Quote (`ui.dblSort`, nochmal = umgekehrt), kleiner ▾/▴ an der sortierten Spalte; Standard „beste zuerst“.

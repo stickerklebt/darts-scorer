@@ -4254,3 +4254,7 @@ html.theme-light .scrim { background: rgba(255,255,255,.55) !important; }
     box-shadow: 0 0 0 1.5px rgba(255,255,255,.95), 0 0 14px 1px rgba(255,255,255,.65), 0 0 36px 4px rgba(255,255,255,.25) !important; }
   .mode:hover .mode-art::before { filter: brightness(2.2) !important; }
 }
+/* Doppel-Tabelle: Spaltenköpfe antippbar (sortieren), ganz kleiner, dezenter Pfeil an der sortierten Spalte */
+.sbtable.dbl th[data-act] { cursor: pointer; user-select: none; -webkit-user-select: none; }
+.sbtable.dbl th.sorted div { color: #fff !important; }
+.sbtable.dbl .sort-ar { font-style: normal; font-size: 9px; margin-left: 4px; opacity: .6; vertical-align: 1px; }
