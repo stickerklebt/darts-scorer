@@ -4258,3 +4258,7 @@ html.theme-light .scrim { background: rgba(255,255,255,.55) !important; }
 .sbtable.dbl th[data-act] { cursor: pointer; user-select: none; -webkit-user-select: none; }
 .sbtable.dbl th.sorted div { color: #fff !important; }
 .sbtable.dbl .sort-ar { font-style: normal; font-size: 9px; margin-left: 4px; opacity: .6; vertical-align: 1px; }
+/* 501-Kachel blitzt beim Hover genauso schnell auf wie der Partyspiele-Kasten (eigene, langsamere Übergänge überschrieben) */
+@media (hover: hover) and (pointer: fine) {
+  .silk-hero, .party-big { transition: filter .15s ease, box-shadow .15s ease, transform .2s ease !important; }
+}
