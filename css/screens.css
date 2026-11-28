@@ -4262,3 +4262,13 @@ html.theme-light .scrim { background: rgba(255,255,255,.55) !important; }
 @media (hover: hover) and (pointer: fine) {
   .silk-hero, .party-big { transition: filter .15s ease, box-shadow .15s ease, transform .2s ease !important; }
 }
+/* 501-Kachel: Rahmen als eigenes Element (wie beim Partyspiele-Kasten) – beim Hover sofort hell, ohne Übergang */
+.silk-hero .hero-ring { position: absolute; inset: -1.6px; z-index: 4; border-radius: inherit; padding: 1.6px; pointer-events: none; display: block;
+  background: conic-gradient(from var(--bmA), #ffffff 0deg, #9aa0a8 40deg, #e9ecf0 80deg, #6b1226 130deg, #e05a78 165deg, #3d0714 195deg, #c42a4b 225deg, #f2f4f7 270deg, #7d838d 310deg, #dfe3e8 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: bmSpin 7s linear infinite; }
+html.theme-neon .silk-hero .hero-ring { background: conic-gradient(from var(--bmA), var(--neoR) 0deg, #ffffff 60deg, var(--neoG) 120deg, #0a0c0b 180deg, var(--neoR) 240deg, #ffffff 300deg, var(--neoR) 360deg); }
+@media (hover: hover) and (pointer: fine) {
+  .silk-hero, .party-big, .silk-hero .hero-ring, .party-big::before { transition: none !important; }
+  .silk-hero:hover .hero-ring, .party-big:hover::before { filter: brightness(2.2) !important; }
+}
