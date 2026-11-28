@@ -4215,3 +4215,13 @@ body .tabs { width: auto !important; min-width: 0; padding: 0 10px !important; }
 body .tabs .tabs-in { display: flex !important; justify-content: center; gap: 4px; }
 body .tabs .tab { flex: 0 0 auto; padding: 0 16px; }
 @media (max-width: 440px) { body .tabs .tab { padding: 0 13px; } }
+
+/* ================= DESIGN 3 · HELL / WHITE MODE (Einstellungen › Design 3, `prefs.design = '3'`, html.theme-light) =================
+   Umkehrung + Farbton zurückdrehen (invert + hue-rotate 180°): Schwarz → Weiß, Silber → Graphit, Text dunkel, Bordeaux/Rot/Grün behalten ihren Farbton.
+   Fotos/Bilder werden zurückgedreht. Filter nur auf Bereiche, nie auf #app (fixe Elemente). */
+html.theme-light, html.theme-light body { background: #f3f4f6 !important; background-image: none !important; color-scheme: light; }
+html.theme-light .page, html.theme-light .game, html.theme-light .tabs, html.theme-light .subpop, html.theme-light .sheet, html.theme-light .bar,
+html.theme-light .dock, html.theme-light .dspot-ask, html.theme-light .splash, html.theme-light .stage, html.theme-light .loupe, html.theme-light .kbd-buf {
+  filter: invert(1) hue-rotate(180deg) contrast(.96); }
+html.theme-light img, html.theme-light video { filter: invert(1) hue-rotate(180deg); } /* Fotos innerhalb der umgekehrten Bereiche zurückdrehen */
+html.theme-light .scrim { background: rgba(255,255,255,.55) !important; }

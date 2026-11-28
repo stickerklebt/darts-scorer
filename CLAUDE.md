@@ -546,3 +546,4 @@ Offen: E-Mail-Bestätigung.
 - **Design 2 neu (Rot + Grün)**: kein hue-rotate mehr – eigene Regeln am Ende von screens.css: Neon-Rot `--neoR` #ff2d55 und Neon-Grün `--neoG` #2dff8a, Anaglyph-Zahlen (rot links/grün rechts), Rot→Grün-Rahmen, Spieler 1 rot / 2 grün, Hauptknopf grün.
 - Logo wieder der symmetrische Chrom-Stern mit vier gleich langen Armen (`chromeStarPath(100, 58, 46, 46, 46, 46)`; Icons mit `starPoly`). `logoPoints`/`logoStarPath` (Triple-Feld-Versuche) sind ungenutzt.
 - Lange auf „Stats“: Fenster mit **Zeitraum** (Gesamt · Letztes Jahr · 30 Tage · 7 Tage) und Schalter **Partyspiele mitzählen**.
+- **Design 3 · Hell** (`prefs.design` '1' | '2' | '3', alt `prefs.neon` = 2; `html.theme-light`): invert(1) + hue-rotate(180deg) auf .page/.game/.tabs/.sheet …, Bilder (img/video) zurückgedreht, Hintergrund #f3f4f6.
