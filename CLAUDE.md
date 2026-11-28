@@ -547,3 +547,4 @@ Offen: E-Mail-Bestätigung.
 - Logo wieder der symmetrische Chrom-Stern mit vier gleich langen Armen (`chromeStarPath(100, 58, 46, 46, 46, 46)`; Icons mit `starPoly`). `logoPoints`/`logoStarPath` (Triple-Feld-Versuche) sind ungenutzt.
 - Lange auf „Stats“: Fenster mit **Zeitraum** (Gesamt · Letztes Jahr · 30 Tage · 7 Tage) und Schalter **Partyspiele mitzählen**.
 - **Design 3 · Hell** (`prefs.design` '1' | '2' | '3', alt `prefs.neon` = 2; `html.theme-light`): invert(1) + hue-rotate(180deg) auf .page/.game/.tabs/.sheet …, Bilder (img/video) zurückgedreht, Hintergrund #f3f4f6.
+- Match-Details (Historie, Statistik › Match): ganz oben Spielstand `matchScore` (result.js, Legs bzw. Sets je Seite). Überblick: Doppelquote als Rekord-Karte wie Höchstes Checkout. Hover (Maus): Kästen hellen auf, 501/Partyspiele stark (brightness 1.55).

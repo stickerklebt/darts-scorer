@@ -5,7 +5,7 @@ import { historyRows } from '../history.js';
 import { GAMES } from '../games.js';
 import { esc, fmt, seg } from './common.js';
 import { icon, badge } from './svg.js';
-import { x01Table, partyRanks } from './result.js';
+import { x01Table, partyRanks, matchScore } from './result.js';
 import { dateStr } from './stats-view.js';
 
 export const HISTORY_FILTER_OPTS = [['all', 'Alle'], ['x01', 'X01'], ['cricket', 'Cricket'], ['party', 'Party']];
@@ -33,7 +33,7 @@ export function histSheet(id) {
   const r = historyRows(S.matches, S.mainId).find((x) => x.id === id), m = S.matches.find((x) => x.id === id);
   if (!r || !m) return '<h3>Spiel nicht gefunden</h3><div class="sbtns"><button class="btn red" data-act="closeModal">Schließen</button></div>';
   const title = GAMES[r.game]?.title || r.game;
-  const body = m.game === 'x01' ? x01Table(m)
+  const body = m.game === 'x01' ? matchScore(m) + x01Table(m)
     : m.game === 'bruch' ? `<h2 class="label">Herausforderungen</h2><ul class="br-hist">${(m.bruch?.items || []).map((x) => `<li class="${x.done ? 'ok' : ''}">${x.done ? '✓' : '✕'} ${esc(x.text)}</li>`).join('')}</ul>`
     : `<h2 class="label">Platzierung</h2>${partyRanks(m)}`;
   return `<h3>${whoText(r)}</h3><p>${r.game === 'x01' && r.start ? r.start : title} · ${dateStr(r.date)} ${time(r.date)} · ${esc(r.result)}</p>

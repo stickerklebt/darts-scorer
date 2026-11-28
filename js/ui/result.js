@@ -8,6 +8,16 @@ import { GAMES } from '../games.js';
 import { esc, fmt, pcVars } from './common.js';
 import { ribbon, trophy, cornerOrnament, laurelWreath, fuse, COLORS } from './svg.js';
 
+/** Spielstand ganz oben in den Match-Details: je Seite Name und gewonnene Legs (bzw. Sets, darunter klein die Legs) */
+export function matchScore(m) {
+  if (m.game !== 'x01' || !m.sides?.length) return '';
+  const sets = X.isSets(m);
+  return `<div class="mscore ${m.sides.length > 2 ? 'many' : ''}">${m.sides.map((side, s) => {
+    const won = !!m.winners?.includes(s);
+    return `<div class="ms-side ${won ? 'won' : ''}"><b>${sets ? X.setsWon(m, s) : X.legsWon(m, s)}</b><span>${esc(sideName(side))}</span>${sets ? `<small>${X.legsWon(m, s)} Legs</small>` : ''}</div>`;
+  }).join('<i class="ms-sep">:</i>')}<em>${sets ? 'Sets' : 'Legs'}</em></div>`;
+}
+
 export function x01Table(m) {
   const w = m.winners, n = m.sides.length;
   const st = m.sides.map((_, s) => X.matchStats(m, { s }));

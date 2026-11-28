@@ -90,7 +90,7 @@ function overviewTab(st, pid) {
   const pg = Math.min(pages.length - 1, ui.kvPage || 0);
   return `<div class="hero-stat hs-epic has-rv">${HS_FX}${fuse(5, 12)}<small>Average</small><span class="glitter">${numRing()}<b class="shimmer" data-t="${fmt(st.avg, 2)}">${fmt(st.avg, 2)}</b>${sparkles(9, 7)}</span><em>${rv('Modus 501')}</em></div>
     <div class="ov-duo">
-      <div class="hero-stat dbl-hero hs-epic has-rv">${HS_FX}${fuse(5, 12)}<small>Doppelquote</small><span class="glitter">${numRing()}<b class="shimmer" data-t="${pct(st.doubles.rate)}">${pct(st.doubles.rate)}</b>${sparkles(7, 6)}</span><em>${rv(`${st.doubles.hits} / ${st.doubles.attempts}`)}</em></div>
+      ${record('Doppelquote', pct(st.doubles.rate), '', `${st.doubles.hits} / ${st.doubles.attempts} getroffen`)}
       ${record('Höchstes Checkout', st.highestCo ?? '–', '', checkoutHow(st.topCo[0]))}
     </div>
     <div class="kv-carousel">

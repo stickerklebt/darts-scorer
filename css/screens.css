@@ -4225,3 +4225,23 @@ html.theme-light .dock, html.theme-light .dspot-ask, html.theme-light .splash, h
   filter: invert(1) hue-rotate(180deg) contrast(.96); }
 html.theme-light img, html.theme-light video { filter: invert(1) hue-rotate(180deg); } /* Fotos innerhalb der umgekehrten Bereiche zurückdrehen */
 html.theme-light .scrim { background: rgba(255,255,255,.55) !important; }
+/* Match-Details: Spielstand ganz oben (Legs bzw. Sets je Seite) */
+.mscore { position: relative; display: flex; align-items: center; justify-content: center; gap: 14px; margin: 4px 0 16px; padding: 16px 12px 22px; border-radius: 12px;
+  background: #0b0b0e; border: 1px solid rgba(220,224,230,.45); }
+.mscore .ms-side { display: flex; flex-direction: column; align-items: center; min-width: 0; flex: 1; }
+.mscore .ms-side b { font-family: var(--f-num); font-weight: 400; font-size: 54px; line-height: 1; color: rgba(238,240,243,.7); }
+.mscore .ms-side.won b { color: #fff; text-shadow: 2px 2px 0 #a3203d, 4px 4px 0 #5e0f22, 0 0 18px rgba(224,49,90,.4); }
+.mscore .ms-side span { margin-top: 6px; font-family: var(--f-display); font-weight: 700; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: #eef0f3; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mscore .ms-side small { font-family: var(--f-num); font-size: 13px; letter-spacing: .12em; color: rgba(222,226,231,.6); }
+.mscore .ms-sep { font-style: normal; font-family: var(--f-num); font-size: 40px; color: rgba(222,226,231,.5); }
+.mscore em { position: absolute; bottom: 5px; left: 0; right: 0; text-align: center; font-style: normal; font-family: var(--f-num); font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: rgba(222,226,231,.5); }
+.mscore.many .ms-side b { font-size: 38px; }
+/* Überblick: Doppelquote jetzt als Rekord-Karte wie „Höchstes Checkout“ – beide gleich groß nebeneinander */
+.ov-duo > .record { min-height: 100%; }
+/* Hover (Maus/Trackpad): Kästen hellen deutlich auf – 501-Kachel und Partyspiele besonders stark */
+@media (hover: hover) and (pointer: fine) {
+  .silk-hero, .party-big, .kv-c, .record, .hero-stat, .rlist, .chart, .mode, .pb-card, .bs-tile, .resume, .slist .srow, .hf-card, .start-go { transition: filter .25s ease, box-shadow .25s ease; }
+  .silk-hero:hover, .party-big:hover { filter: brightness(1.55) saturate(1.1); }
+  .kv-c:hover, .record:hover, .hero-stat:hover, .rlist:hover, .chart:hover, .mode:hover, .pb-card:hover, .bs-tile:hover, .resume:hover, .hf-card:hover, .start-go:hover { filter: brightness(1.35); }
+  .slist .srow:hover { filter: brightness(1.25); }
+}
