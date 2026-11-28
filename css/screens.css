@@ -4272,3 +4272,10 @@ html.theme-neon .silk-hero .hero-ring { background: conic-gradient(from var(--bm
   .silk-hero, .party-big, .silk-hero .hero-ring, .party-big::before { transition: none !important; }
   .silk-hero:hover .hero-ring, .party-big:hover::before { filter: brightness(2.2) !important; }
 }
+/* Hover-Stärke getauscht: 501-Kachel hellt so stark auf wie bisher der Partyspiele-Kasten (sanfter), Partyspiele so kräftig wie bisher die 501 */
+@media (hover: hover) and (pointer: fine) {
+  .silk-hero:hover { filter: brightness(1.22) !important; box-shadow: 0 0 0 1.5px rgba(255,255,255,.8), 0 0 14px 1px rgba(255,255,255,.5), 0 0 34px 4px rgba(255,255,255,.2) !important; }
+  .silk-hero:hover .hero-ring { filter: brightness(1.7) !important; }
+  .party-big:hover { filter: brightness(1.9) saturate(1.1) !important; box-shadow: 0 0 0 2px #fff, 0 0 22px 3px rgba(255,255,255,.85), 0 0 60px 8px rgba(255,255,255,.4), 0 0 110px rgba(255,255,255,.2) !important; }
+  .party-big:hover::before { filter: brightness(3) !important; }
+}
