@@ -4284,3 +4284,26 @@ html.theme-neon .silk-hero .hero-ring { background: conic-gradient(from var(--bm
   .party-big:hover { filter: brightness(1.22) !important; box-shadow: 0 0 0 1.5px rgba(255,255,255,.8), 0 0 14px 1px rgba(255,255,255,.5), 0 0 34px 4px rgba(255,255,255,.2) !important; }
   .party-big:hover::before { filter: brightness(1.7) !important; }
 }
+
+/* ================= Anmeldung minimal (29.11.2026) ================= */
+.auth-min { justify-content: center; gap: 0; }
+.auth-min .auth-halo, .auth-min .corner, .auth-min .auth-steps, .auth-min .auth-foot { display: none !important; }
+.auth-min .auth-crest { margin-bottom: 26px; }
+.auth-min .auth-card { background: none !important; background-image: none !important; border: 0 !important; box-shadow: none !important; outline: 0 !important; padding: 0 !important; width: min(380px, 100%); }
+.auth-min .auth-card::before, .auth-min .auth-card::after { display: none !important; }
+.auth-min .auth-form { gap: 0; }
+.auth-min .display { font-size: 30px !important; letter-spacing: .08em; margin: 0 0 6px !important; text-shadow: none !important; }
+.auth-min .auth-lead { margin: 0 0 26px !important; font-size: 15px !important; color: rgba(222,226,231,.6) !important; }
+.auth-min .auth-lbl { font-size: 11px !important; letter-spacing: .24em !important; color: rgba(222,226,231,.55) !important; }
+.auth-min .field { background: transparent !important; border: 0 !important; border-bottom: 1px solid rgba(222,226,231,.35) !important; border-radius: 0 !important; box-shadow: none !important;
+  padding: 10px 2px !important; font-size: 19px !important; text-align: left !important; transition: border-color .2s; }
+.auth-min .field:focus { outline: 0; border-bottom-color: #fff !important; }
+.auth-min .btn.red.big { margin-top: 26px !important; height: 54px; border-radius: 14px !important; background: #0d0d10 !important; background-image: none !important; color: #f4f6f8 !important;
+  border: 1px solid rgba(222,226,231,.6) !important; box-shadow: 0 10px 26px rgba(0,0,0,.5) !important; letter-spacing: .3em; text-shadow: 0 0 10px rgba(255,255,255,.3) !important; }
+.auth-min .btn.red.big::before, .auth-min .btn.red.big::after { display: none !important; }
+@media (hover: hover) and (pointer: fine) { .auth-min .btn.red.big:hover { border-color: #fff !important; box-shadow: 0 0 0 1px #fff, 0 0 16px rgba(255,255,255,.35) !important; } }
+.auth-min .auth-sim { all: unset; display: block; margin: 22px auto 0; cursor: pointer; font-family: var(--f-num); font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: rgba(222,226,231,.5); }
+.auth-min .auth-sim:hover { color: #fff; }
+.auth-min .auth-sim-note { display: none !important; }
+.auth-min .auth-err { margin-top: 12px !important; }
+.auth-min .auth-mail { margin: 0 0 22px !important; }

@@ -549,3 +549,4 @@ Offen: E-Mail-Bestätigung.
 - **Design 3 · Hell** (`prefs.design` '1' | '2' | '3', alt `prefs.neon` = 2; `html.theme-light`): invert(1) + hue-rotate(180deg) auf .page/.game/.tabs/.sheet …, Bilder (img/video) zurückgedreht, Hintergrund #f3f4f6.
 - Match-Details (Historie, Statistik › Match): ganz oben Spielstand `matchScore` (result.js, Legs bzw. Sets je Seite). Überblick: Doppelquote als Rekord-Karte wie Höchstes Checkout. Hover (Maus): Kästen hellen auf, 501/Partyspiele stark (brightness 1.55).
 - Doppel-Tabelle: Kopf antippen sortiert nach Feld/Versuche/Treffer/Quote (`ui.dblSort`, nochmal = umgekehrt), kleiner ▾/▴ an der sortierten Spalte; Standard „beste zuerst“.
+- **Anmeldung minimal** (`.auth-min`): nur Logo, Titel, kurzer Satz, Feld mit Unterstrich, dunkler Knopf mit Silberrand, „Nutzer simulieren“ als Textlink – keine Ornamente, Schritte, Rahmen, Fußzeile.

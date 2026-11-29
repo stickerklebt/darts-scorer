@@ -4,7 +4,7 @@
 import { ui } from '../store.js';
 import { storedAccount } from '../sync.js';
 import { esc } from './common.js';
-import { crestLine, cornerOrnament, stars } from './svg.js';
+import { crestLine } from './svg.js';
 
 export function authView() {
   const a = ui.auth || (ui.auth = { step: 'email', email: '' });
@@ -56,23 +56,17 @@ export function authView() {
   } else {
     body = `<div class="auth-form" data-key="auth-email">
       <h1 class="display">Willkommen</h1>
-      <p class="auth-lead">Melde dich mit deiner E-Mail oder deinem Namen an. Neu hier? Dann mit E-Mail – den Rest klären wir im nächsten Schritt.</p>
+      <p class="auth-lead">Neu hier? Einfach mit deiner E-Mail starten.</p>
       <label class="auth-lbl" for="authEmail">E-Mail oder Name</label>
       <input id="authEmail" class="field plain" type="text" placeholder="name@beispiel.de oder Name" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" value="${esc(a.email || '')}">
       ${err}
       <button class="btn red big" data-act="authEmail" ${busy}>${a.busy ? 'Moment …' : 'Weiter'}</button>
-      ${storedAccount() ? '' : '<button class="btn line auth-sim" data-act="simUser">Nutzer simulieren</button><p class="auth-sim-note">Ein Spieler mit einem Jahr Spielen und Ø 70 – so siehst du, was die App alles kann. Nur auf diesem Gerät, ohne Konto.</p>'}
+      ${storedAccount() ? '' : '<button class="auth-sim" data-act="simUser" title="Ein Spieler mit einem Jahr Spielen und Ø 70 – nur auf diesem Gerät, ohne Konto">Erst mal reinschauen – Nutzer simulieren</button>'}
     </div>`;
   }
-  const s2 = a.step === 'register' ? 'Konto anlegen' : a.step === 'reset' ? 'Neues Passwort' : 'Passwort';
-  const corners = ['tl', 'tr', 'bl', 'br'].map((c) => `<span class="corner ${c}">${cornerOrnament()}</span>`).join('');
-  return `<div class="stage auth">
-    <div class="auth-halo" aria-hidden="true"></div>
+  // Schlicht wie die App: Logo, ein Titel, Feld, ein Knopf – keine Ornamente, keine Schrittanzeige, kein Rahmen
+  return `<div class="stage auth auth-min">
     <div class="auth-crest">${crestLine({ size: 150 })}</div>
-    <section class="auth-card glint" style="--gd:-2s">${corners}
-      <div class="auth-steps"><span class="on">1 · Konto</span><i class="${a.step !== 'email' ? 'on' : ''}"></i><span class="${a.step !== 'email' ? 'on' : ''}">2 · ${s2}</span></div>
-      ${body}
-    </section>
-    <p class="auth-foot">${stars(3, '#cfd3d9', 9)}<span>Deine Spiele liegen sicher in deinem Konto – spielen geht auch offline.</span></p>
+    <section class="auth-card">${body}</section>
   </div>`;
 }
