@@ -25,7 +25,7 @@ function mainOptions(id) {
     if (o.mode === 'sets' && o.target > 7) o.target = 7; // höchstens First to 7 Sets // Double In nur im X01-Modus (101 … 1001), nie bei der 501-Karte
     const start = ui.x01Var === 'other' ? optRow('Startpunkte', seg('opt', 'start', [[101, '101'], [301, '301'], [701, '701'], [1001, '1001']], o.start)) : '';
     // Drehrad: Legs 1–20, Sets 1–10
-    return start + optRow(o.mode === 'sets' ? 'First to … Sets' : 'First to … Legs', wheelHTML('target', 1, o.mode === 'sets' ? 7 : 20, o.target));
+    return start + optRow(o.mode === 'sets' ? 'Sets' : 'Legs', wheelHTML('target', 1, o.mode === 'sets' ? 7 : 20, o.target));
   }
   if (id === 'highscore') return optRow('Runden', seg('opt', 'rounds', [[5, '5'], [10, '10'], [15, '15'], [20, '20']], o.rounds));
   if (id === 'shanghai') return optRow('Ziele', seg('opt', 'rounds', [[7, '1–7'], [10, '1–10'], [20, '1–20']], o.rounds));
