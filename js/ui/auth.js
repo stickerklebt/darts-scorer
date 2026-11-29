@@ -70,3 +70,16 @@ export function authView() {
     <section class="auth-card">${body}</section>
   </div>`;
 }
+
+/** Startseite als eigene Seite (ganz unten im Browser-Verlauf): angemeldet nur Logo, Name und „Weiter“ – Zurück aus der App landet hier,
+    nicht außerhalb der App. Nicht angemeldet ist die Startseite die Anmeldung. */
+export function landingView(name) {
+  return `<div class="stage auth auth-min landing">
+    <div class="auth-crest">${crestLine({ size: 150 })}</div>
+    <section class="auth-card"><div class="auth-form">
+      <h1 class="display">Hallo ${esc(name || '')}</h1>
+      <p class="auth-lead">Schön, dass du da bist.</p>
+      <button class="btn red big" data-act="landingGo">Weiter</button>
+    </div></section>
+  </div>`;
+}

@@ -550,3 +550,4 @@ Offen: E-Mail-Bestätigung.
 - Match-Details (Historie, Statistik › Match): ganz oben Spielstand `matchScore` (result.js, Legs bzw. Sets je Seite). Überblick: Doppelquote als Rekord-Karte wie Höchstes Checkout. Hover (Maus): Kästen hellen auf, 501/Partyspiele stark (brightness 1.55).
 - Doppel-Tabelle: Kopf antippen sortiert nach Feld/Versuche/Treffer/Quote (`ui.dblSort`, nochmal = umgekehrt), kleiner ▾/▴ an der sortierten Spalte; Standard „beste zuerst“.
 - **Anmeldung minimal** (`.auth-min`): nur Logo, Titel, kurzer Satz, Feld mit Unterstrich, dunkler Knopf mit Silberrand, „Nutzer simulieren“ als Textlink – keine Ornamente, Schritte, Rahmen, Fußzeile.
+- **Browser-Verlauf** (`syncHistory`/`popstate` in main.js): Zurück/Vor bleibt in der App. Unterster Eintrag = Startseite (nicht angemeldet: Anmeldung; angemeldet: `landingView` Logo + „Hallo Name“ + Weiter, `ui.landing`). Je Wechsel von Bildschirm/Reiter ein Eintrag (Unter-Reiter/Fenster nicht).

@@ -23,7 +23,7 @@ import { esc } from './ui/common.js';
 import { tabsBar, playView, tabIndex } from './ui/play.js';
 import { partyBrowseView } from './ui/partybrowse.js';
 import { addTile, removeTile, partyTiles } from './partygames.js';
-import { authView } from './ui/auth.js';
+import { authView, landingView } from './ui/auth.js';
 import { friendsView, friendView } from './ui/friends.js';
 import { historyView } from './ui/history.js';
 import { historyRows, deleteMatch } from './history.js';
@@ -121,6 +121,36 @@ document.addEventListener('scroll', (e) => {
   const k = el.dataset.k || 'hfPage';
   if (pg !== ui[k]) { ui[k] = pg; const d = el.parentElement.querySelectorAll('.hf-dots button'); d.forEach((x, i) => x.classList.toggle('on', i === pg)); }
 }, true);
+/* Browser-Verlauf: Zurück/Vor im Browser bleibt in der App. Ganz unten liegt die Startseite (Anmeldung bzw. Logo + „Weiter“),
+   darüber ein Eintrag je Wechsel von Bildschirm/Reiter (Spielen, Statistik, More, Setup, Spiel, Historie …). Unter-Reiter/Fenster nicht. */
+let navRestoring = false;
+const navOf = () => (!auth.user || ui.landing || ui.auth?.step === 'reset' ? 'start' : `${S.screen}|${S.tab}|${S.screen === 'setup' ? S.game : ''}`);
+function syncHistory() {
+  const nav = navOf();
+  if (navRestoring || nav === ui.navKey) { ui.navKey = nav; return; }
+  const st = { nav, screen: S.screen, tab: S.tab, game: S.game };
+  try {
+    if (ui.navKey === undefined) { history.replaceState({ nav: 'start' }, ''); if (nav !== 'start') history.pushState(st, ''); }
+    else if (nav === 'start') history.replaceState({ nav: 'start' }, ''); // abgemeldet: dieser Eintrag ist jetzt die Startseite
+    else history.pushState(st, '');
+  } catch (e) { /* z. B. zu viele Einträge – egal */ }
+  ui.navKey = nav;
+}
+addEventListener('popstate', (e) => {
+  const st = e.state;
+  navRestoring = true;
+  try {
+    if (!st || st.nav === 'start') { if (auth.user) ui.landing = true; }
+    else {
+      ui.landing = false;
+      if (S.screen === 'game' && st.screen !== 'game' && voiceOn()) stopVoice();
+      S.screen = st.screen; S.tab = st.tab; if (st.game) S.game = st.game;
+      ui.modal = null; ui.heatSel = null;
+    }
+    render(); window.scrollTo(0, 0);
+  } finally { navRestoring = false; }
+});
+
 function render() {
   setFavDouble(S.prefs.favDbl);
   setStatsModes(S.statsModes);
@@ -129,6 +159,7 @@ function render() {
   const m = S.current;
   let html;
   if (!auth.user || ui.auth?.step === 'reset') html = authView();
+  else if (ui.landing) html = landingView(auth.user.username);
   else if (S.screen === 'game' && m && !m.done) html = m.online && m.online.status !== 'active' ? onlineWaitView(m) : inBulloff() ? bulloffView() : gameView() + momentView();
   else if (S.screen === 'result' && m && m.done) html = tabsBar() + resultView();
   else if (S.screen === 'setup' && GAMES[S.game] && (!GAMES[S.game].retired || partyTiles(S.prefs).includes(S.game))) html = setupView();
@@ -153,6 +184,7 @@ function render() {
   const app = $('#app');
   morph(app, html);
   metalLight(S.prefs.motion === false || matchMedia('(prefers-reduced-motion: reduce)').matches); // Licht auf der Titan-501 (pausiert, wenn unsichtbar)
+  syncHistory();
   const key = `${S.screen}:${S.tab}`;
   if (ui.lastKey && ui.lastKey !== key) { app.classList.remove('enter'); void app.offsetWidth; app.classList.add('enter'); }
   ui.lastKey = key;
@@ -881,6 +913,7 @@ const actions = {
     const k = el.dataset.v, cur = ui.dblSort || { k: 'rate', dir: -1 };
     ui.dblSort = cur.k === k ? { k, dir: -cur.dir } : { k, dir: k === 'k' ? 1 : -1 }; render();
   },
+  landingGo() { ui.landing = false; render(); window.scrollTo(0, 0); }, // Startseite → App (neuer Verlauf-Eintrag)
   ovMore() { ui.ovMore = !ui.ovMore; render(); }, // Überblick: Top 10, Auffällig, High Finish erst nach „Mehr“
   statsParty() { // Partyspiele (alle X01-Varianten) an/aus
     const extra = availableModes(S.matches, S.mainId).filter((k) => k !== '501');
