@@ -4393,3 +4393,11 @@ html.no-motion .rs-pause { animation: none; }
 .tcols .prow { gap: 8px !important; }
 .tcols .prow.open .pfade { width: 30px; height: 30px; }
 @media (max-width: 420px) { .tcols { gap: 8px; } .tcols .prow .pname { font-size: 13px !important; letter-spacing: .04em !important; } }
+/* Farb-Designs: schwebende Leisten/Fenster verwischen den (schon umgefärbten) Inhalt dahinter – die eigene Farbdrehung färbt ihn ein
+   zweites Mal (z. B. Blau → Grün). Darum dort kein Verwischen, sondern fast deckend neutral. */
+html.theme-hue .tabs, html.theme-hue .subpop, html.theme-hue .sheet, html.theme-hue .dock, html.theme-hue .bar, html.theme-hue .loupe {
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html.theme-hue .tabs, html.theme-hue .subpop { background: rgba(12,12,12,.97) !important; }
+html.theme-hue .dock.su-dock { background: linear-gradient(rgba(8,8,8,0), #080808 45%) !important; }
+html.theme-light .tabs, html.theme-light .subpop, html.theme-light .sheet, html.theme-light .dock, html.theme-light .bar, html.theme-light .loupe { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html.theme-light .tabs, html.theme-light .subpop { background: rgba(12,12,12,.97) !important; }
