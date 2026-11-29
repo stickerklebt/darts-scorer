@@ -76,31 +76,42 @@ function camRow(id) {
 
 export function setupView() {
   // Spielweise: bei höchstens 2 Spielern immer „Jeder für sich“ (ausgegraut); kommt der 3. Spieler dazu, sind automatisch Teams gewählt (abwechselnd A/B)
-  if (S.lineup.length <= 2 && S.teamMode) S.teamMode = false;
-  if (S.lineup.length >= 3 && (ui.lastLineupN ?? S.lineup.length) < 3) { S.teamMode = true; S.lineup.forEach((e, i) => { e.team = i % 2 ? 'B' : 'A'; }); }
-  ui.lastLineupN = S.lineup.length;
+  // Teams: zwei Spalten A (links) / B (rechts); beim 3. Spieler automatisch Teams – die ersten zwei links, der dritte rechts.
+  // Neue Spieler landen in der Spalte, unter der man „Hinzufügen“ getippt hat (ui.addTeam), sonst im kleineren Team.
+  const nL = S.lineup.length, prevN = ui.lastLineupN ?? nL;
+  if (nL <= 2 && S.teamMode) S.teamMode = false;
+  if (nL >= 3 && prevN < 3) { S.teamMode = true; S.lineup.forEach((e, i) => { e.team = i < 2 ? 'A' : 'B'; }); }
+  else if (S.teamMode && nL > prevN) {
+    const cnt = (t) => S.lineup.slice(0, -1).filter((e) => e.team === t).length;
+    S.lineup[nL - 1].team = ui.addTeam || (cnt('A') <= cnt('B') ? 'A' : 'B');
+  }
+  if (nL !== prevN) ui.addTeam = null;
+  if (S.teamMode) S.lineup.forEach((e) => { if (e.team !== 'A' && e.team !== 'B') e.team = 'B'; }); // nur noch zwei Teams
+  ui.lastLineupN = nL;
   const id = S.game, g = GAMES[id], L = S.lineup, full = L.length >= MAX_PLAYERS;
   const rows = L.map((e, i) => {
     const ci = S.teamMode ? TEAM_LETTERS.indexOf(e.team) : i;
     const bot = isBot(e.id);
     const open = ui.prowSel === i; // Hoch/Entfernen erst nach Antippen des Spielers
     return `<div class="prow ${bot ? 'isbot' : ''} ${open ? 'open' : ''}" style="${pcVars(ci)}" data-act="prowSel" data-v="${i}">
-      <span class="pc pglow c${ci % 3}">${S.teamMode ? e.team : i + 1}</span>
-      <span class="pname">${esc(nameOf(e.id))}${!open ? '' : bot ? `<small>Bot · Ø ${BOTS.find((b) => b.id === e.id).avg}</small>` : e.friend ? `<small>Freund · ${e.friend.mode === 'remote' ? 'spielt auf seinem Gerät' : 'spielt hier mit, bestätigt danach'}</small>` : e.guest ? '<small>Gast · nur dieses Spiel, ohne Statistik</small>' : ''}</span>
+      <span class="pc pglow c${ci % 3}">${i + 1}</span>
+      <span class="pname">${esc(nameOf(e.id))}</span>
       ${open ? `<button class="sq sm pfade" data-act="pup" data-v="${i}" ${i ? '' : 'disabled'} aria-label="Nach oben">${icon('up', 2.4, 18)}</button>
       <button class="sq sm del pfade" data-act="pdel" data-v="${i}" aria-label="Entfernen">${icon('minus', 2.8, 18)}</button>` : ''}
-      ${S.teamMode ? `<button class="teambtn" data-act="team" data-v="${i}">Team ${e.team}</button>` : ''}
+      ${S.teamMode ? `<button class="teamswap" data-act="teamSwap" data-v="${i}" aria-label="${e.team === 'A' ? 'In Team B' : 'In Team A'}">${icon(e.team === 'A' ? 'chevR' : 'chevL', 2.6, 18)}</button>` : ''}
     </div>`;
-  }).join('');
+  });
+  const addRow = (t) => (full ? '' : `<button class="prow padd" data-act="addPlayer" ${t ? `data-team="${t}"` : ''}><span class="pc padd-ic">${icon('plus', 2.4, 18)}</span><span class="pname">Hinzufügen</span></button>`);
+  const plist = S.teamMode
+    ? `<div class="tcols">${['A', 'B'].map((t) => `<div class="tcol t${t}"><h3 class="tcol-h">Team ${t}</h3><div class="plist plist-merged">${L.map((e, i) => (e.team === t ? rows[i] : '')).join('')}${addRow(t)}</div></div>`).join('')}</div>`
+    : `<div class="plist plist-merged">${rows.join('')}${addRow('')}</div>`;
   const remote = L.find((e) => e.friend?.mode === 'remote');
   return `<header class="bar su-bar"><button class="sq su-back" data-act="home" aria-label="Zurück">${icon('chevL', 2.6)}</button><span class="bar-title"></span><span class="sq ghost"></span></header>
   <main class="page with-dock setup">
     ${id === 'x01' && ui.x01Var !== 'other'
     ? `<div class="su-title su-501">${metal501(S.opts.x01.out === 'single' ? 'Single Out' : 'Double Out', 'small')}</div>`
     : `<div class="su-title su-metal">${metalBadge(id, 54)}<h1>${id === 'x01' ? 'X01' : g.title}</h1>${id === 'x01' ? '<small>Double In · Single Out</small>' : ''}</div>`}
-    <div class="plist plist-merged">${rows}
-      ${full ? '' : `<button class="prow padd" data-act="addPlayer"><span class="pc padd-ic">${icon('plus', 2.4, 18)}</span><span class="pname">Hinzufügen</span></button>`}
-    </div>
+    ${plist}
     ${remote ? `<p class="foot"><b class="solo-hint">Online gegen ${esc(remote.name)}:</b> jeder an seinem Gerät, der Anwurf wird ausgelost.</p>` : ''}
     <div class="opts">${mainOptions(id)}</div>
     ${camRow(id)}

@@ -1001,12 +1001,13 @@ const actions = {
     if (S.teamMode) S.lineup.forEach((e, i) => { e.team = i === 0 ? 'A' : 'B'; });
     render();
   },
+  teamSwap(el) { const e = S.lineup[Number(el.dataset.v)]; if (e) e.team = e.team === 'A' ? 'B' : 'A'; ui.prowSel = null; render(); }, // Team-Spalten: Pfeil wechselt die Seite
   team(el) {
     const e = S.lineup[Number(el.dataset.v)], letters = 'ABCDEF'.slice(0, Math.max(2, Math.min(6, S.lineup.length)));
     e.team = letters[(letters.indexOf(e.team) + 1) % letters.length];
     render();
   },
-  addPlayer() { if (!ui.friends?.data) loadFriends(); ui.addFriend = null; ui.modal = { type: 'addPlayer' }; if (!['friend', 'guest', 'bot'].includes(ui.addTab)) ui.addTab = 'friend'; render(); focusSheet(); },
+  addPlayer(el) { ui.addTeam = el?.dataset?.team || null; if (!ui.friends?.data) loadFriends(); ui.addFriend = null; ui.modal = { type: 'addPlayer' }; if (!['friend', 'guest', 'bot'].includes(ui.addTab)) ui.addTab = 'friend'; render(); focusSheet(); },
   addTab(el) { ui.addTab = el.dataset.v; ui.addFriend = null; render(); focusSheet(); if (el.dataset.v === 'friend') loadFriends(); },
   addFriendPick(el) { ui.addFriend = el.dataset.v; render(); },
   addFriendBack() { ui.addFriend = null; render(); },

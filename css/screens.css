@@ -4381,3 +4381,15 @@ html.no-motion .rs-pause { animation: none; }
   background-image: linear-gradient(160deg, #ff7b9a, #d2465f 45%, #7a1430), radial-gradient(45% 55% at 30% 40%, var(--pg1), transparent 72%) !important; }
 .rs-pause svg { display: none; }
 .resume-list .resume { gap: 8px !important; padding-left: 8px !important; }
+/* Setup › Teams: zwei Spalten (Team A links, Team B rechts), Pfeil wechselt das Team, „Hinzufügen“ unter jeder Spalte */
+.tcols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+.tcol-h { margin: 0 0 8px; text-align: center; font-family: var(--f-num); font-weight: 400; font-size: 16px; letter-spacing: .24em; text-transform: uppercase; color: #fff; }
+.tcol.tB .tcol-h { color: #e6e9ee; }
+.tcols .plist { margin: 0; }
+.tcols .prow .pname { font-size: 15px !important; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.teamswap { all: unset; flex: none; display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; margin-left: auto; border-radius: 8px; cursor: pointer;
+  color: rgba(238,240,243,.8); border: 1px solid rgba(222,226,231,.3); }
+.teamswap:hover { color: #fff; border-color: #fff; }
+.tcols .prow { gap: 8px !important; }
+.tcols .prow.open .pfade { width: 30px; height: 30px; }
+@media (max-width: 420px) { .tcols { gap: 8px; } .tcols .prow .pname { font-size: 13px !important; letter-spacing: .04em !important; } }
