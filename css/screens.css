@@ -4344,3 +4344,15 @@ html.theme-hue img, html.theme-hue video { filter: saturate(calc(1 / var(--ds, 1
 /* Farbfelder in den Einstellungen zeigen immer ihre echte Farbe (die Farbdrehung bzw. Umkehrung des Fensters wird zurückgerechnet) */
 html.theme-hue .design-pick button i { filter: saturate(calc(1 / var(--ds, 1))) hue-rotate(calc(-1 * var(--dh, 0deg))); }
 html.theme-light .design-pick button i { filter: invert(1) hue-rotate(180deg); }
+/* Offenes Spiel auf Play: EIN Kasten (Zeile + Mülleimer + Pfeil) – innen keine eigene Umrandung, Hover leuchtet den ganzen Kasten */
+.resume-list .resume-wrap { display: flex !important; align-items: stretch !important; overflow: hidden; border-radius: 14px !important; }
+.resume-list .resume-wrap > .resume, .resume-list .resume-wrap > .resume-del, .resume-list .resume-wrap > .resume-go {
+  background: none !important; border: 0 !important; box-shadow: none !important; outline: 0 !important; border-radius: 0 !important; filter: none !important; margin: 0 !important; }
+.resume-list .resume-wrap > .resume { flex: 1 1 auto; min-width: 0; }
+.resume-list .resume-wrap > .resume::before, .resume-list .resume-wrap > .resume::after { display: none !important; }
+.resume-list .resume-wrap > .resume-del, .resume-list .resume-wrap > .resume-go { flex: none; width: 52px; display: flex; align-items: center; justify-content: center; color: #e4e7ec; }
+.resume-list .resume-wrap > .resume-del { opacity: .55; } .resume-list .resume-wrap > .resume-del:hover { opacity: 1; color: #ff5a7e; }
+@media (hover: hover) and (pointer: fine) {
+  .resume-list .resume-wrap { transition: box-shadow .15s, filter .15s; }
+  .resume-list .resume-wrap:hover { filter: brightness(1.2); box-shadow: 0 0 0 1.5px rgba(255,255,255,.85), 0 0 14px 1px rgba(255,255,255,.4) !important; }
+}
