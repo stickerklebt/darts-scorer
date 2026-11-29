@@ -49,17 +49,15 @@ function moreOptions(id) {
   if (L.length < 2 && S.teamMode) S.teamMode = false;
   // Anwurf: Standard „wer oben steht, fängt an“; Ausbullen nur hier unter „Mehr Optionen“ (ab zwei Seiten, nicht online)
   const sides = S.teamMode ? new Set(L.map((e) => e.team)).size : L.length, online = L.some((e) => e.friend?.mode === 'remote');
-  const anwurf = sides >= 2 && !online ? optRow('Anwurf', seg('anwurf', 'v', [['list', 'Wer oben steht'], ['bull', 'Ausbullen']], S.anwurf))
-    + `<p class="foot">${S.anwurf === 'bull' ? 'Vor dem Match wirft jede Seite einen Dart aufs Bull. Wer am nächsten dran ist, fängt an.' : 'Der erste Spieler bzw. das erste Team der Liste fängt an.'}</p>` : '';
+  const anwurf = sides >= 2 && !online ? optRow('Anwurf', seg('anwurf', 'v', [['list', 'Wer oben steht'], ['bull', 'Ausbullen']], S.anwurf)) : ''; // ohne Erklärung darunter
   const team = optRow('Spielweise', `<div class="${L.length < 2 ? 'seg-off' : ''}">${seg('teamMode', 'v', [[0, 'Jeder für sich'], [1, 'Teams']], S.teamMode ? 1 : 0)}</div>`)
     + (L.length < 2 ? '<p class="foot">Teams gibt es ab 2 Spielern – im Team spielt ihr zusammen von 501 herunter.</p>' : '');
   return `<div class="more ${ui.moreOpen ? 'open' : ''}">
     <button class="more-h" data-act="more"><span>Mehr Optionen</span>${icon('chevR', 2.4, 18)}</button>
     ${ui.moreOpen ? `<div class="more-b">
-      <div class="opts">${anwurf ? `${anwurf}${setMode}${team}` : `${team}${setMode}`}${x01}</div>
+      <div class="opts">${setMode}${anwurf || ''}${team}${x01}</div>
       ${S.teamMode ? '<p class="foot">Tippe bei den Spielern auf „Team“, um sie zuzuordnen. Im Team wird reihum geworfen, in der Reihenfolge der Liste.</p>' : ''}
       ${id === 'x01' && o.mode === 'sets' ? `<p class="foot">Ein Set gewinnt, wer zuerst ${X.LEGS_PER_SET} Legs holt.</p>` : ''}
-      <button class="btn dark shuffle" data-act="pshuffle" ${L.length < 2 ? 'disabled' : ''}>${icon('shuffle', 2.2, 18)} Reihenfolge mischen</button>
       ${id === 'x01' && ui.x01Var !== 'other' ? `<button class="x01-link" data-act="partyBrowse" data-hi="x01"><span>Double In, Single Out, 301 …?</span><b>Modus X01 ${icon('chevR', 2.4, 14)}</b></button>` : `<section class="rules"><div class="rules-in">
         ${badge(id, 40)}<span class="overline">Die Spielregeln</span>
         <h2 class="display">${g.title}</h2>${divider('#08080a')}<p>${g.desc}</p>
