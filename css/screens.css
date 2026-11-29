@@ -4288,3 +4288,6 @@ html.theme-blue img, html.theme-blue video { filter: url(#blueSwapInv); }
 .x01-link.big .xl-t b { font-family: var(--f-num); font-weight: 400; font-size: 30px; letter-spacing: .12em; color: #fff; text-shadow: 0 0 12px rgba(255,255,255,.3); }
 .x01-link.big .xl-t small { font-size: 13px; letter-spacing: .16em; color: rgba(222,226,231,.6); }
 .x01-link.big > svg { color: #fff; opacity: .85; flex: none; }
+/* Fenster-Knöpfe unten (z. B. „Spiel löschen“ · „Schließen“) immer auf einer Höhe und gleich hoch */
+.sheet .sbtns { display: flex !important; align-items: stretch !important; gap: 12px; }
+.sheet .sbtns > .btn { flex: 1 1 0; margin: 0 !important; min-height: 52px; height: auto; transform: none !important; align-self: stretch !important; display: inline-flex; align-items: center; justify-content: center; }
