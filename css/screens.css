@@ -4373,3 +4373,11 @@ html.theme-light .design-pick button i { filter: invert(1) hue-rotate(180deg); }
 .rs-pause svg { filter: drop-shadow(0 1px 2px rgba(0,0,0,.7)); }
 .resume-list .resume .live { display: none !important; }
 html.no-motion .rs-pause { animation: none; }
+/* Pause-Zeichen: kein gefülltes Feld mehr – nur die beiden Balken (größer) tragen den treibenden Farbverlauf, der Rest ist transparent */
+.rs-pause { width: 50px !important; background-color: transparent !important; background-size: 260% 260% !important;
+  --pg1: rgba(255,70,110,1); --pg2: rgba(214,52,88,1); --pg3: rgba(150,25,60,1);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='5' y='3' width='5' height='18' rx='1.4'/%3E%3Crect x='14' y='3' width='5' height='18' rx='1.4'/%3E%3C/svg%3E") center / 30px 30px no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='5' y='3' width='5' height='18' rx='1.4'/%3E%3Crect x='14' y='3' width='5' height='18' rx='1.4'/%3E%3C/svg%3E") center / 30px 30px no-repeat;
+  background-image: linear-gradient(160deg, #ff7b9a, #d2465f 45%, #7a1430), radial-gradient(45% 55% at 30% 40%, var(--pg1), transparent 72%) !important; }
+.rs-pause svg { display: none; }
+.resume-list .resume { gap: 8px !important; padding-left: 8px !important; }
