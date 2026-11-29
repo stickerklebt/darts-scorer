@@ -4356,3 +4356,6 @@ html.theme-light .design-pick button i { filter: invert(1) hue-rotate(180deg); }
   .resume-list .resume-wrap { transition: box-shadow .15s, filter .15s; }
   .resume-list .resume-wrap:hover { filter: brightness(1.2); box-shadow: 0 0 0 1.5px rgba(255,255,255,.85), 0 0 14px 1px rgba(255,255,255,.4) !important; }
 }
+/* Legs · Sets über dem Drehrad größer */
+.ls-pick { gap: 20px; }
+.ls-pick button { font-size: 20px !important; letter-spacing: .14em !important; }
