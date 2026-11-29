@@ -4363,3 +4363,13 @@ html.theme-light .design-pick button i { filter: invert(1) hue-rotate(180deg); }
 /* Offenes Spiel: Mülleimer und Pfeil genau mittig in der Höhe */
 .resume-list .resume-wrap > .resume-del, .resume-list .resume-wrap > .resume-go { align-self: stretch !important; height: auto !important; padding: 0 !important; line-height: 0; top: auto !important; transform: none !important; }
 .resume-list .resume-wrap > .resume-del svg, .resume-list .resume-wrap > .resume-go svg { display: block; margin: 0 !important; position: static !important; transform: none !important; }
+/* Offenes Spiel: statt „Live“ ein Pause-Zeichen im quadratischen Feld – wie die Nummernfelder im Setup (treibender Farbverlauf) */
+.resume-list .resume { display: flex !important; align-items: stretch !important; gap: 14px; padding: 0 12px 0 0 !important; }
+.resume-list .resume .ct { align-self: center; padding: 10px 0; }
+.rs-pause { position: relative; flex: none; display: flex; align-items: center; justify-content: center; width: 56px; align-self: stretch; color: #fff; overflow: hidden; isolation: isolate;
+  background-color: #0d0d10; background-image: radial-gradient(45% 55% at 30% 40%, var(--pg1), transparent 72%), radial-gradient(40% 50% at 72% 65%, var(--pg2), transparent 72%), radial-gradient(60% 60% at 50% 50%, var(--pg3), transparent 80%);
+  background-size: 220% 220%; background-repeat: no-repeat; animation: pgDrift 6s ease-in-out infinite alternate;
+  --pg1: rgba(255,40,80,.95); --pg2: rgba(196,42,75,.9); --pg3: rgba(122,20,48,.75); filter: drop-shadow(0 0 0 transparent); }
+.rs-pause svg { filter: drop-shadow(0 1px 2px rgba(0,0,0,.7)); }
+.resume-list .resume .live { display: none !important; }
+html.no-motion .rs-pause { animation: none; }

@@ -73,7 +73,7 @@ function openState(m) {
   return '';
 }
 /** Eine Zeile „Spiel fortsetzen“: Text antippen oder Pfeil = weiterspielen, Mülleimer links neben dem Pfeil (mit Nachfrage) */
-const resumeRow = (m) => `<div class="resume-wrap" data-key="r-${m.id}"><button class="resume" data-act="resume" data-v="${m.id}"><span class="live">Live</span><span class="ct"><b>Spiel fortsetzen</b><small>${matchSummary(m)}${openState(m) ? ` · ${openState(m)}` : ''}</small></span></button>
+const resumeRow = (m) => `<div class="resume-wrap" data-key="r-${m.id}"><button class="resume" data-act="resume" data-v="${m.id}"><span class="rs-pause pglow c0" aria-label="pausiert"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg></span><span class="ct"><b>Spiel fortsetzen</b><small>${matchSummary(m)}${openState(m) ? ` · ${openState(m)}` : ''}</small></span></button>
   <button class="resume-del" data-act="discardCurrent" data-v="${m.id}" aria-label="Spiel löschen" title="Spiel löschen">${icon('trash', 1.8, 21)}</button>
   <button class="resume-go" data-act="resume" data-v="${m.id}" aria-label="Weiterspielen">${icon('chevR', 2.4, 22)}</button></div>`;
 
