@@ -556,3 +556,4 @@ Offen: E-Mail-Bestätigung.
 - Setup: „Spieler hinzufügen“ ist die letzte Zeile in der Spielerliste (`.prow.padd`, „Freund · Gast · Bot“), darunter kleiner Hinweis „Spieler antippen zum Verschieben oder Entfernen“.
 - Setup: Legs · Sets steht als Titel direkt über dem Drehrad (`.ls-pick`, Gewähltes hell); der Schalter „Gespielt wird in“ unter Mehr Optionen ist entfallen.
 - Setup: Umschalten Legs → Drehrad springt auf 3, Sets → auf 1 (`opt` in main.js); keine Einheit unter der Zahl.
+- Setup-Kopf (außer 501): `.su-metal` – Chrom-Symbol, Titel in Bodoni/Silber wie die 501, bei X01 darunter „Double In · Single Out“, viel Luft.

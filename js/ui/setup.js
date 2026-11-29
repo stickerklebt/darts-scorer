@@ -7,7 +7,7 @@ import * as F from '../football.js';
 import { GAMES, MAX_PLAYERS } from '../games.js';
 import { BOTS, isBot } from '../bots.js';
 import { esc, pcVars, seg, optRow } from './common.js';
-import { badge, divider, icon, fuse } from './svg.js';
+import { badge, divider, icon, fuse, metalBadge } from './svg.js';
 import { camReady } from './camstation.js';
 import { wheelHTML } from './wheel.js';
 import { metal501 } from './metal501.js';
@@ -97,7 +97,7 @@ export function setupView() {
   <main class="page with-dock setup">
     ${id === 'x01' && ui.x01Var !== 'other'
     ? `<div class="su-title su-501">${metal501(S.opts.x01.out === 'single' ? 'Single Out' : 'Double Out', 'small')}</div>`
-    : `<div class="su-title">${badge(id, 44)}<h1>${id === 'x01' ? 'X01 / Double In' : g.title}</h1></div>`}
+    : `<div class="su-title su-metal">${metalBadge(id, 54)}<h1>${id === 'x01' ? 'X01' : g.title}</h1>${id === 'x01' ? '<small>Double In · Single Out</small>' : ''}</div>`}
     <div class="plist plist-merged">${rows}
       ${full ? '' : `<button class="prow padd" data-act="addPlayer"><span class="pc padd-ic">${icon('plus', 2.4, 18)}</span><span class="pname">Hinzufügen</span></button>`}
     </div>
