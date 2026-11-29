@@ -4360,3 +4360,6 @@ html.theme-light .design-pick button i { filter: invert(1) hue-rotate(180deg); }
 .ls-pick { gap: 20px; }
 .ls-pick button { font-size: 20px !important; letter-spacing: .14em !important; }
 .ls-pick { gap: 16px; } .ls-pick button { font-size: 16px !important; letter-spacing: .16em !important; } /* Größe zwischen vorher und zu groß */
+/* Offenes Spiel: Mülleimer und Pfeil genau mittig in der Höhe */
+.resume-list .resume-wrap > .resume-del, .resume-list .resume-wrap > .resume-go { align-self: stretch !important; height: auto !important; padding: 0 !important; line-height: 0; top: auto !important; transform: none !important; }
+.resume-list .resume-wrap > .resume-del svg, .resume-list .resume-wrap > .resume-go svg { display: block; margin: 0 !important; position: static !important; transform: none !important; }
