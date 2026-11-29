@@ -58,7 +58,7 @@ function moreOptions(id) {
       <div class="opts">${setMode}${anwurf || ''}${team}${x01}</div>
       ${S.teamMode ? '<p class="foot">Tippe bei den Spielern auf „Team“, um sie zuzuordnen. Im Team wird reihum geworfen, in der Reihenfolge der Liste.</p>' : ''}
       ${id === 'x01' && o.mode === 'sets' ? `<p class="foot">Ein Set gewinnt, wer zuerst ${X.LEGS_PER_SET} Legs holt.</p>` : ''}
-      ${id === 'x01' && ui.x01Var !== 'other' ? `<button class="x01-link big" data-act="partyBrowse" data-hi="x01"><span class="xl-t"><b>Modus X01</b><small>Double In · Single Out · 101 – 1001</small></span>${icon('chevR', 2.4, 22)}</button>` : `<section class="rules"><div class="rules-in">
+      ${id === 'x01' && ui.x01Var !== 'other' ? `<button class="x01-link big" data-act="partyBrowse" data-hi="x01"><span class="xl-t"><b>X01 · Double In · Single Out</b></span>${icon('chevR', 2.4, 22)}</button>` : `<section class="rules"><div class="rules-in">
         ${badge(id, 40)}<span class="overline">Die Spielregeln</span>
         <h2 class="display">${g.title}</h2>${divider('#08080a')}<p>${g.desc}</p>
         ${id === 'x01' ? '<p class="small">Nur 501-Matches zählen für die Statistik.</p>' : ''}
