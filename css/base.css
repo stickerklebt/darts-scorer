@@ -60,7 +60,7 @@ input { font: inherit; color: var(--cream); -webkit-user-select: text; user-sele
 .dock > * { max-width: 688px; margin: 0 auto; display: flex; }
 
 /* ---------- Dialoge (Schwarz-Weiß-Phase) ---------- */
-.scrim { position: fixed; inset: 0; z-index: 60; background: rgba(5,4,3,.72); display: flex; align-items: flex-end; justify-content: center; animation: fade .18s ease-out; }
+.scrim { position: fixed; inset: 0; z-index: 60; background: rgba(4,4,4,.72); display: flex; align-items: flex-end; justify-content: center; animation: fade .18s ease-out; }
 @media (min-width: 700px) { .scrim { align-items: center; } }
 .sheet { width: 100%; max-width: 480px; background: var(--ink); border-top: 3px solid var(--gold); border-radius: var(--r-panel) var(--r-panel) 0 0;
   padding: 20px 18px calc(var(--sab) + 16px); box-shadow: 0 -1px 0 var(--line), 0 0 0 1px var(--line); animation: up .26s cubic-bezier(.2,.9,.3,1); }

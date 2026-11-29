@@ -60,10 +60,10 @@ export const MEDALS = ['#dfe4ea', '#dfe4ea', '#dfe4ea']; // Top 3 einheitlich in
  * rating: { feld: { tier, top } } aus doubleRating()
  */
 export function heatBoard(fields, sel, rating = {}) {
-  const dark = ['#141417', '#1b1b1f'], tri = ['#202025', '#26262b'];
-  const fillFor = (key) => ratingColor(rating[key]) || (fields[key]?.attempts ? '#3a3a40' : '#121215');
+  const dark = ['#151515', '#1c1c1c'], tri = ['#222222', '#282828'];
+  const fillFor = (key) => ratingColor(rating[key]) || (fields[key]?.attempts ? '#3c3c3c' : '#131313');
   let s = `<defs><filter id="hGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.6"/></filter></defs>
-    <circle r="${R.edge}" class="hrim"/><circle r="${R.dblOut + 1}" fill="#0b0b0e"/>`;
+    <circle r="${R.edge}" class="hrim"/><circle r="${R.dblOut + 1}" fill="#0c0c0c"/>`;
   let medals = '', glow = '', nums = '';
   ORDER.forEach((n, i) => {
     const [a0, a1] = segAngles(i), k = i % 2;
@@ -77,7 +77,7 @@ export function heatBoard(fields, sel, rating = {}) {
     const [x, y] = pt(125, (a0 + a1) / 2).split(',');
     nums += `<text x="${x}" y="${y}" class="hn" text-anchor="middle" dominant-baseline="central" style="--k:${i}">${n}</text>`;
   });
-  s += `<circle r="${R.outerBull}" fill="#202025"/>`;
+  s += `<circle r="${R.outerBull}" fill="#222222"/>`;
   s += `<circle class="hd ${sel === 'Bull' ? 'sel' : ''}" r="${R.bull + 3}" fill="${fillFor('Bull')}" data-act="heat" data-v="Bull" style="--k:20"/>`;
   if (rating.Bull?.top === 1) { glow += `<circle class="hmed-g" style="--k:20" r="${R.bull + 3}" stroke="#ffffff"/>`; medals += `<circle class="hmed best" style="--k:20" r="${R.bull + 3}" stroke="#ffffff"/>`; }
   s += `<g class="hwire">${[R.outerBull, R.triIn, R.triOut, R.dblIn, R.dblOut].map((r) => `<circle r="${r}"/>`).join('')}
@@ -89,10 +89,10 @@ export function heatBoard(fields, sel, rating = {}) {
 const N_R = 198;
 export function realBoardInner() {
   const C = COLORS;
-  let s = `<circle r="${MM.edge}" fill="#0b0e0d"/><circle r="${MM.dblOut + 2}" fill="${C.ink}"/>`;
+  let s = `<circle r="${MM.edge}" fill="#0d0d0d"/><circle r="${MM.dblOut + 2}" fill="${C.ink}"/>`;
   ORDER.forEach((n, i) => {
     const [a0, a1] = segAngles(i), dark = i % 2 === 0;
-    const single = dark ? '#151a19' : '#d9d5c4', ring = dark ? C.red : C.green;
+    const single = dark ? '#181818' : '#d9d5c4', ring = dark ? C.red : C.green;
     s += `<path d="${ringPath(MM.outer, MM.triIn, a0, a1)}" fill="${single}"/><path d="${ringPath(MM.triIn, MM.triOut, a0, a1)}" fill="${ring}"/>`;
     s += `<path d="${ringPath(MM.triOut, MM.dblIn, a0, a1)}" fill="${single}"/><path d="${ringPath(MM.dblIn, MM.dblOut, a0, a1)}" fill="${ring}"/>`;
     const [x, y] = pt(N_R, (a0 + a1) / 2).split(',');
@@ -106,6 +106,6 @@ export function realBoardInner() {
 /** Ganze Scheibe mit Darts: darts = [{ x, y, color, win?, pending? }] */
 export function realBoard(darts = [], dot = 7.5) {
   const d = darts.map((t) => `<g class="rbd ${t.win ? 'win' : ''} ${t.pending ? 'pending' : ''} ${t.fly ? 'fly' : ''}" transform="translate(${t.x} ${t.y})" style="--dc:${t.color}">
-    ${t.win ? '<circle class="halo" r="16"/>' : ''}<circle r="${dot}" fill="${t.color}" stroke="#0b0e0d" stroke-width="${dot / 2.9}"/><circle r="${dot / 3.7}" fill="#0b0e0d"/></g>`).join('');
+    ${t.win ? '<circle class="halo" r="16"/>' : ''}<circle r="${dot}" fill="${t.color}" stroke="#0d0d0d" stroke-width="${dot / 2.9}"/><circle r="${dot / 3.7}" fill="#0d0d0d"/></g>`).join('');
   return `<svg class="realboard" viewBox="-230 -230 460 460" aria-label="Dartscheibe">${realBoardInner()}${d}</svg>`;
 }

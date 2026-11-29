@@ -15,8 +15,8 @@
 
 :root {
   /* Grundtöne */
-  --ink: #08080a; --coal: #0e0e11; --panel: #16161a; --panel2: #1e1e23; --panel3: #27272d;
-  --line: #303036; --line2: #4a4a52;
+  --ink: #090909; --coal: #0f0f0f; --panel: #171717; --panel2: #202020; --panel3: #292929;
+  --line: #323232; --line2: #4a4a52;
   --cream: #eef0f3; --cream2: #c4c8cf; --muted: #9a9ea6; --dim: #686b72;
   /* Pop-Art-Palette */
   --red: #b3243f; --red-d: #6b1226; --gold: #cfd3d9; --gold-l: #f2f4f7;

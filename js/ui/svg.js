@@ -1,13 +1,13 @@
 /* Eigene SVG-Grafiken: Wappen, Ornamente, Badges, Comic-Elemente, Icons. Alles selbst entworfen. */
 
 export const COLORS = {
-  ink: '#08080a', cream: '#eef0f3', cream2: '#c4c8cf', gold: '#cfd3d9', goldL: '#f2f4f7',
+  ink: '#090909', cream: '#eef0f3', cream2: '#c4c8cf', gold: '#cfd3d9', goldL: '#f2f4f7',
   red: '#b3243f', blue: '#c8ccd0', yellow: '#eef1f6', green: '#1f9a4c', violet: '#c8ccd0', teal: '#cfd3d9',
-  stone: '#4a4a52', stoneD: '#303036', stoneL: '#9a9ea6',
+  stone: '#4a4a52', stoneD: '#323232', stoneL: '#9a9ea6',
   pink: '#b3243f', cyan: '#c8ccd0', magic: '#c8ccd0', spark: '#eef1f6',
 };
 export const PLAYER_COLORS = ['#b3243f', '#c8ccd0', '#cfd3d9', '#eef0f3', '#a8743a', '#e8b07a']; // Orange · Silber · Gold · Creme · Bronze · Pfirsich
-export const PLAYER_INK = ['#eef0f3', '#eef0f3', '#08080a', '#eef0f3', '#eef0f3', '#08080a'];
+export const PLAYER_INK = ['#eef0f3', '#eef0f3', '#090909', '#eef0f3', '#eef0f3', '#090909'];
 
 const r2 = (x) => Math.round(x * 100) / 100;
 const polar = (cx, cy, r, deg) => [r2(cx + r * Math.cos((deg * Math.PI) / 180)), r2(cy + r * Math.sin((deg * Math.PI) / 180))];
@@ -35,7 +35,7 @@ function leaf(x, y, len, w, rot, color) {
   const h = len / 2;
   return `<g transform="translate(${x} ${y}) rotate(${r2(rot)})">
     <path d="M${-h},0 C${r2(-h * 0.4)},${r2(-w * 1.15)} ${r2(h * 0.45)},${r2(-w * 0.95)} ${h},${r2(w * 0.12)} C${r2(h * 0.35)},${r2(w * 0.95)} ${r2(-h * 0.45)},${r2(w * 1.05)} ${-h},0Z" fill="${color}"/>
-    <path d="M${r2(-h * 0.85)},0 Q0,${r2(-w * 0.18)} ${r2(h * 0.8)},${r2(w * 0.08)}" fill="none" stroke="#08080a" stroke-opacity=".55" stroke-width=".7"/>
+    <path d="M${r2(-h * 0.85)},0 Q0,${r2(-w * 0.18)} ${r2(h * 0.8)},${r2(w * 0.08)}" fill="none" stroke="#090909" stroke-opacity=".55" stroke-width=".7"/>
   </g>`;
 }
 function laurelBranch(cx, cy, R, from, to, n, color) {
@@ -228,9 +228,9 @@ const SYMBOLS = {
   cricket: '<path d="M5 4l14 16M19 4L5 20" stroke="currentColor" stroke-width="2.6" fill="none"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2.2"/>',
   bruch: '<path d="M13.5 2.5 6 13.2h5l-1.5 8.3L18 10.6h-5.2z" fill="currentColor"/>',
   // Fußball: Fünfeck in der Mitte, Nähte zu den Sechsecken, angeschnittene Fünfecke am Rand
-  football: '<defs><clipPath id="fbclip"><circle cx="12" cy="12" r="9.6"/></clipPath></defs><circle cx="12" cy="12" r="9.6" fill="#f6f1e4"/><g clip-path="url(#fbclip)"><path d="M12.00,8.50L12.00,6.50M8.77,4.15L20.46,12.65M15.33,10.92L17.23,10.30M18.47,6.50L14.00,20.25M14.06,14.83L15.23,16.45M19.23,16.45L4.77,16.45M9.94,14.83L8.77,16.45M10.00,20.25L5.53,6.50M8.67,10.92L6.77,10.30M3.54,12.65L15.23,4.15" fill="none" stroke="#08080a" stroke-width=".7" stroke-opacity=".7"/><polygon points="12.00,6.50 8.77,4.15 10.00,0.35 14.00,0.35 15.23,4.15" fill="#08080a"/><polygon points="17.23,10.30 18.47,6.50 22.46,6.50 23.70,10.30 20.46,12.65" fill="#08080a"/><polygon points="15.23,16.45 19.23,16.45 20.46,20.25 17.23,22.60 14.00,20.25" fill="#08080a"/><polygon points="8.77,16.45 10.00,20.25 6.77,22.60 3.54,20.25 4.77,16.45" fill="#08080a"/><polygon points="6.77,10.30 3.54,12.65 0.30,10.30 1.54,6.50 5.53,6.50" fill="#08080a"/></g><polygon points="12.00,8.50 15.33,10.92 14.06,14.83 9.94,14.83 8.67,10.92" fill="#08080a"/><circle cx="12" cy="12" r="9.6" fill="none" stroke="#08080a" stroke-width="1.2"/>',
+  football: '<defs><clipPath id="fbclip"><circle cx="12" cy="12" r="9.6"/></clipPath></defs><circle cx="12" cy="12" r="9.6" fill="#f6f1e4"/><g clip-path="url(#fbclip)"><path d="M12.00,8.50L12.00,6.50M8.77,4.15L20.46,12.65M15.33,10.92L17.23,10.30M18.47,6.50L14.00,20.25M14.06,14.83L15.23,16.45M19.23,16.45L4.77,16.45M9.94,14.83L8.77,16.45M10.00,20.25L5.53,6.50M8.67,10.92L6.77,10.30M3.54,12.65L15.23,4.15" fill="none" stroke="#090909" stroke-width=".7" stroke-opacity=".7"/><polygon points="12.00,6.50 8.77,4.15 10.00,0.35 14.00,0.35 15.23,4.15" fill="#090909"/><polygon points="17.23,10.30 18.47,6.50 22.46,6.50 23.70,10.30 20.46,12.65" fill="#090909"/><polygon points="15.23,16.45 19.23,16.45 20.46,20.25 17.23,22.60 14.00,20.25" fill="#090909"/><polygon points="8.77,16.45 10.00,20.25 6.77,22.60 3.54,20.25 4.77,16.45" fill="#090909"/><polygon points="6.77,10.30 3.54,12.65 0.30,10.30 1.54,6.50 5.53,6.50" fill="#090909"/></g><polygon points="12.00,8.50 15.33,10.92 14.06,14.83 9.94,14.83 8.67,10.92" fill="#090909"/><circle cx="12" cy="12" r="9.6" fill="none" stroke="#090909" stroke-width="1.2"/>',
   // Kommende Partyspiele (Kacheln „Bald“)
-  killer: '<path d="M12 3a7 7 0 00-7 7c0 2.6 1.3 4.2 2.6 5v3h8.8v-3c1.3-.8 2.6-2.4 2.6-5a7 7 0 00-7-7z" fill="currentColor"/><circle cx="9.2" cy="10.6" r="1.9" fill="#0b0b0e"/><circle cx="14.8" cy="10.6" r="1.9" fill="#0b0b0e"/><path d="M12 13.2l-1 2h2z" fill="#0b0b0e"/><path d="M9.5 18v3M12 18v3M14.5 18v3" stroke="currentColor" stroke-width="1.6"/>',
+  killer: '<path d="M12 3a7 7 0 00-7 7c0 2.6 1.3 4.2 2.6 5v3h8.8v-3c1.3-.8 2.6-2.4 2.6-5a7 7 0 00-7-7z" fill="currentColor"/><circle cx="9.2" cy="10.6" r="1.9" fill="#0c0c0c"/><circle cx="14.8" cy="10.6" r="1.9" fill="#0c0c0c"/><path d="M12 13.2l-1 2h2z" fill="#0c0c0c"/><path d="M9.5 18v3M12 18v3M14.5 18v3" stroke="currentColor" stroke-width="1.6"/>',
   bobs27: '<circle cx="12" cy="12" r="8.8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6.2 5.4A8.8 8.8 0 0117.8 5.4L16.4 7.4A6.4 6.4 0 007.6 7.4Z" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 12L12 6.6" stroke="currentColor" stroke-width="1.4"/>',
   baseball: '<path d="M12 3.5l8.5 8.5-8.5 8.5L3.5 12z" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/><path d="M12 3.5v3M20.5 12h-3M12 20.5v-3M3.5 12h3" stroke="currentColor" stroke-width="2"/>',
   golf: '<path d="M8 21V3" stroke="currentColor" stroke-width="2.2"/><path d="M8 3.5l10 3.8-10 3.8z" fill="currentColor"/><ellipse cx="11" cy="20.4" rx="7.5" ry="1.8" fill="none" stroke="currentColor" stroke-width="1.6"/>',
@@ -246,13 +246,13 @@ const SYMBOLS = {
    [Hintergrund des Abzeichens, Farbe des Symbols, Rand] – die Kachel auf „Spielen“ hat dazu ein eigenes Muster (screens.css). */
 const MODE_STYLE = { // Kristall · Silber · Bordeaux
   x01: ['#7a1430', '#f2f4f7', '#f2f4f7'],
-  highscore: ['#0c0c0f', '#e6e9ee', '#e6e9ee'],
-  shanghai: ['#c8ccd0', '#08080a', '#08080a'],
-  halveit: ['#0c0c0f', '#c42a4b', '#c42a4b'],
+  highscore: ['#0d0d0d', '#e6e9ee', '#e6e9ee'],
+  shanghai: ['#c8ccd0', '#090909', '#090909'],
+  halveit: ['#0d0d0d', '#c42a4b', '#c42a4b'],
   cricket: ['#7a1430', '#f2f4f7', '#f2f4f7'],
   atc: ['#3a0a18', '#f2f4f7', '#f2f4f7'],
-  bruch: ['#0c0c0f', '#e6e9ee', '#c42a4b'],
-  football: ['#c8ccd0', '#08080a', '#08080a'],
+  bruch: ['#0d0d0d', '#e6e9ee', '#c42a4b'],
+  football: ['#c8ccd0', '#090909', '#090909'],
 };
 export const MODE_COLORS = Object.fromEntries(Object.entries(MODE_STYLE).map(([k, v]) => [k, v[0]]));
 export const badge = (game, size = 44) => {
@@ -267,13 +267,13 @@ export const metalBadge = (game, size = 52, text = '') => {
   const k = `mb-${String(game).replace(/[^a-z0-9]/gi, '')}`;
   const chrome = `url(#${k}g)`;
   const sym = text ? '' : (SYMBOLS[game] || SYMBOLS.x01)
-    .replace(/currentColor/g, chrome).replace(/var\(--badge-bg\)/g, '#0b0b0e')
+    .replace(/currentColor/g, chrome).replace(/var\(--badge-bg\)/g, '#0c0c0c')
     .replace(/#f6f1e4/g, chrome).replace(/id="fbclip"/g, `id="${k}c"`).replace(/url\(#fbclip\)/g, `url(#${k}c)`);
   const fs = text.length > 3 ? 8 : text.length > 2 ? 10 : 14;
   return `<span class="badge-mode metal" style="width:${size}px;height:${size}px"><svg viewBox="0 0 24 24" aria-hidden="true"><defs>
     <linearGradient id="${k}g" gradientUnits="userSpaceOnUse" x1="4" y1="3" x2="20" y2="21"><stop offset="0" stop-color="#ffffff"/><stop offset=".2" stop-color="#e4e7ec"/><stop offset=".38" stop-color="#7b818a"/><stop offset=".47" stop-color="#2f3238"/><stop offset=".55" stop-color="#f7f8fa"/><stop offset=".68" stop-color="#b4b9c1"/><stop offset=".84" stop-color="#5d626a"/><stop offset="1" stop-color="#eef0f3"/></linearGradient>
     <linearGradient id="${k}r" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="22" y2="22"><stop offset="0" stop-color="#ffffff"/><stop offset=".3" stop-color="#8d939b"/><stop offset=".5" stop-color="#f2f4f7"/><stop offset=".72" stop-color="#3b3e44"/><stop offset="1" stop-color="#d7dbe0"/></linearGradient>
-    <radialGradient id="${k}d" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="#2a2c31"/><stop offset=".55" stop-color="#0f1013"/><stop offset="1" stop-color="#040405"/></radialGradient>
+    <radialGradient id="${k}d" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="#2d2d2d"/><stop offset=".55" stop-color="#111111"/><stop offset="1" stop-color="#040404"/></radialGradient>
     <filter id="${k}f" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
       <feGaussianBlur in="SourceAlpha" stdDeviation=".45" result="b"/>
       <feSpecularLighting in="b" surfaceScale="1.6" specularConstant="1.1" specularExponent="26" lighting-color="#fff" result="sp"><feDistantLight azimuth="235" elevation="42"/></feSpecularLighting>
@@ -344,7 +344,7 @@ export const magicCorner = (c1 = COLORS.cyan, c2 = COLORS.pink, c3 = COLORS.spar
 
 /* ---------- Pokal (detailreich: Bänder, Lorbeer, Edelsteine, Sockel mit Plakette) ---------- */
 export const trophy = (C = COLORS) => {
-  const K = '#08080a', G = '#eef1f6', D = '#cfd3d9', L = '#fff4c4';
+  const K = '#090909', G = '#eef1f6', D = '#cfd3d9', L = '#fff4c4';
   let beads = ''; for (let i = 0; i < 9; i++) beads += `<circle cx="${34 + i * 6.5}" cy="22" r="1.6" fill="${K}"/>`;
   return `<svg viewBox="0 0 120 150" aria-hidden="true">
   <path d="M30 26 H14 C8 26 6 32 7 38 C9 52 20 60 34 62 M90 26 H106 C112 26 114 32 113 38 C111 52 100 60 86 62" fill="none" stroke="${K}" stroke-width="9" stroke-linecap="round"/>
@@ -493,7 +493,7 @@ export function heroArt() {
       <filter id="bbSoft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation=".9"/></filter>
       <filter id="bbBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
       <pattern id="bbGrid" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M6 0H0V6" fill="none" stroke="#000" stroke-opacity=".18" stroke-width=".6"/></pattern>
-      <radialGradient id="bbV" cx=".5" cy=".52" r=".5"><stop offset="0" stop-color="#050103" stop-opacity=".55"/><stop offset=".7" stop-color="#050103" stop-opacity=".2"/><stop offset="1" stop-color="#050103" stop-opacity="0"/></radialGradient>
+      <radialGradient id="bbV" cx=".5" cy=".52" r=".5"><stop offset="0" stop-color="#030303" stop-opacity=".55"/><stop offset=".7" stop-color="#030303" stop-opacity=".2"/><stop offset="1" stop-color="#030303" stop-opacity="0"/></radialGradient>
     </defs>
     <rect width="600" height="400" fill="url(#bbBg)"/>
     <g filter="url(#bbGoo)">${body}</g>

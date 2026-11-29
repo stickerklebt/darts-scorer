@@ -63,8 +63,8 @@ const ring = (r0, r1, a0, a1) => `M${pt(r1, a0)} A${r1},${r1} 0 0,1 ${pt(r1, a1)
 
 /* Farben: warm-dunkle Felder, leicht getönte Ringe (nicht grell) */
 const F = { // Bordeaux + dazu passendes, tiefes Flaschengrün
-  sA: '#1d1a17', sB: '#29241f', rA: '#7d1631', rB: '#1d5a43', b25: '#226a4e', b50: '#9c1d3d',
-  wire: '#cfd3d9', num: '#f2f4f7', rim: '#0e0e11',
+  sA: '#1a1a1a', sB: '#29241f', rA: '#7d1631', rB: '#1d5a43', b25: '#226a4e', b50: '#9c1d3d',
+  wire: '#cfd3d9', num: '#f2f4f7', rim: '#0f0f0f',
 };
 
 /**

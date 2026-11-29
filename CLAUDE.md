@@ -556,3 +556,4 @@ Offen: E-Mail-Bestätigung.
 - Setup: Umschalten Legs → Drehrad springt auf 3, Sets → auf 1 (`opt` in main.js); keine Einheit unter der Zahl.
 - Setup-Kopf (außer 501): `.su-metal` – Chrom-Symbol, Titel in Bodoni/Silber wie die 501, bei X01 darunter „Double In · Single Out“, viel Luft.
 - **Farb-Designs** (Einstellungen › Design, Farbfelder; `DESIGNS`/`designOf` in ui/common.js, `prefs.design`): Bordeaux (Standard) · Blaubeere · Smaragd · Amethyst · Kupfer · Türkis = Bordeaux-Design per `hue-rotate(var(--dh))` auf .page/.game/.tabs/.sheet … (`html.theme-hue`), Scheiben/Fotos zurückgedreht; **Weiß** = heller Modus (`html.theme-light`, invert + hue-rotate 180°). Kein SVG-url()-Filter: Safari wendet ihn nicht auf animierte Kinder an. Alte Werte '1'/'2'/'3' werden umgedeutet.
+- Dunkle Grautöne sind exakt neutral (R=G=B) – ein leichter Blau-/Warmstich wurde in den Farb-Designs (hue-rotate) sichtbar grün/lila. Neue dunkle Flächen immer neutral anlegen.
