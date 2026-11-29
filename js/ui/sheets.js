@@ -207,7 +207,7 @@ export function sheetView() {
       <div class="sbtns"><button class="btn line" data-act="inviteNo" data-v="${esc(v.id)}">Ablehnen</button><button class="btn red" data-act="inviteYes" data-v="${esc(v.id)}">Annehmen</button></div>`;
   } else if (md.type === 'discard') {
     const dm = [m, ...(S.parked || [])].find((x) => x && x.id === md.id) || m;
-    inner = `<h3>Spiel wirklich löschen?</h3><p>${dm ? matchSummary(dm) : ''}<br>Der Spielstand geht verloren und zählt nicht für die Statistik. Das lässt sich nicht rückgängig machen.${dm?.online ? ` Das Spiel endet auch bei ${esc(dm.online.other || 'deinem Freund')}.` : ''}</p>
+    inner = `<h3>Spiel löschen?</h3><p>${dm ? matchSummary(dm) : ''}${dm?.online ? ` · endet auch bei ${esc(dm.online.other || 'deinem Freund')}` : ''}</p>
       <div class="sbtns"><button class="btn line" data-act="closeModal">Abbrechen</button><button class="btn red" data-act="discardForce">Löschen</button></div>`;
   } else if (md.type === 'tooMany') {
     inner = `<h3>Du hast noch 3 Spiele offen</h3><p>Spiel eins davon zu Ende oder lösche eins auf der Play-Seite (Mülleimer) – dann kannst du ein neues starten.</p>
