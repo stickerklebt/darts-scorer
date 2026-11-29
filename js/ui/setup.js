@@ -102,7 +102,6 @@ export function setupView() {
     <div class="plist plist-merged">${rows}
       ${full ? '' : `<button class="prow padd" data-act="addPlayer"><span class="pc padd-ic">${icon('plus', 2.4, 18)}</span><span class="pname">Hinzufügen</span></button>`}
     </div>
-    ${L.length > 1 ? '<p class="plist-hint">Spieler antippen zum Verschieben oder Entfernen</p>' : ''}
     ${remote ? `<p class="foot"><b class="solo-hint">Online gegen ${esc(remote.name)}:</b> jeder an seinem Gerät, der Anwurf wird ausgelost.</p>` : ''}
     <div class="opts">${mainOptions(id)}</div>
     ${camRow(id)}
