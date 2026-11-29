@@ -5,11 +5,12 @@
 const ITEM = 56; // Breite einer Zahl in px (muss zu .wheel-i in screens.css passen)
 
 /** HTML des Rads. key = Optionsname (z. B. 'target'), Werte min…max */
-export function wheelHTML(key, min, max, value) {
+/** unit: kleine Einheit unter der gewählten Zahl (z. B. „Legs“/„Sets“); ein Wechsel der Einheit lässt das Rad kurz aufblitzen */
+export function wheelHTML(key, min, max, value, unit = '') {
   const items = [];
   for (let v = min; v <= max; v++) items.push(`<button class="wheel-i ${v === value ? 'on' : ''}" data-wheel-v="${v}" tabindex="-1">${v}</button>`);
-  return `<div class="wheel-box"><div class="wheel" data-wheel="${key}" data-min="${min}" data-value="${value}" role="slider" aria-valuemin="${min}" aria-valuemax="${max}" aria-valuenow="${value}" tabindex="0">
-    <div class="wheel-track">${items.join('')}</div></div></div>`;
+  return `<div class="wheel-box ${unit ? `u-${unit.toLowerCase()}` : ''}"><div class="wheel" data-wheel="${key}" data-min="${min}" data-value="${value}" role="slider" aria-valuemin="${min}" aria-valuemax="${max}" aria-valuenow="${value}" tabindex="0">
+    <div class="wheel-track">${items.join('')}</div></div>${unit ? `<span class="wheel-unit">${unit}</span>` : ''}</div>`;
 }
 
 let onPick = () => {};

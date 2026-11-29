@@ -4304,3 +4304,15 @@ html.theme-blue img, html.theme-blue video { filter: url(#blueSwapInv); }
 .ls-pick button { all: unset; cursor: pointer; font: inherit; letter-spacing: inherit; text-transform: inherit; color: rgba(222,226,231,.32); transition: color .15s, text-shadow .15s; }
 .ls-pick button.on { color: #fff; text-shadow: 0 0 8px rgba(255,255,255,.55); }
 .ls-pick button:not(.on):hover { color: rgba(238,240,243,.7); }
+/* Drehrad: Einheit unter der gewählten Zahl; beim Umschalten Legs ↔ Sets blitzt das Rad auf und die Zahlen gleiten neu herein */
+.wheel-box .wheel-unit { position: absolute; left: 50%; bottom: 3px; transform: translateX(-50%); z-index: 3; pointer-events: none;
+  font-family: var(--f-num); font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: #fff; text-shadow: 0 0 8px rgba(255,255,255,.6); }
+.wheel-box.u-legs .wheel { animation: whSwitchA .55s ease-out, whRedH2 3.2s ease-in-out .55s infinite; }
+.wheel-box.u-sets .wheel { animation: whSwitchB .55s ease-out, whRedH2 3.2s ease-in-out .55s infinite; }
+.wheel-box.u-legs .wheel-track { animation: whSlideA .45s cubic-bezier(.2,.9,.3,1.1); }
+.wheel-box.u-sets .wheel-track { animation: whSlideB .45s cubic-bezier(.2,.9,.3,1.1); }
+.wheel-box.u-legs .wheel-unit { animation: whUnitA .5s ease-out; } .wheel-box.u-sets .wheel-unit { animation: whUnitB .5s ease-out; }
+@keyframes whSwitchA { 0% { box-shadow: 0 0 0 2px #fff, 0 0 26px rgba(255,255,255,.7); } 100% { box-shadow: none; } }
+@keyframes whSwitchB { 0% { box-shadow: 0 0 0 2px #fff, 0 0 26px rgba(255,255,255,.7); } 100% { box-shadow: none; } }
+@keyframes whSlideA { from { opacity: 0; translate: 24px 0; } } @keyframes whSlideB { from { opacity: 0; translate: -24px 0; } }
+@keyframes whUnitA { from { opacity: 0; transform: translateX(-50%) scale(1.8); } } @keyframes whUnitB { from { opacity: 0; transform: translateX(-50%) scale(1.8); } }
