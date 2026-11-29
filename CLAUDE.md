@@ -541,9 +541,7 @@ Offen: E-Mail-Bestätigung.
 - **Gestellt** (Überblick, Karten „Quote Rest …“): Antippen zeigt unter „x/y gecheckt“ ab 41 Rest auch „x/y gestellt“ = Aufnahmen, in denen nach Dart 1 oder 2 ein Doppel stand (`isSetUp`, `ranges[].setHits/setTries`); eigene Karte entfällt. Seiten-Punkte mit großer Tippfläche.
 - Logo-Schriftzug „DARTVADER“ (`crestLine`): Silber-Metall wie der Stern – kräftigerer Schnitt, Chrom-Verlauf mit harten Wechseln (wandert langsam), Fase/Glanz über den Stern-Filter.
 - Überblick: Top 10 Checkouts, Auffällig und High Finish erst nach Knopf **Mehr** (`ui.ovMore`, Aktion `ovMore`, „Weniger“ klappt zu).
-- **Design 2 · Neon** (Einstellungen › Design, `prefs.neon`, `html.theme-neon`, Standard Design 1 bleibt): Bordeaux per `hue-rotate(150deg)` auf .page/.game/.tabs/.sheet … → Neongrün, Silber/Weiß bleiben; Leuchten in diesem Block vor der Drehung ROT angeben (wird grün). Filter nie auf #app (fixe Elemente).
 - Logo-Stern: linke/rechte Spitze leicht nach unten gekippt (`chromeStarPath(…, w, tilt)`, tilt 9 von 46) – wirkt wie ein gebogenes Triple-Feld; Icons neu erzeugt (`?v=t1`).
-- **Design 2 neu (Rot + Grün)**: kein hue-rotate mehr – eigene Regeln am Ende von screens.css: Neon-Rot `--neoR` #ff2d55 und Neon-Grün `--neoG` #2dff8a, Anaglyph-Zahlen (rot links/grün rechts), Rot→Grün-Rahmen, Spieler 1 rot / 2 grün, Hauptknopf grün.
 - Logo wieder der symmetrische Chrom-Stern mit vier gleich langen Armen (`chromeStarPath(100, 58, 46, 46, 46, 46)`; Icons mit `starPoly`). `logoPoints`/`logoStarPath` (Triple-Feld-Versuche) sind ungenutzt.
 - Lange auf „Stats“: Fenster mit **Zeitraum** (Gesamt · Letztes Jahr · 30 Tage · 7 Tage) und Schalter **Partyspiele mitzählen**.
 - **Design 3 · Hell** (`prefs.design` '1' | '2' | '3', alt `prefs.neon` = 2; `html.theme-light`): invert(1) + hue-rotate(180deg) auf .page/.game/.tabs/.sheet …, Bilder (img/video) zurückgedreht, Hintergrund #f3f4f6.
@@ -551,3 +549,4 @@ Offen: E-Mail-Bestätigung.
 - Doppel-Tabelle: Kopf antippen sortiert nach Feld/Versuche/Treffer/Quote (`ui.dblSort`, nochmal = umgekehrt), kleiner ▾/▴ an der sortierten Spalte; Standard „beste zuerst“.
 - **Anmeldung minimal** (`.auth-min`): nur Logo, Titel, kurzer Satz, Feld mit Unterstrich, dunkler Knopf mit Silberrand, „Nutzer simulieren“ als Textlink – keine Ornamente, Schritte, Rahmen, Fußzeile.
 - **Browser-Verlauf** (`syncHistory`/`popstate` in main.js): Zurück/Vor bleibt in der App. Unterster Eintrag = Startseite (nicht angemeldet: Anmeldung; angemeldet: `landingView` Logo + „Hallo Name“ + Weiter, `ui.landing`). Je Wechsel von Bildschirm/Reiter ein Eintrag (Unter-Reiter/Fenster nicht).
+- **Design 2 · Blaubeere** (`prefs.design = '2'`, `html.theme-blue`): exakt Design 1, Bordeaux per `hue-rotate(-117deg)` auf .page/.game/.tabs/.sheet … → Blaubeer-Blau; Dartscheiben/Fotos zurückgedreht. Die Neon-Rot/Grün-Regeln sind entfernt.

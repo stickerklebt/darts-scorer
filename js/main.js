@@ -177,8 +177,8 @@ function render() {
   const root = document.documentElement, lang = S.prefs.lang === 'en' ? 'en' : 'de';
   if (root.lang !== lang) root.lang = lang;
   root.classList.toggle('no-motion', S.prefs.motion === false);
-  const design = S.prefs.design || (S.prefs.neon ? '2' : '1'); // Einstellungen › Design 1 (Standard) · 2 Neon · 3 Hell
-  root.classList.toggle('theme-neon', design === '2');
+  const design = S.prefs.design || (S.prefs.neon ? '2' : '1'); // Einstellungen › Design 1 (Standard) · 2 Blaubeere · 3 Hell
+  root.classList.toggle('theme-blue', design === '2');
   root.classList.toggle('theme-light', design === '3');
   html = translate(html, lang);
   const app = $('#app');
