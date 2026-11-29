@@ -554,3 +554,4 @@ Offen: E-Mail-Bestätigung.
 - Setup › Mehr Optionen: Reihenfolge Legs/Sets zuerst, dann Anwurf (ohne Erklärung), Spielweise; „Reihenfolge mischen“ entfernt.
 - Setup: Spielweise bei ≤ 2 Spielern ausgegraut („Jeder für sich“); beim 3. Spieler automatisch Teams (abwechselnd A/B, `ui.lastLineupN`).
 - Setup: „Spieler hinzufügen“ ist die letzte Zeile in der Spielerliste (`.prow.padd`, „Freund · Gast · Bot“), darunter kleiner Hinweis „Spieler antippen zum Verschieben oder Entfernen“.
+- Setup: Legs · Sets steht als Titel direkt über dem Drehrad (`.ls-pick`, Gewähltes hell); der Schalter „Gespielt wird in“ unter Mehr Optionen ist entfallen.

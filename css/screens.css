@@ -4299,3 +4299,8 @@ html.theme-blue img, html.theme-blue video { filter: url(#blueSwapInv); }
 .plist.plist-merged .prow { min-height: 46px !important; }
 .plist.plist-merged .prow > .pc, .plist.plist-merged .prow.padd .padd-ic { width: 46px !important; min-width: 46px !important; height: 46px !important; font-size: 17px !important; }
 .plist.plist-merged .prow .pname { font-size: 17px !important; }
+/* Setup: Legs · Sets direkt als Titel über dem Drehrad – das Gewählte deutlich heller */
+.ls-pick { display: inline-flex; gap: 14px; }
+.ls-pick button { all: unset; cursor: pointer; font: inherit; letter-spacing: inherit; text-transform: inherit; color: rgba(222,226,231,.32); transition: color .15s, text-shadow .15s; }
+.ls-pick button.on { color: #fff; text-shadow: 0 0 8px rgba(255,255,255,.55); }
+.ls-pick button:not(.on):hover { color: rgba(238,240,243,.7); }

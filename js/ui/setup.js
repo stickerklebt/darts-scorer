@@ -25,7 +25,7 @@ function mainOptions(id) {
     if (o.mode === 'sets' && o.target > 7) o.target = 7; // höchstens First to 7 Sets // Double In nur im X01-Modus (101 … 1001), nie bei der 501-Karte
     const start = ui.x01Var === 'other' ? optRow('Startpunkte', seg('opt', 'start', [[101, '101'], [301, '301'], [701, '701'], [1001, '1001']], o.start)) : '';
     // Drehrad: Legs 1–20, Sets 1–10
-    return start + optRow(o.mode === 'sets' ? 'Sets' : 'Legs', wheelHTML('target', 1, o.mode === 'sets' ? 7 : 20, o.target));
+    return start + optRow(`<span class="ls-pick">${[['legs', 'Legs'], ['sets', 'Sets']].map(([v, l]) => `<button data-act="opt" data-k="mode" data-v="${v}" class="${o.mode === v || (v === 'legs' && o.mode !== 'sets') ? 'on' : ''}">${l}</button>`).join('')}</span>`, wheelHTML('target', 1, o.mode === 'sets' ? 7 : 20, o.target));
   }
   if (id === 'highscore') return optRow('Runden', seg('opt', 'rounds', [[5, '5'], [10, '10'], [15, '15'], [20, '20']], o.rounds));
   if (id === 'shanghai') return optRow('Ziele', seg('opt', 'rounds', [[7, '1–7'], [10, '1–10'], [20, '1–20']], o.rounds));
@@ -44,7 +44,6 @@ function moreOptions(id) {
   const x01 = id === 'x01' ? (ui.x01Var === 'other' ? optRow('Check-In', seg('opt', 'in', [['single', 'Single In'], ['double', 'Double In']], o.in === 'double' ? 'double' : 'single')) : '')
       + (ui.x01Var === 'other' ? optRow('Check-Out', seg('opt', 'out', [['double', 'Double Out'], ['single', 'Single Out']], o.out)) : '') : '';
   // Legs/Sets steht beim Aufklappen immer an zweiter Stelle
-  const setMode = id === 'x01' ? optRow('Gespielt wird in', seg('opt', 'mode', [['legs', 'Legs'], ['sets', 'Sets']], o.mode)) : '';
   // Teams erst ab 2 Spielern (im Team spielen sie zusammen eine Punktzahl herunter) – vorher ausgegraut
   if (L.length < 2 && S.teamMode) S.teamMode = false;
   // Anwurf: Standard „wer oben steht, fängt an“; Ausbullen nur hier unter „Mehr Optionen“ (ab zwei Seiten, nicht online)
@@ -55,7 +54,7 @@ function moreOptions(id) {
   return `<div class="more ${ui.moreOpen ? 'open' : ''}">
     <button class="more-h" data-act="more"><span>Mehr Optionen</span>${icon('chevR', 2.4, 18)}</button>
     ${ui.moreOpen ? `<div class="more-b">
-      <div class="opts">${setMode}${anwurf || ''}${team}${x01}</div>
+      <div class="opts">${anwurf || ''}${team}${x01}</div>
       ${S.teamMode ? '<p class="foot">Tippe bei den Spielern auf „Team“, um sie zuzuordnen. Im Team wird reihum geworfen, in der Reihenfolge der Liste.</p>' : ''}
       ${id === 'x01' && o.mode === 'sets' ? `<p class="foot">Ein Set gewinnt, wer zuerst ${X.LEGS_PER_SET} Legs holt.</p>` : ''}
       ${id === 'x01' && ui.x01Var !== 'other' ? `<button class="x01-link big" data-act="partyBrowse" data-hi="x01"><span class="xl-t"><b>X01 · Double In · Single Out</b></span>${icon('chevR', 2.4, 22)}</button>` : `<section class="rules"><div class="rules-in">
