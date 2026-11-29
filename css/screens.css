@@ -4247,10 +4247,10 @@ html.theme-light .scrim { background: rgba(255,255,255,.55) !important; }
 .auth-min .auth-mail { margin: 0 0 22px !important; }
 
 /* ================= DESIGN 2 · BLAUBEERE (Einstellungen › Design 2, `prefs.design = '2'`, html.theme-blue) =================
-   Genau Design 1, nur Bordeaux → Blaubeer-Blau: Farbdrehung auf die Bereiche (Bordeaux ~345° → Blau ~228°), Silber/Weiß/Schwarz bleiben.
+   Genau Design 1, nur Bordeaux → Blaubeer-Blau: Rot- und Blaukanal getauscht (SVG-Filter #blueSwap in index.html), Silber/Weiß/Schwarz bleiben neutral.
    Dartscheiben und Fotos werden zurückgedreht (echte Rot/Grün-Felder). Filter nie auf #app (fixe Elemente). */
 html.theme-blue .page, html.theme-blue .game, html.theme-blue .tabs, html.theme-blue .subpop, html.theme-blue .sheet, html.theme-blue .bar,
 html.theme-blue .dock, html.theme-blue .dspot-ask, html.theme-blue .splash, html.theme-blue .stage, html.theme-blue .loupe, html.theme-blue .kbd-buf {
-  filter: hue-rotate(-117deg) saturate(1.15); }
+  filter: url(#blueSwap); } /* Kanaltausch statt Farbdrehung – sonst bekommen kühle Grautöne einen Grünstich */
 html.theme-blue .aimboard, html.theme-blue .heatboard, html.theme-blue .minib, html.theme-blue .cb-mini, html.theme-blue .bo-board svg, html.theme-blue .dspot,
-html.theme-blue img, html.theme-blue video { filter: hue-rotate(117deg) saturate(.87); }
+html.theme-blue img, html.theme-blue video { filter: url(#blueSwapInv); }
