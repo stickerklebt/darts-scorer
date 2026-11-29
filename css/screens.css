@@ -4316,3 +4316,7 @@ html.theme-blue img, html.theme-blue video { filter: url(#blueSwapInv); }
 @keyframes whSwitchB { 0% { box-shadow: 0 0 0 2px #fff, 0 0 26px rgba(255,255,255,.7); } 100% { box-shadow: none; } }
 @keyframes whSlideA { from { opacity: 0; translate: 24px 0; } } @keyframes whSlideB { from { opacity: 0; translate: -24px 0; } }
 @keyframes whUnitA { from { opacity: 0; transform: translateX(-50%) scale(1.8); } } @keyframes whUnitB { from { opacity: 0; transform: translateX(-50%) scale(1.8); } }
+/* Setup: Zeile „Hinzufügen“ noch zurückhaltender (durchsichtiger), mit der Maus wieder hell */
+.plist .prow.padd { opacity: .45; transition: opacity .15s; }
+@media (hover: hover) and (pointer: fine) { .plist .prow.padd:hover { opacity: 1; } }
+.plist .prow.padd:active { opacity: .8; }
