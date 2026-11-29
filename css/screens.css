@@ -4330,3 +4330,7 @@ html.theme-blue img, html.theme-blue video { filter: url(#blueSwapInv); }
   background: linear-gradient(180deg, #ffffff 0%, #e6e9ee 30%, #8c929b 50%, #f4f6f9 62%, #b7bcc4 85%, #ffffff 100%) !important; -webkit-background-clip: text !important; background-clip: text !important;
   color: transparent !important; -webkit-text-fill-color: transparent !important; text-shadow: none !important; filter: drop-shadow(0 4px 8px rgba(0,0,0,.6)) drop-shadow(0 0 14px rgba(240,244,250,.25)) !important; }
 .su-title.su-metal small { font-family: 'Bodoni Moda', 'Bodoni 72', Didot, serif; font-size: 14px; letter-spacing: .32em; text-transform: uppercase; color: rgba(222,226,231,.7); padding-left: .32em; }
+/* Setup-Kopf: das Chrom-Symbol von der Kachel – ohne Kasten, etwas größer */
+.su-title.su-metal .badge-mode, .su-title.su-metal .badge-mode.metal { width: 72px !important; height: 72px !important; background: none !important; border: 0 !important; outline: 0 !important;
+  box-shadow: none !important; border-radius: 0 !important; filter: drop-shadow(0 0 12px rgba(235,240,248,.3)) drop-shadow(0 5px 10px rgba(0,0,0,.7)) !important; }
+.su-title.su-metal .badge-mode::before, .su-title.su-metal .badge-mode::after { display: none !important; }
