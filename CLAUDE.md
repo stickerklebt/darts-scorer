@@ -555,3 +555,4 @@ Offen: E-Mail-Bestätigung.
 - Setup: Spielweise bei ≤ 2 Spielern ausgegraut („Jeder für sich“); beim 3. Spieler automatisch Teams (abwechselnd A/B, `ui.lastLineupN`).
 - Setup: „Spieler hinzufügen“ ist die letzte Zeile in der Spielerliste (`.prow.padd`, „Freund · Gast · Bot“), darunter kleiner Hinweis „Spieler antippen zum Verschieben oder Entfernen“.
 - Setup: Legs · Sets steht als Titel direkt über dem Drehrad (`.ls-pick`, Gewähltes hell); der Schalter „Gespielt wird in“ unter Mehr Optionen ist entfallen.
+- Setup: Umschalten Legs → Drehrad springt auf 3, Sets → auf 1 (`opt` in main.js); keine Einheit unter der Zahl.

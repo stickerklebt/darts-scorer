@@ -4320,3 +4320,4 @@ html.theme-blue img, html.theme-blue video { filter: url(#blueSwapInv); }
 .plist .prow.padd { opacity: .45; transition: opacity .15s; }
 @media (hover: hover) and (pointer: fine) { .plist .prow.padd:hover { opacity: 1; } }
 .plist .prow.padd:active { opacity: .8; }
+.wheel-box .wheel-unit { display: none !important; } /* keine Einheit unter der Zahl */

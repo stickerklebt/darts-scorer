@@ -991,7 +991,7 @@ const actions = {
   opt(el) {
     const o = S.opts[S.game], k = el.dataset.k, v = el.dataset.v;
     o[k] = /^\d+$/.test(v) ? Number(v) : v;
-    if (k === 'mode' && S.game === 'x01') o.target = Math.min(o.target, o.mode === 'sets' ? 7 : 20);
+    if (k === 'mode' && S.game === 'x01') o.target = o.mode === 'sets' ? 1 : 3; // Umschalten: Legs → First to 3, Sets → First to 1
     render();
   },
   teamMode(el) {
