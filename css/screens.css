@@ -4254,3 +4254,13 @@ html.theme-blue .dock, html.theme-blue .dspot-ask, html.theme-blue .splash, html
   filter: url(#blueSwap); } /* Kanaltausch statt Farbdrehung – sonst bekommen kühle Grautöne einen Grünstich */
 html.theme-blue .aimboard, html.theme-blue .heatboard, html.theme-blue .minib, html.theme-blue .cb-mini, html.theme-blue .bo-board svg, html.theme-blue .dspot,
 html.theme-blue img, html.theme-blue video { filter: url(#blueSwapInv); }
+/* Setup (501) › Mehr Optionen: Hinweis auf X01 nur noch als schlichte Zeile */
+.x01-link { all: unset; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; margin-top: 14px; padding: 12px 4px; cursor: pointer;
+  border-top: 1px solid rgba(222,226,231,.15); font-family: var(--f-num); letter-spacing: .1em; text-transform: uppercase; }
+.x01-link span { font-size: 13px; color: rgba(222,226,231,.55); }
+.x01-link b { display: inline-flex; align-items: center; gap: 6px; font-weight: 400; font-size: 14px; color: #f2f4f7; }
+.x01-link:hover b { text-shadow: 0 0 8px rgba(255,255,255,.5); }
+/* Partyspiele: aus dem Setup kommend leuchtet der gemeinte Modus (X01) hell auf */
+.pb-card.pb-hi .pb-tile { box-shadow: 0 0 0 2px #fff, 0 0 18px 2px rgba(255,255,255,.7), 0 0 40px 6px rgba(255,255,255,.3) !important; animation: pbHi 1.6s ease-in-out 3; }
+.pb-card.pb-hi .pb-txt b { color: #fff !important; text-shadow: 0 0 10px rgba(255,255,255,.7); }
+@keyframes pbHi { 50% { box-shadow: 0 0 0 2px #fff, 0 0 30px 6px rgba(255,255,255,.95), 0 0 70px 12px rgba(255,255,255,.45); } }

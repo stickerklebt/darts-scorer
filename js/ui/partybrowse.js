@@ -18,7 +18,7 @@ function card(id) {
   const name = id === 'x01' ? 'X01 / Double In / Single Out' : p.title;
   // spielbar: antippen startet das Spiel; kommende: antippen zeigt die Erklärung
   const act = p.playable ? `data-act="pick" data-v="${id}" ${id === 'x01' ? 'data-var="other"' : ''} role="button" tabindex="0"` : `data-act="pbInfo" data-v="${id}"`;
-  return `<div class="pb-card ${p.playable ? 'pb-mine' : 'pb-soon'} ${ui.pbOpen === id ? 'open' : ''}" ${act}>
+  return `<div class="pb-card ${p.playable ? 'pb-mine' : 'pb-soon'} ${ui.pbOpen === id ? 'open' : ''} ${ui.pbHi === id ? 'pb-hi' : ''}" ${act}>
     <span class="mode pb-tile" style="--mc:${tileBg(id)}"><span class="mode-art">${tileArt(id, 52)}<i class="mode-ring" aria-hidden="true"></i></span></span>
     <span class="pb-txt"><b>${name}</b>${p.playable ? '' : '<em>Bald spielbar</em>'}${!p.playable && ui.pbOpen === id ? `<small>${p.desc}</small>` : ''}</span></div>`;
 }

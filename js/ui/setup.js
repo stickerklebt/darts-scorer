@@ -60,11 +60,7 @@ function moreOptions(id) {
       ${S.teamMode ? '<p class="foot">Tippe bei den Spielern auf „Team“, um sie zuzuordnen. Im Team wird reihum geworfen, in der Reihenfolge der Liste.</p>' : ''}
       ${id === 'x01' && o.mode === 'sets' ? `<p class="foot">Ein Set gewinnt, wer zuerst ${X.LEGS_PER_SET} Legs holt.</p>` : ''}
       <button class="btn dark shuffle" data-act="pshuffle" ${L.length < 2 ? 'disabled' : ''}>${icon('shuffle', 2.2, 18)} Reihenfolge mischen</button>
-      ${id === 'x01' && ui.x01Var !== 'other' ? `<section class="rules x01-hint"><div class="rules-in">
-        <h2 class="display">Double In? Single Out? Oder X01?</h2>
-        <p>Double In, Single Out und die anderen Startwerte (101 · 301 · 701 · 1001) gibt es im Modus X01 – füge ihn auf Play unter „Partyspiele“ beim <b class="xh-plus">+</b> hinzu.</p>
-        <button class="btn line xh-go" data-act="partyBrowse">${icon('plus', 2.2, 16)} Zu den Partyspielen</button>
-      </div></section>` : `<section class="rules"><div class="rules-in">
+      ${id === 'x01' && ui.x01Var !== 'other' ? `<button class="x01-link" data-act="partyBrowse" data-hi="x01"><span>Double In, Single Out, 301 …?</span><b>Modus X01 ${icon('chevR', 2.4, 14)}</b></button>` : `<section class="rules"><div class="rules-in">
         ${badge(id, 40)}<span class="overline">Die Spielregeln</span>
         <h2 class="display">${g.title}</h2>${divider('#08080a')}<p>${g.desc}</p>
         ${id === 'x01' ? '<p class="small">Nur 501-Matches zählen für die Statistik.</p>' : ''}

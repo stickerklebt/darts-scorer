@@ -1191,7 +1191,7 @@ const actions = {
     handle(throwOne(m, d.n, d.n === 0 ? 1 : d.m));
   },
   dartInput(el) { S.prefs.dartInput = el.dataset.v; render(); },
-  partyBrowse() { S.screen = 'partyBrowse'; ui.partyEdit = false; render(); window.scrollTo(0, 0); },
+  partyBrowse(el) { S.screen = 'partyBrowse'; ui.partyEdit = false; ui.pbHi = el?.dataset?.hi || null; render(); window.scrollTo(0, 0); }, // data-hi: diesen Modus hervorheben (z. B. X01 aus dem Setup)
   partyAdd(el) { addTile(S.prefs, el.dataset.v); toast('Auf deinem Play-Reiter'); render(); },
   partyDel(el) { removeTile(S.prefs, el.dataset.v); render(); },
   pbInfo(el) { ui.pbOpen = ui.pbOpen === el.dataset.v ? null : el.dataset.v; render(); }, // Erklärung erst nach Antippen
