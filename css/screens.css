@@ -4404,3 +4404,7 @@ html.theme-light .tabs, html.theme-light .subpop { background: rgba(12,12,12,.97
 /* Statistik-Pille: Spitzchen unten deckend und über dem Rahmen – kein Strich mehr quer durch */
 body .subpop::after { z-index: 6 !important; background: #0c0c0c !important; bottom: -6px; }
 html.theme-hue .subpop::after, html.theme-light .subpop::after { background: #0c0c0c !important; }
+/* Spitzchen: nur noch die untere Hälfte (ein schlichtes V), es überdeckt den Rahmen genau an der Ansatzstelle */
+body .subpop::after { width: 12px !important; height: 12px !important; margin-left: -6px !important; bottom: -4px !important;
+  clip-path: polygon(100% 0, 100% 100%, 0 100%); background: #0e0e0e !important;
+  border-right: 1px solid rgba(207,211,217,.45) !important; border-bottom: 1px solid rgba(207,211,217,.45) !important; border-top: 0 !important; border-left: 0 !important; }
