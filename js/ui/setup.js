@@ -50,7 +50,7 @@ function moreOptions(id) {
   // Anwurf: Standard „wer oben steht, fängt an“; Ausbullen nur hier unter „Mehr Optionen“ (ab zwei Seiten, nicht online)
   const sides = S.teamMode ? new Set(L.map((e) => e.team)).size : L.length, online = L.some((e) => e.friend?.mode === 'remote');
   const anwurf = sides >= 2 && !online ? optRow('Anwurf', seg('anwurf', 'v', [['list', 'Wer oben steht'], ['bull', 'Ausbullen']], S.anwurf)) : ''; // ohne Erklärung darunter
-  const team = optRow('Spielweise', `<div class="${L.length < 2 ? 'seg-off' : ''}">${seg('teamMode', 'v', [[0, 'Jeder für sich'], [1, 'Teams']], S.teamMode ? 1 : 0)}</div>`)
+  const team = optRow('Spielweise', `<div class="${L.length <= 2 ? 'seg-off' : ''}">${seg('teamMode', 'v', [[0, 'Jeder für sich'], [1, 'Teams']], S.teamMode ? 1 : 0)}</div>`)
     + (L.length < 2 ? '<p class="foot">Teams gibt es ab 2 Spielern – im Team spielt ihr zusammen von 501 herunter.</p>' : '');
   return `<div class="more ${ui.moreOpen ? 'open' : ''}">
     <button class="more-h" data-act="more"><span>Mehr Optionen</span>${icon('chevR', 2.4, 18)}</button>
@@ -76,6 +76,10 @@ function camRow(id) {
 }
 
 export function setupView() {
+  // Spielweise: bei höchstens 2 Spielern immer „Jeder für sich“ (ausgegraut); kommt der 3. Spieler dazu, sind automatisch Teams gewählt (abwechselnd A/B)
+  if (S.lineup.length <= 2 && S.teamMode) S.teamMode = false;
+  if (S.lineup.length >= 3 && (ui.lastLineupN ?? S.lineup.length) < 3) { S.teamMode = true; S.lineup.forEach((e, i) => { e.team = i % 2 ? 'B' : 'A'; }); }
+  ui.lastLineupN = S.lineup.length;
   const id = S.game, g = GAMES[id], L = S.lineup, full = L.length >= MAX_PLAYERS;
   const rows = L.map((e, i) => {
     const ci = S.teamMode ? TEAM_LETTERS.indexOf(e.team) : i;

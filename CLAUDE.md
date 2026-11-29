@@ -552,3 +552,4 @@ Offen: E-Mail-Bestätigung.
 - **Design 2 · Blaubeere** (`prefs.design = '2'`, `html.theme-blue`): exakt Design 1, Bordeaux → Blaubeer-Blau per SVG-Filter `#blueSwap` (index.html, Rot-/Blaukanal getauscht – hue-rotate gab Grautönen einen Grünstich); Dartscheiben/Fotos mit `#blueSwapInv` zurück. Die Neon-Rot/Grün-Regeln sind entfernt.
 - Setup 501 › Mehr Optionen: X01-Hinweis nur als schlichte Zeile `.x01-link` („Double In, Single Out, 301 …? · Modus X01 ›“) → `partyBrowse` mit `data-hi="x01"`, dort leuchtet X01 auf (`ui.pbHi`, `.pb-hi`).
 - Setup › Mehr Optionen: Reihenfolge Legs/Sets zuerst, dann Anwurf (ohne Erklärung), Spielweise; „Reihenfolge mischen“ entfernt.
+- Setup: Spielweise bei ≤ 2 Spielern ausgegraut („Jeder für sich“); beim 3. Spieler automatisch Teams (abwechselnd A/B, `ui.lastLineupN`).
