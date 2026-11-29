@@ -99,8 +99,10 @@ export function setupView() {
     ${id === 'x01' && ui.x01Var !== 'other'
     ? `<div class="su-title su-501">${metal501(S.opts.x01.out === 'single' ? 'Single Out' : 'Double Out', 'small')}</div>`
     : `<div class="su-title">${badge(id, 44)}<h1>${id === 'x01' ? 'X01 / Double In' : g.title}</h1></div>`}
-    ${L.length ? `<div class="plist">${rows}</div>` : '<p class="foot">Noch keine Spieler ausgewählt.</p>'}
-    <button class="btn line addp" data-act="addPlayer" ${full ? 'disabled' : ''}>${icon('plus', 2.6, 18)} Spieler hinzufügen</button>
+    <div class="plist plist-merged">${rows}
+      ${full ? '' : `<button class="prow padd" data-act="addPlayer"><span class="pc padd-ic">${icon('plus', 2.4, 18)}</span><span class="pname">Spieler hinzufügen<small>Freund · Gast · Bot</small></span></button>`}
+    </div>
+    ${L.length > 1 ? '<p class="plist-hint">Spieler antippen zum Verschieben oder Entfernen</p>' : ''}
     ${remote ? `<p class="foot"><b class="solo-hint">Online gegen ${esc(remote.name)}:</b> jeder an seinem Gerät, der Anwurf wird ausgelost.</p>` : ''}
     <div class="opts">${mainOptions(id)}</div>
     ${camRow(id)}

@@ -4269,3 +4269,15 @@ html.theme-blue img, html.theme-blue video { filter: url(#blueSwapInv); }
 .x01-link span { color: rgba(238,240,243,.85); font-size: 14px; }
 .x01-link b { font-size: 16px; }
 @media (hover: hover) and (pointer: fine) { .x01-link:hover { border-color: #fff !important; box-shadow: 0 0 0 1px rgba(255,255,255,.6), 0 0 14px rgba(255,255,255,.25); } }
+/* Setup: „Spieler hinzufügen“ als letzte Zeile in der Spielerliste – ein Kasten, schlicht */
+.plist.plist-merged { overflow: hidden; }
+.plist .prow.padd { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 54px; padding: 0 8px 0 0; cursor: pointer;
+  border-top: 1px solid rgba(222,226,231,.12); background: transparent !important; color: rgba(238,240,243,.6); }
+.plist .prow.padd:first-child { border-top: 0; }
+.plist .prow.padd .padd-ic { display: flex; align-items: center; justify-content: center; align-self: stretch; width: 52px; min-width: 52px; background: transparent !important; background-image: none !important;
+  color: rgba(238,240,243,.75) !important; border-right: 1px dashed rgba(222,226,231,.25); animation: none !important; }
+.plist .prow.padd .pname { font-size: 17px !important; letter-spacing: .1em !important; color: rgba(238,240,243,.75); }
+.plist .prow.padd .pname small { display: block; font-size: 11px; letter-spacing: .18em; color: rgba(222,226,231,.4); font-weight: 400; }
+@media (hover: hover) and (pointer: fine) { .plist .prow.padd:hover, .plist .prow.padd:hover .pname, .plist .prow.padd:hover .padd-ic { color: #fff !important; } .plist .prow.padd:hover { background: rgba(255,255,255,.04) !important; } }
+.plist-hint { margin: 8px 2px 0; font-family: var(--f-num); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: rgba(222,226,231,.38); text-align: center; }
+.btn.addp { display: none !important; }
