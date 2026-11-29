@@ -4359,3 +4359,4 @@ html.theme-light .design-pick button i { filter: invert(1) hue-rotate(180deg); }
 /* Legs · Sets über dem Drehrad größer */
 .ls-pick { gap: 20px; }
 .ls-pick button { font-size: 20px !important; letter-spacing: .14em !important; }
+.ls-pick { gap: 16px; } .ls-pick button { font-size: 16px !important; letter-spacing: .16em !important; } /* Größe zwischen vorher und zu groß */
