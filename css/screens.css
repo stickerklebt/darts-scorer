@@ -4401,3 +4401,6 @@ html.theme-hue .tabs, html.theme-hue .subpop { background: rgba(12,12,12,.97) !i
 html.theme-hue .dock.su-dock { background: linear-gradient(rgba(8,8,8,0), #080808 45%) !important; }
 html.theme-light .tabs, html.theme-light .subpop, html.theme-light .sheet, html.theme-light .dock, html.theme-light .bar, html.theme-light .loupe { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 html.theme-light .tabs, html.theme-light .subpop { background: rgba(12,12,12,.97) !important; }
+/* Statistik-Pille: Spitzchen unten deckend und über dem Rahmen – kein Strich mehr quer durch */
+body .subpop::after { z-index: 6 !important; background: #0c0c0c !important; bottom: -6px; }
+html.theme-hue .subpop::after, html.theme-light .subpop::after { background: #0c0c0c !important; }
