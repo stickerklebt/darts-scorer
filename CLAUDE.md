@@ -544,12 +544,10 @@ Offen: E-Mail-Bestätigung.
 - Logo-Stern: linke/rechte Spitze leicht nach unten gekippt (`chromeStarPath(…, w, tilt)`, tilt 9 von 46) – wirkt wie ein gebogenes Triple-Feld; Icons neu erzeugt (`?v=t1`).
 - Logo wieder der symmetrische Chrom-Stern mit vier gleich langen Armen (`chromeStarPath(100, 58, 46, 46, 46, 46)`; Icons mit `starPoly`). `logoPoints`/`logoStarPath` (Triple-Feld-Versuche) sind ungenutzt.
 - Lange auf „Stats“: Fenster mit **Zeitraum** (Gesamt · Letztes Jahr · 30 Tage · 7 Tage) und Schalter **Partyspiele mitzählen**.
-- **Design 3 · Hell** (`prefs.design` '1' | '2' | '3', alt `prefs.neon` = 2; `html.theme-light`): invert(1) + hue-rotate(180deg) auf .page/.game/.tabs/.sheet …, Bilder (img/video) zurückgedreht, Hintergrund #f3f4f6.
 - Match-Details (Historie, Statistik › Match): ganz oben Spielstand `matchScore` (result.js, Legs bzw. Sets je Seite). Überblick: Doppelquote als Rekord-Karte wie Höchstes Checkout. Hover (Maus): Kästen hellen auf, 501/Partyspiele stark (brightness 1.55).
 - Doppel-Tabelle: Kopf antippen sortiert nach Feld/Versuche/Treffer/Quote (`ui.dblSort`, nochmal = umgekehrt), kleiner ▾/▴ an der sortierten Spalte; Standard „beste zuerst“.
 - **Anmeldung minimal** (`.auth-min`): nur Logo, Titel, kurzer Satz, Feld mit Unterstrich, dunkler Knopf mit Silberrand, „Nutzer simulieren“ als Textlink – keine Ornamente, Schritte, Rahmen, Fußzeile.
 - **Browser-Verlauf** (`syncHistory`/`popstate` in main.js): Zurück/Vor bleibt in der App. Unterster Eintrag = Startseite (nicht angemeldet: Anmeldung; angemeldet: `landingView` Logo + „Hallo Name“ + Weiter, `ui.landing`). Je Wechsel von Bildschirm/Reiter ein Eintrag (Unter-Reiter/Fenster nicht).
-- **Design 2 · Blaubeere** (`prefs.design = '2'`, `html.theme-blue`): exakt Design 1, Bordeaux → Blaubeer-Blau per SVG-Filter `#blueSwap` (index.html, Rot-/Blaukanal getauscht – hue-rotate gab Grautönen einen Grünstich); Dartscheiben/Fotos mit `#blueSwapInv` zurück. Die Neon-Rot/Grün-Regeln sind entfernt.
 - Setup 501 › Mehr Optionen: X01-Hinweis nur als schlichte Zeile `.x01-link` („Double In, Single Out, 301 …? · Modus X01 ›“) → `partyBrowse` mit `data-hi="x01"`, dort leuchtet X01 auf (`ui.pbHi`, `.pb-hi`).
 - Setup › Mehr Optionen: Reihenfolge Legs/Sets zuerst, dann Anwurf (ohne Erklärung), Spielweise; „Reihenfolge mischen“ entfernt.
 - Setup: Spielweise bei ≤ 2 Spielern ausgegraut („Jeder für sich“); beim 3. Spieler automatisch Teams (abwechselnd A/B, `ui.lastLineupN`).
@@ -557,3 +555,4 @@ Offen: E-Mail-Bestätigung.
 - Setup: Legs · Sets steht als Titel direkt über dem Drehrad (`.ls-pick`, Gewähltes hell); der Schalter „Gespielt wird in“ unter Mehr Optionen ist entfallen.
 - Setup: Umschalten Legs → Drehrad springt auf 3, Sets → auf 1 (`opt` in main.js); keine Einheit unter der Zahl.
 - Setup-Kopf (außer 501): `.su-metal` – Chrom-Symbol, Titel in Bodoni/Silber wie die 501, bei X01 darunter „Double In · Single Out“, viel Luft.
+- **Farb-Designs** (Einstellungen › Design, Farbfelder; `DESIGNS`/`designOf` in ui/common.js, `prefs.design`): Bordeaux (Standard) · Blaubeere · Smaragd · Amethyst · Kupfer · Türkis = Bordeaux-Design per `hue-rotate(var(--dh))` auf .page/.game/.tabs/.sheet … (`html.theme-hue`), Scheiben/Fotos zurückgedreht; **Weiß** = heller Modus (`html.theme-light`, invert + hue-rotate 180°). Kein SVG-url()-Filter: Safari wendet ihn nicht auf animierte Kinder an. Alte Werte '1'/'2'/'3' werden umgedeutet.

@@ -19,7 +19,7 @@ import * as G from './party.js';
 import * as C from './cricket.js';
 import * as F from './football.js';
 import { GAMES, MAX_PLAYERS } from './games.js';
-import { esc } from './ui/common.js';
+import { esc, DESIGNS, designOf } from './ui/common.js';
 import { tabsBar, playView, tabIndex } from './ui/play.js';
 import { partyBrowseView } from './ui/partybrowse.js';
 import { addTile, removeTile, partyTiles } from './partygames.js';
@@ -177,9 +177,11 @@ function render() {
   const root = document.documentElement, lang = S.prefs.lang === 'en' ? 'en' : 'de';
   if (root.lang !== lang) root.lang = lang;
   root.classList.toggle('no-motion', S.prefs.motion === false);
-  const design = S.prefs.design || (S.prefs.neon ? '2' : '1'); // Einstellungen › Design 1 (Standard) · 2 Blaubeere · 3 Hell
-  root.classList.toggle('theme-blue', design === '2');
-  root.classList.toggle('theme-light', design === '3');
+  // Einstellungen › Design: Bordeaux (Standard) oder eine andere Farbe (Farbdrehung) oder Weiß (heller Modus)
+  const design = designOf(S.prefs), dz = DESIGNS.find(([k]) => k === design);
+  root.classList.toggle('theme-light', design === 'weiss');
+  root.classList.toggle('theme-hue', !!dz && dz[3] !== 0);
+  root.style.setProperty('--dh', `${dz?.[3] || 0}deg`); root.style.setProperty('--ds', String(dz?.[4] || 1));
   html = translate(html, lang);
   const app = $('#app');
   morph(app, html);
@@ -908,7 +910,7 @@ const actions = {
     S.statsModes = next.length ? next : ['501']; render();
   },
   statsModesReset() { S.statsModes = ['501']; render(); },
-  theme(el) { S.prefs.design = el.dataset.v; S.prefs.neon = el.dataset.v === '2'; render(); }, // Einstellungen › Design 1 (Standard) · 2 (Neon) · 3 (Hell)
+  theme(el) { S.prefs.design = el.dataset.v; S.prefs.neon = false; render(); }, // Einstellungen › Design (Farbe)
   dblSort(el) { // Doppel-Tabelle: nach Spalte sortieren, gleiche Spalte nochmal = Richtung umdrehen
     const k = el.dataset.v, cur = ui.dblSort || { k: 'rate', dir: -1 };
     ui.dblSort = cur.k === k ? { k, dir: -cur.dir } : { k, dir: k === 'k' ? 1 : -1 }; render();
