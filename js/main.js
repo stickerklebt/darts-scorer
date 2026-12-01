@@ -248,7 +248,7 @@ function finish() {
   archive(m);
   queueConfirms(m);
   say(`${sideName(m.sides[m.winners[0]])} gewinnt`);
-  ui.endLines = botsInMatch(m).filter((id) => !bot(id).random).map((id) => ({ id, text: line(m, id, m.winners.includes(sideOfId(m, id)) ? 'win' : 'lose', 'end') })).filter((x) => x.text);
+  ui.endLines = S.prefs.botTalk !== true ? null : botsInMatch(m).filter((id) => !bot(id).random).map((id) => ({ id, text: line(m, id, m.winners.includes(sideOfId(m, id)) ? 'win' : 'lose', 'end') })).filter((x) => x.text);
   ui.modal = null; ui.moment = null; ui.entry = ''; ui.mult = 1;
   S.screen = 'result';
   releaseWakeLock();
