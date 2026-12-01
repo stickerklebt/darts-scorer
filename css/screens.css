@@ -4423,3 +4423,15 @@ body .tabs .tab.on > span { color: #fff !important; text-shadow: 0 0 6px #fff, 0
 body .tabs .tab.on { background: none !important; }
 body .tabs { border-radius: 16px !important; }
 body .tabs .tab { border-radius: 12px !important; }
+/* Haupt-Reiter im Look der Startseite: tiefschwarz, umlaufender Bordeaux-Silber-Rahmen (dreht sich wie bei 501/Partyspiele), Bodoni-Versalien */
+body .tabs { background: #050505 !important; border: 0 !important; box-shadow: 0 0 0 .5px rgba(0,0,0,.8), 0 0 16px rgba(196,42,75,.18), 0 14px 34px rgba(0,0,0,.6) !important; }
+body .tabs::before { content: "" !important; display: block !important; position: absolute; inset: 0; border-radius: inherit; padding: 1.4px; pointer-events: none; filter: none !important; opacity: 1 !important;
+  background: conic-gradient(from var(--bmA), #ffffff 0deg, #9aa0a8 40deg, #e9ecf0 80deg, #6b1226 130deg, #e05a78 165deg, #3d0714 195deg, #c42a4b 225deg, #f2f4f7 270deg, #7d838d 310deg, #dfe3e8 360deg) !important;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: bmSpin 7s linear infinite !important; }
+body .tabs .tab > span { font-family: 'Bodoni Moda', 'Bodoni 72', Didot, serif !important; font-weight: 500 !important; font-size: 14px !important; letter-spacing: .3em !important;
+  font-variation-settings: 'opsz' 28; text-transform: uppercase; }
+body .tabs .tab.noic { --ls: .3em; }
+body .tabs .tab.on > span { background: linear-gradient(180deg, #ffffff 0%, #e6e9ee 40%, #b9bec6 55%, #ffffff 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  text-shadow: none !important; filter: drop-shadow(0 0 5px rgba(255,255,255,.75)) drop-shadow(0 0 14px rgba(255,255,255,.4)); }
+html.no-motion body .tabs::before { animation: none !important; }
