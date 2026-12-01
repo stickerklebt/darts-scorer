@@ -4416,3 +4416,10 @@ body .subpop::after { width: 12px !important; height: 12px !important; margin-le
 .ov-duo > .record > div { border: 0 !important; outline: 0 !important; box-shadow: none !important; background: none !important; }
 .ov-duo > .record > div::before, .ov-duo > .record > div::after { display: none !important; content: none !important; }
 .ov-duo > .record { box-shadow: 0 10px 26px rgba(0,0,0,.45) !important; }
+/* Haupt-Reiter: kein Strich mehr unter dem gewählten – er leuchtet einfach hell auf; Leiste weniger rund */
+body .tabs .tab.on > span::after, body .tabs .tab.on > span::before, body .tabs .tab.on::after, body .tabs .tab.on::before { display: none !important; content: none !important; }
+body .tabs .tab > span { color: rgba(222,226,231,.45) !important; text-shadow: none !important; transition: color .15s, text-shadow .15s; }
+body .tabs .tab.on > span { color: #fff !important; text-shadow: 0 0 6px #fff, 0 0 16px rgba(255,255,255,.8), 0 0 32px rgba(255,255,255,.45) !important; }
+body .tabs .tab.on { background: none !important; }
+body .tabs { border-radius: 16px !important; }
+body .tabs .tab { border-radius: 12px !important; }
