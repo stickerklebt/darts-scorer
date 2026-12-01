@@ -4448,3 +4448,11 @@ body .tabs { border: 1px solid rgba(222,226,231,.28) !important; box-shadow: 0 1
 body .tabs .tab > span { font-family: var(--f-num) !important; font-weight: 400 !important; font-size: 16px !important; letter-spacing: .22em !important; font-variation-settings: normal; }
 body .tabs .tab.noic { --ls: .22em; }
 @media (max-width: 440px) { body .tabs .tab > span { font-size: 15px !important; letter-spacing: .18em !important; } body .tabs .tab.noic { --ls: .18em; } }
+/* Leg-/Set-Rauten wieder im alten Metall-Look: Break = alter Look (dunkler Querstreifen wie ein Minus),
+   eigener Anwurf = derselbe Look plus senkrechte Kerbe (zusammen ein Plus). Keine Schriftzeichen. */
+.game .pips i > b, .game .sp-legs i > b, .game .sp-sets i > b { display: none !important; }
+.game .pips i.w, .game .sp-legs i.w, .game .sp-sets i.w {
+  background: linear-gradient(135deg, #ffffff 0%, #c3c8cf 38%, #6f757e 50%, #f4f6f9 62%, #b7bcc4 100%) !important; }
+.game .pips i.w.h, .game .sp-legs i.w.h, .game .sp-sets i.w.h {
+  background: linear-gradient(45deg, transparent 40%, rgba(90,95,104,.95) 47%, #6f757e 50%, rgba(90,95,104,.95) 53%, transparent 60%),
+    linear-gradient(135deg, #ffffff 0%, #c3c8cf 38%, #6f757e 50%, #f4f6f9 62%, #b7bcc4 100%) !important; }

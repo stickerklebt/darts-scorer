@@ -563,4 +563,4 @@ Offen: E-Mail-Bestätigung.
 - Überblick › Karten-Box: alle Karten fest gleich hoch (122 px, Handy 108 px).
 - Haupt-Reiter: kein Strich mehr – der gewählte leuchtet hell, die anderen gedämpft; Leiste mit 16 px Ecken statt Pille.
 - Haupt-Reiter: tiefschwarz, feine ruhige Silberlinie (kein drehender Rand), League Gothic weit gesperrt (.22em), gewählter Reiter Silber-Verlauf mit Leuchten.
-- Spiel: Leg-/Set-Rauten zeigen im gewonnenen Kästchen „+“ (eigener Anwurf, Leg.starter = Seite) oder „−“ (Break); Sets nach dem Anwurf im ersten Leg des Sets (`legKinds`/`setKinds` in ui/game.js).
+- Spiel: Leg-/Set-Rauten im Metall-Look – Break: dunkler Querstreifen (Minus), eigener Anwurf (Leg.starter = Seite): zusätzlich senkrechte Kerbe (Plus); Sets nach dem Anwurf im ersten Leg des Sets (`legKinds`/`setKinds` in ui/game.js).
