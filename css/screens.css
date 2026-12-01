@@ -4412,3 +4412,7 @@ body .subpop::after { width: 12px !important; height: 12px !important; margin-le
 .kv-carousel .kv { grid-auto-rows: 1fr; }
 .kv-carousel .kv-c { height: 122px !important; min-height: 0 !important; box-sizing: border-box; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-start; }
 @media (max-width: 600px) { .kv-carousel .kv-c { height: 108px !important; } }
+/* Doppelquote / Höchstes Checkout: kein Kasten im Kasten (innerer Rahmen und kleine Eck-Schnörkel weg) */
+.ov-duo > .record > div { border: 0 !important; outline: 0 !important; box-shadow: none !important; background: none !important; }
+.ov-duo > .record > div::before, .ov-duo > .record > div::after { display: none !important; content: none !important; }
+.ov-duo > .record { box-shadow: 0 10px 26px rgba(0,0,0,.45) !important; }
