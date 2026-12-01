@@ -445,6 +445,7 @@ function line(m, id, kind, slot) {
   return text;
 }
 function speak(m, id, kind, chance = 1, slot = kind === 'start' ? 'start' : 'mid') {
+  if (S.prefs.botTalk !== true) return; // Bot-Sprüche standardmäßig aus (Einstellungen › Bot-Sprüche)
   if (Math.random() > chance) return;
   const text = line(m, id, kind, slot);
   if (!text) return;
@@ -463,6 +464,7 @@ function greet(m) {
 }
 /** Spruch direkt anzeigen (gleiche Sprechblase und Dauer wie bei den anderen Bots) */
 function say1(id, text) {
+  if (S.prefs.botTalk !== true) return;
   ui.speech ??= {};
   ui.speech[id] = { text, until: Date.now() + 3800 };
   setTimeout(() => { if (S.screen === 'game') render(); }, 3900);

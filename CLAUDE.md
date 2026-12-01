@@ -559,3 +559,4 @@ Offen: E-Mail-Bestätigung.
 - Dunkle Grautöne sind exakt neutral (R=G=B) – ein leichter Blau-/Warmstich wurde in den Farb-Designs (hue-rotate) sichtbar grün/lila. Neue dunkle Flächen immer neutral anlegen.
 - Setup › Teams: zwei Spalten Team A (links) / Team B (rechts) `.tcols`; beim 3. Spieler automatisch Teams (1–2 links, 3 rechts), Pfeil je Spieler wechselt das Team (`teamSwap`), „Hinzufügen“ unter jeder Spalte setzt den Neuen dort hinein (`ui.addTeam`); nur noch zwei Teams. Spielerzeilen ohne Unterzeile (kein „Bot · Ø“, „Freund …“, „Gast …“).
 - Farb-Designs/Weiß: schwebende Leisten (.tabs, .subpop, .sheet, .dock, .bar) ohne backdrop-filter – sonst wird der schon umgefärbte Inhalt dahinter ein zweites Mal gedreht (Blau → Grün).
+- Bot-Sprüche standardmäßig aus (`prefs.botTalk`, Einstellungen › Bot-Sprüche; `speak`/`say1` in main.js prüfen das).
