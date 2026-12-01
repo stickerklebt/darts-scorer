@@ -563,3 +563,4 @@ Offen: E-Mail-Bestätigung.
 - Überblick › Karten-Box: alle Karten fest gleich hoch (122 px, Handy 108 px).
 - Haupt-Reiter: kein Strich mehr – der gewählte leuchtet hell, die anderen gedämpft; Leiste mit 16 px Ecken statt Pille.
 - Haupt-Reiter im Startseiten-Look: tiefschwarz, drehender Bordeaux-Silber-Rahmen (bmSpin), Bodoni-Versalien, gewählter Reiter Silber-Verlauf mit Leuchten.
+- Spiel: Leg-/Set-Rauten zeigen im gewonnenen Kästchen „+“ (eigener Anwurf, Leg.starter = Seite) oder „−“ (Break); Sets nach dem Anwurf im ersten Leg des Sets (`legKinds`/`setKinds` in ui/game.js).

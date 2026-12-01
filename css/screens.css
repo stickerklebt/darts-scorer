@@ -4435,3 +4435,9 @@ body .tabs .tab.noic { --ls: .3em; }
 body .tabs .tab.on > span { background: linear-gradient(180deg, #ffffff 0%, #e6e9ee 40%, #b9bec6 55%, #ffffff 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
   text-shadow: none !important; filter: drop-shadow(0 0 5px rgba(255,255,255,.75)) drop-shadow(0 0 14px rgba(255,255,255,.4)); }
 html.no-motion body .tabs::before { animation: none !important; }
+/* Leg-/Set-Rauten: gewonnen = glattes Silber (kein dunkler Streifen mehr), darin „+“ (eigener Anwurf) oder „−“ (Break) */
+.game .pips i.w, .game .sp-legs i.w, .game .sp-sets i.w { background: radial-gradient(circle at 35% 30%, #ffffff 0%, #e3e6ea 45%, #a7adb5 100%) !important; display: inline-flex; align-items: center; justify-content: center; }
+.game .pips i > b, .game .sp-legs i > b, .game .sp-sets i > b { transform: rotate(-45deg); font-family: var(--f-num); font-weight: 400; line-height: 1; color: #0b0b0b; font-size: 16px; }
+.game .pips i.b > b, .game .sp-sets i.b > b { color: #7a1430; }
+.game .pips.many i > b, .game .sp-legs i > b { font-size: 11px; }
+@media (max-width: 600px) { .game .pips i > b { font-size: 12px; } .game .sp-legs i > b { font-size: 8px; } }

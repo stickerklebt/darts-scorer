@@ -63,9 +63,20 @@ const teamLine = (side, next) => `<span class="tt">TEAM</span>${side.map((id) =>
 
 /** Gewonnene Legs als Kästchen: wenige Legs groß und deutlich, viele klein; ab 8 nur noch die Zahl */
 /** Sets-Modus: oben mittig 3 kleine Kästchen für die Legs im laufenden Set, darunter die großen für die Sets (bis zu 7) */
-const setPips = (sets, total, legs) => `<span class="setpips"><span class="sp-legs">${Array.from({ length: X.LEGS_PER_SET }, (_, i) => `<i class="${i < legs ? 'w' : ''}"></i>`).join('')}</span>
-  <span class="sp-sets ${total > 4 ? 'many' : ''}">${Array.from({ length: total }, (_, i) => `<i class="${i < sets ? 'w' : ''}"></i>`).join('')}</span></span>`;
-const pips = (won, total) => (total > 7 ? `<span class="setlbl">${won}</span>` : `<span class="pips ${total > 4 ? 'many' : ''}">${Array.from({ length: total }, (_, i) => `<i class="${i < won ? 'w' : ''}"></i>`).join('')}</span>`);
+/* Gewonnene Legs/Sets: im Kästchen „+“ = mit eigenem Anwurf gewonnen, „−“ = Break (gegen den Anwurf gewonnen) */
+const mark = (k) => (k ? `<b>${k === 'b' ? '−' : '+'}</b>` : '');
+const pipRow = (kinds, total) => Array.from({ length: total }, (_, i) => `<i class="${kinds[i] ? `w ${kinds[i]}` : ''}">${mark(kinds[i])}</i>`).join('');
+/** Legs, die Seite s gewonnen hat (optional nur in Set `set`): 'h' eigener Anwurf, 'b' Break */
+const legKinds = (m, s, set = null) => m.legs.filter((l) => l.winner === s && (set === null || l.set === set)).map((l) => (l.starter === s ? 'h' : 'b'));
+/** Gewonnene Sets: zählt, wer im ersten Leg des Sets angeworfen hat */
+function setKinds(m, s) {
+  const out = [], last = m.legs.length ? m.legs[m.legs.length - 1].set : 1;
+  for (let k = 1; k <= last; k++) if (X.legsInSet(m, s, k) >= X.LEGS_PER_SET) { const first = m.legs.find((l) => l.set === k); out.push(first && first.starter === s ? 'h' : 'b'); }
+  return out;
+}
+const setPips = (m, s, total, set) => `<span class="setpips"><span class="sp-legs">${pipRow(legKinds(m, s, set), X.LEGS_PER_SET)}</span>
+  <span class="sp-sets ${total > 4 ? 'many' : ''}">${pipRow(setKinds(m, s), total)}</span></span>`;
+const pips = (m, s, total) => { const k = legKinds(m, s); return total > 7 ? `<span class="setlbl">${k.length}</span>` : `<span class="pips ${total > 4 ? 'many' : ''}">${pipRow(k, total)}</span>`; };
 
 /** Kamera-Erkennung: 3 Dart-Slots (antippen = korrigieren), kleines Board mit den Treffern, Miss, Aufnahme beenden,
     Darts gezogen; nach 3 Darts 2 s Countdown (oder OK, wenn „automatisch übernehmen“ aus ist). */
@@ -145,7 +156,7 @@ export function gameView() {
       return {
         name: nameOf(next), team: isTeam(side) ? teamLine(side, next) : '', starter: s === l.starter, extra: botBox(m, s, next),
         big: X.rem(m, l, s) - (s === cur ? ps : 0), co: s === cur ? co : '',
-        right: sets ? (m.opts.target <= 7 ? setPips(X.setsWon(m, s), m.opts.target, X.legsInSet(m, s, l.set)) : `<span class="setlbl">S${X.setsWon(m, s)} · L${X.legsInSet(m, s, l.set)}</span>`) : pips(X.legsWon(m, s), m.opts.target),
+        right: sets ? (m.opts.target <= 7 ? setPips(m, s, m.opts.target, l.set) : `<span class="setlbl">S${X.setsWon(m, s)} · L${X.legsInSet(m, s, l.set)}</span>`) : pips(m, s, m.opts.target),
         rowInfo: sets ? `S <b>${X.setsWon(m, s)}</b> L <b>${X.legsInSet(m, s, l.set)}</b>` : `Legs <b>${X.legsWon(m, s)}</b>`,
         stats: [['Ø', fmt(st.avg)], ['Letzte', last ? (last.bust ? 'Bust' : last.score) : '–'], ...(m.opts.out === 'double' ? [['Doppel', pctTxt(st.dRate)]] : [])],
       };
