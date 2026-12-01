@@ -4408,3 +4408,7 @@ html.theme-hue .subpop::after, html.theme-light .subpop::after { background: #0c
 body .subpop::after { width: 12px !important; height: 12px !important; margin-left: -6px !important; bottom: -4px !important;
   clip-path: polygon(100% 0, 100% 100%, 0 100%); background: #0e0e0e !important;
   border-right: 1px solid rgba(207,211,217,.45) !important; border-bottom: 1px solid rgba(207,211,217,.45) !important; border-top: 0 !important; border-left: 0 !important; }
+/* Überblick › Karten-Box: alle kleinen Karten gleich groß, auf jeder Seite (feste Höhe, Zusatzzeile passt hinein) */
+.kv-carousel .kv { grid-auto-rows: 1fr; }
+.kv-carousel .kv-c { height: 122px !important; min-height: 0 !important; box-sizing: border-box; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-start; }
+@media (max-width: 600px) { .kv-carousel .kv-c { height: 108px !important; } }
