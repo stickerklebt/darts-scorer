@@ -4441,3 +4441,10 @@ html.no-motion body .tabs::before { animation: none !important; }
 .game .pips i.b > b, .game .sp-sets i.b > b { color: #7a1430; }
 .game .pips.many i > b, .game .sp-legs i > b { font-size: 11px; }
 @media (max-width: 600px) { .game .pips i > b { font-size: 12px; } .game .sp-legs i > b { font-size: 8px; } }
+/* Haupt-Reiter: kein farbiger, drehender Rand mehr – nur feine ruhige Silberlinie; Schrift 60/40 zwischen ursprünglich (League Gothic, eng, groß)
+   und Bodoni-Look (weit gesperrt, Silber-Verlauf am gewählten) */
+body .tabs::before { animation: none !important; background: none !important; display: none !important; }
+body .tabs { border: 1px solid rgba(222,226,231,.28) !important; box-shadow: 0 14px 34px rgba(0,0,0,.6) !important; }
+body .tabs .tab > span { font-family: var(--f-num) !important; font-weight: 400 !important; font-size: 16px !important; letter-spacing: .22em !important; font-variation-settings: normal; }
+body .tabs .tab.noic { --ls: .22em; }
+@media (max-width: 440px) { body .tabs .tab > span { font-size: 15px !important; letter-spacing: .18em !important; } body .tabs .tab.noic { --ls: .18em; } }
