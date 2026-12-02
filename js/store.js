@@ -21,6 +21,7 @@ const DEF = () => ({
     shanghai: { rounds: 7 },
     halveit: {},
     atc: { bull: 1 },
+    bobs27: {}, baseball: {}, golf: { rounds: 9 }, gotcha: {}, c121: { rounds: 10 }, ninelives: {},
     cricket: { mode: 'points', rounds: 20 },
     football: { goal: 16, target: 3 },
   },

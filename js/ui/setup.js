@@ -30,6 +30,9 @@ function mainOptions(id) {
   if (id === 'highscore') return optRow('Runden', seg('opt', 'rounds', [[5, '5'], [10, '10'], [15, '15'], [20, '20']], o.rounds));
   if (id === 'shanghai') return optRow('Ziele', seg('opt', 'rounds', [[7, '1–7'], [10, '1–10'], [20, '1–20']], o.rounds));
   if (id === 'atc') return optRow('Ende', seg('opt', 'bull', [[1, 'Mit Bull'], [0, 'Bis 20']], o.bull));
+  if (id === 'golf') return optRow('Löcher', seg('opt', 'rounds', [[9, '9'], [18, '18']], o.rounds || 9));
+  if (id === 'c121') return optRow('Versuche', seg('opt', 'rounds', [[5, '5'], [10, '10'], [15, '15']], o.rounds || 10));
+  if (['bobs27', 'baseball', 'gotcha', 'ninelives'].includes(id)) return '';
   if (id === 'cricket') return optRow('Variante', seg('opt', 'mode', [['points', 'Mit Punkten'], ['close', 'Nur Schließen']], o.mode))
     + optRow('Runden (max.)', wheelHTML('rounds', 5, 40, o.rounds || 20));
   if (id === 'football') return optRow('Tore bis zum Sieg', seg('opt', 'target', [[3, '3'], [5, '5'], [7, '7']], o.target))

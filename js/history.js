@@ -35,7 +35,7 @@ export function resultText(m) {
       return X.isSets(m) ? `${m.sides.map((_, s) => X.setsWon(m, s)).join(' : ')} Sets` : `${m.sides.map((_, s) => X.legsWon(m, s)).join(' : ')} Legs`;
     }
     const v = m.sides.map((_, s) => sideValue(m, s));
-    const unit = m.game === 'atc' ? ` / ${G.atcTotal(m)}` : m.game === 'cricket' && m.opts.mode === 'close' ? ' / 7' : m.game === 'football' ? ' Tore' : ' Pkt';
+    const unit = m.game === 'atc' ? ` / ${G.atcTotal(m)}` : m.game === 'golf' ? ' Schläge' : m.game === 'baseball' ? ' Runs' : m.game === 'ninelives' ? ' / 20' : m.game === 'cricket' && m.opts.mode === 'close' ? ' / 7' : m.game === 'football' ? ' Tore' : ' Pkt';
     return `${v.join(' : ')}${unit}`;
   } catch (e) { return ''; }
 }

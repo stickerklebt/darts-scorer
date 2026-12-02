@@ -564,3 +564,9 @@ Offen: E-Mail-Bestätigung.
 - Haupt-Reiter: kein Strich mehr – der gewählte leuchtet hell, die anderen gedämpft; Leiste mit 16 px Ecken statt Pille.
 - Haupt-Reiter: tiefschwarz, feine ruhige Silberlinie (kein drehender Rand), League Gothic weit gesperrt (.22em), gewählter Reiter Silber-Verlauf mit Leuchten.
 - Spiel: Leg-/Set-Rauten im Metall-Look – Break: dunkler Querstreifen (Minus), eigener Anwurf (Leg.starter = Seite): zusätzlich senkrechte Kerbe (Plus); Sets nach dem Anwurf im ersten Leg des Sets (`legKinds`/`setKinds` in ui/game.js).
+- **Neue Partyspiele spielbar** (party.js, eine Aufnahme = ein Wert v; Bots in botsim.js; Tests in party.test.mjs):
+  **Bob's 27** (D1–D20, Bull; v = Treffer 0–3; Treffer × Doppelwert, 0 Treffer = − Doppelwert; Start 27) · **Baseball** (9 Innings, v = Runs 0–9) ·
+  **Golf** (9/18 Löcher, v = Schläge 1–5, letzter Dart zählt; wenigste gewinnen, `lowWins`) · **Gotcha** (genau 301, über 301 = Bust, gleicher Stand → Gegner auf 0, `gotchaScores`) ·
+  **121** (v = Darts bis zum Checkout 2–9 oder 0; geschafft → Ziel +1, sonst zurück auf 121; Wertung = bestes geschafftes Ziel; Versuche 5/10/15) ·
+  **Nine Lives** (1–20 der Reihe nach, v = Treffer; 0 = ein Leben weg, 3 Leben; Tote werden übersprungen). Eingabe: `choicePad` (Knöpfe je Wert) bzw. Summen-Tastatur.
+  Noch „Bald“: Killer, Tic Tac Toe, Mickey Mouse, Scram (brauchen eigene Tafeln).

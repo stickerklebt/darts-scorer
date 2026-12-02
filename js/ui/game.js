@@ -213,17 +213,14 @@ export function gameView() {
     cur = G.curSide(m); thrower = G.curThrower(m);
     const round = G.round(m);
     title = GAMES[m.game].title;
-    sub = m.game === 'atc' ? `Runde ${round + 1}` : `Runde ${round + 1} von ${G.rounds(m)}`;
+    sub = !Number.isFinite(G.rounds(m)) ? `Runde ${round + 1}` : `Runde ${round + 1} von ${G.rounds(m)}`;
     const items = m.sides.map((side, s) => {
       const turns = m.turns.filter((t) => t.s === s), last = turns[turns.length - 1];
       const done = m.game === 'atc' && G.atcPos(m, s) >= G.atcTotal(m);
       const next = throwerOf(m, s, turns.length);
       return {
         name: nameOf(next), team: isTeam(side) ? teamLine(side, next) : '', starter: s === m.first, right: '', rowInfo: '', extra: botBox(m, s, next),
-        big: m.game === 'atc' ? `${G.atcPos(m, s)}<small style="font-size:.4em;color:var(--muted)">/${G.atcTotal(m)}</small>` : G.score(m, s),
-        stats: m.game === 'atc'
-          ? [['Ziel', done ? '✓' : G.atcLabel(G.atcPos(m, s))], ['Letzte', last ? last.v : '–'], ['Runden', turns.length]]
-          : [['Letzte', last ? last.v : '–'], ['Runden', turns.length], ['Platz', 1 + m.sides.filter((_, o) => G.score(m, o) > G.score(m, s)).length]],
+        ...partyCard(m, s, turns, last, done),
       };
     });
     board = scoreboard(items, cur, swap);
@@ -231,10 +228,22 @@ export function gameView() {
     if (m.game === 'shanghai') tgt = String(round + 1);
     else if (m.game === 'halveit') tgt = G.halfLabel(G.HALF[round]);
     else if (m.game === 'atc') tgt = G.atcLabel(G.atcPos(m, cur));
+    else if (m.game === 'bobs27') { const t = G.BOB_TARGETS[round]; tgt = t === 25 ? 'Bull' : `D${t}`; }
+    else if (m.game === 'baseball') tgt = `${round + 1}`;
+    else if (m.game === 'golf') tgt = `Loch ${round + 1}`;
+    else if (m.game === 'gotcha') tgt = `${G.GOTCHA - G.gotchaScores(m)[cur]}`;
+    else if (m.game === 'c121') tgt = `${G.c121State(m, cur).target}`;
+    else if (m.game === 'ninelives') tgt = String(G.nlState(m, cur).pos + 1);
     const who = showWho(m) ? `<span class="tk-w">${esc(whoText(m, cur, thrower))}</span>` : '';
     hint = tgt || who ? `<div class="ticker">${tgt ? `<span class="tk-l">Ziel</span><span class="tk-target"><b>${tgt}</b></span>${who ? '<span class="tk-w">·</span>' : ''}` : ''}${who}</div>` : '';
     const bt = isBot(thrower), hs = bt ? nextHumanSide(m, cur) : cur, hp = hs === null ? thrower : throwerOf(m, hs, m.turns.filter((t) => t.s === hs).length);
-    pad = m.game === 'atc' ? hitsPad(m, hp, hs ?? cur, bt) : sumPad(m, hp, bt);
+    const ps = hs ?? cur;
+    pad = m.game === 'atc' ? hitsPad(m, hp, ps, bt)
+      : m.game === 'bobs27' ? choicePad(hp, bt, 'Treffer aufs Doppel?', [0, 1, 2, 3].map((v) => [v, String(v)]))
+      : m.game === 'ninelives' ? choicePad(hp, bt, 'Treffer der Reihe nach? (0 = ein Leben weg)', [0, 1, 2, 3].map((v) => [v, String(v), v > Math.min(3, 20 - G.nlState(m, ps).pos)]))
+      : m.game === 'golf' ? choicePad(hp, bt, 'Schläge (letzter Dart zählt)', [[1, '1 · Doppel'], [2, '2 · Triple'], [3, '3 · Innen'], [4, '4 · Außen'], [5, '5 · Daneben']])
+      : m.game === 'c121' ? choicePad(hp, bt, 'Geschafft? Darts gebraucht', [[0, 'Nein'], ...[2, 3, 4, 5, 6, 7, 8, 9].map((v) => [v, String(v)])])
+      : sumPad(m, hp, bt);
   }
   // Kamera (X01): statt Tastatur die Kamera-Scheibe mit den Treffern; Tastatur nur auf Wunsch (Notfall)
   ui.camPadOn = false;
@@ -318,6 +327,27 @@ function boardPad(m, thrower) {
     <div class="boardrow"><button class="dk miss" data-act="dart" data-v="0">Daneben</button>
       <button class="dk" style="color:var(--muted);display:flex;align-items:center;justify-content:center;gap:8px" data-act="back" aria-label="Rückgängig">${icon('undo', 2.4, 24)}</button></div>
     ${m.game === 'x01' ? '<p class="kbd-hint">Tastatur: T20 · D16 · S5 · B = Bull · 0 = daneben</p>' : ''}`;
+}
+
+/** Auswahl-Eingabe für Partyspiele: ein Knopf je möglichem Wert (opts: [Wert, Beschriftung, gesperrt?]) */
+function choicePad(thrower, locked, title, opts) {
+  return `<div class="entry"><span class="who">${esc(nameOf(thrower))}</span><span class="who" style="color:var(--gold)">${title}</span></div>
+    <div class="keys choice ${locked ? 'locked' : ''}" style="grid-template-columns:repeat(${Math.min(opts.length, 5)},1fr)">
+      ${opts.map(([v, l, off]) => `<button class="key" data-act="hits" data-v="${v}" ${off || locked ? 'disabled' : ''}>${l}</button>`).join('')}
+      <button class="key back" data-act="back" style="grid-column:1 / -1">${icon('undo', 2.4, 26)}</button>
+    </div>`;
+}
+/** Karte je Seite in den Partyspielen: große Zahl + drei kleine Werte */
+function partyCard(m, s, turns, last, done) {
+  const place = (val) => 1 + m.sides.filter((_, o) => val(o) > val(s)).length;
+  if (m.game === 'atc') return { big: `${G.atcPos(m, s)}<small style="font-size:.4em;color:var(--muted)">/${G.atcTotal(m)}</small>`,
+    stats: [['Ziel', done ? '✓' : G.atcLabel(G.atcPos(m, s))], ['Letzte', last ? last.v : '–'], ['Runden', turns.length]] };
+  if (m.game === 'gotcha') { const sc = G.gotchaScores(m); return { big: sc[s], stats: [['Rest', G.GOTCHA - sc[s]], ['Letzte', last ? last.v : '–'], ['Platz', place((o) => sc[o])]] }; }
+  if (m.game === 'c121') { const st = G.c121State(m, s); return { big: st.target, stats: [['Bestes', st.best || '–'], ['Versuche', turns.length], ['Letzte', last ? (last.v ? `${last.v} D` : '✕') : '–']] }; }
+  if (m.game === 'ninelives') { const st = G.nlState(m, s); return { big: `${st.pos}<small style="font-size:.4em;color:var(--muted)">/20</small>`,
+    stats: [['Leben', st.lives > 0 ? '♥'.repeat(st.lives) : '✕'], ['Ziel', st.pos >= 20 ? '✓' : st.pos + 1], ['Letzte', last ? last.v : '–']] }; }
+  const val = (o) => (G.lowWins(m) ? -G.score(m, o) : G.score(m, o));
+  return { big: G.score(m, s), stats: [['Letzte', last ? last.v : '–'], [m.game === 'golf' ? 'Löcher' : 'Runden', turns.length], ['Platz', place(val)]] };
 }
 
 function hitsPad(m, thrower, cur, locked = false) {

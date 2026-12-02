@@ -59,8 +59,14 @@ export function partyAim(m, pos = 0) {
     return t === 'D' ? { n: 20, m: 2 } : t === 'T' ? T20 : { n: 25, m: 2 };
   }
   if (m.game === 'atc') return pos >= 20 ? { n: 25, m: 1 } : { n: pos + 1, m: 1 };
+  if (m.game === 'bobs27') return { n: G.BOB_TARGETS[round], m: 2 };
+  if (m.game === 'baseball') return { n: round + 1, m: 3 };
+  if (m.game === 'golf') return { n: round + 1, m: 2 };
+  if (m.game === 'ninelives') return { n: Math.min(20, pos + 1), m: 1 };
   return T20;
 }
+/** Gotcha/121: Ziel wie beim X01 auf den Rest (Gotcha ohne Doppelpflicht, 121 mit Double Out) */
+function restAim(rest, left, out) { return rest > 60 || rest <= 0 ? T20 : x01Aim(rest, left, out); }
 
 /** Wert einer Bot-Aufnahme im Partyspiel (wie ein Mensch ihn eintippen würde). */
 export function partyValue(m, s, darts) {
@@ -71,6 +77,16 @@ export function partyValue(m, s, darts) {
     const t = G.HALF[round];
     const ok = (d) => (typeof t === 'number' ? d.n === t : t === 'D' ? d.m === 2 : t === 'T' ? d.m === 3 : d.n === 25);
     return darts.filter(ok).reduce((a, d) => a + val(d), 0);
+  }
+  if (m.game === 'bobs27') { const t = G.BOB_TARGETS[round]; return darts.filter((d) => d.n === t && d.m === 2).length; }
+  if (m.game === 'baseball') return darts.filter((d) => d.n === round + 1).reduce((a, d) => a + d.m, 0);
+  if (m.game === 'golf') { const d = darts[darts.length - 1], t = round + 1; return !d || d.n !== t ? 5 : d.m === 2 ? 1 : d.m === 3 ? 2 : 4; }
+  if (m.game === 'gotcha') return darts.reduce((a, d) => a + val(d), 0);
+  if (m.game === 'c121') { const r = c121Run(m, s, darts); return r.done ? darts.length : 0; }
+  if (m.game === 'ninelives') {
+    let pos = G.nlState(m, s).pos, hits = 0;
+    for (const d of darts) { if (pos >= 20) break; if (d.n === pos + 1) { pos++; hits++; } }
+    return hits;
   }
   if (m.game === 'atc') {
     let pos = G.atcPos(m, s), hits = 0;
@@ -86,11 +102,32 @@ export function partyValue(m, s, darts) {
 }
 
 /** Nächster Bot-Dart im Partyspiel; `darts` = bisherige Darts dieser Aufnahme. */
+/** 121: Verlauf des Versuchs (9 Darts, Double Out) – Rest, geschafft, überworfen */
+function c121Run(m, s, darts) {
+  let rest = G.c121State(m, s).target;
+  for (const d of darts) {
+    const v = val(d), nr = rest - v;
+    if (nr === 0 && d.m === 2) return { rest: 0, done: true, bust: false };
+    if (nr < 2) return { rest, done: false, bust: true };
+    rest = nr;
+  }
+  return { rest, done: false, bust: false };
+}
 export function partyBotDart(m, s, darts, sigma, r = Math.random, dsigma = sigma) {
   let pos = 0;
   if (m.game === 'atc') pos = G.atcPos(m, s) + partyValue(m, s, darts);
+  if (m.game === 'ninelives') pos = G.nlState(m, s).pos + partyValue(m, s, darts);
+  if (m.game === 'gotcha') { const rest = G.GOTCHA - G.gotchaScores(m)[s] - darts.reduce((a, d) => a + val(d), 0); const aim = restAim(rest, 3 - darts.length, 'single'); return throwAt(aim, sigmaFor(aim, sigma, dsigma), r); }
+  if (m.game === 'c121') { const run = c121Run(m, s, darts); const aim = x01Aim(run.rest, 3 - (darts.length % 3), 'double'); return throwAt(aim, sigmaFor(aim, sigma, dsigma), r); }
   const aim = partyAim(m, pos);
   return throwAt(aim, sigmaFor(aim, sigma, dsigma), r);
 }
 /** Ist die Bot-Aufnahme fertig? (3 Darts oder Around the Clock geschafft) */
-export const partyTurnDone = (m, s, darts) => darts.length >= 3 || (m.game === 'atc' && G.atcPos(m, s) + partyValue(m, s, darts) >= G.atcTotal(m));
+export function partyTurnDone(m, s, darts) {
+  if (m.game === 'c121') { const run = c121Run(m, s, darts); return run.done || run.bust || darts.length >= 9; } // ein Versuch = bis zu 9 Darts
+  if (darts.length >= 3) return true;
+  if (m.game === 'atc') return G.atcPos(m, s) + partyValue(m, s, darts) >= G.atcTotal(m);
+  if (m.game === 'ninelives') return G.nlState(m, s).pos + partyValue(m, s, darts) >= 20;
+  if (m.game === 'gotcha') return G.gotchaScores(m)[s] + darts.reduce((a, d) => a + val(d), 0) >= G.GOTCHA;
+  return false;
+}

@@ -162,7 +162,7 @@ function render() {
   else if (ui.landing) html = landingView(auth.user.username);
   else if (S.screen === 'game' && m && !m.done) html = m.online && m.online.status !== 'active' ? onlineWaitView(m) : inBulloff() ? bulloffView() : gameView() + momentView();
   else if (S.screen === 'result' && m && m.done) html = tabsBar() + resultView();
-  else if (S.screen === 'setup' && GAMES[S.game] && (!GAMES[S.game].retired || partyTiles(S.prefs).includes(S.game))) html = setupView();
+  else if (S.screen === 'setup' && GAMES[S.game]) html = setupView(); // alle Partyspiele sind über die Galerie spielbar
   else if (S.screen === 'partyBrowse') html = partyBrowseView();
   else if (S.screen === 'compare' && S.profiles.length) html = compareView();
   else if (S.screen === 'friend' && ui.friend) html = friendView();
