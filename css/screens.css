@@ -4472,3 +4472,7 @@ body .tabs .tab.noic { --ls: .22em; }
 .scram-strip .sc-n { min-width: 26px; padding: 2px 4px; text-align: center; border-radius: 5px; font-family: var(--f-num); font-size: 14px; color: #eef0f3; border: 1px solid rgba(222,226,231,.3); }
 .scram-strip .sc-n.zu { color: rgba(222,226,231,.3); text-decoration: line-through; border-color: rgba(222,226,231,.1); }
 .ckn.ckany { font-family: var(--f-num); font-size: 16px; letter-spacing: .12em; text-transform: uppercase; grid-column: span 3; }
+/* iPhone-Safari: auf kurzen Seiten (Play) rechnete Safari die feste Leiste vom kleinen Anzeigebereich aus → Reiter saßen höher als auf
+   langen Seiten. Jede Seite ist mindestens so hoch wie der volle Bildschirm (große Viewport-Höhe) → Reiter überall an derselben Stelle. */
+body { min-height: 100vh; min-height: 100lvh; }
+#app { min-height: 100vh; min-height: 100lvh; }

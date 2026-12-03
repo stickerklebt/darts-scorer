@@ -574,3 +574,4 @@ Offen: E-Mail-Bestätigung.
   **Tic Tac Toe** (`tictactoe.js`, `GRID` 12 20 18 / 11 Bull 6 / 8 3 2, Treffer besetzt Feld; Raster ist die Eingabe `tttPad`; genau 2 Seiten) ·
   **Scram** (`scram.js`, 1–20 + Bull, Hälfte 1: Seite 0 Stopper, Hälfte 2 getauscht; Stopper schließt mit einem Treffer, Scorer punktet; Runden je Hälfte 5/10/15; genau 2 Seiten; Eingabe `dartPad`) ·
   **Mickey Mouse** (`cricket.js` mit `targetsOf(m)` = 20–12, D, T, Bull; D/T = Doppel/Triple außerhalb 12–20; `C.isCk`). Keine „Bald“-Modi mehr (`SOON` leer).
+- iPhone: body/#app mindestens 100lvh hoch – sonst sitzt die feste Reiter-Leiste auf kurzen Seiten (Play) höher.
