@@ -2,6 +2,7 @@
 import { S, ui, nameOf, sideName, isTeam } from '../store.js';
 import * as X from '../x01.js';
 import * as G from '../party.js';
+import { dartEngine } from '../engines.js';
 import * as C from '../cricket.js';
 import * as F from '../football.js';
 import { GAMES } from '../games.js';
@@ -49,10 +50,10 @@ export function x01Table(m) {
 }
 
 export function partyRanks(m) {
-  const ck = m.game === 'cricket' ? C.state(m, false) : null;
-  const val = (s) => (ck ? (m.opts.mode === 'close' ? C.TARGETS.filter((t) => ck.marks[s][t] >= 3).length : ck.pts[s]) : m.game === 'football' ? F.score(m, s) : G.score(m, s));
+  const ck = C.isCk(m) ? C.state(m, false) : null;
+  const val = (s) => (ck ? (m.opts.mode === 'close' ? C.targetsOf(m).filter((t) => ck.marks[s][t] >= 3).length : ck.pts[s]) : dartEngine(m) ? dartEngine(m).score(m, s) : G.score(m, s));
   const order = m.sides.map((side, s) => ({ side, s, v: val(s) })).sort((a, b) => (G.lowWins(m) ? a.v - b.v : b.v - a.v));
-  const unit = m.game === 'atc' ? ` / ${G.atcTotal(m)}` : m.game === 'golf' ? ' Schläge' : m.game === 'baseball' ? ' Runs' : m.game === 'ninelives' ? ' / 20' : m.game === 'cricket' && m.opts.mode === 'close' ? ' / 7' : m.game === 'cricket' ? ' Pkt' : m.game === 'football' ? ' Tore' : '';
+  const unit = m.game === 'atc' ? ` / ${G.atcTotal(m)}` : m.game === 'golf' ? ' Schläge' : m.game === 'baseball' ? ' Runs' : m.game === 'ninelives' ? ' / 20' : C.isCk(m) && m.opts.mode === 'close' ? ` / ${C.targetsOf(m).length}` : m.game === 'cricket' ? ' Pkt' : m.game === 'football' ? ' Tore' : '';
   return `<div class="ranks">${order.map((o, i) => `<div class="rk ${m.winners.includes(o.s) ? 'first' : ''}" style="${pcVars(o.s)}">
     <span class="rk-pos">${i + 1}</span><span class="rk-name">${esc(sideName(o.side))}</span><span class="rk-val">${o.v}${unit}</span></div>`).join('')}</div>`;
 }

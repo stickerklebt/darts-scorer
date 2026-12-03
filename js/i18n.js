@@ -55,7 +55,10 @@ export const DICT = {
   'Solo starten': 'Start solo', 'Spieler hinzufügen': 'Add player', 'Wer wirft heute mit?': 'Who is playing today?', 'Freunde': 'Friends', 'Gast': 'Guest', 'Bot': 'Bot',
   'spielt schon mit': 'already playing', 'Du hast noch keine Freunde – füge sie unter „More“ hinzu.': 'You have no friends yet – add them under “More”.',
   'Lade Freunde …': 'Loading friends …', 'Alle Bots spielen schon mit.': 'All bots are already playing.', 'Noch keine Spieler ausgewählt.': 'No players selected yet.',
-  'Reihenfolge mischen': 'Shuffle order', 'Das Spiel': 'The Game', 'Treffer aufs Doppel?': 'Hits on the double?', 'Treffer der Reihe nach? (0 = ein Leben weg)': 'Hits in order? (0 = lose a life)',
+  'Reihenfolge mischen': 'Shuffle order', 'Das Spiel': 'The Game', 'Drei in einer Reihe': 'Three in a row', 'Killer – nimm Leben': 'Killer – take lives', 'Gegner-Doppel': "Opponent's double",
+  'deins': 'yours', 'deins · wird Killer': 'yours · become killer', 'Stopper': 'Stopper', 'Scorer': 'Scorer', 'Rolle': 'Role', 'Hälfte': 'Half', 'Felder': 'Fields', 'Frei': 'Free', 'Zahl': 'Number',
+  'Runden je Hälfte': 'Rounds per half', 'Scram spielt man mit genau zwei Seiten.': 'Scram is played by exactly two sides.', 'Tic Tac Toe spielt man mit genau zwei Seiten.': 'Tic Tac Toe is played by exactly two sides.',
+  'Seitenwechsel – jetzt sind die Rollen getauscht': 'Switch – the roles are swapped now', 'Killer braucht mindestens zwei Seiten': 'Killer needs at least two sides', 'Treffer aufs Doppel?': 'Hits on the double?', 'Treffer der Reihe nach? (0 = ein Leben weg)': 'Hits in order? (0 = lose a life)',
   'Schläge (letzter Dart zählt)': 'Strokes (last dart counts)', 'Geschafft? Darts gebraucht': 'Checked? Darts needed', 'Nein': 'No', '1 · Doppel': '1 · Double', '2 · Triple': '2 · Treble',
   '3 · Innen': '3 · Inner', '4 · Außen': '4 · Outer', '5 · Daneben': '5 · Miss', 'Löcher': 'Holes', 'Versuche': 'Attempts', 'Bestes': 'Best', 'Leben': 'Lives', 'Bot-Sprüche': 'Bot lines', 'Bots sagen ab und zu etwas im Spiel': 'Bots say something now and then', 'Blaubeere': 'Blueberry', 'Smaragd': 'Emerald', 'Amethyst': 'Amethyst', 'Kupfer': 'Copper', 'Türkis': 'Turquoise', 'Weiß': 'White', 'Bordeaux': 'Bordeaux', 'Freund · Gast · Bot': 'Friend · Guest · Bot', 'Spieler antippen zum Verschieben oder Entfernen': 'Tap a player to move or remove', 'Double In, Single Out, 301 …?': 'Double In, Single Out, 301 …?', 'Modus X01': 'X01 mode', 'Double In · Single Out · 101 – 1001': 'Double In · Single Out · 101 – 1001', 'Schön, dass du da bist.': 'Good to see you.', 'Neu hier? Einfach mit deiner E-Mail starten.': 'New here? Just start with your e-mail.', 'Erst mal reinschauen – Nutzer simulieren': 'Just look around – simulate a player', 'Design 1': 'Design 1', 'Design 2': 'Design 2', 'Design 3': 'Design 3', '1: Standard (Bordeaux) · 2: Blaubeere · 3: Hell (White Mode)': '1: standard (bordeaux) · 2: blueberry · 3: light (white mode)', 'Weniger': 'Less', 'Doppel gestellt': 'Double set up', 'Zuerst im Finish': 'First in the finish', 'Comeback': 'Comeback', 'Break': 'Break', 'Triple im Finish': 'Triple in the finish', 'Partyspiele mitzählen': 'Include party games', 'Noch keine X01-Partyspiele gespielt': 'No X01 party games played yet',
   'X01-Varianten aus den Partyspielen (z. B. 301, Double In) zusätzlich zu 501': 'X01 variants from the party games (e.g. 301, Double In) in addition to 501', 'Antippen zum Umschalten': 'Tap to switch', 'Mikrofon': 'Microphone', 'Punkte ansagen statt tippen': 'Call scores instead of typing', 'an – Punkte ansagen': 'on – call your scores',
@@ -201,6 +204,8 @@ export const DICT = {
 
 /** Texte mit Zahlen/Namen */
 const PATTERNS = [
+  [/^Hälfte (\d) von 2 · Runde (\d+) von (\d+)$/, (m, h, r, n) => `Half ${h} of 2 · round ${r} of ${n}`],
+  [/^(\d) Leben · erst das eigene Doppel$/, (m, n) => `${n} lives · own double first`],
   [/^Loch (\d+)$/, (m, n) => `Hole ${n}`],
   [/^Hallo (.+)$/, (m, n) => `Hello ${n}`],
   [/^(\d+) \/ (\d+) getroffen$/, (m, a, b) => `${a} / ${b} hit`],

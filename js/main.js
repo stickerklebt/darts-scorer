@@ -40,6 +40,7 @@ import { resultView } from './ui/result.js';
 import { momentView } from './ui/moments.js';
 import { fxRunning, stopFx } from './ui/fx.js';
 import { isBot, bot, BOTS, planLines } from './bots.js';
+import { dartEngine, TWO_SIDES } from './engines.js';
 import { x01BotDart, partyBotDart, partyValue, partyTurnDone, throwBull, throwAt, sigmaFor } from './botsim.js';
 import { probeBotImages } from './ui/avatar.js';
 import { seedDemo, removeDemo, generateSimUser } from './demo.js';
@@ -288,7 +289,8 @@ function handle(res, spotAsked = false) {
     if (res.event === 'goal') { const sc = t ? t.s : F.curSide(m); toast(`Tor! ${sideName(m.sides[sc])} · ${F.state(m, false).goals.join(' : ')}`); say('Tor!'); }
     else if (res.event === 'ball') say('Ball');
   } else if (res.type === 'halved') { toast(`Halbiert: ${res.before} → ${res.after}`); say('Halbiert'); }
-  else if (res.type === 'turn' && !own) say(String(t.v));
+  else if (res.type === 'half') { toast('Seitenwechsel – jetzt sind die Rollen getauscht'); say('Seitenwechsel'); }
+  else if (res.type === 'turn' && !own && t && Number.isFinite(t.v)) say(String(t.v));
   if (anim && res.type !== 'leg' && res.type !== 'set') anim.then(() => { if (S.current === m && !m.done) render(); });
   render();
 }
@@ -337,7 +339,7 @@ document.addEventListener('pointerup', (e) => {
 
 /** Wer hat die letzte Eingabe gemacht? (für Undo mit Bots) */
 function lastEntryPid(m) {
-  if (m.game === 'cricket' || m.game === 'football') return m.pending.length ? (m.game === 'football' ? F : C).curThrower(m) : m.turns.length ? m.turns[m.turns.length - 1].pid : null;
+  if (dartEngine(m)) return m.pending.length ? dartEngine(m).curThrower(m) : m.turns.length ? m.turns[m.turns.length - 1].pid : null;
   if (m.game === 'x01') {
     if (m.pending.length) return X.curThrower(m);
     for (let i = m.legs.length - 1; i >= 0; i--) { const ts = m.legs[i].turns; if (ts.length) return ts[ts.length - 1].pid; }
@@ -356,7 +358,7 @@ function undo() {
   for (let guard = 0; guard < 400; guard++) {
     const pid = lastEntryPid(m);
     if (pid === null) break;
-    const ok = m.game === 'x01' ? X.undo(m) : m.game === 'cricket' ? C.undo(m) : m.game === 'football' ? F.undo(m) : G.undo(m);
+    const ok = m.game === 'x01' ? X.undo(m) : dartEngine(m) ? dartEngine(m).undo(m) : G.undo(m);
     if (!ok || !isBot(pid)) break;
   }
   ui.botMarks = {};
@@ -364,7 +366,7 @@ function undo() {
 }
 
 /* ---------------- Bots: werfen selbst, Dart für Dart ---------------- */
-const curThrowerOf = (m) => (m.game === 'x01' ? X.curThrower(m) : m.game === 'cricket' ? C.curThrower(m) : m.game === 'football' ? F.curThrower(m) : G.curThrower(m));
+const curThrowerOf = (m) => (m.game === 'x01' ? X.curThrower(m) : dartEngine(m) ? dartEngine(m).curThrower(m) : G.curThrower(m));
 const botsInMatch = (m) => m.playerIds.filter(isBot);
 const sideOfId = (m, id) => m.sides.findIndex((side) => side.includes(id));
 const good = (m, t) => !t.bust && ((m.game === 'x01' ? t.score : t.v) >= 100 || (t.out && t.score >= 60));
@@ -378,7 +380,7 @@ function scheduleBot() {
   }
   if (!who) { if (!ui.boPending || !inBulloff()) { clearTimeout(botTimer); botTimer = null; } return; }
   if (botTimer) return;
-  const fresh = m.game === 'x01' || m.game === 'cricket' || m.game === 'football' ? !m.pending.length : !(ui.botTurn?.darts?.length);
+  const fresh = m.game === 'x01' || dartEngine(m) ? !m.pending.length : !(ui.botTurn?.darts?.length);
   botTimer = setTimeout(() => { botTimer = null; botStep(); }, who === 'bull' ? 900 : fresh ? 850 : 620);
 }
 function botStep() {
@@ -396,20 +398,13 @@ function botStep() {
   if (!isBot(pid)) return;
   const b = bot(pid);
   ui.botMarks ??= {};
-  if (m.game === 'football') {
-    const s = F.curSide(m);
+  const E = dartEngine(m);
+  if (E) { // Dart für Dart (Cricket, Mickey Mouse, Fußball, Killer, Tic Tac Toe, Scram)
+    const s = E.curSide(m);
     if (!m.pending.length) ui.botMarks[s] = [];
-    const aim = F.aim(m), d = throwAt(aim, sigmaFor(aim, b.sigma, b.dsigma));
+    const aim = E.aim(m), d = throwAt(aim, sigmaFor(aim, b.sigma, b.dsigma));
     ui.botMarks[s] = [...(ui.botMarks[s] || []), { x: d.x, y: d.y, at: Date.now() }];
-    handle(F.throwDart(m, d.n, d.m));
-    return;
-  }
-  if (m.game === 'cricket') {
-    const s = C.curSide(m);
-    if (!m.pending.length) ui.botMarks[s] = [];
-    const aim = C.aim(m), d = throwAt(aim, sigmaFor(aim, b.sigma, b.dsigma));
-    ui.botMarks[s] = [...(ui.botMarks[s] || []), { x: d.x, y: d.y, at: Date.now() }];
-    handle(C.throwDart(m, d.n, d.m));
+    handle(E.throwDart(m, d.n, d.m));
     return;
   }
   if (m.game === 'x01') {
@@ -532,6 +527,8 @@ function startGame() {
   if (S.teamMode && sides.length < 2) { toast('Mindestens zwei Teams nötig'); return render(); }
   if (!S.lineup.some((e) => !isBot(e.id))) { toast('Mindestens ein Mensch muss mitspielen'); return render(); }
   if (S.game === 'football' && (sides.length !== 2 || sides.some((x) => x.length !== 1))) { toast('Fußball spielt man einer gegen einen – genau zwei Spieler'); return render(); }
+  if (TWO_SIDES.has(S.game) && S.game !== 'football' && sides.length !== 2) { toast(`${GAMES[S.game].title} spielt man mit genau zwei Seiten`); return render(); }
+  if (S.game === 'killer' && sides.length < 2) { toast('Killer braucht mindestens zwei Seiten'); return render(); }
   const fr = S.lineup.filter((e) => e.friend), remote = fr.filter((e) => e.friend.mode === 'remote'), guests = S.lineup.filter((e) => e.guest);
   if (remote.length && (remote.length > 1 || S.lineup.length !== 2 || S.teamMode || !S.lineup.some((e) => e.id === S.mainId))) {
     toast('Online spielst du allein gegen einen Freund – nur ihr zwei in der Liste'); return render();
@@ -674,7 +671,7 @@ document.addEventListener('input', (e) => {
   }
 });
 
-const throwOne = (m, n, mult) => (m.game === 'cricket' ? C.throwDart(m, n, mult) : X.throwDart(m, n, mult));
+const throwOne = (m, n, mult) => (dartEngine(m) ? dartEngine(m).throwDart(m, n, mult) : X.throwDart(m, n, mult));
 
 /* ---------------- Offene Spiele (bis zu 3) ---------------- */
 const MAX_OPEN = 3;
@@ -1207,7 +1204,8 @@ const actions = {
   lang(el) { S.prefs.lang = el.dataset.v === 'en' ? 'en' : 'de'; render(); },
   /* Cricket-Tafel: Zahl antippen = Dart (Single/Double/Triple), Daneben, Weiter = restliche Darts als daneben */
   ckHit(el) { handle(C.throwDart(S.current, Number(el.dataset.n), Number(el.dataset.m))); },
-  ckMiss() { handle(C.throwDart(S.current, 0, 1)); },
+  dHit(el) { const m = S.current; handle(dartEngine(m).throwDart(m, Number(el.dataset.n), Number(el.dataset.m || 1))); }, // Killer · Tic Tac Toe · Scram
+  ckMiss() { const m = S.current; handle((dartEngine(m) || C).throwDart(m, 0, 1)); },
   fbHit(el) { handle(F.throwDart(S.current, Number(el.dataset.n), Number(el.dataset.m))); }, // Fußball: Bull, Bullseye, Tor, daneben
   ckNext() {
     const m = S.current, k = 3 - m.pending.length;
@@ -1335,7 +1333,7 @@ document.addEventListener('keydown', (e) => {
   if (S.screen !== 'game' || ui.modal || !m || m.done || m.game === 'atc' || inBulloff() || isBot(curThrowerOf(m)) || notMyTurn()) return;
   if (ui.moment) { if (e.key === 'Enter' || e.key === 'Escape') actions.momentClose(); return; }
   if (m.game === 'x01' && X.inputMode(m) === 'darts') { if (!e.metaKey && !e.ctrlKey && !e.altKey) kbDartKey(e); return; }
-  if (m.game === 'cricket' || m.game === 'football') { if (e.key === 'Backspace') undo(); return; }
+  if (dartEngine(m)) { if (e.key === 'Backspace') undo(); return; }
   if (/^\d$/.test(e.key)) actions.key({ dataset: { v: e.key } });
   else if (e.key === 'Enter') actions.ok();
   else if (e.key === 'Backspace') actions.back();

@@ -22,6 +22,7 @@ const DEF = () => ({
     halveit: {},
     atc: { bull: 1 },
     bobs27: {}, baseball: {}, golf: { rounds: 9 }, gotcha: {}, c121: { rounds: 10 }, ninelives: {},
+    killer: {}, tictactoe: {}, mickey: { mode: 'points', rounds: 20 }, scram: { rounds: 10 },
     cricket: { mode: 'points', rounds: 20 },
     football: { goal: 16, target: 3 },
   },

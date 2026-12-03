@@ -59,7 +59,7 @@ export function sheetView() {
       ? [['Startpunkte', o.start], ['Check-Out', o.out === 'double' ? 'Double Out' : 'Single Out'], ['Modus', `First to ${o.target} ${o.mode === 'sets' ? 'Sets' : 'Legs'}`]]
       : m.game === 'cricket' ? [['Spiel', 'Cricket'], ['Variante', o.mode === 'close' ? 'Nur Schließen' : 'Mit Punkten'], ['Runden (max.)', o.rounds]]
       : m.game === 'football' ? [['Spiel', 'Fußball'], ['Tore', `D${o.goal || 16} gegen D${F.opposite(o.goal || 16)}`], ['Sieg bei', `${o.target || 3} Toren`]]
-      : [['Spiel', GAMES[m.game].title], ...(m.game === 'atc' ? [] : [['Runden', G.rounds(m)]])];
+      : [['Spiel', GAMES[m.game].title], ...(m.game === 'atc' || !Number.isFinite(G.rounds(m)) || m.game === 'killer' || m.game === 'tictactoe' || m.game === 'scram' || m.game === 'mickey' ? [] : [['Runden', G.rounds(m)]])];
     inner = `<h3>Einstellungen</h3><p>${matchSummary(m)}</p>
       <div class="slist">
         ${m.game === 'x01' ? `<button class="srow set-link ${voiceOn() ? 'on' : ''}" data-act="mic">${icon('mic', 1.9, 20)}<span class="lbl">Mikrofon<small>${voiceOn() ? 'an – Punkte ansagen' : 'Punkte ansagen statt tippen'}</small></span><span class="val">${voiceOn() ? 'An' : 'Aus'}</span></button>` : ''}

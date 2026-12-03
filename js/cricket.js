@@ -8,7 +8,19 @@
 import { throwerOf } from './match.js';
 
 export const TARGETS = [20, 19, 18, 17, 16, 15, 25];
-export const tLabel = (n) => (n === 25 ? 'Bull' : String(n));
+/* Mickey Mouse: Cricket mit 20–12, „Double“ (D), „Triple“ (T) und Bull. Ein Doppel/Triple auf einer Zahl, die NICHT in der Liste
+   ist (z. B. D5, T11), zählt für das Feld Double bzw. Triple (je 1 Treffer, Punkte = Wert des Darts). */
+export const MICKEY = [20, 19, 18, 17, 16, 15, 14, 13, 12, 'D', 'T', 25];
+export const targetsOf = (m) => (m.game === 'mickey' ? MICKEY : TARGETS);
+export const isCk = (m) => m.game === 'cricket' || m.game === 'mickey';
+export const tLabel = (n) => (n === 25 ? 'Bull' : n === 'D' ? 'Double' : n === 'T' ? 'Triple' : String(n));
+/** Welches Feld ein Dart trifft (Mickey: D/T für Doppel/Triple außerhalb der Zahlenliste) */
+function fieldOf(m, d) {
+  const T = targetsOf(m);
+  if (T.includes(d.n)) return d.n;
+  if (m.game === 'mickey' && d.n && d.n !== 25) { if (d.m === 2) return 'D'; if (d.m === 3) return 'T'; }
+  return null;
+}
 
 export const curSide = (m) => (m.first + m.turns.length) % m.sides.length;
 export const round = (m) => Math.floor(m.turns.length / m.sides.length);
@@ -18,17 +30,18 @@ export const rounds = (m) => m.opts.rounds || 20;
 /** Stand aller Seiten nach allen Aufnahmen (+ optional laufenden Darts der aktuellen Seite). */
 export function state(m, withPending = true) {
   const n = m.sides.length;
-  const marks = Array.from({ length: n }, () => Object.fromEntries(TARGETS.map((t) => [t, 0])));
+  const marks = Array.from({ length: n }, () => Object.fromEntries(targetsOf(m).map((t) => [t, 0])));
   const pts = Array(n).fill(0), hits = Array(n).fill(0);
   const apply = (s, d) => {
-    if (!TARGETS.includes(d.n)) return 0;
-    const add = d.n === 25 ? Math.min(d.m, 2) : d.m;
-    const before = marks[s][d.n];
-    marks[s][d.n] = before + add;
+    const f = fieldOf(m, d);
+    if (f === null) return 0;
+    const add = f === 'D' || f === 'T' ? 1 : f === 25 ? Math.min(d.m, 2) : d.m;
+    const before = marks[s][f];
+    marks[s][f] = before + add;
     hits[s] += Math.min(add, Math.max(0, 3 - before));
     const extra = Math.max(0, before + add - 3) - Math.max(0, before - 3);
-    if (m.opts.mode !== 'close' && extra > 0 && marks.some((mk, o) => o !== s && mk[d.n] < 3)) {
-      const p = extra * d.n; pts[s] += p; return p;
+    if (m.opts.mode !== 'close' && extra > 0 && marks.some((mk, o) => o !== s && mk[f] < 3)) {
+      const p = f === 'D' || f === 'T' ? d.n * d.m : extra * f; pts[s] += p; return p;
     }
     return 0;
   };
@@ -38,7 +51,7 @@ export function state(m, withPending = true) {
   return { marks, pts, hits, pendingPts };
 }
 
-export const closedAll = (mk) => TARGETS.every((t) => mk[t] >= 3);
+export const closedAll = (mk, m = null) => (m ? targetsOf(m) : TARGETS).every((t) => mk[t] >= 3);
 export const marksOf = (m, s, n) => state(m).marks[s][n];
 
 function winnersByScore(st) {
@@ -51,7 +64,7 @@ function winnersByScore(st) {
 
 /** Hat Seite s jetzt gewonnen? */
 function hasWon(m, st, s) {
-  if (!closedAll(st.marks[s])) return false;
+  if (!closedAll(st.marks[s], m)) return false;
   if (m.opts.mode === 'close') return true;
   return st.pts.every((p, o) => o === s || st.pts[s] >= p);
 }
@@ -102,13 +115,14 @@ export const score = (m, s) => state(m, false).pts[s];
 
 /** Bot-Ziel: offene Zahl von oben nach unten; alles zu → Punkte holen, wo ein Gegner noch offen ist. */
 export function aim(m) {
-  const st = state(m), s = curSide(m), mine = st.marks[s];
-  const open = TARGETS.find((t) => mine[t] < 3);
+  const st = state(m), s = curSide(m), mine = st.marks[s], T = targetsOf(m);
+  const fieldAim = (t) => (t === 25 ? { n: 25, m: 2 } : t === 'D' ? { n: 11, m: 2 } : t === 'T' ? { n: 11, m: 3 } : { n: t, m: 3 });
+  const open = T.find((t) => mine[t] < 3);
   const behind = m.opts.mode !== 'close' && st.pts.some((p, o) => o !== s && p > st.pts[s]);
   if (behind) {
-    const score = TARGETS.find((t) => mine[t] >= 3 && st.marks.some((mk, o) => o !== s && mk[t] < 3));
-    if (score) return score === 25 ? { n: 25, m: 2 } : { n: score, m: 3 };
+    const score = T.find((t) => mine[t] >= 3 && st.marks.some((mk, o) => o !== s && mk[t] < 3));
+    if (score) return fieldAim(score);
   }
-  if (open !== undefined) return open === 25 ? { n: 25, m: 2 } : { n: open, m: 3 };
+  if (open !== undefined) return fieldAim(open);
   return { n: 20, m: 3 };
 }

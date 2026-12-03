@@ -4,6 +4,9 @@ import * as X from '../x01.js';
 import * as G from '../party.js';
 import * as C from '../cricket.js';
 import * as F from '../football.js';
+import * as K from '../killer.js';
+import * as TT from '../tictactoe.js';
+import * as SC from '../scram.js';
 import { route, setupFor, label } from '../checkout.js';
 import { GAMES } from '../games.js';
 import { esc, fmt, pcVars, seg } from './common.js';
@@ -173,24 +176,61 @@ export function gameView() {
       isBoard = mode === 'darts' && S.prefs.dartInput === 'board';
       pad = mode === 'darts' ? (isBoard ? boardPad(m, thrower) : dartPad(m, thrower)) : sumPad(m, thrower);
     }
-  } else if (m.game === 'cricket') {
+  } else if (C.isCk(m)) {
     cur = C.curSide(m); thrower = C.curThrower(m);
-    const st = C.state(m), pts = m.opts.mode !== 'close';
-    title = `Cricket · ${pts ? 'Mit Punkten' : 'Nur Schließen'}`;
+    const st = C.state(m), pts = m.opts.mode !== 'close', NT = C.targetsOf(m).length;
+    title = `${m.game === 'mickey' ? 'Mickey Mouse' : 'Cricket'} · ${pts ? 'Mit Punkten' : 'Nur Schließen'}`;
     sub = `Runde ${C.round(m) + 1} von ${C.rounds(m)}`;
     const items = m.sides.map((side, s) => {
       const turns = m.turns.filter((t) => t.s === s), last = turns[turns.length - 1];
       const next = throwerOf(m, s, turns.length);
-      const closed = C.TARGETS.filter((t) => st.marks[s][t] >= 3).length;
+      const closed = C.targetsOf(m).filter((t) => st.marks[s][t] >= 3).length;
       return {
-        name: nameOf(next), team: isTeam(side) ? teamLine(side, next) : '', starter: s === m.first, right: '', rowInfo: `Zu <b>${closed}/7</b>`, extra: botBox(m, s, next),
-        big: pts ? st.pts[s] : `${closed}<small style="font-size:.4em;color:var(--muted)">/7</small>`,
-        stats: [['Zu', `${closed}/7`], ['Letzte', last ? (pts ? last.v : `${last.marks}×`) : '–'], ['Treffer', st.hits[s]]],
+        name: nameOf(next), team: isTeam(side) ? teamLine(side, next) : '', starter: s === m.first, right: '', rowInfo: `Zu <b>${closed}/${NT}</b>`, extra: botBox(m, s, next),
+        big: pts ? st.pts[s] : `${closed}<small style="font-size:.4em;color:var(--muted)">/${NT}</small>`,
+        stats: [['Zu', `${closed}/${NT}`], ['Letzte', last ? (pts ? last.v : `${last.marks}×`) : '–'], ['Treffer', st.hits[s]]],
       };
     });
     board = scoreboard(items, cur, swap);
     hint = showWho(m) ? `<div class="ticker"><span class="tk-w">${esc(whoText(m, cur, thrower))}</span></div>` : '';
     pad = ckBoard(m, st, cur, isBot(thrower)); // auch wenn der Bot wirft: Tafel bleibt (gesperrt), kein großes Dartboard
+  } else if (m.game === 'killer') {
+    cur = K.curSide(m); thrower = K.curThrower(m);
+    const st = K.state(m);
+    title = 'Killer'; sub = `${K.LIVES} Leben · erst das eigene Doppel`;
+    const items = m.sides.map((side, s) => {
+      const turns = m.turns.filter((t) => t.s === s), next = throwerOf(m, s, turns.length);
+      return { name: nameOf(next), team: isTeam(side) ? teamLine(side, next) : '', starter: s === m.first, right: '', rowInfo: `D${st.kn[s]}`, extra: botBox(m, s, next),
+        big: st.lives[s] > 0 ? '♥'.repeat(st.lives[s]) : '✕', stats: [['Zahl', `D${st.kn[s]}`], ['Killer', st.killer[s] ? '✓' : '–'], ['Leben', st.lives[s]]] };
+    });
+    board = scoreboard(items, cur, swap);
+    hint = `<div class="ticker"><span class="tk-l">${st.killer[cur] ? 'Killer – nimm Leben' : 'Ziel'}</span><span class="tk-target"><b>${st.killer[cur] ? 'Gegner-Doppel' : `D${st.kn[cur]}`}</b></span></div>`;
+    pad = killPad(m, st, cur, isBot(thrower));
+  } else if (m.game === 'tictactoe') {
+    cur = TT.curSide(m); thrower = TT.curThrower(m);
+    const st = TT.state(m);
+    title = 'Tic Tac Toe'; sub = 'Drei in einer Reihe';
+    const items = m.sides.map((side, s) => {
+      const turns = m.turns.filter((t) => t.s === s), next = throwerOf(m, s, turns.length);
+      const n = st.own.filter((x) => x === s).length;
+      return { name: nameOf(next), team: isTeam(side) ? teamLine(side, next) : '', starter: s === m.first, right: '', rowInfo: `${n} Felder`, extra: botBox(m, s, next),
+        big: s === 0 ? '✕' : '◯', stats: [['Felder', n], ['Aufnahmen', turns.length], ['Frei', st.own.filter((x) => x === null).length]] };
+    });
+    board = scoreboard(items, cur, swap);
+    hint = '';
+    pad = tttPad(m, st, cur, isBot(thrower));
+  } else if (m.game === 'scram') {
+    cur = SC.curSide(m); thrower = SC.curThrower(m);
+    const st = SC.state(m);
+    title = 'Scram'; sub = `Hälfte ${st.half + 1} von 2 · Runde ${st.round + 1} von ${SC.roundsPerHalf(m)}`;
+    const items = m.sides.map((side, s) => {
+      const turns = m.turns.filter((t) => t.s === s), next = throwerOf(m, s, turns.length);
+      return { name: nameOf(next), team: isTeam(side) ? teamLine(side, next) : '', starter: s === m.first, right: '', rowInfo: s === st.stopper ? 'Stopper' : 'Scorer', extra: botBox(m, s, next),
+        big: st.pts[s], stats: [['Rolle', s === st.stopper ? 'Stopper' : 'Scorer'], ['Zu', `${st.closed.size}/21`], ['Hälfte', st.half + 1]] };
+    });
+    board = scoreboard(items, cur, swap);
+    hint = `<div class="ticker scram-strip">${SC.NUMS.map((n) => `<span class="sc-n ${st.closed.has(n) ? 'zu' : ''}">${n === 25 ? 'B' : n}</span>`).join('')}</div>`;
+    pad = dartPad(m, thrower, isBot(thrower));
   } else if (m.game === 'football') {
     cur = F.curSide(m); thrower = F.curThrower(m);
     const st = F.state(m);
@@ -256,7 +296,7 @@ export function gameView() {
       ${mineLast ? `<button class="btn line ot-undo" data-act="undo">${icon('undo', 2.4, 18)} Meine letzte Aufnahme zurücknehmen</button>` : ''}</div>`;
   }
   const botTurn = isBot(thrower);
-  return `<div class="game ${isBoard ? 'boardmode' : ''} ${m.game === 'cricket' ? 'cricket' : ''} ${botTurn ? 'botturn' : ''}" style="${pcVars(cur)}">
+  return `<div class="game ${isBoard ? 'boardmode' : ''} ${C.isCk(m) ? 'cricket' : ''} ${botTurn ? 'botturn' : ''}" style="${pcVars(cur)}">
     <div class="turnbar ${swap ? 'swap' : ''}"></div>
     ${m.game === 'x01' && voiceOn() ? `<div class="mic-heard">${esc(ui.micHeard || 'Ich höre zu …')}</div>` : ''}
     <header class="gbar">
@@ -290,9 +330,11 @@ function sumPad(m, thrower, locked = false) {
 
 function slots(m) {
   const p = m.pending;
-  return `<div class="slots">${[0, 1, 2].map((i) => `<div class="slot ${p[i] ? 'filled' : ''}">${p[i] ? label(p[i]) : '–'}</div>`).join('')}<div class="slot sum">${m.game === 'cricket' ? `+${C.state(m).pendingPts}` : X.pendingSum(m)}</div></div>`;
+  return `<div class="slots">${[0, 1, 2].map((i) => `<div class="slot ${p[i] ? 'filled' : ''}">${p[i] ? label(p[i]) : '–'}</div>`).join('')}<div class="slot sum">${m.game === 'cricket' ? `+${C.state(m).pendingPts}` : m.game === 'scram' ? '' : X.pendingSum(m)}</div></div>`;
 }
-const restEntry = (m, thrower) => (m.game === 'cricket'
+const restEntry = (m, thrower) => (m.game === 'scram'
+  ? `<div class="entry"><span class="who">${esc(nameOf(thrower))}</span><span class="val">${SC.curSide(m) === SC.state(m).stopper ? 'Stopper' : 'Scorer'}</span></div>`
+  : m.game === 'cricket'
   ? `<div class="entry"><span class="who">${esc(nameOf(thrower))}</span><span class="val">${m.pending.length}<small>/ 3 Darts</small></span></div>`
   : `<div class="entry"><span class="who">${esc(nameOf(thrower))}</span><span class="val">${X.curRem(m) - X.pendingSum(m)}<small>Rest</small></span></div>`);
 
@@ -414,14 +456,38 @@ function fbPad(m, st, cur, locked = false) {
   </div>`;
 }
 
+const pendSlots = (m) => [0, 1, 2].map((i) => `<span class="ckd ${m.pending[i] ? 'on' : ''}">${m.pending[i] ? (m.pending[i].n === 0 ? '–' : label(m.pending[i])) : ''}</span>`).join('');
+/** Killer: ein Knopf je Doppel (eigenes oben), dazu Daneben */
+function killPad(m, st, cur, locked) {
+  const order = [cur, ...m.sides.map((_, s) => s).filter((s) => s !== cur)];
+  const b = (s) => { const own = s === cur, dead = st.lives[s] <= 0;
+    return `<button class="fb-btn ${own && !st.killer[cur] ? 'hot' : ''}" data-act="dHit" data-n="${st.kn[s]}" data-m="2" ${locked || (dead && !own) ? 'disabled' : ''}>
+      <b>D${st.kn[s]}</b><small>${own ? (st.killer[cur] ? 'deins' : 'deins · wird Killer') : `${esc(sideName(m, s))} · ${'♥'.repeat(Math.max(0, st.lives[s]))}`}</small></button>`; };
+  return `<div class="fbp ${locked ? 'locked' : ''}"><div class="ckb-bar">${pendSlots(m)}<button class="ckb-btn" data-act="back" aria-label="Rückgängig">${icon('undo', 2.4, 20)}</button></div>
+    <div class="fbp-grid">${order.map(b).join('')}<button class="fb-btn" data-act="ckMiss" ${locked ? 'disabled' : ''}><b>Daneben</b><small>oder anderes Feld</small></button></div></div>`;
+}
+/** Tic Tac Toe: das Raster selbst ist die Eingabe (Feld antippen = getroffen) */
+function tttPad(m, st, cur, locked) {
+  const win = new Set(st.line || []);
+  const cell = (n, i) => { const o = st.own[i];
+    return `<button class="ttt-c ${o === null ? '' : `own o${o}`} ${win.has(i) ? 'win' : ''}" data-act="dHit" data-n="${n}" data-m="1" ${locked || o !== null ? 'disabled' : ''}>
+      <small>${n === 25 ? 'Bull' : n}</small><b>${o === 0 ? '✕' : o === 1 ? '◯' : ''}</b></button>`; };
+  return `<div class="fbp ${locked ? 'locked' : ''}"><div class="ckb-bar">${pendSlots(m)}<button class="ckb-btn" data-act="back" aria-label="Rückgängig">${icon('undo', 2.4, 20)}</button>
+    <button class="ckb-btn miss" data-act="ckMiss" ${locked ? 'disabled' : ''}>Daneben</button></div>
+    <div class="ttt-grid">${TT.GRID.map(cell).join('')}</div></div>`;
+}
+const sideName = (m, s) => nameOf(m.sides[s][0]);
+
 function ckBoard(m, st, cur, locked = false) {
   const left = m.sides.map((_, s) => s).filter((s) => s % 2 === 0), right = m.sides.map((_, s) => s).filter((s) => s % 2 === 1);
   const markCells = (list, t) => list.map((s) => `<span class="ckc ${s === cur ? 'cur' : ''}" style="${pcVars(s)}">${ckMark(st.marks[s][t])}</span>`).join('');
   const head = (list) => list.map((s) => `<span class="ckh ${s === cur ? 'cur' : ''}" style="${pcVars(s)}">${esc(nameOf(m.sides[s][0]))}</span>`).join('');
-  const rows = C.TARGETS.map((t) => {
+  const rows = C.targetsOf(m).map((t) => {
     const dead = st.marks.every((mk) => mk[t] >= 3);
     const btn = (mult) => `<button class="ckn m${mult}" data-act="ckHit" data-n="${t}" data-m="${mult}" ${dead || locked ? 'disabled' : ''}>${ringed(t === 25 ? (mult === 2 ? 'Bull' : '25') : t, mult)}</button>`;
-    const mid = t === 25 ? `${btn(1)}${btn(2)}` : `${btn(1)}${btn(2)}${btn(3)}`;
+    // Mickey Mouse: „Double“/„Triple“ = ein Doppel/Triple außerhalb von 12–20 (als D11/T11 eingetragen)
+    const any = (mult, txt) => `<button class="ckn ckany m${mult}" data-act="ckHit" data-n="11" data-m="${mult}" ${dead || locked ? 'disabled' : ''}>${txt}</button>`;
+    const mid = t === 'D' ? any(2, 'Double') : t === 'T' ? any(3, 'Triple') : t === 25 ? `${btn(1)}${btn(2)}` : `${btn(1)}${btn(2)}${btn(3)}`;
     return `<div class="ckr ${dead ? 'dead' : ''}"><span class="cks l">${markCells(left, t)}</span><span class="ckmid ${t === 25 ? 'bull' : ''}">${mid}</span><span class="cks r">${markCells(right, t)}</span></div>`;
   }).join('');
   const p = m.pending;

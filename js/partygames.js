@@ -6,15 +6,10 @@ import { GAMES } from './games.js';
 export const DEFAULT_TILES = ['cricket', 'football'];
 
 /** Bekannte Dart-Partyspiele, die es noch nicht gibt (Kurzregeln in eigenen Worten) */
-export const SOON = {
-  killer: { title: 'Killer', tile: 'KILL', desc: 'Jeder bekommt eine Zahl. Wer sein eigenes Doppel trifft, wird Killer und nimmt danach mit dem Doppel der anderen deren Leben. Wer übrig bleibt, gewinnt.' },
-  tictactoe: { title: 'Tic Tac Toe', tile: '3×3', desc: 'Neun Felder der Scheibe bilden ein 3×3-Raster. Wer ein Feld zuerst trifft, besetzt es – drei in einer Reihe gewinnen.' },
-  mickey: { title: 'Mickey Mouse', tile: '20–12', desc: 'Cricket-Verwandter mit 20 bis 12 plus Doppel, Triple und Bull. Drei Treffer schließen ein Feld.' },
-  scram: { title: 'Scram', tile: 'S', desc: 'Zwei Rollen: Der Stopper schließt Felder, der Scorer punktet auf allen, die noch offen sind. Danach wird getauscht.' },
-};
+export const SOON = {}; // alle bekannten Modi sind spielbar
 
 /** Alle Modi, die man in der Galerie findet: spielbare zuerst, dann die kommenden */
-export const PLAYABLE = ['x01', 'cricket', 'football', 'bruch', 'shanghai', 'halveit', 'atc', 'highscore', 'bobs27', 'baseball', 'golf', 'gotcha', 'c121', 'ninelives']; // X01 (101 … 1001) steht in der Galerie ganz oben
+export const PLAYABLE = ['x01', 'cricket', 'football', 'bruch', 'shanghai', 'halveit', 'atc', 'highscore', 'bobs27', 'baseball', 'golf', 'gotcha', 'c121', 'ninelives', 'killer', 'tictactoe', 'mickey', 'scram']; // X01 (101 … 1001) steht in der Galerie ganz oben
 export const ALL_PARTY = [...PLAYABLE, ...Object.keys(SOON)];
 
 export const isPlayable = (id) => PLAYABLE.includes(id) && !!GAMES[id];

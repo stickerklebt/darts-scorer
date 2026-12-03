@@ -569,4 +569,8 @@ Offen: E-Mail-Bestätigung.
   **Golf** (9/18 Löcher, v = Schläge 1–5, letzter Dart zählt; wenigste gewinnen, `lowWins`) · **Gotcha** (genau 301, über 301 = Bust, gleicher Stand → Gegner auf 0, `gotchaScores`) ·
   **121** (v = Darts bis zum Checkout 2–9 oder 0; geschafft → Ziel +1, sonst zurück auf 121; Wertung = bestes geschafftes Ziel; Versuche 5/10/15) ·
   **Nine Lives** (1–20 der Reihe nach, v = Treffer; 0 = ein Leben weg, 3 Leben; Tote werden übersprungen). Eingabe: `choicePad` (Knöpfe je Wert) bzw. Summen-Tastatur.
-  Noch „Bald“: Killer, Tic Tac Toe, Mickey Mouse, Scram (brauchen eigene Tafeln).
+  **Dart für Dart** (`js/engines.js`: `DART_ENGINES`/`dartEngine` – gemeinsame Schnittstelle curSide · curThrower · throwDart · undo · aim · score; main.js nutzt sie für Bot, Undo, Eingabe):
+  **Killer** (`killer.js`, Zahl je Seite `m.kn`, eigenes Doppel = Killer, Killer nimmt mit Gegner-Doppel Leben, 3 Leben; `killPad`) ·
+  **Tic Tac Toe** (`tictactoe.js`, `GRID` 12 20 18 / 11 Bull 6 / 8 3 2, Treffer besetzt Feld; Raster ist die Eingabe `tttPad`; genau 2 Seiten) ·
+  **Scram** (`scram.js`, 1–20 + Bull, Hälfte 1: Seite 0 Stopper, Hälfte 2 getauscht; Stopper schließt mit einem Treffer, Scorer punktet; Runden je Hälfte 5/10/15; genau 2 Seiten; Eingabe `dartPad`) ·
+  **Mickey Mouse** (`cricket.js` mit `targetsOf(m)` = 20–12, D, T, Bull; D/T = Doppel/Triple außerhalb 12–20; `C.isCk`). Keine „Bald“-Modi mehr (`SOON` leer).

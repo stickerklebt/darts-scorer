@@ -33,7 +33,10 @@ function mainOptions(id) {
   if (id === 'golf') return optRow('Löcher', seg('opt', 'rounds', [[9, '9'], [18, '18']], o.rounds || 9));
   if (id === 'c121') return optRow('Versuche', seg('opt', 'rounds', [[5, '5'], [10, '10'], [15, '15']], o.rounds || 10));
   if (['bobs27', 'baseball', 'gotcha', 'ninelives'].includes(id)) return '';
-  if (id === 'cricket') return optRow('Variante', seg('opt', 'mode', [['points', 'Mit Punkten'], ['close', 'Nur Schließen']], o.mode))
+  if (id === 'scram') return optRow('Runden je Hälfte', seg('opt', 'rounds', [[5, '5'], [10, '10'], [15, '15']], o.rounds || 10)) + '<p class="foot">Scram spielt man mit genau zwei Seiten.</p>';
+  if (id === 'tictactoe') return '<p class="foot">Tic Tac Toe spielt man mit genau zwei Seiten.</p>';
+  if (id === 'killer') return '';
+  if (id === 'cricket' || id === 'mickey') return optRow('Variante', seg('opt', 'mode', [['points', 'Mit Punkten'], ['close', 'Nur Schließen']], o.mode))
     + optRow('Runden (max.)', wheelHTML('rounds', 5, 40, o.rounds || 20));
   if (id === 'football') return optRow('Tore bis zum Sieg', seg('opt', 'target', [[3, '3'], [5, '5'], [7, '7']], o.target))
     + optRow('Tore (Seite 1 · Seite 2)', seg('opt', 'goal', [16, 20, 6, 19].map((g) => [g, `D${g} · D${F.opposite(g)}`]), o.goal))

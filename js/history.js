@@ -3,6 +3,7 @@
    S.matches berechnet wird) und per Sync auch vom Server (Konto, andere Geräte, Freundes-Statistik). */
 import * as X from './x01.js';
 import * as G from './party.js';
+import { dartEngine } from './engines.js';
 import * as C from './cricket.js';
 import * as F from './football.js';
 
@@ -18,11 +19,11 @@ export const HISTORY_FILTERS = {
 
 /** Punktestand einer Seite in Party/Cricket (wie auf dem Ergebnis-Screen) */
 function sideValue(m, s) {
-  if (m.game === 'cricket') {
+  if (C.isCk(m)) {
     const ck = C.state(m, false);
-    return m.opts.mode === 'close' ? C.TARGETS.filter((t) => ck.marks[s][t] >= 3).length : ck.pts[s];
+    return m.opts.mode === 'close' ? C.targetsOf(m).filter((t) => ck.marks[s][t] >= 3).length : ck.pts[s];
   }
-  if (m.game === 'football') return F.score(m, s);
+  if (dartEngine(m)) return dartEngine(m).score(m, s);
   return G.score(m, s);
 }
 
@@ -35,7 +36,7 @@ export function resultText(m) {
       return X.isSets(m) ? `${m.sides.map((_, s) => X.setsWon(m, s)).join(' : ')} Sets` : `${m.sides.map((_, s) => X.legsWon(m, s)).join(' : ')} Legs`;
     }
     const v = m.sides.map((_, s) => sideValue(m, s));
-    const unit = m.game === 'atc' ? ` / ${G.atcTotal(m)}` : m.game === 'golf' ? ' Schläge' : m.game === 'baseball' ? ' Runs' : m.game === 'ninelives' ? ' / 20' : m.game === 'cricket' && m.opts.mode === 'close' ? ' / 7' : m.game === 'football' ? ' Tore' : ' Pkt';
+    const unit = m.game === 'atc' ? ` / ${G.atcTotal(m)}` : m.game === 'golf' ? ' Schläge' : m.game === 'baseball' ? ' Runs' : m.game === 'ninelives' ? ' / 20' : C.isCk(m) && m.opts.mode === 'close' ? ` / ${C.targetsOf(m).length}` : m.game === 'football' ? ' Tore' : ' Pkt';
     return `${v.join(' : ')}${unit}`;
   } catch (e) { return ''; }
 }

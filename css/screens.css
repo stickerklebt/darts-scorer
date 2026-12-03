@@ -4456,3 +4456,19 @@ body .tabs .tab.noic { --ls: .22em; }
 .game .pips i.w.h, .game .sp-legs i.w.h, .game .sp-sets i.w.h {
   background: linear-gradient(45deg, transparent 40%, rgba(90,95,104,.95) 47%, #6f757e 50%, rgba(90,95,104,.95) 53%, transparent 60%),
     linear-gradient(135deg, #ffffff 0%, #c3c8cf 38%, #6f757e 50%, #f4f6f9 62%, #b7bcc4 100%) !important; }
+
+/* ================= Neue Dart-Spiele: Tic Tac Toe, Scram, Mickey Mouse ================= */
+.ttt-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; aspect-ratio: 1; max-height: min(52dvh, 420px); margin-inline: auto; width: 100%; max-width: 420px; }
+.ttt-c { all: unset; box-sizing: border-box; position: relative; display: flex; align-items: center; justify-content: center; border-radius: 12px; cursor: pointer;
+  border: 1px solid rgba(222,226,231,.35); background: #0e0e0e; }
+.ttt-c small { position: absolute; left: 8px; top: 6px; font-family: var(--f-num); font-size: 15px; letter-spacing: .08em; color: rgba(222,226,231,.7); }
+.ttt-c b { font-size: clamp(34px, 9vw, 64px); line-height: 1; }
+.ttt-c.own.o0 b { color: #ff5a7e; text-shadow: 0 0 14px rgba(224,49,90,.7); }
+.ttt-c.own.o1 b { color: #f2f4f7; text-shadow: 0 0 14px rgba(255,255,255,.6); }
+.ttt-c.win { border-color: #fff; box-shadow: 0 0 0 1px #fff, 0 0 18px rgba(255,255,255,.5); }
+.ttt-c:disabled { cursor: default; }
+.ttt-c:not(:disabled):hover { border-color: #fff; }
+.scram-strip { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
+.scram-strip .sc-n { min-width: 26px; padding: 2px 4px; text-align: center; border-radius: 5px; font-family: var(--f-num); font-size: 14px; color: #eef0f3; border: 1px solid rgba(222,226,231,.3); }
+.scram-strip .sc-n.zu { color: rgba(222,226,231,.3); text-decoration: line-through; border-color: rgba(222,226,231,.1); }
+.ckn.ckany { font-family: var(--f-num); font-size: 16px; letter-spacing: .12em; text-transform: uppercase; grid-column: span 3; }
