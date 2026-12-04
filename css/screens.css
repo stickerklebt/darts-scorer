@@ -4480,3 +4480,5 @@ body { min-height: 100vh; min-height: 100lvh; }
 .subpop .subtabs.three .sub-line, .subpop .subtabs.three .sub-line::before, .subpop .subtabs.three .sub-line::after { display: none !important; }
 body .subpop .subtabs.three button { opacity: .4 !important; filter: none !important; background: none !important; transition: opacity .15s, filter .15s; }
 body .subpop .subtabs.three button.on { opacity: 1 !important; filter: drop-shadow(0 0 4px #fff) drop-shadow(0 0 12px rgba(255,255,255,.7)) !important; }
+/* Statistik-Pille: kein Spitzchen/Dreieck mehr nach unten */
+body .subpop::after { display: none !important; content: none !important; }
