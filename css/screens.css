@@ -4476,3 +4476,7 @@ body .tabs .tab.noic { --ls: .22em; }
    langen Seiten. Jede Seite ist mindestens so hoch wie der volle Bildschirm (große Viewport-Höhe) → Reiter überall an derselben Stelle. */
 body { min-height: 100vh; min-height: 100lvh; }
 #app { min-height: 100vh; min-height: 100lvh; }
+/* Statistik-Pille: kein Strich unter dem gewählten Symbol – das gewählte leuchtet hell, die anderen sind gedämpft (wie die Haupt-Reiter) */
+.subpop .subtabs.three .sub-line, .subpop .subtabs.three .sub-line::before, .subpop .subtabs.three .sub-line::after { display: none !important; }
+body .subpop .subtabs.three button { opacity: .4 !important; filter: none !important; background: none !important; transition: opacity .15s, filter .15s; }
+body .subpop .subtabs.three button.on { opacity: 1 !important; filter: drop-shadow(0 0 4px #fff) drop-shadow(0 0 12px rgba(255,255,255,.7)) !important; }
