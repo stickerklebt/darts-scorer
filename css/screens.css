@@ -4486,3 +4486,10 @@ body .subpop::after { display: none !important; content: none !important; }
 .kv-carousel .kv-c { height: 94px !important; padding-top: 12px !important; padding-bottom: 10px !important; }
 .kv-carousel .kv-c b { margin-top: 4px !important; }
 @media (max-width: 600px) { .kv-carousel .kv-c { height: 88px !important; } }
+/* Haupt-Reiter: Leiste wieder genauso rund wie die Statistik-Pille darüber */
+body .tabs { border-radius: 999px !important; }
+body .tabs .tab { border-radius: 999px !important; }
+/* Wörter ohne Kasten dahinter: kein Verlauf/Hintergrund am Wort (Safari zeigte ihn als Kasten), gewählt = weiß mit Leuchten */
+body .tabs .tab > span, body .tabs .tab.on > span { background: none !important; -webkit-background-clip: border-box !important; background-clip: border-box !important; -webkit-text-fill-color: currentColor !important; }
+body .tabs .tab.on > span { color: #fff !important; filter: none !important; text-shadow: 0 0 6px #fff, 0 0 16px rgba(255,255,255,.75), 0 0 30px rgba(255,255,255,.4) !important; }
+body .tabs .tab, body .tabs .tab:hover, body .tabs .tab:focus, body .tabs .tab:active { background: none !important; box-shadow: none !important; }
