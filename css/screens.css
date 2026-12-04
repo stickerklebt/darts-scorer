@@ -4482,3 +4482,7 @@ body .subpop .subtabs.three button { opacity: .4 !important; filter: none !impor
 body .subpop .subtabs.three button.on { opacity: 1 !important; filter: drop-shadow(0 0 4px #fff) drop-shadow(0 0 12px rgba(255,255,255,.7)) !important; }
 /* Statistik-Pille: kein Spitzchen/Dreieck mehr nach unten */
 body .subpop::after { display: none !important; content: none !important; }
+/* Überblick › Karten-Box: Karten flacher (alle weiter gleich hoch) */
+.kv-carousel .kv-c { height: 94px !important; padding-top: 12px !important; padding-bottom: 10px !important; }
+.kv-carousel .kv-c b { margin-top: 4px !important; }
+@media (max-width: 600px) { .kv-carousel .kv-c { height: 88px !important; } }
