@@ -4716,3 +4716,16 @@ body .tabs .tab, body .tabs .tab > span { font-family: 'Bodoni Moda', 'Bodoni 72
 .sheet .md .md-legs .md-leg { grid-template-columns: 62px 1fr auto 40px 10px; }
 .sheet .md .md-leg::after { content: "›"; color: #7d838c; font-size: 18px; line-height: 1; transition: transform .2s; }
 .sheet .md .md-leg.open::after { transform: rotate(90deg); }
+
+/* Ergebnis-Karte: wie vorher mittig, ganze Karte in der Farbe des Ausgangs umrandet, Ausgang als kleiner Kasten */
+.sheet .md .md-card { border-width: 1.5px; text-align: center; padding: 16px 16px 18px; }
+.sheet .md .md-card.o-w { border-color: rgba(63,220,138,.6); } .sheet .md .md-card.o-l { border-color: rgba(255,90,100,.55); } .sheet .md .md-card.o-d { border-color: rgba(242,194,75,.55); }
+html.theme-hue .sheet .md .md-card.o-w, html.theme-hue .sheet .md .md-card.o-l, html.theme-hue .sheet .md .md-card.o-d { filter: saturate(calc(1 / var(--ds, 1))) hue-rotate(calc(-1 * var(--dh, 0deg))) !important; }
+.sheet .md .md-top { flex-direction: column; justify-content: center; gap: 8px; }
+.sheet .md .md-res { padding: 5px 12px 4px !important; border-radius: 6px; border: 1px solid currentColor !important; font-size: 14px; }
+.sheet .md .md-res i { display: none; }
+.sheet .md .md-res.w { color: #3fdc8a !important; background: rgba(63,220,138,.1) !important; }
+.sheet .md .md-res.l { color: #ff5a64 !important; background: rgba(255,90,100,.1) !important; }
+.sheet .md .md-res.d { color: #f2c24b !important; background: rgba(242,194,75,.1) !important; }
+.sheet .md .md-top .md-mode { text-align: center; }
+html.theme-hue .sheet .md .md-card .truecol { filter: none !important; }

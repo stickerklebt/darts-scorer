@@ -41,7 +41,7 @@ function head(m, pid, big, unitTxt) {
   const score = m.sides.length === 2
     ? `<div class="md-score">${order.map((s, k) => `${k ? '<i class="md-colon">:</i>' : ''}<div class="md-side ${m.winners?.includes(s) ? 'won' : 'lost'} ${k ? 'r' : 'l'}"><b>${big(s)}</b><span>${esc(sideName(m.sides[s]))}</span></div>`).join('')}</div>`
     : '';
-  return `<section class="md-card"><div class="md-top"><span class="md-res ${o.k}"><i class="truecol"></i>${esc(o.txt)}</span><span class="md-mode">${esc(modeLine(m))}${unitTxt && unitTxt !== 'Legs' ? ` · ${esc(unitTxt)}` : ''}</span></div>${score}</section>`;
+  return `<section class="md-card o-${o.k}"><div class="md-top"><span class="md-res ${o.k}"><i class="truecol"></i>${esc(o.txt)}</span><span class="md-mode">${esc(modeLine(m))}${unitTxt && unitTxt !== 'Legs' ? ` · ${esc(unitTxt)}` : ''}</span></div>${score}</section>`;
 }
 
 /** Direkter Vergleich zweier Seiten: [Begriff, Wert(s), Anzeige(v, s), 'max' | 'min' | null, Zusatz(s)?] */
