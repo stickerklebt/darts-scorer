@@ -594,3 +594,4 @@ Offen: E-Mail-Bestätigung.
   „Verlauf“: Leg für Leg (Sieger, Finish, Darts, Zwischenstand), Leg antippen → jede Aufnahme als Chips (`ui.mdLeg`). Partyspiele: Platzierung (Sieger zuerst), Cricket-Familie im Vergleich
   (Punkte, Treffer, Treffer pro Runde, Felder zu), „Verlauf Runde für Runde“ erst auf Knopfdruck (`ui.mdRounds`). „Spiel löschen“ nur noch als leiser Textknopf unter „Schließen“.
 - Haupt-Reiter in Systemschrift (500, 13 px, .18em gesperrt) – League Gothic wirkte zu zusammengedrückt.
+- Setup › Zurück: kam man von der Partyspiele-Walze, geht es dorthin zurück (`ui.setupFrom`, Aktion `setupBack`), sonst zur Startseite.

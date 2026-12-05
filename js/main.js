@@ -962,6 +962,7 @@ const actions = {
       return;
     }
     if (el.dataset.v === 'bruch') { S.screen = 'bruch'; render(); window.scrollTo(0, 0); return; }
+    ui.setupFrom = S.screen === 'partyBrowse' ? 'partyBrowse' : null; // Zurück im Setup führt dorthin, woher man kam
     S.game = el.dataset.v; S.screen = 'setup'; ui.moreOpen = false;
     // X01: die große Karte ist immer 501; die Kachel unter Partyspiel spielt alle anderen Startpunkte (101 · 301 · 701 · 1001)
     if (S.game === 'x01') {
@@ -1204,6 +1205,7 @@ const actions = {
   partyBrowse(el) { S.screen = 'partyBrowse'; ui.partyEdit = false; ui.pbHi = el?.dataset?.hi || null; render(); window.scrollTo(0, 0); }, // data-hi: diesen Modus hervorheben (z. B. X01 aus dem Setup)
   partyAdd(el) { addTile(S.prefs, el.dataset.v); toast('Auf deinem Play-Reiter'); render(); },
   partyDel(el) { removeTile(S.prefs, el.dataset.v); render(); },
+  setupBack() { if (ui.setupFrom === 'partyBrowse') { S.screen = 'partyBrowse'; render(); window.scrollTo(0, 0); } else actions.home(); },
   pcarTap(el) { if (pcarTap(el)) actions.pick(el); }, // Partyspiele-Walze: Mitte antippen = spielen, sonst dorthin drehen
   pbInfo(el) { ui.pbOpen = ui.pbOpen === el.dataset.v ? null : el.dataset.v; render(); }, // Erklärung erst nach Antippen
   partyEdit() { ui.partyEdit = !ui.partyEdit; render(); },

@@ -124,7 +124,7 @@ export function setupView() {
     ? `<div class="tcols">${['A', 'B'].map((t) => `<div class="tcol t${t}"><h3 class="tcol-h">Team ${t}</h3><div class="plist plist-merged">${L.map((e, i) => (e.team === t ? rows[i] : '')).join('')}${addRow(t)}</div></div>`).join('')}</div>`
     : `<div class="plist plist-merged">${rows.join('')}${addRow('')}</div>`;
   const remote = L.find((e) => e.friend?.mode === 'remote');
-  return `<header class="bar su-bar"><button class="sq su-back" data-act="home" aria-label="Zurück">${icon('chevL', 2.6)}</button><span class="bar-title"></span><span class="sq ghost"></span></header>
+  return `<header class="bar su-bar"><button class="sq su-back" data-act="setupBack" aria-label="Zurück">${icon('chevL', 2.6)}</button><span class="bar-title"></span><span class="sq ghost"></span></header>
   <main class="page with-dock setup">
     ${id === 'x01' && ui.x01Var !== 'other'
     ? `<div class="su-title su-501">${metal501(S.opts.x01.out === 'single' ? 'Single Out' : 'Double Out', 'small')}</div>`
