@@ -4729,3 +4729,12 @@ html.theme-hue .sheet .md .md-card.o-w, html.theme-hue .sheet .md .md-card.o-l, 
 .sheet .md .md-res.d { color: #f2c24b !important; background: rgba(242,194,75,.1) !important; }
 .sheet .md .md-top .md-mode { text-align: center; }
 html.theme-hue .sheet .md .md-card .truecol { filter: none !important; }
+
+/* Spielhistorie: S/N/=/T als kleiner Kasten wie in den Match-Details (grün Sieg, rot Niederlage) statt Farbblock */
+.history .hist-min .ml-res { align-self: center !important; width: 30px !important; height: 30px; margin-left: 12px; border-radius: 6px; border: 1px solid currentColor;
+  background: transparent !important; font-family: var(--f-num); font-size: 16px; line-height: 1; }
+.history .hist-min .ml-res.w { color: #3fdc8a !important; background: rgba(63,220,138,.1) !important; }
+.history .hist-min .ml-res.l { color: #ff5a64 !important; background: rgba(255,90,100,.1) !important; }
+.history .hist-min .ml-res.d { color: #f2c24b !important; background: rgba(242,194,75,.1) !important; }
+.history .hist-min .ml-res.t, .history .hist-min .ml-res.n { color: #b9bec6 !important; background: rgba(230,233,238,.05) !important; }
+html.theme-hue .history .hist-min .ml-res { filter: saturate(calc(1 / var(--ds, 1))) hue-rotate(calc(-1 * var(--dh, 0deg))); }

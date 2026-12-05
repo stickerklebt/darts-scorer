@@ -15,6 +15,8 @@ export const HISTORY_FILTERS = {
   x01: (m) => m.game === 'x01',
   cricket: (m) => m.game === 'cricket',
   party: (m) => m.game !== 'x01' && m.game !== 'cricket',
+  s501: (m) => m.game === 'x01' && m.opts?.start === 501,                    // die große 501-Karte
+  partyAll: (m) => !(m.game === 'x01' && m.opts?.start === 501),           // alle Partyspiele inkl. Cricket und X01 (101 … 1001)
 };
 
 /** Punktestand einer Seite in Party/Cricket (wie auf dem Ergebnis-Screen) */
