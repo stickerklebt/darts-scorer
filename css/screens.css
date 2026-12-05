@@ -4784,3 +4784,7 @@ body .tabs ~ .page.stats { padding-bottom: calc(env(safe-area-inset-bottom, 0px)
 .ov-sec .kv-row b { margin: 0 !important; }
 .ov-sec .kv-row em { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 2px !important; font-size: 12px !important; white-space: nowrap; overflow: visible !important; }
 .ov-sec .kv-c b { text-align: center; width: 100%; }
+
+/* Überblick-Abschnitte: Zahlen werden mit scaleX verbreitert – Ursprung in der Mitte, sonst wandern sie nach rechts */
+.ov-sec .kv-c b { display: inline-block !important; width: auto !important; transform-origin: 50% 50% !important; margin-left: 0 !important; margin-right: 0 !important; padding: 0 !important; }
+.ov-sec .kv-c small { display: block; width: 100%; text-align: center; margin: 0 !important; }
