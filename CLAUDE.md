@@ -593,7 +593,7 @@ Offen: E-Mail-Bestätigung.
   „Vergleich“: Wert · Begriff · Wert mit Balken von der Mitte nach außen, Besserer hell (Average, First 9, Doppelquote, Höchstes Finish, Höchste Aufnahme, 100+, 180er nur wenn vorhanden, Bestes Leg);
   „Verlauf“: Leg für Leg (Sieger, Finish, Darts, Zwischenstand), Leg antippen → jede Aufnahme als Chips (`ui.mdLeg`). Partyspiele: Platzierung (Sieger zuerst), Cricket-Familie im Vergleich
   (Punkte, Treffer, Treffer pro Runde, Felder zu), „Verlauf Runde für Runde“ erst auf Knopfdruck (`ui.mdRounds`). „Spiel löschen“ nur noch als leiser Textknopf unter „Schließen“.
-- Haupt-Reiter in Systemschrift (500, 13 px, .18em gesperrt) – League Gothic wirkte zu zusammengedrückt.
+- Haupt-Reiter in Bodoni Moda (500, 15 px, .14em, Versalien) – passt zu Spielnamen/501; League Gothic war zu gedrückt, Systemschrift passte nicht.
 - Setup › Zurück: kam man von der Partyspiele-Walze, geht es dorthin zurück (`ui.setupFrom`, Aktion `setupBack`), sonst zur Startseite.
 - Setup: unter dem Spielnamen „So geht’s“ (zu), antippen klappt die Erklärung auf (`ui.rulesOpen`, beim Spielwechsel wieder zu); Regeln stehen nicht mehr unter „Mehr Optionen“.
 - Statistik › Überblick › Mehr: ohne Top 10 Checkouts (auf Wunsch entfernt).

@@ -4698,3 +4698,6 @@ body .tabs .tab, body .tabs .tab > span { font-family: -apple-system, BlinkMacSy
 .su-how.open .su-how-b svg { transform: rotate(90deg); }
 .su-how-t { margin: 12px 0 0; padding: 14px 16px; border-radius: 14px; background: rgba(255,255,255,.04); border: 1px solid rgba(222,226,231,.14);
   font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; font-size: 15px; line-height: 1.5; color: #dfe2e7; text-align: left; animation: bFade .25s ease-out; }
+
+/* Haupt-Reiter in der Titelschrift der App (Bodoni Moda wie Spielnamen/501) – gleiche Familie statt fremder Systemschrift */
+body .tabs .tab, body .tabs .tab > span { font-family: 'Bodoni Moda', 'Bodoni 72', Didot, serif !important; font-weight: 500 !important; font-size: 15px !important; letter-spacing: .14em !important; text-transform: uppercase; }
