@@ -37,21 +37,21 @@ const modeLine = (m) => {
 function head(m, pid, big, unitTxt) {
   const o = outcome(m, pid), me = o.s;
   const order = me > 0 ? [me, ...m.sides.map((_, i) => i).filter((i) => i !== me)] : m.sides.map((_, i) => i);
+  // Ergebnis-Karte wie die übrigen Kästen der App: oben klein der Ausgang (farbiger Punkt) und der Modus, darunter der Stand groß
   const score = m.sides.length === 2
-    ? `<div class="md-score">${order.map((s, k) => `${k ? '<i class="md-colon">:</i>' : ''}<div class="md-side ${m.winners?.includes(s) ? 'won' : 'lost'} ${k ? 'r' : 'l'}"><b>${big(s)}</b><span>${esc(sideName(m.sides[s]))}</span></div>`).join('')}</div>${unitTxt ? `<p class="md-unit">${unitTxt}</p>` : ''}`
+    ? `<div class="md-score">${order.map((s, k) => `${k ? '<i class="md-colon">:</i>' : ''}<div class="md-side ${m.winners?.includes(s) ? 'won' : 'lost'} ${k ? 'r' : 'l'}"><b>${big(s)}</b><span>${esc(sideName(m.sides[s]))}</span></div>`).join('')}</div>`
     : '';
-  // Ausgang als breites, farbiges Band (Sieg grün, Niederlage rot – echte Farben, unabhängig vom Farb-Design)
-  return `<header class="md-head"><div class="md-res ${o.k} truecol">${esc(o.txt)}</div>
-    <p class="md-mode">${esc(modeLine(m))}</p><p class="md-when">${dateLong(when(m))} · ${clock(when(m))} Uhr</p></header>${score}`;
+  return `<section class="md-card"><div class="md-top"><span class="md-res ${o.k}"><i class="truecol"></i>${esc(o.txt)}</span><span class="md-mode">${esc(modeLine(m))}${unitTxt && unitTxt !== 'Legs' ? ` · ${esc(unitTxt)}` : ''}</span></div>${score}</section>`;
 }
 
 /** Direkter Vergleich zweier Seiten: [Begriff, Wert(s), Anzeige(v, s), 'max' | 'min' | null, Zusatz(s)?] */
 function duel(m, order, rows) {
-  return `<div class="md-duel">${rows.map(([label, get, show, dir, sub]) => {
+  return `<div class="md-duel">${rows.filter(([, get]) => [get(order[0]), get(order[1])].some((v) => v !== null && v !== undefined)).map(([label, get, show, dir, sub]) => {
     const a = get(order[0]), b = get(order[1]);
     const ok = (v) => v !== null && v !== undefined && Number.isFinite(v);
     let best = -1;
-    if (dir && ok(a) && ok(b) && a !== b && !(dir === 'min' && (a === 0 || b === 0))) best = (dir === 'max' ? a > b : a < b) ? 0 : 1;
+    if (dir === 'max' && (ok(a) || ok(b)) && (a ?? 0) !== (b ?? 0)) best = (a ?? 0) > (b ?? 0) ? 0 : 1; // fehlt ein Wert, gewinnt der vorhandene
+    else if (dir === 'min' && (ok(a) || ok(b)) && a !== b) best = !ok(b) || (ok(a) && a < b) ? 0 : 1;
     // Balken: Anteil am Paar (bei „weniger ist besser“ umgekehrt), damit man den Abstand auf einen Blick sieht
     const share = (v, w) => { if (!ok(v) || !ok(w) || v + w <= 0) return 0; return dir === 'min' ? w / (v + w) : v / (v + w); };
     const fa = share(a, b), fb = share(b, a);
@@ -93,7 +93,7 @@ function x01View(m, pid) {
   const n = m.sides.length, st = m.sides.map((_, s) => X.matchStats(m, { s })), sets = X.isSets(m);
   const me = Math.max(0, m.sides.findIndex((side) => side.includes(pid)));
   const big = (s) => (sets ? X.setsWon(m, s) : X.legsWon(m, s));
-  const unitTxt = sets ? `Sets · Legs ${m.sides.map((_, s) => X.legsWon(m, s)).join(':')}` : 'Legs';
+  const unitTxt = sets ? 'Sets' : 'Legs';
   const dbl = m.opts.out === 'double';
   let body = '';
   if (n === 2) {
@@ -121,7 +121,7 @@ function x01View(m, pid) {
       <span class="md-pos">${k + 1}</span><span class="md-nm">${esc(sideName(m.sides[s]))}<small>Ø ${fmt(st[s].avg, 1)}${dbl ? ` · Doppel ${pct(st[s].dRate)}` : ''}${st[s].hco ? ` · Finish ${st[s].hco}` : ''}</small></span><b>${v}</b></div>`).join('')}</div>`;
   }
   const legs = legRows(m, pid);
-  const verlauf = legs ? `<h4 class="md-h">Verlauf <small>Leg antippen für jede Aufnahme</small></h4><div class="md-legs">${legs}</div>` : '';
+  const verlauf = legs ? `<h4 class="md-h">Legs</h4><div class="md-legs">${legs}</div>` : '';
   // Teams: pro Spieler (aufklappbar, damit die Übersicht ruhig bleibt)
   const team = m.sides.some((x) => x.length > 1) ? `<h4 class="md-h">Pro Spieler</h4><div class="md-list">${m.playerIds.map((p) => { const ps = X.matchStats(m, { pid: p }); return `<div class="md-li"><span class="md-nm">${esc(nameOf(p))}<small>${ps.darts} Darts · höchste ${ps.high}</small></span><b>${fmt(ps.avg, 1)}</b></div>`; }).join('')}</div>` : '';
   return head(m, pid, big, n === 2 ? unitTxt : '') + body + verlauf + team;
@@ -160,7 +160,7 @@ function partyView(m, pid) {
   if (hasV && n <= 4) {
     const per = m.sides.map((_, s) => m.turns.filter((t) => t.s === s).map((t) => t.v)), R = Math.max(...per.map((x) => x.length));
     verlauf = ui.mdRounds
-      ? `<h4 class="md-h">Verlauf <small>je Aufnahme</small></h4><div class="md-rtab" style="--cols:${n}"><span class="md-rh">#</span>${m.sides.map((side) => `<span class="md-rh">${esc(sideName(side))}</span>`).join('')}
+      ? `<h4 class="md-h">Runden</h4><div class="md-rtab" style="--cols:${n}"><span class="md-rh">#</span>${m.sides.map((side) => `<span class="md-rh">${esc(sideName(side))}</span>`).join('')}
         ${Array.from({ length: R }, (_, r) => `<span class="md-rn">${r + 1}</span>${per.map((x) => `<span>${x[r] ?? ''}</span>`).join('')}`).join('')}</div>
         <button class="md-more" data-act="mdRounds">Verlauf ausblenden</button>`
       : `<button class="md-more" data-act="mdRounds">Verlauf Runde für Runde</button>`;

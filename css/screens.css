@@ -4701,3 +4701,18 @@ body .tabs .tab, body .tabs .tab > span { font-family: -apple-system, BlinkMacSy
 
 /* Haupt-Reiter in der Titelschrift der App (Bodoni Moda wie Spielnamen/501) – gleiche Familie statt fremder Systemschrift */
 body .tabs .tab, body .tabs .tab > span { font-family: 'Bodoni Moda', 'Bodoni 72', Didot, serif !important; font-weight: 500 !important; font-size: 15px !important; letter-spacing: .14em !important; text-transform: uppercase; }
+
+/* Match-Details: Ergebnis als Karte wie die übrigen Kästen (kein Band), kein Datum, keine Hinweissätze */
+.sheet .md .md-card { padding: 14px 16px 16px; border-radius: var(--r-panel, 10px); background: linear-gradient(180deg, #17171a, #0f0f11); border: 1px solid rgba(222,226,231,.22);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.08); }
+.sheet .md .md-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.sheet .md .md-res { display: inline-flex !important; align-items: center; gap: 8px; width: auto; margin: 0; padding: 0; border: 0 !important; background: none !important;
+  font-family: var(--f-num); font-size: 15px; letter-spacing: .18em; text-transform: uppercase; color: #eef0f3 !important; }
+.sheet .md .md-res i { width: 9px; height: 9px; border-radius: 50%; background: #9da3ab; }
+.sheet .md .md-res.w i { background: #3fdc8a; } .sheet .md .md-res.l i { background: #ff5a64; } .sheet .md .md-res.d i { background: #f2c24b; }
+.sheet .md .md-top .md-mode { margin: 0 !important; font-family: var(--f-num) !important; font-size: 13px !important; letter-spacing: .12em; text-transform: uppercase; color: #9da3ab !important; text-align: right; }
+.sheet .md .md-score { margin: 14px 0 0; }
+.sheet .md .md-side b { font-size: 60px; }
+.sheet .md .md-legs .md-leg { grid-template-columns: 62px 1fr auto 40px 10px; }
+.sheet .md .md-leg::after { content: "›"; color: #7d838c; font-size: 18px; line-height: 1; transition: transform .2s; }
+.sheet .md .md-leg.open::after { transform: rotate(90deg); }
