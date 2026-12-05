@@ -1313,8 +1313,8 @@ document.addEventListener('touchend', (e) => {
   const t = e.changedTouches[0], dx = t.clientX - swipe0.x, dy = t.clientY - swipe0.y;
   const ok = Math.abs(dx) > 70 && Math.abs(dy) < Math.abs(dx) * 0.5 && Date.now() - swipe0.t < 700;
   swipe0 = null;
-  if (!ok || !document.querySelector('.subpop .subtabs')) return;
-  const keys = SUBTABS.map(([k]) => k), i = keys.indexOf(document.querySelector('.subpop .subtabs .on')?.dataset.v);
+  if (!ok || !document.querySelector('.stseg')) return;
+  const keys = SUBTABS.map(([k]) => k), i = keys.indexOf(document.querySelector('.stseg .on')?.dataset.v);
   const next = keys[i + (dx < 0 ? 1 : -1)];
   if (i >= 0 && next) actions.statsSub({ dataset: { v: next } });
 }, { passive: true });
@@ -1498,7 +1498,7 @@ setInterval(async () => {
 /* Statistik › Doppel: offenes Doppel-Fenster schließt, sobald man irgendwo daneben tippt */
 document.addEventListener('click', (e) => {
   if (!ui.heatSel || S.screen !== 'home' || S.tab !== 'stats') return;
-  if (e.target.closest?.('.dbl-info, [data-act="heat"], .hb-fld, .subpop, .tabs, .sheet')) return;
+  if (e.target.closest?.('.dbl-info, [data-act="heat"], .hb-fld, .subpop, .stseg, .tabs, .sheet')) return;
   ui.heatSel = null; ui.dblCurve = null; render();
 });
 

@@ -598,3 +598,6 @@ Offen: E-Mail-Bestätigung.
 - Setup: unter dem Spielnamen „So geht’s“ (zu), antippen klappt die Erklärung auf (`ui.rulesOpen`, beim Spielwechsel wieder zu); Regeln stehen nicht mehr unter „Mehr Optionen“.
 - Statistik › Überblick › Mehr: ohne Top 10 Checkouts (auf Wunsch entfernt).
 - Spielhistorie: Filter Alle · 501 · Partyspiele (`s501`/`partyAll`; Partyspiele = alles außer der 501-Karte); S/N/=/T als kleiner farbiger Kasten (grün/rot/gelb/grau) wie in den Match-Details.
+- **Navigation (06.12.2026)**: Statistik-Unteransichten nicht mehr als schwebende Pille über der Reiter-Leiste, sondern als Segmented Control `.stseg` oben im Statistik-Inhalt
+  (sticky, Symbol + Text, Tippfläche ≥ 44 px; Symbole einheitlich: Überblick = Balken, Doppel = Dartscheibe, Scoring = Kurve). Wischen links/rechts schaltet weiter (`.stseg .on`).
+  Reiter-Leiste: inaktiv 60 % Weiß, 13 px, .08em; aktiv weiß + Hintergrund-Pille + Punkt. Seiten mit Leiste unten Platz `env(safe-area-inset-bottom) + 104px`.
