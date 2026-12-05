@@ -27,8 +27,6 @@ export function partyBrowseView() {
     <div class="pcar" data-i="${i}" tabindex="0" role="listbox" aria-label="Partyspiele – wischen zum Wechseln">
       <div class="pcar-track">${L.map(item).join('')}</div>
     </div>
-    <p class="pcar-tap">Antippen zum Spielen</p>
-    <p class="pcar-count"><b>${i + 1}</b> / ${L.length}</p>
   </main>`;
 }
 

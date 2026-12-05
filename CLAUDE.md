@@ -586,7 +586,7 @@ Offen: E-Mail-Bestätigung.
   **Tactics** (`tactics`, Cricket 20–10 + Bull) · **Cut-Throat** (`cutthroat`, Cricket-Punkte gehen an Gegner mit offenem Feld, wenigste gewinnen; `C.cut`).
   `TWO_SIDES`/`MIN_TWO` in engines.js prüfen die Seitenzahl beim Start. Einheiten für Ergebnis/Historie: `unitOf` in history.js. Partyspiel-Ranglisten zeigen Sieger zuerst.
 - **Partyspiele-Seite = Walze** (`partybrowse.js`, `.pcar`): alle Modi waagerecht zum Wischen wie das Drehrad, der mittlere groß, Nachbarn kleiner/blasser (`shade`), rechts lugt der nächste hervor;
-  Mitte antippen = spielen, Nachbar antippen = hindrehen (`pcarTap`), Maus ziehen mit Schwung, Pfeiltasten; darunter nur „Antippen zum Spielen“ und „x / N“ (kein Regeltext, Kacheln groß, Walze mittig) (`ui.pcarId`). Kein Kasten um die Kacheln.
+  Mitte antippen = spielen, Nachbar antippen = hindrehen (`pcarTap`), Maus ziehen mit Schwung, Pfeiltasten; nichts darunter (kein Zähler, kein Hinweis, kein Regeltext, Kacheln groß, Walze mittig) (`ui.pcarId`). Kein Kasten um die Kacheln.
 - **Spielhistorie schlank**: Zeile nur S/N/=/T · „gegen …“ · rechts der Tag (TT.MM.) – kein Symbol, keine Uhrzeit, kein Ergebnis, kein Ø, kein Hinweistext.
 - **Match-Details neu** (`ui/matchview.js`, Historie und Statistik › Match): nach UX-Forschung (umgekehrte Pyramide, Progressive Disclosure, NN/g Mobile-Tabellen ≤ 2 Wertspalten,
   Position/Länge vor Fläche – Cleveland & McGill): oben Ausgang als breites farbiges Band (Sieg grün, Niederlage rot, Unentschieden gelb – `.truecol` dreht das Farb-Design zurück), keine Text-Schatten/Glows (wurden im Farb-Design blau), Modus + Datum klein, Spielstand groß (eigene Seite links);
