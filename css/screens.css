@@ -4788,3 +4788,9 @@ body .tabs ~ .page.stats { padding-bottom: calc(env(safe-area-inset-bottom, 0px)
 /* Überblick-Abschnitte: Zahlen werden mit scaleX verbreitert – Ursprung in der Mitte, sonst wandern sie nach rechts */
 .ov-sec .kv-c b { display: inline-block !important; width: auto !important; transform-origin: 50% 50% !important; margin-left: 0 !important; margin-right: 0 !important; padding: 0 !important; }
 .ov-sec .kv-c small { display: block; width: 100%; text-align: center; margin: 0 !important; }
+
+/* Generell: verbreiterte Zahlen (scaleX) in Karten wachsen von der Mitte aus – sonst sitzen sie rechts von der Mitte */
+.kv-c b, .record b, .hero-stat b, .md-side b { transform-origin: 50% 50% !important; }
+.kv-c, .record > div, .hero-stat { text-align: center; }
+.kv-row { justify-content: center; }
+.kv-row b { margin-right: 0 !important; }

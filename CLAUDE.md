@@ -609,3 +609,4 @@ Offen: E-Mail-Bestätigung.
 - **More/Login (06.12.2026)**: Spielhistorie nicht mehr als Kachel in More, sondern als Zeile oben im Reiter Stats (`.st-hist`, Zurück führt nach Stats).
   Demo-Modus: in More statt Fehlermeldung „Erneut versuchen“ ein gesperrter Bereich „Freunde gibt es mit Konto“ + Knopf „Konto erstellen“ (`logout` beendet die Demo → Anmeldung).
   Anmeldung: „Erst mal reinschauen“ ist ein echter zweiter Knopf (`.auth-try`, Untertitel „ohne Konto · ein Jahr Beispielspiele“).
+- Zahlen in Karten (`.kv-c`, Rekorde, Average, Match-Stand) werden mit scaleX verbreitert – Ursprung immer die Mitte (`transform-origin: 50%`), sonst sitzen sie rechts von der Mitte.
