@@ -64,16 +64,18 @@ export function historyCharts(st, pid = '') {
   const n = vals.length, x = (i) => +(L + (n === 1 ? iw / 2 : (i / (n - 1)) * iw)).toFixed(1), y = (v) => +(T + ih - ((v - lo) / (hi - lo)) * ih).toFixed(1);
   const f1 = (v) => String(Math.round(v * 10) / 10).replace('.', ',');
   let g = '';
-  for (let k = 0; k <= 2; k++) { const v = lo + ((hi - lo) * k) / 2, yy = y(v); g += `<path d="M${L} ${yy}H${W - R}" stroke="#eef0f3" stroke-opacity=".1"/><text x="${L - 6}" y="${yy}" class="a2" text-anchor="end" dominant-baseline="central">${Math.round(v)}</text>`; }
+  for (let k = 0; k <= 2; k++) { const v = lo + ((hi - lo) * k) / 2, yy = y(v); g += `<path d="M${L} ${yy}H${W - R}" stroke="#eef0f3" stroke-opacity=".1"/><text x="${L - 6}" y="${yy}" text-anchor="end" dominant-baseline="central" class="a2 ax">${Math.round(v)}</text>`; }
   const ty = y(tot);
-  g += `<path d="M${L} ${ty}H${W - R}" stroke="#eef0f3" stroke-opacity=".55" stroke-dasharray="4 4"/><text x="${W - R}" y="${ty - 5}" class="a2 tot" text-anchor="end">Ø gesamt ${f1(tot)}</text>`;
+  g += `<path d="M${L} ${ty}H${W - R}" stroke="#eef0f3" stroke-opacity=".55" stroke-dasharray="4 4"/><text x="${W - R}" y="${ty - 5}" class="a2 tot ax" text-anchor="end">Ø gesamt ${f1(tot)}</text>`;
   const path = vals.map((v, i) => `${i ? 'L' : 'M'}${x(i)} ${y(v)}`).join('');
+  // Nur die wichtigen Werte stehen immer da: bester, schwächster und letzter; Achsen und Daten erst nach Antippen
+  const imax = vals.indexOf(Math.max(...vals)), imin = vals.indexOf(Math.min(...vals)), key = new Set([imax, imin, n - 1]);
   const dots = vals.map((v, i) => { const tap = pid ? recAttrs({ mid: ser[i].id }, pid) : '';
     return `<g class="dt-tap" ${tap}><circle cx="${x(i)}" cy="${y(v)}" r="9" fill="transparent"/><circle cx="${x(i)}" cy="${y(v)}" r="2.6" fill="${v >= tot ? '#ffffff' : '#9da3ab'}"/>
-      <text x="${x(i)}" y="${y(v) - 6}" class="a2 pv" text-anchor="middle">${Math.round(v)}</text></g>`; }).join('');
-  const dl = (i) => `<text x="${x(i)}" y="${H - 8}" class="a2" text-anchor="${i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle'}">${dateStr(ser[i].date)}</text>`;
+      ${key.has(i) ? `<text x="${x(i)}" y="${i === imin ? y(v) + 14 : y(v) - 7}" class="a2 pv" text-anchor="${i === n - 1 && n > 1 ? 'end' : 'middle'}">${Math.round(v)}</text>` : ''}</g>`; }).join('');
+  const dl = (i) => `<text x="${x(i)}" y="${H - 8}" class="a2 ax" text-anchor="${i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle'}">${dateStr(ser[i].date)}</text>`;
   const xs = n === 1 ? dl(0) : n < 5 ? dl(0) + dl(n - 1) : dl(0) + dl(Math.floor((n - 1) / 2)) + dl(n - 1);
-  return `<div class="chartbox avg20"><h3 class="ch-h">${title} <small>letzte ${n} ${n === 1 ? 'Spiel' : 'Spiele'}</small></h3>
+  return `<div class="chartbox avg20 has-tg"><h3 class="ch-h">${title} <small>letzte ${n} ${n === 1 ? 'Spiel' : 'Spiele'}</small></h3>
     <svg class="chart avg20-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${label} der letzten ${n} Spiele">${g}
       <path d="${path}" fill="none" stroke="#d6455f" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>${dots}${xs}</svg>
     <div class="chart-key"><span><i style="background:#d6455f"></i>${label} pro Spiel</span><span><i class="dash"></i>Ø gesamt</span>${pid ? '<span class="ck-tap">Punkt antippen = Spiel</span>' : ''}</div></div>`;

@@ -601,7 +601,7 @@ Offen: E-Mail-Bestätigung.
 - **Navigation (06.12.2026)**: Statistik-Unteransichten wieder als Symbol-Pille über der Reiter-Leiste (Segmented Control oben wurde zurückgenommen).
   Seiten mit Leiste unten Platz `env(safe-area-inset-bottom) + 110px`, Statistik + 190px (Pille + Leiste), damit nichts verdeckt wird.
 - **Doppel erst ab 30 Versuchen bewertet** (`MIN_ATTEMPTS` 30 in stats.js): Farbe in Scheibe/Liste, Top 3, Lieblingsdoppel, „beste zuerst“; darunter in der Liste ausgegraut (`tr.few`).
-- **Average-Diagramm** (Scoring, `historyCharts` in stats-extra.js): Average bzw. First 9 pro Spiel der letzten 20 Spiele, jeder Wert beschriftet, y-Achse mit Zahlen,
+- **Average-Diagramm** (Scoring, `historyCharts` in stats-extra.js): Average bzw. First 9 pro Spiel der letzten 20 Spiele, beschriftet nur bester · schwächster · letzter Wert; y-Achse, Daten und „Ø gesamt“-Zahl erst nach Antippen (`.has-tg`, `.ax`),
   Datum unten, gestrichelte Linie „Ø gesamt“ (über alle Spiele), Punkt antippen = Spiel. Kein Zoom/Reveal mehr.
 - **Überblick in Abschnitten** (statt Wisch-Box `.kv-carousel`): Average · Doppelquote/Höchstes Checkout · „Scoring“ (First 9, 180er, Bestes Leg, Darts geworfen) ·
   „Finishing“ (Lieblingsdoppel, Ø Darts aufs Doppel, Triple im Finish) · „Mental“ (Break, Zuerst im Finish, Comeback) · Mehr. Karten bündig, gleich hoch, helle Schrift.
