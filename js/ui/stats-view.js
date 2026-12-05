@@ -98,7 +98,7 @@ function overviewTab(st, pid) {
       ${pages.length > 1 ? `<span class="hf-dots kv-dots">${pages.map((_, k) => `<button class="${pg === k ? 'on' : ''}" data-act="hfPage" data-k="kvPage" data-v="${k}" aria-label="Seite ${k + 1}"></button>`).join('')}</span>` : ''}
     </div>
     <button class="ov-more-btn ${ui.ovMore ? 'on' : ''}" data-act="ovMore">${ui.ovMore ? 'Weniger' : 'Mehr'} ${icon('chevR', 2.4, 16)}</button>
-    ${ui.ovMore ? `<div class="ov-more">${rankList('Top 10 Checkouts', st.topCo, pid, true)}
+    ${ui.ovMore ? `<div class="ov-more">
     ${insightsBlock(cachedInsights(pid))}
     ${hfCard(pid)}</div>` : ''}`;
 }

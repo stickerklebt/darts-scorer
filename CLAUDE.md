@@ -596,3 +596,4 @@ Offen: E-Mail-Bestätigung.
 - Haupt-Reiter in Systemschrift (500, 13 px, .18em gesperrt) – League Gothic wirkte zu zusammengedrückt.
 - Setup › Zurück: kam man von der Partyspiele-Walze, geht es dorthin zurück (`ui.setupFrom`, Aktion `setupBack`), sonst zur Startseite.
 - Setup: unter dem Spielnamen „So geht’s“ (zu), antippen klappt die Erklärung auf (`ui.rulesOpen`, beim Spielwechsel wieder zu); Regeln stehen nicht mehr unter „Mehr Optionen“.
+- Statistik › Überblick › Mehr: ohne Top 10 Checkouts (auf Wunsch entfernt).
