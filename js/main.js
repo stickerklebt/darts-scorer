@@ -21,7 +21,7 @@ import * as F from './football.js';
 import { GAMES, MAX_PLAYERS } from './games.js';
 import { esc, DESIGNS, designOf } from './ui/common.js';
 import { tabsBar, playView, tabIndex } from './ui/play.js';
-import { partyBrowseView } from './ui/partybrowse.js';
+import { partyBrowseView, initPcar, pcarTap } from './ui/partybrowse.js';
 import { addTile, removeTile, partyTiles } from './partygames.js';
 import { authView, landingView } from './ui/auth.js';
 import { friendsView, friendView } from './ui/friends.js';
@@ -40,7 +40,7 @@ import { resultView } from './ui/result.js';
 import { momentView } from './ui/moments.js';
 import { fxRunning, stopFx } from './ui/fx.js';
 import { isBot, bot, BOTS, planLines } from './bots.js';
-import { dartEngine, TWO_SIDES } from './engines.js';
+import { dartEngine, TWO_SIDES, MIN_TWO } from './engines.js';
 import { x01BotDart, partyBotDart, partyValue, partyTurnDone, throwBull, throwAt, sigmaFor } from './botsim.js';
 import { probeBotImages } from './ui/avatar.js';
 import { seedDemo, removeDemo, generateSimUser } from './demo.js';
@@ -195,6 +195,7 @@ function render() {
   fitDblList();
   fitCoRight();
   initWheels((k, v) => { if (S.screen === 'setup' && S.opts[S.game]) { S.opts[S.game][k] = v; render(); } });
+  initPcar((id) => { if (S.screen === 'partyBrowse' && ui.pcarId !== id) { ui.pcarId = id; render(); } });
   const pad = app.querySelector('.game .pad');
   if (pad) {
     if (!pad.querySelector('.botpad')) { pad.style.minHeight = ''; pad.style.height = ''; ui.padH = pad.offsetHeight || ui.padH; }
@@ -290,6 +291,11 @@ function handle(res, spotAsked = false) {
     else if (res.event === 'ball') say('Ball');
   } else if (res.type === 'halved') { toast(`Halbiert: ${res.before} → ${res.after}`); say('Halbiert'); }
   else if (res.type === 'half') { toast('Seitenwechsel – jetzt sind die Rollen getauscht'); say('Seitenwechsel'); }
+  else if (res.type === 'innings') { toast('Innings vorbei – jetzt wird getauscht'); say('Seitenwechsel'); }
+  else if (res.type === 'out') { toast(`${res.out.map((x) => sideName(m.sides[x])).join(' · ')} ${res.out.length > 1 ? 'sind' : 'ist'} raus`); say('Raus'); }
+  else if (res.type === 'life') { toast(res.lives > 0 ? `Nicht überboten – noch ${res.lives} ${res.lives === 1 ? 'Leben' : 'Leben'}` : 'Raus!'); }
+  else if (res.type === 'bust') { toast('Zu viel – zählt nicht'); say('Zu viel'); }
+  else if (res.type === 'century') { toast('Century – genau 100!'); say('Century'); }
   else if (res.type === 'turn' && !own && t && Number.isFinite(t.v)) say(String(t.v));
   if (anim && res.type !== 'leg' && res.type !== 'set') anim.then(() => { if (S.current === m && !m.done) render(); });
   render();
@@ -528,7 +534,7 @@ function startGame() {
   if (!S.lineup.some((e) => !isBot(e.id))) { toast('Mindestens ein Mensch muss mitspielen'); return render(); }
   if (S.game === 'football' && (sides.length !== 2 || sides.some((x) => x.length !== 1))) { toast('Fußball spielt man einer gegen einen – genau zwei Spieler'); return render(); }
   if (TWO_SIDES.has(S.game) && S.game !== 'football' && sides.length !== 2) { toast(`${GAMES[S.game].title} spielt man mit genau zwei Seiten`); return render(); }
-  if (S.game === 'killer' && sides.length < 2) { toast('Killer braucht mindestens zwei Seiten'); return render(); }
+  if (MIN_TWO.has(S.game) && sides.length < 2) { toast(`${GAMES[S.game].title} braucht mindestens zwei Seiten`); return render(); }
   const fr = S.lineup.filter((e) => e.friend), remote = fr.filter((e) => e.friend.mode === 'remote'), guests = S.lineup.filter((e) => e.guest);
   if (remote.length && (remote.length > 1 || S.lineup.length !== 2 || S.teamMode || !S.lineup.some((e) => e.id === S.mainId))) {
     toast('Online spielst du allein gegen einen Freund – nur ihr zwei in der Liste'); return render();
@@ -827,7 +833,9 @@ const actions = {
   /* Spielhistorie */
   history() { ui.histFrom = S.tab; ui.openHist = null; ui.modal = null; S.screen = 'history'; render(); window.scrollTo(0, 0); },
   histBack() { S.screen = 'home'; S.tab = ui.histFrom || 'play'; ui.openHist = null; render(); window.scrollTo(0, 0); },
-  histOpen(el) { ui.modal = { type: 'hist', id: el.dataset.v }; render(); }, // Details als Fenster in der Mitte
+  histOpen(el) { ui.modal = { type: 'hist', id: el.dataset.v }; ui.mdLeg = null; ui.mdRounds = false; render(); document.querySelector('.sheet')?.scrollTo(0, 0); }, // Details als Fenster in der Mitte
+  mdLeg(el) { const i = Number(el.dataset.v); ui.mdLeg = ui.mdLeg === i ? null : i; render(); }, // Match-Details: Leg auf-/zuklappen (jede Aufnahme)
+  mdRounds() { ui.mdRounds = !ui.mdRounds; render(); }, // Partyspiel: Verlauf Runde für Runde
   histFilter(el) { ui.histFilter = el.dataset.v; ui.openHist = null; render(); },
   histDel(el) {
     const r = historyRows(S.matches, S.mainId).find((x) => x.id === el.dataset.v);
@@ -896,7 +904,7 @@ const actions = {
   /* Rekord-Karte/Zeile in der Statistik → Leg bzw. Match im Detail */
   rec(el) {
     const d = el.dataset, num = (v) => (v === '' || v === undefined ? null : Number(v));
-    ui.modal = { type: 'leg', mid: d.m, li: num(d.l), ti: num(d.t), pid: d.p }; render();
+    ui.modal = { type: 'leg', mid: d.m, li: num(d.l), ti: num(d.t), pid: d.p }; ui.mdLeg = null; ui.mdRounds = false; render();
     document.querySelector('.sheet')?.scrollTo(0, 0);
   },
   statsWho() { S.statsPid = S.mainId; render(); }, // keine Spielerwahl mehr – immer der Hauptspieler
@@ -1196,6 +1204,7 @@ const actions = {
   partyBrowse(el) { S.screen = 'partyBrowse'; ui.partyEdit = false; ui.pbHi = el?.dataset?.hi || null; render(); window.scrollTo(0, 0); }, // data-hi: diesen Modus hervorheben (z. B. X01 aus dem Setup)
   partyAdd(el) { addTile(S.prefs, el.dataset.v); toast('Auf deinem Play-Reiter'); render(); },
   partyDel(el) { removeTile(S.prefs, el.dataset.v); render(); },
+  pcarTap(el) { if (pcarTap(el)) actions.pick(el); }, // Partyspiele-Walze: Mitte antippen = spielen, sonst dorthin drehen
   pbInfo(el) { ui.pbOpen = ui.pbOpen === el.dataset.v ? null : el.dataset.v; render(); }, // Erklärung erst nach Antippen
   partyEdit() { ui.partyEdit = !ui.partyEdit; render(); },
   spotSkip() { if (ui.dblSpot) spotDone(); },

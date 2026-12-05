@@ -7,6 +7,7 @@ import * as F from '../football.js';
 import * as K from '../killer.js';
 import * as TT from '../tictactoe.js';
 import * as SC from '../scram.js';
+import * as SB from '../shutbox.js';
 import { route, setupFor, label } from '../checkout.js';
 import { GAMES } from '../games.js';
 import { esc, fmt, pcVars, seg } from './common.js';
@@ -179,7 +180,7 @@ export function gameView() {
   } else if (C.isCk(m)) {
     cur = C.curSide(m); thrower = C.curThrower(m);
     const st = C.state(m), pts = m.opts.mode !== 'close', NT = C.targetsOf(m).length;
-    title = `${m.game === 'mickey' ? 'Mickey Mouse' : 'Cricket'} · ${pts ? 'Mit Punkten' : 'Nur Schließen'}`;
+    title = `${GAMES[m.game].title} · ${C.cut(m) ? 'wenigste Punkte' : pts ? 'Mit Punkten' : 'Nur Schließen'}`;
     sub = `Runde ${C.round(m) + 1} von ${C.rounds(m)}`;
     const items = m.sides.map((side, s) => {
       const turns = m.turns.filter((t) => t.s === s), last = turns[turns.length - 1];
@@ -231,6 +232,18 @@ export function gameView() {
     board = scoreboard(items, cur, swap);
     hint = `<div class="ticker scram-strip">${SC.NUMS.map((n) => `<span class="sc-n ${st.closed.has(n) ? 'zu' : ''}">${n === 25 ? 'B' : n}</span>`).join('')}</div>`;
     pad = dartPad(m, thrower, isBot(thrower));
+  } else if (m.game === 'shutbox') {
+    cur = SB.curSide(m); thrower = SB.curThrower(m);
+    const st = SB.state(m), R = SB.roundsOf(m);
+    title = 'Klappe zu';
+    const items = m.sides.map((side, s) => {
+      const turns = m.turns.filter((t) => t.s === s), next = throwerOf(m, s, turns.length);
+      return { name: nameOf(next), team: isTeam(side) ? teamLine(side, next) : '', starter: s === m.first, right: '', rowInfo: `Offen <b>${st.open[s].size}</b>`, extra: botBox(m, s, next),
+        big: st.sum[s], stats: [['Offen', [...st.open[s]].join(' ') || '–'], ['Zu', 9 - st.open[s].size], ['Runde', `${Math.min(R, turns.length + 1)}/${R}`]] };
+    });
+    board = scoreboard(items, cur, swap);
+    hint = showWho(m) ? `<div class="ticker"><span class="tk-w">${esc(whoText(m, cur, thrower))}</span></div>` : '';
+    pad = shutPad(m, st, cur, isBot(thrower));
   } else if (m.game === 'football') {
     cur = F.curSide(m); thrower = F.curThrower(m);
     const st = F.state(m);
@@ -264,8 +277,17 @@ export function gameView() {
       };
     });
     board = scoreboard(items, cur, swap);
-    let tgt = '';
+    let tgt = '', tl = 'Ziel';
     if (m.game === 'shanghai') tgt = String(round + 1);
+    else if (m.game === 'bermuda') tgt = G.halfLabel(G.BERMUDA[round]);
+    else if (m.game === 'hare') { const st = G.hareState(m); tl = cur === st.h ? 'Hase' : 'Jäger'; tgt = String(G.courseAt(st.pos[cur] + 1)); }
+    else if (m.game === 'ecricket') { const st = G.ecState(m); tl = st.next === 'bowl' ? 'Werfer' : 'Schläger'; tgt = st.next === 'bowl' ? 'Bull' : 'über 40'; }
+    else if (m.game === 'fives') { tl = 'Noch'; tgt = `${G.fivesTarget(m) - G.fivesScore(m, cur)} Pkt`; }
+    else if (m.game === 'ko') { tl = 'K.-o.'; tgt = `Runde ${G.koState(m).roundNo + 1}`; }
+    else if (m.game === 'beat') { const b = G.beatState(m).bar; tl = 'Latte'; tgt = b === null ? 'frei' : String(b); }
+    else if (m.game === 'dragon') tgt = G.dragonLabel(G.dragonPos(m, cur));
+    else if (m.game === 'century') { tl = 'Bis 100'; tgt = String(G.CENTURY - G.centuryState(m, cur).cur); }
+    else if (m.game === 'horse') { tl = 'Pferd'; tgt = String(G.horseNum(m, cur)); }
     else if (m.game === 'halveit') tgt = G.halfLabel(G.HALF[round]);
     else if (m.game === 'atc') tgt = G.atcLabel(G.atcPos(m, cur));
     else if (m.game === 'bobs27') { const t = G.BOB_TARGETS[round]; tgt = t === 25 ? 'Bull' : `D${t}`; }
@@ -275,7 +297,7 @@ export function gameView() {
     else if (m.game === 'c121') tgt = `${G.c121State(m, cur).target}`;
     else if (m.game === 'ninelives') tgt = String(G.nlState(m, cur).pos + 1);
     const who = showWho(m) ? `<span class="tk-w">${esc(whoText(m, cur, thrower))}</span>` : '';
-    hint = tgt || who ? `<div class="ticker">${tgt ? `<span class="tk-l">Ziel</span><span class="tk-target"><b>${tgt}</b></span>${who ? '<span class="tk-w">·</span>' : ''}` : ''}${who}</div>` : '';
+    hint = tgt || who ? `<div class="ticker">${tgt ? `<span class="tk-l">${tl}</span><span class="tk-target"><b>${tgt}</b></span>${who ? '<span class="tk-w">·</span>' : ''}` : ''}${who}</div>` : '';
     const bt = isBot(thrower), hs = bt ? nextHumanSide(m, cur) : cur, hp = hs === null ? thrower : throwerOf(m, hs, m.turns.filter((t) => t.s === hs).length);
     const ps = hs ?? cur;
     pad = m.game === 'atc' ? hitsPad(m, hp, ps, bt)
@@ -283,6 +305,10 @@ export function gameView() {
       : m.game === 'ninelives' ? choicePad(hp, bt, 'Treffer der Reihe nach? (0 = ein Leben weg)', [0, 1, 2, 3].map((v) => [v, String(v), v > Math.min(3, 20 - G.nlState(m, ps).pos)]))
       : m.game === 'golf' ? choicePad(hp, bt, 'Schläge (letzter Dart zählt)', [[1, '1 · Doppel'], [2, '2 · Triple'], [3, '3 · Innen'], [4, '4 · Außen'], [5, '5 · Daneben']])
       : m.game === 'c121' ? choicePad(hp, bt, 'Geschafft? Darts gebraucht', [[0, 'Nein'], ...[2, 3, 4, 5, 6, 7, 8, 9].map((v) => [v, String(v)])])
+      : m.game === 'hare' ? ((st) => choicePad(hp, bt, 'Treffer der Reihe nach?', [0, 1, 2, 3].map((v) => [v, String(v), v > Math.min(3, ps === st.h ? 20 - st.pos[ps] : st.gap)])))(G.hareState(m))
+      : m.game === 'dragon' ? choicePad(hp, bt, 'Ziele geschafft?', [0, 1, 2, 3].map((v) => [v, String(v), v > Math.min(3, G.DRAGON.length - G.dragonPos(m, ps))]))
+      : m.game === 'horse' ? choicePad(hp, bt, `Schritte auf die ${G.horseNum(m, ps)} (Single 1 · Double 2 · Triple 3)`, Array.from({ length: 10 }, (_, v) => [v, String(v)]))
+      : m.game === 'ecricket' && (G.ecState(m).next === 'bowl') !== bt ? choicePad(hp, bt, 'Wickets? (25 = 1 · Bull = 2)', Array.from({ length: 7 }, (_, v) => [v, String(v)]))
       : sumPad(m, hp, bt);
   }
   // Kamera (X01): statt Tastatur die Kamera-Scheibe mit den Treffern; Tastatur nur auf Wunsch (Notfall)
@@ -313,13 +339,13 @@ function sumPad(m, thrower, locked = false) {
   if (locked || S.prefs.quick === false) quick = [];
   else if (m.game === 'x01' || m.game === 'highscore') quick = quickScores(S.matches, thrower, m).slice(0, 6);
   else if (m.game === 'shanghai') { const t = G.round(m) + 1; quick = [1, 2, 3, 4, 5, 6].map((k) => k * t); }
-  else if (m.game === 'halveit') {
-    const t = G.HALF[G.round(m)];
-    quick = typeof t === 'number' ? [1, 2, 3, 4, 5, 6].map((k) => k * t) : t === 'B' ? [25, 50, 75, 100] : [];
+  else if (m.game === 'halveit' || m.game === 'bermuda') {
+    const t = G.halfTargets(m)[G.round(m)];
+    quick = typeof t === 'number' ? [1, 2, 3, 4, 5, 6].map((k) => k * t) : t === 'B' ? [25, 50, 75, 100] : t === 'SB' ? [25, 50, 75] : t === 'DB' ? [50, 100, 150] : [];
   }
   const dis = locked ? ' disabled' : '';
   const k = (v) => `<button class="key" data-act="key" data-v="${v}"${dis}>${v}</button>`;
-  const okLabel = m.game === 'halveit' && !ui.entry ? 'Verfehlt' : 'OK';
+  const okLabel = (m.game === 'halveit' || m.game === 'bermuda') && !ui.entry ? 'Verfehlt' : 'OK';
   const entry = locked ? '' : ui.entry;
   return `<div class="entry cloth ${locked ? 'locked' : ''}"><span class="who">${esc(nameOf(thrower))}</span><span class="val ${entry ? '' : 'is-empty'} ${ui.quickFlash ? 'flash' : ''}">${entry || '0'}</span></div>
     ${quick.length ? `<div class="quick" style="grid-template-columns:repeat(${quick.length},1fr)">${quick.map((v) => `<button data-act="quick" data-v="${v}">${v}</button>`).join('')}</div>` : ''}
@@ -386,6 +412,22 @@ function partyCard(m, s, turns, last, done) {
     stats: [['Ziel', done ? '✓' : G.atcLabel(G.atcPos(m, s))], ['Letzte', last ? last.v : '–'], ['Runden', turns.length]] };
   if (m.game === 'gotcha') { const sc = G.gotchaScores(m); return { big: sc[s], stats: [['Rest', G.GOTCHA - sc[s]], ['Letzte', last ? last.v : '–'], ['Platz', place((o) => sc[o])]] }; }
   if (m.game === 'c121') { const st = G.c121State(m, s); return { big: st.target, stats: [['Bestes', st.best || '–'], ['Versuche', turns.length], ['Letzte', last ? (last.v ? `${last.v} D` : '✕') : '–']] }; }
+  const sm = (x) => `<small style="font-size:.4em;color:var(--muted)">/${x}</small>`;
+  if (m.game === 'hare') { const st = G.hareState(m), hare = s === st.h;
+    return { big: String(G.courseAt(st.pos[s])), stats: [['Rolle', hare ? 'Hase' : 'Jäger'], ['Nächstes', String(G.courseAt(st.pos[s] + 1))], [hare ? 'Bis heim' : 'Abstand', hare ? 20 - st.pos[s] : st.gap]] }; }
+  if (m.game === 'ecricket') { const st = G.ecState(m);
+    return { big: st.runs[s], stats: [['Rolle', s === st.batter ? 'Schläger' : 'Werfer'], ['Wickets', `${st.wk}/${st.W}`], ['Innings', st.inn + 1]] }; }
+  if (m.game === 'fives') { const p = G.fivesScore(m, s); return { big: `${p}${sm(G.fivesTarget(m))}`, stats: [['Noch', G.fivesTarget(m) - p], ['Letzte', last ? (G.fivesPts(last.v) ? `+${G.fivesPts(last.v)}` : '0') : '–'], ['Aufnahmen', turns.length]] }; }
+  if (m.game === 'ko') { const st = G.koState(m), out = !st.alive.has(s), mine = st.cur.find((t) => t.s === s);
+    return { big: out ? '✕' : mine ? mine.v : '–', stats: [['Status', out ? 'raus' : 'dabei'], ['Runde', out ? st.outAt[s] + 1 : st.roundNo + 1], ['Letzte', last ? last.v : '–']] }; }
+  if (m.game === 'beat') { const l = G.beatState(m).lives[s];
+    return { big: l > 0 ? '♥'.repeat(l) : '✕', stats: [['Leben', l], ['Letzte', last ? last.v : '–'], ['Aufnahmen', turns.length]] }; }
+  if (m.game === 'dragon') { const p = G.dragonPos(m, s);
+    return { big: `${p}${sm(G.DRAGON.length)}`, stats: [['Ziel', p >= G.DRAGON.length ? '✓' : G.dragonLabel(p)], ['Letzte', last ? last.v : '–'], ['Runden', turns.length]] }; }
+  if (m.game === 'century') { const st = G.centuryState(m, s), D = m.opts.rounds || 3;
+    return { big: st.cur, stats: [['Gesamt', st.total], ['Durchgang', `${Math.min(st.leg + 1, D)}/${D}`], ['Letzte', last ? last.v : '–']] }; }
+  if (m.game === 'horse') { const p = G.horsePos(m, s);
+    return { big: `${p}${sm(G.horseGoal(m))}`, stats: [['Pferd', G.horseNum(m, s)], ['Letzte', last ? last.v : '–'], ['Platz', place((o) => G.horsePos(m, o))]] }; }
   if (m.game === 'ninelives') { const st = G.nlState(m, s); return { big: `${st.pos}<small style="font-size:.4em;color:var(--muted)">/20</small>`,
     stats: [['Leben', st.lives > 0 ? '♥'.repeat(st.lives) : '✕'], ['Ziel', st.pos >= 20 ? '✓' : st.pos + 1], ['Letzte', last ? last.v : '–']] }; }
   const val = (o) => (G.lowWins(m) ? -G.score(m, o) : G.score(m, o));
@@ -477,6 +519,14 @@ function tttPad(m, st, cur, locked) {
     <div class="ttt-grid">${TT.GRID.map(cell).join('')}</div></div>`;
 }
 const sideName = (m, s) => nameOf(m.sides[s][0]);
+/** Klappe zu: die Zahlen 1–9 als Klappen – offene antippen = getroffen (klappt zu), zugeklappte sind gesperrt */
+function shutPad(m, st, cur, locked) {
+  const open = st.open[cur];
+  const cell = (n) => `<button class="ttt-c sb-c ${open.has(n) ? '' : 'shut'}" data-act="dHit" data-n="${n}" data-m="1" ${locked || !open.has(n) ? 'disabled' : ''}><b>${n}</b></button>`;
+  return `<div class="fbp ${locked ? 'locked' : ''}"><div class="ckb-bar">${pendSlots(m)}<button class="ckb-btn" data-act="back" aria-label="Rückgängig">${icon('undo', 2.4, 20)}</button>
+    <button class="ckb-btn miss" data-act="ckMiss" ${locked ? 'disabled' : ''}>Daneben</button></div>
+    <div class="ttt-grid sb-grid">${SB.BOX.map(cell).join('')}</div></div>`;
+}
 
 function ckBoard(m, st, cur, locked = false) {
   const left = m.sides.map((_, s) => s).filter((s) => s % 2 === 0), right = m.sides.map((_, s) => s).filter((s) => s % 2 === 1);

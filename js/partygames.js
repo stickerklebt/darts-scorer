@@ -9,7 +9,8 @@ export const DEFAULT_TILES = ['cricket', 'football'];
 export const SOON = {}; // alle bekannten Modi sind spielbar
 
 /** Alle Modi, die man in der Galerie findet: spielbare zuerst, dann die kommenden */
-export const PLAYABLE = ['x01', 'cricket', 'football', 'bruch', 'shanghai', 'halveit', 'atc', 'highscore', 'bobs27', 'baseball', 'golf', 'gotcha', 'c121', 'ninelives', 'killer', 'tictactoe', 'mickey', 'scram']; // X01 (101 … 1001) steht in der Galerie ganz oben
+export const PLAYABLE = ['x01', 'cricket', 'football', 'bruch', 'shanghai', 'halveit', 'atc', 'highscore', 'bobs27', 'baseball', 'golf', 'gotcha', 'c121', 'ninelives', 'killer', 'tictactoe', 'mickey', 'scram',
+  'bermuda', 'hare', 'ecricket', 'fives', 'ko', 'beat', 'dragon', 'century', 'horse', 'shutbox', 'tactics', 'cutthroat']; // X01 (101 … 1001) steht in der Galerie ganz oben
 export const ALL_PARTY = [...PLAYABLE, ...Object.keys(SOON)];
 
 export const isPlayable = (id) => PLAYABLE.includes(id) && !!GAMES[id];

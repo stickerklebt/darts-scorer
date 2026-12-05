@@ -23,6 +23,8 @@ const DEF = () => ({
     atc: { bull: 1 },
     bobs27: {}, baseball: {}, golf: { rounds: 9 }, gotcha: {}, c121: { rounds: 10 }, ninelives: {},
     killer: {}, tictactoe: {}, mickey: { mode: 'points', rounds: 20 }, scram: { rounds: 10 },
+    bermuda: {}, hare: { lead: 2 }, ecricket: { wickets: 5 }, fives: { target: 51 }, ko: {}, beat: { lives: 3 }, dragon: { rounds: 20 },
+    century: { rounds: 3 }, horse: { target: 15 }, shutbox: { rounds: 6 }, tactics: { mode: 'points', rounds: 25 }, cutthroat: { mode: 'points', rounds: 20 },
     cricket: { mode: 'points', rounds: 20 },
     football: { goal: 16, target: 3 },
   },

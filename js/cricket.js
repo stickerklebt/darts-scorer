@@ -11,8 +11,11 @@ export const TARGETS = [20, 19, 18, 17, 16, 15, 25];
 /* Mickey Mouse: Cricket mit 20–12, „Double“ (D), „Triple“ (T) und Bull. Ein Doppel/Triple auf einer Zahl, die NICHT in der Liste
    ist (z. B. D5, T11), zählt für das Feld Double bzw. Triple (je 1 Treffer, Punkte = Wert des Darts). */
 export const MICKEY = [20, 19, 18, 17, 16, 15, 14, 13, 12, 'D', 'T', 25];
-export const targetsOf = (m) => (m.game === 'mickey' ? MICKEY : TARGETS);
-export const isCk = (m) => m.game === 'cricket' || m.game === 'mickey';
+/* Tactics: Cricket mit 20 bis 10 und Bull. Cut-Throat: Cricket-Felder, aber Punkte bekommen die GEGNER (die das Feld noch offen haben) – wenigste gewinnen. */
+export const TACTICS = [20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 25];
+export const targetsOf = (m) => (m.game === 'mickey' ? MICKEY : m.game === 'tactics' ? TACTICS : TARGETS);
+export const isCk = (m) => m.game === 'cricket' || m.game === 'mickey' || m.game === 'tactics' || m.game === 'cutthroat';
+export const cut = (m) => m.game === 'cutthroat';
 export const tLabel = (n) => (n === 25 ? 'Bull' : n === 'D' ? 'Double' : n === 'T' ? 'Triple' : String(n));
 /** Welches Feld ein Dart trifft (Mickey: D/T für Doppel/Triple außerhalb der Zahlenliste) */
 function fieldOf(m, d) {
@@ -31,7 +34,7 @@ export const rounds = (m) => m.opts.rounds || 20;
 export function state(m, withPending = true) {
   const n = m.sides.length;
   const marks = Array.from({ length: n }, () => Object.fromEntries(targetsOf(m).map((t) => [t, 0])));
-  const pts = Array(n).fill(0), hits = Array(n).fill(0);
+  const pts = Array(n).fill(0), hits = Array(n).fill(0), dealt = Array(n).fill(0);
   const apply = (s, d) => {
     const f = fieldOf(m, d);
     if (f === null) return 0;
@@ -41,21 +44,23 @@ export function state(m, withPending = true) {
     hits[s] += Math.min(add, Math.max(0, 3 - before));
     const extra = Math.max(0, before + add - 3) - Math.max(0, before - 3);
     if (m.opts.mode !== 'close' && extra > 0 && marks.some((mk, o) => o !== s && mk[f] < 3)) {
-      const p = f === 'D' || f === 'T' ? d.n * d.m : extra * f; pts[s] += p; return p;
+      const p = f === 'D' || f === 'T' ? d.n * d.m : extra * f;
+      if (cut(m)) { marks.forEach((mk, o) => { if (o !== s && mk[f] < 3) { pts[o] += p; dealt[s] += p; } }); return p; }
+      pts[s] += p; return p;
     }
     return 0;
   };
   for (const t of m.turns) for (const d of t.throws || []) apply(t.s, d);
   let pendingPts = 0;
   if (withPending) for (const d of m.pending) pendingPts += apply(curSide(m), d);
-  return { marks, pts, hits, pendingPts };
+  return { marks, pts, hits, dealt, pendingPts };
 }
 
 export const closedAll = (mk, m = null) => (m ? targetsOf(m) : TARGETS).every((t) => mk[t] >= 3);
 export const marksOf = (m, s, n) => state(m).marks[s][n];
 
-function winnersByScore(st) {
-  const best = Math.max(...st.pts);
+function winnersByScore(st, low = false) {
+  const best = low ? Math.min(...st.pts) : Math.max(...st.pts);
   let cand = st.pts.map((p, i) => (p === best ? i : -1)).filter((i) => i >= 0);
   const bh = Math.max(...cand.map((i) => st.hits[i]));
   cand = cand.filter((i) => st.hits[i] === bh);
@@ -66,13 +71,14 @@ function winnersByScore(st) {
 function hasWon(m, st, s) {
   if (!closedAll(st.marks[s], m)) return false;
   if (m.opts.mode === 'close') return true;
+  if (cut(m)) return st.pts.every((p, o) => o === s || st.pts[s] <= p);
   return st.pts.every((p, o) => o === s || st.pts[s] >= p);
 }
 
 function recordTurn(m, s, st) {
   const throws = m.pending.slice();
   const before = state({ ...m, pending: [] }, false);
-  const t = { s, pid: curThrower(m), v: st.pts[s] - before.pts[s], marks: st.hits[s] - before.hits[s], throws };
+  const t = { s, pid: curThrower(m), v: cut(m) ? st.dealt[s] - before.dealt[s] : st.pts[s] - before.pts[s], marks: st.hits[s] - before.hits[s], throws };
   m.turns.push(t);
   m.pending = [];
   return t;
@@ -95,7 +101,7 @@ export function throwDart(m, n, mult) {
   if (m.pending.length < 3) return { type: 'dart', dart: { n, m: mult } };
   const t = recordTurn(m, s, st);
   if (m.turns.length >= rounds(m) * m.sides.length) {
-    m.done = true; m.winners = winnersByScore(state(m, false));
+    m.done = true; m.winners = winnersByScore(state(m, false), cut(m));
     return { type: 'match', turn: t };
   }
   return { type: 'turn', turn: t };
@@ -118,7 +124,7 @@ export function aim(m) {
   const st = state(m), s = curSide(m), mine = st.marks[s], T = targetsOf(m);
   const fieldAim = (t) => (t === 25 ? { n: 25, m: 2 } : t === 'D' ? { n: 11, m: 2 } : t === 'T' ? { n: 11, m: 3 } : { n: t, m: 3 });
   const open = T.find((t) => mine[t] < 3);
-  const behind = m.opts.mode !== 'close' && st.pts.some((p, o) => o !== s && p > st.pts[s]);
+  const behind = m.opts.mode !== 'close' && (cut(m) ? st.pts.some((p, o) => o !== s && p < st.pts[s]) : st.pts.some((p, o) => o !== s && p > st.pts[s]));
   if (behind) {
     const score = T.find((t) => mine[t] >= 3 && st.marks.some((mk, o) => o !== s && mk[t] < 3));
     if (score) return fieldAim(score);

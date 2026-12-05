@@ -3,7 +3,7 @@
 import { S, nameOf, sideName } from '../store.js';
 import { legDetail } from '../stats.js';
 import { esc, fmt, pcVars } from './common.js';
-import { x01Table, matchScore } from './result.js';
+import { matchView } from './matchview.js';
 
 const date = (t) => new Date(t).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: '2-digit' });
 
@@ -47,7 +47,8 @@ export function legSheet(md) {
   const opp = m.sides.filter((side) => !side.includes(md.pid)).map(sideName);
   const sub = `${date(m.endedAt ?? m.startedAt)} · ${m.opts.start} ${m.opts.out === 'double' ? 'Double Out' : 'Straight Out'}${opp.length ? ` · gegen ${esc(opp.join(' · '))}` : ' · Training'}`;
   const whole = md.li === null || md.li === undefined;
-  const body = whole ? `${matchScore(m)}${x01Table(m)}${m.legs.map((_, i) => legBlock(m, i, md.pid, null)).join('')}` : legBlock(m, md.li, md.pid, md.ti);
+  if (whole) return `<div class="md">${matchView(m, md.pid)}</div><div class="sbtns md-btns"><button class="btn red" data-act="closeModal">Schließen</button></div>`;
+  const body = legBlock(m, md.li, md.pid, md.ti);
   return `<h3>${whole ? 'Match' : 'Leg'}</h3><p class="ld-sub">${sub}</p><div class="ld">${body}</div>
     <div class="sbtns"><button class="btn red" data-act="closeModal">Schließen</button></div>`;
 }

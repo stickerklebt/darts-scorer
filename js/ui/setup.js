@@ -36,7 +36,19 @@ function mainOptions(id) {
   if (id === 'scram') return optRow('Runden je Hälfte', seg('opt', 'rounds', [[5, '5'], [10, '10'], [15, '15']], o.rounds || 10)) + '<p class="foot">Scram spielt man mit genau zwei Seiten.</p>';
   if (id === 'tictactoe') return '<p class="foot">Tic Tac Toe spielt man mit genau zwei Seiten.</p>';
   if (id === 'killer') return '';
-  if (id === 'cricket' || id === 'mickey') return optRow('Variante', seg('opt', 'mode', [['points', 'Mit Punkten'], ['close', 'Nur Schließen']], o.mode))
+  const two = (t) => `<p class="foot">${t} spielt man mit genau zwei Seiten.</p>`;
+  if (id === 'bermuda') return optRow('Ziele', `<div class="optfix">${G.BERMUDA.map(G.halfLabel).join(' · ')}</div>`);
+  if (id === 'hare') return optRow('Vorsprung des Hasen', seg('opt', 'lead', [[1, '1 Feld'], [2, '2 Felder'], [3, '3 Felder']], o.lead || 2)) + '<p class="foot">Genau zwei Seiten – wer anfängt, ist der Hase.</p>';
+  if (id === 'ecricket') return optRow('Wickets je Innings', seg('opt', 'wickets', [[3, '3'], [5, '5'], [10, '10']], o.wickets || 5)) + two('Englisches Cricket');
+  if (id === 'fives') return optRow('Ziel (Punkte)', seg('opt', 'target', [[31, '31'], [51, '51'], [101, '101']], o.target || 51));
+  if (id === 'ko') return '<p class="foot">Ab zwei Seiten – richtig spannend ab drei.</p>';
+  if (id === 'beat') return optRow('Leben', seg('opt', 'lives', [[3, '3'], [5, '5']], o.lives || 3)) + '<p class="foot">Ab zwei Seiten.</p>';
+  if (id === 'dragon') return optRow('Runden (max.)', seg('opt', 'rounds', [[10, '10'], [20, '20'], [0, 'Ohne']], o.rounds ?? 20));
+  if (id === 'century') return optRow('Durchgänge', seg('opt', 'rounds', [[1, '1'], [3, '3'], [5, '5']], o.rounds || 3));
+  if (id === 'horse') return optRow('Ziel (Schritte)', seg('opt', 'target', [[10, '10'], [15, '15'], [20, '20']], o.target || 15));
+  if (id === 'shutbox') return optRow('Runden', seg('opt', 'rounds', [[4, '4'], [6, '6'], [8, '8']], o.rounds || 6));
+  if (id === 'cutthroat') return optRow('Runden (max.)', wheelHTML('rounds', 5, 40, o.rounds || 20)) + '<p class="foot">Ab zwei Seiten.</p>';
+  if (id === 'cricket' || id === 'mickey' || id === 'tactics') return optRow('Variante', seg('opt', 'mode', [['points', 'Mit Punkten'], ['close', 'Nur Schließen']], o.mode))
     + optRow('Runden (max.)', wheelHTML('rounds', 5, 40, o.rounds || 20));
   if (id === 'football') return optRow('Tore bis zum Sieg', seg('opt', 'target', [[3, '3'], [5, '5'], [7, '7']], o.target))
     + optRow('Tore (Seite 1 · Seite 2)', seg('opt', 'goal', [16, 20, 6, 19].map((g) => [g, `D${g} · D${F.opposite(g)}`]), o.goal))

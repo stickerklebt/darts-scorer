@@ -6,6 +6,7 @@ import { dartEngine } from '../engines.js';
 import * as C from '../cricket.js';
 import * as F from '../football.js';
 import { GAMES } from '../games.js';
+import { unitOf } from '../history.js';
 import { esc, fmt, pcVars } from './common.js';
 import { ribbon, trophy, cornerOrnament, laurelWreath, fuse, COLORS } from './svg.js';
 
@@ -52,8 +53,9 @@ export function x01Table(m) {
 export function partyRanks(m) {
   const ck = C.isCk(m) ? C.state(m, false) : null;
   const val = (s) => (ck ? (m.opts.mode === 'close' ? C.targetsOf(m).filter((t) => ck.marks[s][t] >= 3).length : ck.pts[s]) : dartEngine(m) ? dartEngine(m).score(m, s) : G.score(m, s));
-  const order = m.sides.map((side, s) => ({ side, s, v: val(s) })).sort((a, b) => (G.lowWins(m) ? a.v - b.v : b.v - a.v));
-  const unit = m.game === 'atc' ? ` / ${G.atcTotal(m)}` : m.game === 'golf' ? ' Schläge' : m.game === 'baseball' ? ' Runs' : m.game === 'ninelives' ? ' / 20' : C.isCk(m) && m.opts.mode === 'close' ? ` / ${C.targetsOf(m).length}` : m.game === 'cricket' ? ' Pkt' : m.game === 'football' ? ' Tore' : '';
+  // Sieger zuerst (bei Hase & Jäger, K.-o. usw. entscheidet nicht die Zahl allein), dann nach Wert
+  const order = m.sides.map((side, s) => ({ side, s, v: val(s), w: !!m.winners?.includes(s) })).sort((a, b) => (b.w - a.w) || (G.lowWins(m) ? a.v - b.v : b.v - a.v));
+  const unit = unitOf(m);
   return `<div class="ranks">${order.map((o, i) => `<div class="rk ${m.winners.includes(o.s) ? 'first' : ''}" style="${pcVars(o.s)}">
     <span class="rk-pos">${i + 1}</span><span class="rk-name">${esc(sideName(o.side))}</span><span class="rk-val">${o.v}${unit}</span></div>`).join('')}</div>`;
 }

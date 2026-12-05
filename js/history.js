@@ -27,6 +27,24 @@ function sideValue(m, s) {
   return G.score(m, s);
 }
 
+/** Einheit hinter dem Stand eines Partyspiels (Ergebnis, Historie, Match-Details) */
+export function unitOf(m) {
+  if (m.game === 'atc') return ` / ${G.atcTotal(m)}`;
+  if (m.game === 'golf') return ' Schläge';
+  if (m.game === 'baseball' || m.game === 'ecricket') return ' Runs';
+  if (m.game === 'ninelives') return ' / 20';
+  if (m.game === 'dragon') return ` / ${G.DRAGON.length}`;
+  if (m.game === 'horse') return ` / ${G.horseGoal(m)}`;
+  if (m.game === 'fives') return ` / ${G.fivesTarget(m)}`;
+  if (m.game === 'hare' || m.game === 'tictactoe') return ' Felder';
+  if (m.game === 'ko') return ' Runden';
+  if (m.game === 'beat' || m.game === 'killer') return ' Leben';
+  if (m.game === 'shutbox') return ' offen';
+  if (C.isCk(m) && m.opts.mode === 'close') return ` / ${C.targetsOf(m).length}`;
+  if (m.game === 'football') return ' Tore';
+  return ' Pkt';
+}
+
 /** Ergebnis als kurzer Text, z. B. „2 : 1 Legs“, „345 : 280“, „Solo · 21 Darts“ */
 export function resultText(m) {
   try {
@@ -36,8 +54,7 @@ export function resultText(m) {
       return X.isSets(m) ? `${m.sides.map((_, s) => X.setsWon(m, s)).join(' : ')} Sets` : `${m.sides.map((_, s) => X.legsWon(m, s)).join(' : ')} Legs`;
     }
     const v = m.sides.map((_, s) => sideValue(m, s));
-    const unit = m.game === 'atc' ? ` / ${G.atcTotal(m)}` : m.game === 'golf' ? ' Schläge' : m.game === 'baseball' ? ' Runs' : m.game === 'ninelives' ? ' / 20' : C.isCk(m) && m.opts.mode === 'close' ? ` / ${C.targetsOf(m).length}` : m.game === 'football' ? ' Tore' : ' Pkt';
-    return `${v.join(' : ')}${unit}`;
+    return `${v.join(' : ')}${unitOf(m)}`;
   } catch (e) { return ''; }
 }
 

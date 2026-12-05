@@ -200,10 +200,29 @@ export const DICT = {
   'Nur dieses Gerät': 'This device only', 'Kamera und Scoreboard auf demselben Gerät': 'Camera and scoreboard on the same device', 'Eine Kamera läuft': 'A camera is running',
   'nicht eingerichtet': 'not set up', 'Getrennt': 'Disconnected', 'Verbinde …': 'Connecting …', 'verbinde …': 'connecting …', 'Antippen für Einstellungen': 'Tap for settings',
   'Kamerabild …': 'Camera image …', 'Kamerabild groß': 'Large camera image', 'Dart nicht erkannt': 'Dart not detected', 'So lassen': 'Keep', 'Erkannt:': 'Detected:',
+  // Neue Partyspiele (Dezember 2026)
+  'Bermuda-Dreieck': 'Bermuda Triangle', 'Hase & Jäger': 'Hare & Hounds', 'Englisches Cricket': 'English Cricket', 'Fünfer': 'Fives', 'K.-o.-Runde': 'Knockout',
+  'Überbieten': 'Beat the Score', 'Drachenjagd': 'Chase the Dragon', 'Pferderennen': 'Horse Race', 'Klappe zu': 'Shut the Box',
+  'Hase': 'Hare', 'Jäger': 'Hound', 'Schläger': 'Batter', 'Werfer': 'Bowler', 'Nächstes': 'Next', 'Bis heim': 'To home', 'Abstand': 'Gap', 'Innings': 'Innings',
+  'Noch': 'To go', 'Status': 'Status', 'raus': 'out', 'dabei': 'in', 'Latte': 'Bar', 'frei': 'open', 'Bis 100': 'To 100', 'Durchgang': 'Round', 'Pferd': 'Horse',
+  'Offen': 'Open', 'Zu': 'Closed', 'über 40': 'over 40', 'K.-o.': 'Knockout', 'Treffer der Reihe nach?': 'Hits in order?', 'Ziele geschafft?': 'Targets hit?',
+  'Wickets? (25 = 1 · Bull = 2)': 'Wickets? (25 = 1 · Bull = 2)', 'Vorsprung des Hasen': "Hare's head start", '1 Feld': '1 field', '2 Felder': '2 fields', '3 Felder': '3 fields',
+  'Genau zwei Seiten – wer anfängt, ist der Hase.': 'Exactly two sides – whoever starts is the hare.', 'Wickets je Innings': 'Wickets per innings',
+  'Englisches Cricket spielt man mit genau zwei Seiten.': 'English Cricket is played by exactly two sides.', 'Ziel (Punkte)': 'Target (points)', 'Ziel (Schritte)': 'Target (steps)',
+  'Ab zwei Seiten – richtig spannend ab drei.': 'Two sides or more – best with three.', 'Ab zwei Seiten.': 'Two sides or more.', 'Ohne': 'None', 'Durchgänge': 'Rounds',
+  'Innings vorbei – jetzt wird getauscht': 'Innings over – switching now', 'Zu viel – zählt nicht': 'Too much – does not count', 'Century – genau 100!': 'Century – exactly 100!', 'Raus!': 'Out!',
+  'wenigste Punkte': 'fewest points', 'Antippen zum Spielen': 'Tap to play', 'Sieg': 'Win', 'Niederlage': 'Loss', 'Vergleich': 'Comparison', 'Verlauf': 'Progress',
+  'Leg antippen für jede Aufnahme': 'Tap a leg to see every visit', 'Deine Werte': 'Your numbers', 'Ergebnis': 'Result', 'Treffer pro Runde': 'Marks per round', 'Felder zu': 'Fields closed',
+  'Verlauf Runde für Runde': 'Round by round', 'Verlauf ausblenden': 'Hide rounds', 'je Aufnahme': 'per visit',
 };
 
 /** Texte mit Zahlen/Namen */
 const PATTERNS = [
+  [/^Schritte auf die (\d+) \(Single 1 · Double 2 · Triple 3\)$/, (m, n) => `Steps on ${n} (single 1 · double 2 · treble 3)`],
+  [/^(.+) (ist|sind) raus$/, (m, n, v) => `${n} ${v === 'ist' ? 'is' : 'are'} out`],
+  [/^Nicht überboten – noch (\d+) Leben$/, (m, n) => `Not beaten – ${n} ${n === '1' ? 'life' : 'lives'} left`],
+  [/^(.+) braucht mindestens zwei Seiten$/, (m, g) => `${g} needs at least two sides`],
+  [/^(.+) · (\d\d:\d\d) Uhr$/, (m, d, t) => `${d} · ${t}`],
   [/^Hälfte (\d) von 2 · Runde (\d+) von (\d+)$/, (m, h, r, n) => `Half ${h} of 2 · round ${r} of ${n}`],
   [/^(\d) Leben · erst das eigene Doppel$/, (m, n) => `${n} lives · own double first`],
   [/^Loch (\d+)$/, (m, n) => `Hole ${n}`],

@@ -63,6 +63,11 @@ export function partyAim(m, pos = 0) {
   if (m.game === 'baseball') return { n: round + 1, m: 3 };
   if (m.game === 'golf') return { n: round + 1, m: 2 };
   if (m.game === 'ninelives') return { n: Math.min(20, pos + 1), m: 1 };
+  if (m.game === 'bermuda') { const t = G.BERMUDA[round]; return typeof t === 'number' ? { n: t, m: 3 } : t === 'D' ? { n: 20, m: 2 } : t === 'T' ? T20 : { n: 25, m: t === 'DB' ? 2 : 1 }; }
+  if (m.game === 'hare') return { n: G.courseAt(pos + 1), m: 1 };
+  if (m.game === 'ecricket') return G.ecState(m).next === 'bowl' ? { n: 25, m: 2 } : T20;
+  if (m.game === 'dragon') return G.DRAGON[Math.min(pos, G.DRAGON.length - 1)];
+  if (m.game === 'horse') return { n: G.horseNum(m, G.curSide(m)), m: 3 };
   return T20;
 }
 /** Gotcha/121: Ziel wie beim X01 auf den Rest (Gotcha ohne Doppelpflicht, 121 mit Double Out) */
@@ -83,6 +88,18 @@ export function partyValue(m, s, darts) {
   if (m.game === 'golf') { const d = darts[darts.length - 1], t = round + 1; return !d || d.n !== t ? 5 : d.m === 2 ? 1 : d.m === 3 ? 2 : 4; }
   if (m.game === 'gotcha') return darts.reduce((a, d) => a + val(d), 0);
   if (m.game === 'c121') { const r = c121Run(m, s, darts); return r.done ? darts.length : 0; }
+  if (m.game === 'bermuda') {
+    const t = G.BERMUDA[round];
+    const ok = (d) => (typeof t === 'number' ? d.n === t : t === 'D' ? d.m === 2 : t === 'T' ? d.m === 3 : d.n === 25 && d.m === (t === 'DB' ? 2 : 1));
+    return darts.filter(ok).reduce((a, d) => a + val(d), 0);
+  }
+  if (m.game === 'hare') { const st = G.hareState(m); let pos = st.pos[s], hits = 0; const max = s === st.h ? 20 - pos : st.gap;
+    for (const d of darts) { if (hits >= max) break; if (d.n === G.courseAt(pos + 1)) { pos++; hits++; } } return hits; }
+  if (m.game === 'ecricket') return G.ecState(m).next === 'bowl' ? darts.reduce((a, d) => a + (d.n === 25 ? d.m : 0), 0) : darts.reduce((a, d) => a + val(d), 0);
+  if (m.game === 'fives' || m.game === 'ko' || m.game === 'beat' || m.game === 'century') return darts.reduce((a, d) => a + val(d), 0);
+  if (m.game === 'dragon') { let pos = G.dragonPos(m, s), hits = 0;
+    for (const d of darts) { if (pos >= G.DRAGON.length) break; const w = G.DRAGON[pos]; if (d.n === w.n && d.m === w.m) { pos++; hits++; } } return hits; }
+  if (m.game === 'horse') { const k = G.horseNum(m, s); return darts.reduce((a, d) => a + (d.n === k ? d.m : 0), 0); }
   if (m.game === 'ninelives') {
     let pos = G.nlState(m, s).pos, hits = 0;
     for (const d of darts) { if (pos >= 20) break; if (d.n === pos + 1) { pos++; hits++; } }
@@ -119,6 +136,13 @@ export function partyBotDart(m, s, darts, sigma, r = Math.random, dsigma = sigma
   if (m.game === 'ninelives') pos = G.nlState(m, s).pos + partyValue(m, s, darts);
   if (m.game === 'gotcha') { const rest = G.GOTCHA - G.gotchaScores(m)[s] - darts.reduce((a, d) => a + val(d), 0); const aim = restAim(rest, 3 - darts.length, 'single'); return throwAt(aim, sigmaFor(aim, sigma, dsigma), r); }
   if (m.game === 'c121') { const run = c121Run(m, s, darts); const aim = x01Aim(run.rest, 3 - (darts.length % 3), 'double'); return throwAt(aim, sigmaFor(aim, sigma, dsigma), r); }
+  if (m.game === 'hare') pos = G.hareState(m).pos[s] + partyValue(m, s, darts);
+  if (m.game === 'dragon') pos = G.dragonPos(m, s) + partyValue(m, s, darts);
+  // Century / Fünfer: auf eine passende Restzahl zielen (wie ein Single-Out-Finish)
+  const sum = darts.reduce((a, d) => a + val(d), 0), left = 3 - darts.length;
+  const away = () => ({ ...segmentAt(0, 240), x: 0, y: 240 }); // Ziel erreicht: Rest-Darts bewusst daneben
+  if (m.game === 'century') { const need = G.CENTURY - G.centuryState(m, s).cur - sum; if (need <= 0) return away(); const aim = need > 60 ? T20 : x01Aim(need, left, 'single'); return throwAt(aim, sigmaFor(aim, sigma, dsigma), r); }
+  if (m.game === 'fives') { const need = 5 * (G.fivesTarget(m) - G.fivesScore(m, s)) - sum; if (need <= 0) return away(); const aim = need > 60 ? T20 : x01Aim(need, left, 'single'); return throwAt(aim, sigmaFor(aim, sigma, dsigma), r); }
   const aim = partyAim(m, pos);
   return throwAt(aim, sigmaFor(aim, sigma, dsigma), r);
 }
@@ -129,5 +153,7 @@ export function partyTurnDone(m, s, darts) {
   if (m.game === 'atc') return G.atcPos(m, s) + partyValue(m, s, darts) >= G.atcTotal(m);
   if (m.game === 'ninelives') return G.nlState(m, s).pos + partyValue(m, s, darts) >= 20;
   if (m.game === 'gotcha') return G.gotchaScores(m)[s] + darts.reduce((a, d) => a + val(d), 0) >= G.GOTCHA;
+  if (m.game === 'hare') { const st = G.hareState(m); return partyValue(m, s, darts) >= (s === st.h ? 20 - st.pos[s] : st.gap); }
+  if (m.game === 'dragon') return G.dragonPos(m, s) + partyValue(m, s, darts) >= G.DRAGON.length;
   return false;
 }
