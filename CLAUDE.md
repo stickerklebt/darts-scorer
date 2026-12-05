@@ -598,3 +598,8 @@ Offen: E-Mail-Bestätigung.
 - Setup: unter dem Spielnamen „So geht’s“ (zu), antippen klappt die Erklärung auf (`ui.rulesOpen`, beim Spielwechsel wieder zu); Regeln stehen nicht mehr unter „Mehr Optionen“.
 - Statistik › Überblick › Mehr: ohne Top 10 Checkouts (auf Wunsch entfernt).
 - Spielhistorie: Filter Alle · 501 · Partyspiele (`s501`/`partyAll`; Partyspiele = alles außer der 501-Karte); S/N/=/T als kleiner farbiger Kasten (grün/rot/gelb/grau) wie in den Match-Details.
+- **Navigation (06.12.2026)**: Statistik-Unteransichten wieder als Symbol-Pille über der Reiter-Leiste (Segmented Control oben wurde zurückgenommen).
+  Seiten mit Leiste unten Platz `env(safe-area-inset-bottom) + 110px`, Statistik + 190px (Pille + Leiste), damit nichts verdeckt wird.
+- **Doppel erst ab 30 Versuchen bewertet** (`MIN_ATTEMPTS` 30 in stats.js): Farbe in Scheibe/Liste, Top 3, Lieblingsdoppel, „beste zuerst“; darunter in der Liste ausgegraut (`tr.few`).
+- **Average-Diagramm** (Scoring, `historyCharts` in stats-extra.js): Average bzw. First 9 pro Spiel der letzten 20 Spiele, jeder Wert beschriftet, y-Achse mit Zahlen,
+  Datum unten, gestrichelte Linie „Ø gesamt“ (über alle Spiele), Punkt antippen = Spiel. Kein Zoom/Reveal mehr.
