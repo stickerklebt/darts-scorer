@@ -4751,3 +4751,15 @@ body .tabs ~ .page.stats { padding-bottom: calc(env(safe-area-inset-bottom, 0px)
 .avg20 .chart-key i.dash { width: 14px !important; height: 0 !important; border-top: 1.5px dashed #eef0f3; background: none !important; }
 /* Doppel-Liste: unter 30 Versuchen ausgegraut (noch nicht bewertet) */
 .sbtable.dbl tr.few td { opacity: .42; }
+
+/* Überblick in Abschnitten (Scoring · Finishing · Mental) statt Wisch-Box; Karten bündig, gleich hoch, heller */
+.ov-sec { margin-top: 22px; }
+.ov-sec-h { margin: 0 0 10px; font-family: var(--f-num); font-weight: 400; font-size: 14px; letter-spacing: .24em; text-transform: uppercase; color: #c9ced5; }
+.ov-sec .kv { display: grid !important; grid-template-columns: repeat(3, 1fr) !important; gap: 10px !important; margin: 0 !important; }
+.ov-sec .kv.four { grid-template-columns: repeat(2, 1fr) !important; }
+.ov-sec .kv-c { margin: 0 !important; transform: none !important; translate: none !important; rotate: none !important; height: auto !important; min-height: 92px;
+  display: flex !important; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 12px 8px !important; }
+.ov-sec .kv-c small { color: #c9ced5 !important; -webkit-text-fill-color: #c9ced5 !important; }
+.ov-sec .kv-c b { color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; }
+.ov-sec .kv-c em { color: #a9aeb6 !important; }
+.co-range .a2.sm { font-size: 8.5px; fill: #8d939b; }

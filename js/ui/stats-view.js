@@ -75,28 +75,18 @@ function overviewTab(st, pid) {
   const favDbl = favK ? { k: favK, ...st.doubles.fields[favK], rate: st.doubles.fields[favK].hits / st.doubles.fields[favK].attempts } : null;
   // Alle kleinen Karten in EINER Box zum Wischen (je 6 = 3 × 2), Punkte darunter: erst die Kennzahlen, dann die aus dem Checkout-Bereich
   const fx = finishFx(pid);
-  const small = [
-    ['Lieblingsdoppel', favDbl ? favDbl.k : '–', favDbl ? rv(`${pct(favDbl.rate)} · ${favDbl.hits} / ${favDbl.attempts}`) : `ab ${MIN_ATTEMPTS} Versuchen`], ['First 9', fmt(st.f9, 2)],
-    ['Darts geworfen', st.darts, rv(`${st.points} Punkte`)], ['Ø Darts aufs Doppel', fmt(st.dartsPerCheckout), 'pro Checkout'],
-    ['180er', c.t180, '', st.t180Ref], ['Bestes Leg', st.bestLeg ? `${st.bestLeg} D` : '–', '', st.bestLegRef],
-    // Antippen: gecheckt und – ab 41 Rest – wie oft nach Dart 1 oder 2 ein Doppel stand (gestellt)
-    ...st.ranges.map((r) => [`Quote Rest ${r.name}`, pct(r.rate), rv(`${r.hits}/${r.chances} gecheckt`) + (r.setTries ? `<br>${rv(`${r.setHits}/${r.setTries} gestellt`)}` : '')]),
-    ['Break', pct(fx.brk.rate), rv(`${fx.brk.hits}/${fx.brk.tries} gebreakt`)],
-    ['Zuerst im Finish', pct(fx.first.rate), rv(`${fx.first.hits}/${fx.first.tries} Legs geholt`)],
-    ['Comeback', pct(fx.comeback.rate), rv(`${fx.comeback.hits}/${fx.comeback.tries} Legs geholt`)],
-    ['Triple im Finish', fx.triple ? fx.triple.k : '–', rv(fx.triple ? `${fx.triple.n}× getroffen` : 'noch keins')],
-  ];
-  const pages = []; for (let i = 0; i < small.length; i += 6) pages.push(small.slice(i, i + 6));
-  const pg = Math.min(pages.length - 1, ui.kvPage || 0);
+  // Gruppiert in Abschnitte (Scoring · Finishing · Mental); die Quoten je Rest-Bereich stehen als Balkendiagramm im Reiter Scoring
+  const sec = (title, list, cls = 'three') => `<section class="ov-sec"><h2 class="ov-sec-h">${title}</h2>${cards(list, cls, pid)}</section>`;
   return `<div class="hero-stat hs-epic has-rv">${HS_FX}${fuse(5, 12)}<small>Average</small><span class="glitter">${numRing()}<b class="shimmer" data-t="${fmt(st.avg, 2)}">${fmt(st.avg, 2)}</b>${sparkles(9, 7)}</span><em>${rv('Modus 501')}</em></div>
     <div class="ov-duo">
       ${record('Doppelquote', pct(st.doubles.rate), '', `${st.doubles.hits} / ${st.doubles.attempts} getroffen`)}
       ${record('Höchstes Checkout', st.highestCo ?? '–', '', checkoutHow(st.topCo[0]))}
     </div>
-    <div class="kv-carousel">
-      <div class="hf-pages kv-pages" data-k="kvPage">${pages.map((list) => `<div class="hf-page kv-page">${cards(list, 'three', pid)}</div>`).join('')}</div>
-      ${pages.length > 1 ? `<span class="hf-dots kv-dots">${pages.map((_, k) => `<button class="${pg === k ? 'on' : ''}" data-act="hfPage" data-k="kvPage" data-v="${k}" aria-label="Seite ${k + 1}"></button>`).join('')}</span>` : ''}
-    </div>
+    ${sec('Scoring', [['First 9', fmt(st.f9, 2)], ['180er', c.t180, '', st.t180Ref], ['Bestes Leg', st.bestLeg ? `${st.bestLeg} D` : '–', '', st.bestLegRef], ['Darts geworfen', st.darts, rv(`${st.points} Punkte`)]], 'four')}
+    ${sec('Finishing', [['Lieblingsdoppel', favDbl ? favDbl.k : '–', favDbl ? rv(`${pct(favDbl.rate)} · ${favDbl.hits} / ${favDbl.attempts}`) : `ab ${MIN_ATTEMPTS} Versuchen`],
+      ['Ø Darts aufs Doppel', fmt(st.dartsPerCheckout), 'pro Checkout'], ['Triple im Finish', fx.triple ? fx.triple.k : '–', rv(fx.triple ? `${fx.triple.n}× getroffen` : 'noch keins')]])}
+    ${sec('Mental', [['Break', pct(fx.brk.rate), rv(`${fx.brk.hits}/${fx.brk.tries} gebreakt`)], ['Zuerst im Finish', pct(fx.first.rate), rv(`${fx.first.hits}/${fx.first.tries} Legs geholt`)],
+      ['Comeback', pct(fx.comeback.rate), rv(`${fx.comeback.hits}/${fx.comeback.tries} Legs geholt`)]])}
     <button class="ov-more-btn ${ui.ovMore ? 'on' : ''}" data-act="ovMore">${ui.ovMore ? 'Weniger' : 'Mehr'} ${icon('chevR', 2.4, 16)}</button>
     ${ui.ovMore ? `<div class="ov-more">
     ${insightsBlock(cachedInsights(pid))}
@@ -190,15 +180,32 @@ export function doublesBlock(st, sel, withList = true) {
     mit weichem Leuchten und Lichtern, die durch die Linie wandern (gleicher Verlauf wie ratioColor in board.js) */
 const DBL_SCALE = '<div class="dbl-scale" role="img" aria-label="Farbskala: links schwach, rechts stark"><i class="ds-glow"></i><i class="ds-line"></i><i class="ds-run"></i><i class="ds-run r2"></i></div>';
 
+/** Checkout-Quote je Rest-Bereich als Balken (statt 8 einzelner Karten): Quote über dem Balken, Bereich darunter, gecheckt/Versuche klein */
+function coRangeChart(st, title) {
+  const R = st.ranges.filter((r) => r.chances > 0);
+  if (!R.length) return `<div class="chartbox co-range"><h3 class="ch-h">${title}</h3><p class="chart-empty">Noch keine Checkout-Versuche.</p></div>`;
+  const W = 340, H = 200, T = 24, B = 44, n = st.ranges.length, bw = (W - 8) / n, ih = H - T - B;
+  const max = Math.max(0.25, ...st.ranges.map((r) => r.rate || 0));
+  const bars = st.ranges.map((r, i) => {
+    const h = r.chances ? Math.max(2, (r.rate / max) * ih) : 0, x = 4 + i * bw + bw * 0.16, w = bw * 0.68, y = T + ih - h;
+    return `${r.chances ? `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="3" fill="${r.chances >= 10 ? '#d6455f' : '#6b7078'}"/>
+      <text x="${(x + w / 2).toFixed(1)}" y="${(y - 6).toFixed(1)}" class="a2 pv" text-anchor="middle">${Math.round(r.rate * 100)}%</text>` : ''}
+      <text x="${(x + w / 2).toFixed(1)}" y="${H - 26}" class="a2" text-anchor="middle">${r.name}</text>
+      <text x="${(x + w / 2).toFixed(1)}" y="${H - 12}" class="a2 sm" text-anchor="middle">${r.hits}/${r.chances}</text>`;
+  }).join('');
+  return `<div class="chartbox co-range"><h3 class="ch-h">${title} <small>gecheckt / Versuche</small></h3>
+    <svg class="chart avg20-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Checkout-Quote je Rest-Bereich"><path d="M4 ${T + ih}H${W - 4}" stroke="#eef0f3" stroke-opacity=".2"/>${bars}</svg>
+    <div class="chart-key"><span><i style="background:#d6455f"></i>ab 10 Versuchen</span><span><i style="background:#6b7078"></i>wenige Versuche</span></div></div>`;
+}
 /** „Scoring“: zuerst die Verläufe, darunter alles Weitere eingeklappt */
 function moreTab(st, pid) {
   // Average-Verlauf, Aufnahmen im Leg, Doppelquote-Verlauf, Verteilung der Aufnahmen. Checkout steht im Reiter Doppel.
   const lc = legCurve(matchesOf(S.matches, pid, S.statsPeriod), pid);
   // Verteilung der Aufnahmen (Standard) und Aufnahmen im Leg teilen sich einen Kasten – lange auf den Titel drücken schaltet um
-  const DIST_KINDS = [['dist', 'Verteilung der Aufnahmen'], ['leg', 'Aufnahmen im Leg']];
-  const dk = ui.distKind === 'leg' ? 'leg' : 'dist';
+  const DIST_KINDS = [['dist', 'Verteilung der Aufnahmen'], ['leg', 'Aufnahmen im Leg'], ['co', 'Checkout-Quote je Rest']];
+  const dk = ui.distKind === 'leg' || ui.distKind === 'co' ? ui.distKind : 'dist';
   const title = pickTitle('dist', DIST_KINDS, dk, DIST_KINDS.find(([k]) => k === dk)[1]);
-  const distBox = dk === 'leg'
+  const distBox = dk === 'co' ? coRangeChart(st, title) : dk === 'leg'
     ? chartBox(title, `Ø Punkte je Aufnahme von 501 bis 170${lc.avgTurns ? ` · im Schnitt ${fmt(lc.avgTurns, 1)} Aufnahmen` : ''}`, legCurveChart(lc.points))
     : distChart(st, title);
   return block('', historyCharts(st, pid) + distBox + doubleChart(st, pid));

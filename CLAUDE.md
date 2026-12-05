@@ -603,3 +603,6 @@ Offen: E-Mail-Bestätigung.
 - **Doppel erst ab 30 Versuchen bewertet** (`MIN_ATTEMPTS` 30 in stats.js): Farbe in Scheibe/Liste, Top 3, Lieblingsdoppel, „beste zuerst“; darunter in der Liste ausgegraut (`tr.few`).
 - **Average-Diagramm** (Scoring, `historyCharts` in stats-extra.js): Average bzw. First 9 pro Spiel der letzten 20 Spiele, jeder Wert beschriftet, y-Achse mit Zahlen,
   Datum unten, gestrichelte Linie „Ø gesamt“ (über alle Spiele), Punkt antippen = Spiel. Kein Zoom/Reveal mehr.
+- **Überblick in Abschnitten** (statt Wisch-Box `.kv-carousel`): Average · Doppelquote/Höchstes Checkout · „Scoring“ (First 9, 180er, Bestes Leg, Darts geworfen) ·
+  „Finishing“ (Lieblingsdoppel, Ø Darts aufs Doppel, Triple im Finish) · „Mental“ (Break, Zuerst im Finish, Comeback) · Mehr. Karten bündig, gleich hoch, helle Schrift.
+  Die 8 Karten „Quote Rest …“ sind jetzt EIN Balkendiagramm „Checkout-Quote je Rest“ im Reiter Scoring, mittlerer Kasten (Titel antippen → Verteilung · Aufnahmen im Leg · Checkout-Quote je Rest, `ui.distKind = 'co'`, `coRangeChart`).
