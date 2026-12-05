@@ -100,25 +100,25 @@ test('movingAvg überspringt Lücken', () => {
 import { doubleTier, doubleRating } from '../js/stats.js';
 test('Doppelfarben relativ zur eigenen Gesamtquote', () => {
   // Gesamtquote 5 %, D4 mit 8 % (2/25) → deutlich besser (grün)
-  assert.equal(doubleTier(2, 25, 0.05), 'great');
-  assert.equal(doubleTier(1, 20, 0.05), 'avg');       // 5 % ≈ eigene Quote → gold
-  assert.equal(doubleTier(1, 16, 0.05), 'good');      // 6,25 % → 1,25× → hellgrün
+  assert.equal(doubleTier(6, 75, 0.05), 'great');
+  assert.equal(doubleTier(3, 60, 0.05), 'avg');       // 5 % ≈ eigene Quote → gold
+  assert.equal(doubleTier(3, 48, 0.05), 'good');      // 6,25 % → 1,25× → hellgrün
   assert.equal(doubleTier(1, 30, 0.05), 'weak');      // 3,3 % → 0,67×
-  assert.equal(doubleTier(0, 12, 0.05), 'bad');       // 0 % → rot
-  assert.equal(doubleTier(4, 10, 0.4), 'avg', 'feste 40-%-Grenze gilt nicht mehr');
-  assert.equal(doubleTier(3, 9, 0.05), null, 'unter 10 Versuchen: keine Farbe');
-  assert.equal(doubleTier(0, 12, 0), 'avg', 'Gesamtquote 0 und Feld 0 → wie die eigene Quote');
+  assert.equal(doubleTier(0, 36, 0.05), 'bad');       // 0 % → rot
+  assert.equal(doubleTier(12, 30, 0.4), 'avg', 'feste 40-%-Grenze gilt nicht mehr');
+  assert.equal(doubleTier(3, 29, 0.05), null, 'unter 30 Versuchen: keine Farbe');
+  assert.equal(doubleTier(0, 36, 0), 'avg', 'Gesamtquote 0 und Feld 0 → wie die eigene Quote');
 });
 
 test('Doppel: die 3 besten werden markiert, zu wenige Versuche nie', () => {
   const r = doubleRating({ rate: 0.1, fields: {
-    D20: { attempts: 20, hits: 2 }, D16: { attempts: 10, hits: 3 }, D8: { attempts: 12, hits: 2 },
-    D10: { attempts: 10, hits: 2 }, D1: { attempts: 2, hits: 2 }, D5: { attempts: 9, hits: 0 },
+    D20: { attempts: 60, hits: 6 }, D16: { attempts: 30, hits: 9 }, D8: { attempts: 36, hits: 6 },
+    D10: { attempts: 30, hits: 6 }, D1: { attempts: 2, hits: 2 }, D5: { attempts: 29, hits: 0 },
   } });
   assert.equal(r.D16.top, 1); assert.equal(r.D10.top, 2); assert.equal(r.D8.top, 3);
   assert.equal(r.D20.top, null);
   assert.equal(r.D1.top, null); assert.equal(r.D1.tier, null);
-  assert.equal(r.D5.top, null); assert.equal(r.D5.tier, null); // 9 Versuche: noch nicht bewertet
+  assert.equal(r.D5.top, null); assert.equal(r.D5.tier, null); // 29 Versuche: noch nicht bewertet
 });
 
 import { quickScores } from '../js/stats.js';
