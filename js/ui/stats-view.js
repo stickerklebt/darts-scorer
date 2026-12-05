@@ -233,7 +233,7 @@ function cachedStats(pid) {
 export function statsView() {
   const pid = statsPid();
   const st = cachedStats(pid);
-  const head = `<main class="page stats">${statsHeader(pid)}`;
+  const head = `<main class="page stats">${statsHeader(pid)}<button class="st-hist" data-act="history">${icon('clock', 2, 18)}<span>Spielhistorie</span>${icon('chevR', 2.4, 16)}</button>`;
   if (!st.matches) return `${head}${emptyState(pid, matchesOf(S.matches, pid).length > 0)}</main>`;
   const sub = subOf(S.statsSub);
   // Unter-Reiter als kleine Symbol-Pille, die über dem Haupt-Reiter „Statistik“ unten auftaucht; Wechsel auch per Wischen (main.js)

@@ -211,7 +211,7 @@ export const DICT = {
   'Englisches Cricket spielt man mit genau zwei Seiten.': 'English Cricket is played by exactly two sides.', 'Ziel (Punkte)': 'Target (points)', 'Ziel (Schritte)': 'Target (steps)',
   'Ab zwei Seiten – richtig spannend ab drei.': 'Two sides or more – best with three.', 'Ab zwei Seiten.': 'Two sides or more.', 'Ohne': 'None', 'Durchgänge': 'Rounds',
   'Innings vorbei – jetzt wird getauscht': 'Innings over – switching now', 'Zu viel – zählt nicht': 'Too much – does not count', 'Century – genau 100!': 'Century – exactly 100!', 'Raus!': 'Out!',
-  'So geht’s': 'How to play', 'wenigste Punkte': 'fewest points', 'Antippen zum Spielen': 'Tap to play', 'Sieg': 'Win', 'Niederlage': 'Loss', 'Vergleich': 'Comparison', 'Verlauf': 'Progress',
+  'So geht’s': 'How to play', 'Erst mal reinschauen': 'Just take a look', 'ohne Konto · ein Jahr Beispielspiele': 'no account · a year of sample games', 'Freunde gibt es mit Konto': 'Friends need an account', 'Mit einem eigenen Konto siehst du die Statistik deiner Freunde und spielst online gegen sie.': 'With your own account you see your friends’ stats and play them online.', 'Konto erstellen': 'Create account', 'wenigste Punkte': 'fewest points', 'Antippen zum Spielen': 'Tap to play', 'Sieg': 'Win', 'Niederlage': 'Loss', 'Vergleich': 'Comparison', 'Verlauf': 'Progress',
   'Leg antippen für jede Aufnahme': 'Tap a leg to see every visit', 'Deine Werte': 'Your numbers', 'Ergebnis': 'Result', 'Treffer pro Runde': 'Marks per round', 'Felder zu': 'Fields closed',
   'Verlauf Runde für Runde': 'Round by round', 'Verlauf ausblenden': 'Hide rounds', 'je Aufnahme': 'per visit',
 };

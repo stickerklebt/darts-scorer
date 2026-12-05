@@ -606,3 +606,6 @@ Offen: E-Mail-Bestätigung.
 - **Überblick in Abschnitten** (statt Wisch-Box `.kv-carousel`): Average · Doppelquote/Höchstes Checkout · „Scoring“ (First 9, 180er, Bestes Leg, Darts geworfen) ·
   „Finishing“ (Lieblingsdoppel, Ø Darts aufs Doppel, Triple im Finish) · „Mental“ (Break, Zuerst im Finish, Comeback) · Mehr. Karten bündig, gleich hoch, helle Schrift.
   Die 8 Karten „Quote Rest …“ sind jetzt EIN Balkendiagramm „Checkout-Quote je Rest“ im Reiter Scoring, mittlerer Kasten (Titel antippen → Verteilung · Aufnahmen im Leg · Checkout-Quote je Rest, `ui.distKind = 'co'`, `coRangeChart`).
+- **More/Login (06.12.2026)**: Spielhistorie nicht mehr als Kachel in More, sondern als Zeile oben im Reiter Stats (`.st-hist`, Zurück führt nach Stats).
+  Demo-Modus: in More statt Fehlermeldung „Erneut versuchen“ ein gesperrter Bereich „Freunde gibt es mit Konto“ + Knopf „Konto erstellen“ (`logout` beendet die Demo → Anmeldung).
+  Anmeldung: „Erst mal reinschauen“ ist ein echter zweiter Knopf (`.auth-try`, Untertitel „ohne Konto · ein Jahr Beispielspiele“).

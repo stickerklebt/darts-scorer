@@ -83,6 +83,11 @@ const plainDart = () => `<svg viewBox="0 0 600 70" aria-label="Dart (Platzhalter
   <path d="M420 35 H594" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
 </svg>`;
 
+
+/** Demo-Modus: kein Fehler, sondern ein gesperrter Bereich mit klarem nächsten Schritt */
+const demoLock = () => `<section class="demo-lock"><h2>Freunde gibt es mit Konto</h2>
+  <p>Mit einem eigenen Konto siehst du die Statistik deiner Freunde und spielst online gegen sie.</p>
+  <button class="btn red big" data-act="logout">Konto erstellen</button></section>`;
 export function friendsView() {
   const me = auth.user, f = ui.friends?.data, err = ui.friends?.error;
   const friends = f?.friends || [], inc = f?.incoming || [], out = f?.outgoing || [];
@@ -96,13 +101,8 @@ export function friendsView() {
       : `<div class="empty-card"><div>${stars(3, '#08080a', 14)}<h2 class="display">Noch allein am Oche</h2>
           <p>Such oben nach dem Namen deiner Freunde und schick eine Anfrage. Sobald sie annehmen, siehst du ihre Statistik.</p></div></div>`;
   // Backstage: oben das eigene Banner, in der Mitte die Freunde, unten die Kacheln (Spielhistorie, eigener Caller, Einstellungen, Kamera)
-  const tiles = [['history', 'clock', 'Spielhistorie', 'Alle Spiele · löschen'], ['camAsDevice', 'cam', 'Kamera', 'Dieses Handy filmt das Board'], ['settings', 'gear', 'Einstellungen', 'Konto · Ansage · Eingabe']];
-  return `<main class="page friends backstage">
-    ${myBanner(me?.username || '')}
-    ${(ui.invites || []).length ? `<h2 class="label">Einladungen zum Spiel</h2><div class="slist">${ui.invites.map((v) => `<div class="srow">${chip(v.host)}
-      <span class="lbl">${esc(v.host)} möchte gegen dich spielen<small>${v.game === 'x01' ? `${v.opts?.start} · First to ${v.opts?.target}` : esc(GAMES[v.game]?.title || '')}</small></span>
-      <button class="btn line sm-btn" data-act="inviteNo" data-v="${esc(v.id)}">Ablehnen</button><button class="btn red sm-btn" data-act="inviteYes" data-v="${esc(v.id)}">Spielen</button></div>`).join('')}</div>` : ''}
-    <h2 class="label">Freund hinzufügen</h2>
+  const tiles = [['camAsDevice', 'cam', 'Kamera', 'Dieses Handy filmt das Board'], ['settings', 'gear', 'Einstellungen', 'Konto · Ansage · Eingabe']];
+  const friendsBlock = () => `    <h2 class="label">Freund hinzufügen</h2>
     <input id="friendSearch" class="field search" value="${esc(ui.fsearch?.q || '')}" placeholder="Namen suchen …" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search">
     ${searchRows()}
     ${inc.length ? `<h2 class="label">Anfragen <span class="badge-n">${inc.length}</span></h2>
@@ -113,6 +113,13 @@ export function friendsView() {
     ${out.length ? `<h2 class="label">Gesendete Anfragen</h2>
       <div class="slist">${out.map((x) => `<div class="srow">${chip(x.username)}<span class="lbl">${esc(x.username)}<small>wartet auf Antwort</small></span>
         <button class="btn line sm-btn" data-act="friendCancel" data-v="${esc(x.id)}">Zurückziehen</button></div>`).join('')}</div>` : ''}
+`;
+  return `<main class="page friends backstage">
+    ${myBanner(me?.username || '')}
+    ${(ui.invites || []).length ? `<h2 class="label">Einladungen zum Spiel</h2><div class="slist">${ui.invites.map((v) => `<div class="srow">${chip(v.host)}
+      <span class="lbl">${esc(v.host)} möchte gegen dich spielen<small>${v.game === 'x01' ? `${v.opts?.start} · First to ${v.opts?.target}` : esc(GAMES[v.game]?.title || '')}</small></span>
+      <button class="btn line sm-btn" data-act="inviteNo" data-v="${esc(v.id)}">Ablehnen</button><button class="btn red sm-btn" data-act="inviteYes" data-v="${esc(v.id)}">Spielen</button></div>`).join('')}</div>` : ''}
+    ${me?.demo ? demoLock() : friendsBlock()}
     ${confirmBlock()}
     <h2 class="label">Mehr</h2>
     ${camBlock()}
