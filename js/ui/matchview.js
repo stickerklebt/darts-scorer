@@ -40,8 +40,9 @@ function head(m, pid, big, unitTxt) {
   const score = m.sides.length === 2
     ? `<div class="md-score">${order.map((s, k) => `${k ? '<i class="md-colon">:</i>' : ''}<div class="md-side ${m.winners?.includes(s) ? 'won' : 'lost'} ${k ? 'r' : 'l'}"><b>${big(s)}</b><span>${esc(sideName(m.sides[s]))}</span></div>`).join('')}</div>${unitTxt ? `<p class="md-unit">${unitTxt}</p>` : ''}`
     : '';
-  return `<header class="md-head"><span class="md-out ${o.k}">${esc(o.txt)}</span>
-    <h3 class="md-mode">${esc(modeLine(m))}</h3><p class="md-when">${dateLong(when(m))} · ${clock(when(m))} Uhr</p></header>${score}`;
+  // Ausgang als breites, farbiges Band (Sieg grün, Niederlage rot – echte Farben, unabhängig vom Farb-Design)
+  return `<header class="md-head"><div class="md-res ${o.k} truecol">${esc(o.txt)}</div>
+    <p class="md-mode">${esc(modeLine(m))}</p><p class="md-when">${dateLong(when(m))} · ${clock(when(m))} Uhr</p></header>${score}`;
 }
 
 /** Direkter Vergleich zweier Seiten: [Begriff, Wert(s), Anzeige(v, s), 'max' | 'min' | null, Zusatz(s)?] */

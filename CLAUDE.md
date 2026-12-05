@@ -589,7 +589,7 @@ Offen: E-Mail-Bestätigung.
   Mitte antippen = spielen, Nachbar antippen = hindrehen (`pcarTap`), Maus ziehen mit Schwung, Pfeiltasten; darunter Name + Regel des mittleren und „x / N“ (`ui.pcarId`). Kein Kasten um die Kacheln.
 - **Spielhistorie schlank**: Zeile nur S/N/=/T · „gegen …“ · rechts der Tag (TT.MM.) – kein Symbol, keine Uhrzeit, kein Ergebnis, kein Ø, kein Hinweistext.
 - **Match-Details neu** (`ui/matchview.js`, Historie und Statistik › Match): nach UX-Forschung (umgekehrte Pyramide, Progressive Disclosure, NN/g Mobile-Tabellen ≤ 2 Wertspalten,
-  Position/Länge vor Fläche – Cleveland & McGill): oben Ausgang als Pille (Sieg/Niederlage/…), Modus + Datum klein, Spielstand groß (eigene Seite links);
+  Position/Länge vor Fläche – Cleveland & McGill): oben Ausgang als breites farbiges Band (Sieg grün, Niederlage rot, Unentschieden gelb – `.truecol` dreht das Farb-Design zurück), keine Text-Schatten/Glows (wurden im Farb-Design blau), Modus + Datum klein, Spielstand groß (eigene Seite links);
   „Vergleich“: Wert · Begriff · Wert mit Balken von der Mitte nach außen, Besserer hell (Average, First 9, Doppelquote, Höchstes Finish, Höchste Aufnahme, 100+, 180er nur wenn vorhanden, Bestes Leg);
   „Verlauf“: Leg für Leg (Sieger, Finish, Darts, Zwischenstand), Leg antippen → jede Aufnahme als Chips (`ui.mdLeg`). Partyspiele: Platzierung (Sieger zuerst), Cricket-Familie im Vergleich
   (Punkte, Treffer, Treffer pro Runde, Felder zu), „Verlauf Runde für Runde“ erst auf Knopfdruck (`ui.mdRounds`). „Spiel löschen“ nur noch als leiser Textknopf unter „Schließen“.
