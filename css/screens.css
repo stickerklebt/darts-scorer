@@ -4777,3 +4777,10 @@ body .tabs ~ .page.stats { padding-bottom: calc(env(safe-area-inset-bottom, 0px)
 .demo-lock { margin: 18px 0 6px; padding: 22px 18px; border-radius: var(--r-panel, 10px); text-align: center; background: rgba(255,255,255,.04); border: 1px solid rgba(222,226,231,.18); }
 .demo-lock h2 { margin: 0 0 8px; font-family: 'Bodoni Moda', 'Bodoni 72', Didot, serif; font-weight: 500; font-size: 22px; color: #f2f4f7; }
 .demo-lock p { margin: 0 0 16px; font-size: 15px; line-height: 1.45; color: #c9ced5; }
+
+/* Überblick-Abschnitte: Zahl immer mittig – die erst nach Antippen sichtbare Zusatzzeile nimmt keinen Platz neben der Zahl ein */
+.ov-sec .kv-c { position: relative; }
+.ov-sec .kv-row { display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center; gap: 0 !important; overflow: visible !important; position: relative; width: 100%; }
+.ov-sec .kv-row b { margin: 0 !important; }
+.ov-sec .kv-row em { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 2px !important; font-size: 12px !important; white-space: nowrap; overflow: visible !important; }
+.ov-sec .kv-c b { text-align: center; width: 100%; }
