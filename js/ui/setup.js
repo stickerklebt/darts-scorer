@@ -75,11 +75,7 @@ function moreOptions(id) {
       <div class="opts">${anwurf || ''}${team}${x01}</div>
       ${S.teamMode ? '<p class="foot">Tippe bei den Spielern auf „Team“, um sie zuzuordnen. Im Team wird reihum geworfen, in der Reihenfolge der Liste.</p>' : ''}
       ${id === 'x01' && o.mode === 'sets' ? `<p class="foot">Ein Set gewinnt, wer zuerst ${X.LEGS_PER_SET} Legs holt.</p>` : ''}
-      ${id === 'x01' && ui.x01Var !== 'other' ? `<button class="x01-link big" data-act="partyBrowse" data-hi="x01"><span class="xl-t"><b>X01 · Double In · Single Out</b></span>${icon('chevR', 2.4, 22)}</button>` : `<section class="rules"><div class="rules-in">
-        ${badge(id, 40)}<span class="overline">Die Spielregeln</span>
-        <h2 class="display">${g.title}</h2>${divider('#08080a')}<p>${g.desc}</p>
-        ${id === 'x01' ? '<p class="small">Nur 501-Matches zählen für die Statistik.</p>' : ''}
-      </div></section>`}
+      ${id === 'x01' && ui.x01Var !== 'other' ? `<button class="x01-link big" data-act="partyBrowse" data-hi="x01"><span class="xl-t"><b>X01 · Double In · Single Out</b></span>${icon('chevR', 2.4, 22)}</button>` : ''}
     </div>` : ''}
   </div>`;
 }
@@ -129,6 +125,7 @@ export function setupView() {
     ${id === 'x01' && ui.x01Var !== 'other'
     ? `<div class="su-title su-501">${metal501(S.opts.x01.out === 'single' ? 'Single Out' : 'Double Out', 'small')}</div>`
     : `<div class="su-title su-metal">${metalBadge(id, 54)}<h1>${id === 'x01' ? 'X01' : g.title}</h1>${id === 'x01' ? '<small>Double In · Single Out</small>' : ''}</div>`}
+    ${id === 'x01' && ui.x01Var !== 'other' ? '' : `<div class="su-how ${ui.rulesOpen ? 'open' : ''}"><button class="su-how-b" data-act="rulesToggle" aria-expanded="${ui.rulesOpen ? 'true' : 'false'}">So geht’s ${icon('chevR', 2.4, 14)}</button>${ui.rulesOpen ? `<p class="su-how-t">${g.desc}</p>` : ''}</div>`}
     ${plist}
     ${remote ? `<p class="foot"><b class="solo-hint">Online gegen ${esc(remote.name)}:</b> jeder an seinem Gerät, der Anwurf wird ausgelost.</p>` : ''}
     <div class="opts">${mainOptions(id)}</div>

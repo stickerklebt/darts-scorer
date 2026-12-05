@@ -595,3 +595,4 @@ Offen: E-Mail-Bestätigung.
   (Punkte, Treffer, Treffer pro Runde, Felder zu), „Verlauf Runde für Runde“ erst auf Knopfdruck (`ui.mdRounds`). „Spiel löschen“ nur noch als leiser Textknopf unter „Schließen“.
 - Haupt-Reiter in Systemschrift (500, 13 px, .18em gesperrt) – League Gothic wirkte zu zusammengedrückt.
 - Setup › Zurück: kam man von der Partyspiele-Walze, geht es dorthin zurück (`ui.setupFrom`, Aktion `setupBack`), sonst zur Startseite.
+- Setup: unter dem Spielnamen „So geht’s“ (zu), antippen klappt die Erklärung auf (`ui.rulesOpen`, beim Spielwechsel wieder zu); Regeln stehen nicht mehr unter „Mehr Optionen“.

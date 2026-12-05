@@ -4687,3 +4687,14 @@ html.theme-light .sheet .md .truecol { filter: invert(1) hue-rotate(180deg) !imp
 
 /* Haupt-Reiter: klare, breite Systemschrift statt schmaler League Gothic */
 body .tabs .tab, body .tabs .tab > span { font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif !important; font-weight: 500 !important; font-size: 13px !important; letter-spacing: .18em !important; font-stretch: normal !important; transform: none !important; }
+
+/* Setup: „So geht’s“ unter dem Spielnamen – zu, antippen klappt die Erklärung auf (kontextuelle Hilfe, nichts sonst) */
+.su-title.su-metal { margin-bottom: 10px !important; }
+.su-title.su-metal h1 { line-height: 1.2 !important; padding-top: .12em; overflow: visible !important; }
+.su-how { display: flex; flex-direction: column; align-items: center; margin: 0 auto 26px; max-width: 520px; }
+.su-how-b { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 999px; background: rgba(255,255,255,.05); border: 1px solid rgba(222,226,231,.28);
+  color: #e6e9ee; font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; font-size: 13px; font-weight: 500; letter-spacing: .06em; cursor: pointer; }
+.su-how-b svg { transition: transform .2s; }
+.su-how.open .su-how-b svg { transform: rotate(90deg); }
+.su-how-t { margin: 12px 0 0; padding: 14px 16px; border-radius: 14px; background: rgba(255,255,255,.04); border: 1px solid rgba(222,226,231,.14);
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; font-size: 15px; line-height: 1.5; color: #dfe2e7; text-align: left; animation: bFade .25s ease-out; }
