@@ -4673,3 +4673,14 @@ html.theme-light .sheet .md .truecol { filter: invert(1) hue-rotate(180deg) !imp
 .sheet .md .md-ln, .sheet .md .md-lx small { color: #9da3ab; }
 .sheet .md .md-chips i.co { color: #fff; border-color: #fff; }
 .sheet .md .md-nm, .sheet .md .md-vn { font-family: var(--f-text); }
+
+/* Partyspiele-Walze größer und clean (05.12.2026): kein Regeltext, nur Kachel + Name, mittig im Bild */
+.pcar-page { display: flex; flex-direction: column; justify-content: center; min-height: calc(100svh - 150px); padding-bottom: 40px; }
+.pcar { padding: 30px 0 10px; }
+.pcar-track { padding: 0 calc(50% - 125px); }
+.pcar-i { width: 250px; gap: 18px; }
+.pcar-tile { width: 228px; height: 228px; border-radius: 36px; }
+.pcar-name { font-size: 28px; max-width: 246px; }
+.pcar-tap { margin-top: 14px; }
+.pcar-count { margin-top: 22px; }
+@media (max-width: 600px) { .pcar-tile { width: 210px; height: 210px; border-radius: 32px; } .pcar-name { font-size: 25px; } }

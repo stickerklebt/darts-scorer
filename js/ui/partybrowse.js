@@ -11,7 +11,7 @@ export function tileArt(id, size = 52) {
   return hasSymbol(id) ? metalBadge(id, size) : metalBadge(id, size, esc(partyInfo(id)?.tile || '?'));
 }
 
-const ITEM = 190; // Breite eines Modus auf der Walze in px (muss zu .pcar-i in screens.css passen)
+const ITEM = 250; // Breite eines Modus auf der Walze in px (muss zu .pcar-i in screens.css passen)
 const list = () => ALL_PARTY.filter((id) => partyInfo(id)?.playable);
 const nameOf = (id) => (id === 'x01' ? 'X01' : partyInfo(id).title);
 
@@ -19,16 +19,15 @@ export function partyBrowseView() {
   const L = list();
   if (ui.pbHi && L.includes(ui.pbHi)) { ui.pcarId = ui.pbHi; ui.pbHi = null; } // z. B. X01 aus dem Setup: gleich in die Mitte
   if (!L.includes(ui.pcarId)) ui.pcarId = L[0];
-  const i = L.indexOf(ui.pcarId), p = partyInfo(ui.pcarId);
+  const i = L.indexOf(ui.pcarId);
   const item = (id, k) => `<button class="pcar-i ${k === i ? 'on' : ''}" data-act="pcarTap" data-v="${id}" data-i="${k}" ${id === 'x01' ? 'data-var="other"' : ''} aria-label="${esc(nameOf(id))}">
-      <span class="pcar-tile">${tileArt(id, 96)}</span><b class="pcar-name">${esc(nameOf(id))}</b></button>`;
+      <span class="pcar-tile">${tileArt(id, 130)}</span><b class="pcar-name">${esc(nameOf(id))}</b></button>`;
   return `<header class="bar"><button class="sq" data-act="home" aria-label="Zurück">${icon('chevL', 2.6)}</button><span class="bar-title">Partyspiele</span><span class="sq ghost"></span></header>
   <main class="page pbrowse pcar-page">
     <div class="pcar" data-i="${i}" tabindex="0" role="listbox" aria-label="Partyspiele – wischen zum Wechseln">
       <div class="pcar-track">${L.map(item).join('')}</div>
     </div>
     <p class="pcar-tap">Antippen zum Spielen</p>
-    <section class="pcar-info"><h2>${esc(ui.pcarId === 'x01' ? 'X01 · Double In · Single Out' : p.title)}</h2><p>${esc(p.desc)}</p></section>
     <p class="pcar-count"><b>${i + 1}</b> / ${L.length}</p>
   </main>`;
 }
