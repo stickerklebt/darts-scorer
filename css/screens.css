@@ -4743,13 +4743,6 @@ html.theme-hue .history .hist-min .ml-res { filter: saturate(calc(1 / var(--ds, 
    Untere Leiste = nur Hauptnavigation; Statistik-Unteransichten als Segmented Control oben im Inhalt. */
 /* 1. Nichts wird verdeckt: Inhalt endet über der Leiste (+ Home-Indikator) */
 body .tabs ~ .page, body .page.stats, body .page.backstage, body .page.play { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 104px) !important; }
-/* 2. Lesbarkeit: inaktiv 60 % Weiß (> 4,5:1 auf Schwarz), 13 px, weniger Sperrung; aktiv zusätzlich Hintergrund-Pille + Punkt */
-body .tabs .tab, body .tabs .tab > span { font-size: 13px !important; letter-spacing: .08em !important; }
-body .tabs .tab > span { color: rgba(255,255,255,.6) !important; -webkit-text-fill-color: rgba(255,255,255,.6) !important; text-shadow: none !important; }
-body .tabs .tab { position: relative; min-height: 44px; border-radius: 999px !important; }
-body .tabs .tab.on { background: rgba(255,255,255,.1) !important; }
-body .tabs .tab.on > span { color: #fff !important; -webkit-text-fill-color: #fff !important; text-shadow: 0 0 10px rgba(255,255,255,.45) !important; }
-body .tabs .tab.on::after { content: ""; position: absolute; left: 50%; bottom: 5px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: #fff; }
 /* 3./4. Segmented Control der Statistik */
 .stseg { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 8px); z-index: 20; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin: 6px 0 16px; padding: 4px;
   border-radius: 14px; background: rgba(20,20,22,.92); border: 1px solid rgba(222,226,231,.16); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
