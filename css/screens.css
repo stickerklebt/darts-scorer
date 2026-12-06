@@ -4812,3 +4812,6 @@ body .game .sbp-stats b { font-size: 32px !important; line-height: 1 !important;
 .auth-min .auth-try b { font-size: 14px !important; letter-spacing: .16em !important; color: rgba(238,240,243,.62) !important; text-decoration: underline; text-decoration-color: rgba(238,240,243,.25); text-underline-offset: 4px; }
 .auth-min .auth-try small { font-size: 11.5px !important; color: rgba(222,226,231,.42) !important; }
 .auth-min .auth-try b { font-size: 17px !important; letter-spacing: .14em !important; color: rgba(238,240,243,.72) !important; }
+
+/* Lichtlinie weich: leicht verwischt, damit der Übergang Licht → kein Licht fließend ist */
+.fuse svg { filter: blur(.6px); }

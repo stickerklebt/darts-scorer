@@ -613,3 +613,4 @@ Offen: E-Mail-Bestätigung.
 - Spielerkarte im Spiel: Werte unten (Letzte · Ø · Doppel) ohne Balken/Trennlinie, mittig, groß (32 px, Handy 24 px).
 - Statistik: Match-/Leg-Fenster (Rekord-Karten, Diagramm-Punkte) haben unten „Spiel löschen“ (gleiche Nachfrage wie in der Spielhistorie, `histDel`).
 - Setup der 501-Karte ohne „Mehr Optionen“ (Teams entstehen automatisch ab dem 3. Spieler; X01-Varianten über Partyspiele).
+- Lichtlinie (`fuse`): 18 dünne Schichten + leichte Unschärfe → weicher Auslauf ohne Stufen; jede Linie startet an einer eigenen Stelle mit leicht eigenem Tempo (`fuseReset()` in render, k-te Linie stabil).

@@ -45,7 +45,7 @@ import { x01BotDart, partyBotDart, partyValue, partyTurnDone, throwBull, throwAt
 import { probeBotImages } from './ui/avatar.js';
 import { seedDemo, removeDemo, generateSimUser } from './demo.js';
 import { sheetView } from './ui/sheets.js';
-import { crestLine } from './ui/svg.js';
+import { crestLine, fuseReset } from './ui/svg.js';
 import { translate } from './i18n.js';
 import { introPrepare, runIntro, heroLeave, introBusy, introMode } from './intro.js';
 import { metalLight } from './ui/metal501.js';
@@ -153,6 +153,7 @@ addEventListener('popstate', (e) => {
 });
 
 function render() {
+  fuseReset();
   setFavDouble(S.prefs.favDbl);
   setStatsModes(S.statsModes);
   if (auth.user) ensureMainProfile();

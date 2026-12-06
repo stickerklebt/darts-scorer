@@ -411,11 +411,18 @@ export const goldSmoke = (id = 'gs') => {
 /** Lichtstrich, der ab und zu um eine Zahl läuft (gerundetes Rechteck, Strich gleitet entlang) */
 export const numRing = () => '<span class="num-ring" aria-hidden="true"></span>';
 
+let fuseN = 0;
+/** Vor jedem Zeichnen aufrufen: die k-te Lichtlinie bekommt immer dieselbe (aber je Kasten andere) Startstelle – sonst springt sie beim Neuzeichnen */
+export const fuseReset = () => { fuseN = 0; };
+const fuseRnd = (k) => { const x = Math.sin(k * 12.9898 + 4.1) * 43758.5453; return x - Math.floor(x); };
 export const fuse = (inset = 6, secs = 24, rx = 3) => {
-  // [Länge in % des Umfangs, Deckkraft]: kurzer heller Kopf, lange, immer schwächere Schleppe (Köpfe bündig)
-  const layers = [[32, 0.14], [22, 0.2], [14, 0.3], [8, 0.45], [4, 0.65], [1.6, 1]];
-  const dur = Math.max(4, Math.round(secs * 0.9)); // schneller als früher (war × 2,2)
-  return `<span class="fuse" style="inset:${inset}px" aria-hidden="true"><svg>${layers.map(([l, o]) => `<rect x="0" y="0" width="100%" height="100%" rx="${rx}" pathLength="100" stroke-dasharray="${l} ${100 - l}" opacity="${o}"><animate attributeName="stroke-dashoffset" from="${l - 30}" to="${l - 130}" dur="${dur}s" repeatCount="indefinite"/></rect>`).join('')}</svg></span>`;
+  const k = fuseN++;
+  // Viele dünne Schichten (Länge wächst gleichmäßig, Deckkraft je Schicht klein) → das Licht läuft weich aus, ohne sichtbare Stufen.
+  // Jede Linie startet an einer zufälligen Stelle (negatives begin), damit nie alle Kästen gleichzeitig am selben Fleck leuchten.
+  const N = 18, layers = Array.from({ length: N }, (_, k) => [+(1.2 + (34 - 1.2) * Math.pow(k / (N - 1), 1.6)).toFixed(2), k === 0 ? 0.5 : 0.075]);
+  const dur = Math.max(4, Math.round(secs * 0.9) + Math.round(fuseRnd(k + 50) * 4));
+  const begin = -(fuseRnd(k) * dur).toFixed(2);
+  return `<span class="fuse" style="inset:${inset}px" aria-hidden="true"><svg>${layers.map(([l, o]) => `<rect x="0" y="0" width="100%" height="100%" rx="${rx}" pathLength="100" stroke-dasharray="${l} ${100 - l}" opacity="${o}"><animate attributeName="stroke-dashoffset" from="${l - 30}" to="${l - 130}" dur="${dur}s" begin="${begin}s" repeatCount="indefinite"/></rect>`).join('')}</svg></span>`;
 };
 
 /* ---------- Hero-Kulisse: feiner Strahlenkranz, Lorbeer, Sterne, Bogen-Inschrift (Kupferstich-Linien) ---------- */
