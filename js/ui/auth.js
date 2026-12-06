@@ -61,7 +61,7 @@ export function authView() {
       <input id="authEmail" class="field plain" type="text" placeholder="name@beispiel.de oder Name" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" value="${esc(a.email || '')}">
       ${err}
       <button class="btn red big" data-act="authEmail" ${busy}>${a.busy ? 'Moment …' : 'Weiter'}</button>
-      ${storedAccount() ? '' : '<button class="btn line big auth-try" data-act="simUser"><b>Erst mal reinschauen</b><small>ohne Konto · ein Jahr Beispielspiele</small></button>'}
+      ${storedAccount() ? '' : '<button class="btn line big auth-try" data-act="simUser"><b>Demo-Spieler</b></button>'}
     </div>`;
   }
   // Schlicht wie die App: Logo, ein Titel, Feld, ein Knopf – keine Ornamente, keine Schrittanzeige, kein Rahmen
