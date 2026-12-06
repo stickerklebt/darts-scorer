@@ -4794,3 +4794,11 @@ body .tabs ~ .page.stats { padding-bottom: calc(env(safe-area-inset-bottom, 0px)
 .kv-c, .record > div, .hero-stat { text-align: center; }
 .kv-row { justify-content: center; }
 .kv-row b { margin-right: 0 !important; }
+
+/* Spielerkarte: Werte unten (Letzte, Ø, Doppel) ohne Balken, mittig, größer */
+body .game .sbp-stats { display: flex !important; justify-content: center !important; gap: 28px !important; border: 0 !important; background: none !important; box-shadow: none !important; padding: 6px 0 10px !important; }
+body .game .duo .sbp .sbp-stats, body .game:not(.botturn) .duo .sbp.on .sbp-stats { background: none !important; border-top: 0 !important; }
+body .game .sbp-stats span { display: flex !important; flex-direction: column !important; align-items: center !important; gap: 2px !important; padding: 0 !important; border: 0 !important; background: none !important; flex: 0 0 auto !important; }
+body .game .sbp-stats small { font-size: 12px !important; letter-spacing: .16em !important; color: rgba(238,240,243,.7) !important; }
+body .game .sbp-stats b { font-size: 32px !important; line-height: 1 !important; color: #fff !important; }
+@media (max-width: 600px) { body .game .sbp-stats { gap: 18px !important; padding: 4px 0 8px !important; } body .game .sbp-stats b { font-size: 24px !important; } body .game .sbp-stats small { font-size: 10px !important; } }

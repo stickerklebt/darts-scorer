@@ -610,3 +610,4 @@ Offen: E-Mail-Bestätigung.
   Demo-Modus: in More statt Fehlermeldung „Erneut versuchen“ ein gesperrter Bereich „Freunde gibt es mit Konto“ + Knopf „Konto erstellen“ (`logout` beendet die Demo → Anmeldung).
   Anmeldung: „Erst mal reinschauen“ ist ein echter zweiter Knopf (`.auth-try`, Untertitel „ohne Konto · ein Jahr Beispielspiele“).
 - Zahlen in Karten (`.kv-c`, Rekorde, Average, Match-Stand) werden mit scaleX verbreitert – Ursprung immer die Mitte (`transform-origin: 50%`), sonst sitzen sie rechts von der Mitte.
+- Spielerkarte im Spiel: Werte unten (Letzte · Ø · Doppel) ohne Balken/Trennlinie, mittig, groß (32 px, Handy 24 px).
