@@ -4823,3 +4823,7 @@ body:has(.tabs)::after { content: ""; position: fixed; left: 0; right: 0; bottom
   -webkit-mask-image: linear-gradient(to top, #000 55%, transparent); mask-image: linear-gradient(to top, #000 55%, transparent); }
 body:has(.subpop)::after { height: calc(var(--sab, 0px) + 150px); }
 html.theme-light body:has(.tabs)::after { background: linear-gradient(to top, rgba(245,245,247,.92) 0%, rgba(245,245,247,.7) 55%, rgba(245,245,247,0) 100%); }
+
+/* Partyspiele: Titel groß im Stil der Spielnamen im Setup (Bodoni, Silber) */
+.pcar-head { margin: 0 0 4px !important; }
+.pcar-head h1 { font-size: clamp(40px, 10vw, 64px) !important; }
