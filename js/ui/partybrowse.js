@@ -22,9 +22,8 @@ export function partyBrowseView() {
   const i = L.indexOf(ui.pcarId);
   const item = (id, k) => `<button class="pcar-i ${k === i ? 'on' : ''}" data-act="pcarTap" data-v="${id}" data-i="${k}" ${id === 'x01' ? 'data-var="other"' : ''} aria-label="${esc(nameOf(id))}">
       <span class="pcar-tile">${tileArt(id, 130)}</span><b class="pcar-name">${esc(nameOf(id))}</b></button>`;
-  return `<header class="bar"><button class="sq" data-act="home" aria-label="Zurück">${icon('chevL', 2.6)}</button><span class="bar-title"></span><span class="sq ghost"></span></header>
+  return `<header class="bar pb-bar"><button class="sq" data-act="home" aria-label="Zurück">${icon('chevL', 2.6)}</button><span class="bar-title">Partyspiele</span><span class="sq ghost"></span></header>
   <main class="page pbrowse pcar-page">
-    <div class="su-title su-metal pcar-head"><h1>Partyspiele</h1></div>
     <div class="pcar" data-i="${i}" tabindex="0" role="listbox" aria-label="Partyspiele – wischen zum Wechseln">
       <div class="pcar-track">${L.map(item).join('')}</div>
     </div>

@@ -4827,3 +4827,7 @@ html.theme-light body:has(.tabs)::after { background: linear-gradient(to top, rg
 /* Partyspiele: Titel groß im Stil der Spielnamen im Setup (Bodoni, Silber) */
 .pcar-head { margin: 0 0 4px !important; }
 .pcar-head h1 { font-size: clamp(40px, 10vw, 64px) !important; }
+/* (ersetzt den großen Titel) Partyspiele: Titel oben in der Zurück-Leiste groß in Bodoni/Silber wie die Spielnamen */
+.pcar-head { display: none !important; }
+body .bar.pb-bar .bar-title { font-family: 'Bodoni Moda', 'Bodoni 72', Didot, serif !important; font-weight: 500 !important; font-size: 26px !important; letter-spacing: .14em !important;
+  text-transform: uppercase; color: #f2f4f7 !important; -webkit-text-fill-color: currentColor !important; background: none !important; text-shadow: 0 0 18px rgba(255,255,255,.18); }
