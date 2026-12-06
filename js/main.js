@@ -962,12 +962,7 @@ const actions = {
   },
   pick(el) {
     // 501-Kachel: Stoff dehnt sich aus der Kachel auf Vollbild, dann wie bisher ins Setup
-    if (el.classList?.contains('silk-hero') && !el.dataset.leaving) {
-      if (introBusy()) return;
-      el.dataset.leaving = '1';
-      heroLeave(el, () => { delete el.dataset.leaving; actions.pick({ dataset: { v: 'x01' }, classList: null }); });
-      return;
-    }
+    if (el.classList?.contains('silk-hero') && introBusy()) return; // keine Stoff-Animation mehr beim Antippen – direkt ins Setup
     if (el.dataset.v === 'bruch') { S.screen = 'bruch'; render(); window.scrollTo(0, 0); return; }
     ui.rulesOpen = false;
     ui.setupFrom = S.screen === 'partyBrowse' ? 'partyBrowse' : null; // Zurück im Setup führt dorthin, woher man kam

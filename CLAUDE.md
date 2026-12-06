@@ -627,3 +627,4 @@ Offen: E-Mail-Bestätigung.
 - **Partyspiele**: Pfeile links/rechts (nur mit Maus), Pfeiltasten + Enter, Knopf oben rechts „Alle Spiele“ = Raster mit Suche (`ui.pbGrid`, `#pbSearch`).
 - **Server**: `static.js` prüft Lesbarkeit (sonst 404 statt abgebrochener Antwort/502); `deploy/update.sh` macht alle App-Dateien lesbar (silk.webp hatte 600).
   `metal501.js`: Null-Checks, Listener per AbortController, Lichtschleife endet, wenn die Kachel weg ist.
+- 501-Kachel ohne Seide-Hintergrund (Obsidian-Verlauf) und ohne Stoff-Animation: Intro blendet nur weich ein (`NO_SILK` in intro.js), Antippen geht direkt ins Setup (kein `heroLeave`).

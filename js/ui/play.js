@@ -84,7 +84,6 @@ export function playView() {
   return `<main class="page">
     ${open.length ? `<div class="resume-list">${open.map(resumeRow).join('')}</div>` : ''}
     <section class="hero hero-go silk-hero" data-live="1" data-act="pick" data-v="x01" role="button" tabindex="0" aria-label="501 spielen">
-      <div class="silk" aria-hidden="true"><div class="silk-img"></div><div class="silk-vig"></div></div>
       <i class="hero-ring" aria-hidden="true"></i>
       ${metal501()}
     </section>

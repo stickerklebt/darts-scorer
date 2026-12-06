@@ -58,15 +58,17 @@ export async function runIntro(opts = {}) {
   try { await runIntroInner(opts); } catch (e) { console.error('Intro', e); document.querySelector('.silk-gl')?.remove(); document.querySelector('.silk-css')?.remove(); introFinish(); }
   clearTimeout(guard);
 }
+const NO_SILK = true;
 async function runIntroInner({ still = false, kind = null } = {}) {
   const mode = introMode();
   if (kind && mode.kind !== 'off') mode.kind = kind;
   const hero = document.querySelector('.silk-hero');
   if (mode.kind === 'off' || !hero) { introFinish(); return; }
-  const img = await ready();
+  // Seide-Hintergrund und Stoff-Animation sind auf Wunsch entfernt (06.12.2026): immer nur weich einblenden
+  const img = NO_SILK ? null : await ready();
   await raf();
   // ruhige Variante: nur weich einblenden (prefers-reduced-motion oder „Bewegung in den Kästen“ aus)
-  if (reduced() || still || !img) {
+  if (NO_SILK || reduced() || still || !img) {
     document.documentElement.classList.remove('intro-pre');
     document.getElementById('app')?.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 450, easing: 'ease-out', fill: 'backwards' });
     setTimeout(introFinish, 460);

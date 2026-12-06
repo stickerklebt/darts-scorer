@@ -4918,3 +4918,7 @@ html.no-motion .pr-feat { transition: none; }
 .pbg-tile { display: flex; width: 60px; height: 60px; align-items: center; justify-content: center; }
 .pbg-i b { font-family: 'Bodoni Moda', 'Bodoni 72', Didot, serif; font-weight: 650; font-variation-settings: 'opsz' 14; font-size: 14px; line-height: 1.2; color: #eef0f3; text-align: center; }
 @media (hover: hover) and (pointer: fine) { .pbg-i:hover { border-color: rgba(255,255,255,.6); } }
+
+/* 501-Kachel ohne Seide-Hintergrund: ruhiges Obsidian-Schwarz */
+.silk-hero { background: radial-gradient(120% 90% at 50% 20%, #17171a 0%, #0c0c0e 60%, #08080a 100%) !important; }
+.silk-hero .silk, .silk-gl, .silk-css { display: none !important; }
