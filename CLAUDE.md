@@ -614,4 +614,4 @@ Offen: E-Mail-Bestätigung.
 - Statistik: Match-/Leg-Fenster (Rekord-Karten, Diagramm-Punkte) haben unten „Spiel löschen“ (gleiche Nachfrage wie in der Spielhistorie, `histDel`).
 - Setup der 501-Karte ohne „Mehr Optionen“ (Teams entstehen automatisch ab dem 3. Spieler; X01-Varianten über Partyspiele).
 - Lichtlinie (`fuse`): 18 dünne Schichten + leichte Unschärfe → weicher Auslauf ohne Stufen; jede Linie startet an einer eigenen Stelle mit leicht eigenem Tempo (`fuseReset()` in render, k-te Linie stabil).
-- Unten hinter Reiter-Leiste (+ Statistik-Pille) ein fester, weich auslaufender Verwisch-/Abdunkel-Bereich (`body:has(.tabs)::after`), damit Inhalt nicht scharf zwischen den Leisten durchscheint.
+- Reiter-Leiste und Statistik-Pille haben einen dunklen, weichen Schatten-Hof (box-shadow 20px/14px), damit Inhalt direkt daneben/dahinter zurücktritt – kein breiter Verwisch-Streifen.

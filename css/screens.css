@@ -4831,3 +4831,8 @@ html.theme-light body:has(.tabs)::after { background: linear-gradient(to top, rg
 .pcar-head { display: none !important; }
 body .bar.pb-bar .bar-title { font-family: 'Bodoni Moda', 'Bodoni 72', Didot, serif !important; font-weight: 500 !important; font-size: 26px !important; letter-spacing: .14em !important;
   text-transform: uppercase; color: #f2f4f7 !important; -webkit-text-fill-color: currentColor !important; background: none !important; text-shadow: 0 0 18px rgba(255,255,255,.18); }
+
+/* (ersetzt den breiten Verwisch-Streifen) Nur direkt um Reiter-Leiste und Statistik-Pille: dunkler, weicher Hof – Inhalt dicht daneben/dahinter tritt zurück */
+body:has(.tabs)::after { display: none !important; content: none !important; }
+body .tabs { box-shadow: 0 0 20px 14px rgba(10,10,12,.88), 0 14px 34px rgba(0,0,0,.6) !important; }
+body .subpop { box-shadow: 0 0 20px 14px rgba(10,10,12,.88), 0 14px 34px rgba(0,0,0,.55) !important; }
