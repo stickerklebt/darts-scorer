@@ -76,7 +76,7 @@ export function historyCharts(st, pid = '') {
   const dl = (i) => `<text x="${x(i)}" y="${H - 8}" class="a2 ax" text-anchor="${i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle'}">${dateStr(ser[i].date)}</text>`;
   const xs = n === 1 ? dl(0) : n < 5 ? dl(0) + dl(n - 1) : dl(0) + dl(Math.floor((n - 1) / 2)) + dl(n - 1);
   return `<div class="chartbox avg20 has-tg"><h3 class="ch-h">${title} <small>letzte ${n} ${n === 1 ? 'Spiel' : 'Spiele'}</small></h3>
-    <svg class="chart avg20-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${label} der letzten ${n} Spiele">${g}
+    <svg class="chart avg20-svg" viewBox="${L - 8} ${T - 16} ${iw + 16} ${ih + 34}" data-crop="${L - 8} ${T - 16} ${iw + 16} ${ih + 34}" data-full="0 0 ${W} ${H}" role="img" aria-label="${label} der letzten ${n} Spiele">${g}
       <path d="${path}" fill="none" stroke="#d6455f" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>${dots}${xs}</svg>
     <div class="chart-key"><span><i style="background:#d6455f"></i>${label} pro Spiel</span><span><i class="dash"></i>Ø gesamt</span>${pid ? '<span class="ck-tap">Punkt antippen = Spiel</span>' : ''}</div></div>`;
 }
