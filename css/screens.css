@@ -4836,3 +4836,8 @@ body .bar.pb-bar .bar-title { font-family: 'Bodoni Moda', 'Bodoni 72', Didot, se
 body:has(.tabs)::after { display: none !important; content: none !important; }
 body .tabs { box-shadow: 0 0 20px 14px rgba(10,10,12,.88), 0 14px 34px rgba(0,0,0,.6) !important; }
 body .subpop { box-shadow: 0 0 20px 14px rgba(10,10,12,.88), 0 14px 34px rgba(0,0,0,.55) !important; }
+
+/* Partyspiele: Bodoni besser lesbar – kräftiger Schnitt, geringerer Strichkontrast (kleine optische Größe), Nachbarn heller */
+.pcar-name, body .bar.pb-bar .bar-title { font-weight: 650 !important; font-variation-settings: 'opsz' 14 !important; letter-spacing: .02em; }
+body .bar.pb-bar .bar-title { letter-spacing: .12em !important; }
+.pcar-i:not(.on) .pcar-name { color: rgba(232,235,239,.82) !important; }
