@@ -597,7 +597,7 @@ Offen: E-Mail-Bestätigung.
 - Setup › Zurück: kam man von der Partyspiele-Walze, geht es dorthin zurück (`ui.setupFrom`, Aktion `setupBack`), sonst zur Startseite.
 - Setup: unter dem Spielnamen „So geht’s“ (zu), antippen klappt die Erklärung auf (`ui.rulesOpen`, beim Spielwechsel wieder zu); Regeln stehen nicht mehr unter „Mehr Optionen“.
 - Statistik › Überblick › Mehr: ohne Top 10 Checkouts (auf Wunsch entfernt).
-- Spielhistorie: Filter Alle · 501 · Partyspiele (`s501`/`partyAll`; Partyspiele = alles außer der 501-Karte); S/N/=/T als kleiner farbiger Kasten (grün/rot/gelb/grau) wie in den Match-Details.
+- Spielhistorie: Filter Alle · 501 · Partyspiele (`s501`/`partyAll`; Partyspiele = alles außer der 501-Karte); W/L/D/T nur als farbiger Buchstabe ohne Rahmen (grün/rot/gelb/grau).
 - **Navigation (06.12.2026)**: Statistik-Unteransichten wieder als Symbol-Pille über der Reiter-Leiste (Segmented Control oben wurde zurückgenommen).
   Seiten mit Leiste unten Platz `env(safe-area-inset-bottom) + 110px`, Statistik + 190px (Pille + Leiste), damit nichts verdeckt wird.
 - **Doppel erst ab 30 Versuchen bewertet** (`MIN_ATTEMPTS` 30 in stats.js): Farbe in Scheibe/Liste, Top 3, Lieblingsdoppel, „beste zuerst“; darunter in der Liste ausgegraut (`tr.few`).
