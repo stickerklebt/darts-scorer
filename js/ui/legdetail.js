@@ -47,8 +47,8 @@ export function legSheet(md) {
   const opp = m.sides.filter((side) => !side.includes(md.pid)).map(sideName);
   const sub = `${date(m.endedAt ?? m.startedAt)} · ${m.opts.start} ${m.opts.out === 'double' ? 'Double Out' : 'Straight Out'}${opp.length ? ` · gegen ${esc(opp.join(' · '))}` : ' · Training'}`;
   const whole = md.li === null || md.li === undefined;
-  if (whole) return `<div class="md">${matchView(m, md.pid)}</div><div class="sbtns md-btns"><button class="btn red" data-act="closeModal">Schließen</button></div>`;
+  if (whole) return `<div class="md">${matchView(m, md.pid)}</div><div class="sbtns md-btns"><button class="btn red" data-act="closeModal">Schließen</button><button class="md-del" data-act="histDel" data-v="${esc(m.id)}">Spiel löschen</button></div>`;
   const body = legBlock(m, md.li, md.pid, md.ti);
   return `<h3>${whole ? 'Match' : 'Leg'}</h3><p class="ld-sub">${sub}</p><div class="ld">${body}</div>
-    <div class="sbtns"><button class="btn red" data-act="closeModal">Schließen</button></div>`;
+    <div class="sbtns md-btns"><button class="btn red" data-act="closeModal">Schließen</button><button class="md-del" data-act="histDel" data-v="${esc(m.id)}">Spiel löschen</button></div>`;
 }
