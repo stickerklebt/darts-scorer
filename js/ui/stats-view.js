@@ -11,7 +11,7 @@ import { recAttrs } from './legdetail.js';
 import { rv } from './reveal.js';
 import { legCurve } from '../situations.js';
 import { insights } from '../insights.js';
-import { legCurveChart, chartBox } from './charts.js';
+import { legCurveChart, chartBox, barChart } from './charts.js';
 
 export const PERIOD_OPTS = [['7d', '7 Tage'], ['30d', '30 Tage'], ['1y', '1 Jahr'], ['all', 'Gesamt']];
 /** Symbole statt Text in der Unter-Reiter-Leiste (hier direkt gezeichnet): Zahlen 123 · Doppelfeld · Kurve */
@@ -182,20 +182,11 @@ const DBL_SCALE = '<div class="dbl-scale" role="img" aria-label="Farbskala: link
 
 /** Checkout-Quote je Rest-Bereich als Balken (statt 8 einzelner Karten): Quote über dem Balken, Bereich darunter, gecheckt/Versuche klein */
 function coRangeChart(st, title) {
-  const R = st.ranges.filter((r) => r.chances > 0);
-  if (!R.length) return `<div class="chartbox co-range"><h3 class="ch-h">${title}</h3><p class="chart-empty">Noch keine Checkout-Versuche.</p></div>`;
-  const W = 340, H = 200, T = 24, B = 44, n = st.ranges.length, bw = (W - 8) / n, ih = H - T - B;
-  const max = Math.max(0.25, ...st.ranges.map((r) => r.rate || 0));
-  const bars = st.ranges.map((r, i) => {
-    const h = r.chances ? Math.max(2, (r.rate / max) * ih) : 0, x = 4 + i * bw + bw * 0.16, w = bw * 0.68, y = T + ih - h;
-    return `${r.chances ? `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="3" fill="${r.chances >= 10 ? '#d6455f' : '#6b7078'}"/>
-      <text x="${(x + w / 2).toFixed(1)}" y="${(y - 6).toFixed(1)}" class="a2 pv" text-anchor="middle">${Math.round(r.rate * 100)}%</text>` : ''}
-      <text x="${(x + w / 2).toFixed(1)}" y="${H - 26}" class="a2" text-anchor="middle">${r.name}</text>
-      <text x="${(x + w / 2).toFixed(1)}" y="${H - 12}" class="a2 sm" text-anchor="middle">${r.hits}/${r.chances}</text>`;
-  }).join('');
-  return `<div class="chartbox co-range"><h3 class="ch-h">${title} <small>gecheckt / Versuche</small></h3>
-    <svg class="chart avg20-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Checkout-Quote je Rest-Bereich"><path d="M4 ${T + ih}H${W - 4}" stroke="#eef0f3" stroke-opacity=".2"/>${bars}</svg>
-    <div class="chart-key"><span><i style="background:#d6455f"></i>ab 10 Versuchen</span><span><i style="background:#6b7078"></i>wenige Versuche</span></div></div>`;
+  // gleiche Balken wie „Verteilung der Aufnahmen“: Höhe = Quote, darüber die Quote, darunter Bereich, nach Antippen „gecheckt/Versuche“
+  const R = st.ranges;
+  if (!R.some((r) => r.chances > 0)) return chartBox(title, '', '<p class="chart-empty">Noch keine Checkout-Versuche.</p>');
+  return chartBox(title, 'gecheckt / Versuche je Rest-Bereich', barChart(R.map((r) => [r.name, r.chances ? Math.round(r.rate * 1000) : 0]),
+    { top: (i) => `${Math.round((R[i].rate || 0) * 100)}%`, sub: (i) => `${R[i].hits}/${R[i].chances}` }));
 }
 /** „Scoring“: zuerst die Verläufe, darunter alles Weitere eingeklappt */
 function moreTab(st, pid) {

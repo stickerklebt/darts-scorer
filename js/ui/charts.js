@@ -67,7 +67,8 @@ export function lineChart(values, avg, { fmt = (v) => Math.round(v), maxHint = n
 }
 
 /** Balken: items [[label, count]] – der letzte (180) wird rot hervorgehoben. */
-export function barChart(items) {
+/** opt.top(i) / opt.sub(i): eigene Beschriftung über dem Balken bzw. klein darunter (sonst Anteil in % und Anzahl×) */
+export function barChart(items, opt = {}) {
   const total = items.reduce((a, [, c]) => a + c, 0);
   if (!total) return '<p class="chart-empty">Noch keine Daten in diesem Zeitraum.</p>';
   const max = Math.max(...items.map(([, c]) => c));
@@ -77,9 +78,9 @@ export function barChart(items) {
     const h = max ? (c / max) * (ih - 24) : 0, x0 = r1(6 + i * bw + 4), w = r1(bw - 8), y0 = r1(PAD.t + ih - h);
     const col = i === n - 1 ? COLORS.red : i >= n - 3 ? COLORS.gold : COLORS.cream;
     s += `<rect class="bar" style="--k:${i}" x="${x0}" y="${y0}" width="${w}" height="${r1(h)}" fill="${col}" stroke="${COLORS.ink}" stroke-width="1"/>`;
-    s += `<text x="${r1(x0 + w / 2)}" y="${y0 - 4}" class="bv pc" text-anchor="middle">${Math.round((c / total) * 100)}%</text>`;
+    s += `<text x="${r1(x0 + w / 2)}" y="${y0 - 4}" class="bv pc" text-anchor="middle">${opt.top ? opt.top(i) : `${Math.round((c / total) * 100)}%`}</text>`;
     s += `<text x="${r1(x0 + w / 2)}" y="${H - 14}" class="ax keep" text-anchor="middle">${lbl}</text>`; // Bereich immer sichtbar
-    s += `<text x="${r1(x0 + w / 2)}" y="${H - 2}" class="ax dim" text-anchor="middle">${c}×</text>`;
+    s += `<text x="${r1(x0 + w / 2)}" y="${H - 2}" class="ax dim" text-anchor="middle">${opt.sub ? opt.sub(i) : `${c}×`}</text>`;
   });
   const crop = `0 ${PAD.t - 2} ${W} ${H - 9 - (PAD.t - 2)}`; // Balken, Prozente und Bereich; die Anzahl erst beim Herauszoomen
   return `<svg class="chart" viewBox="${crop}" data-crop="${crop}" data-full="0 0 ${W} ${H}" role="img">${s}</svg>`;
