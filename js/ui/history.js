@@ -8,7 +8,7 @@ import { icon, badge } from './svg.js';
 import { matchView } from './matchview.js';
 
 export const HISTORY_FILTER_OPTS = [['all', 'Alle'], ['s501', '501'], ['partyAll', 'Partyspiele']];
-const OUT = { win: ['w', 'S'], loss: ['l', 'N'], draw: ['d', '='], solo: ['t', 'T'] };
+const OUT = { win: ['w', 'W'], loss: ['l', 'L'], draw: ['d', 'D'], solo: ['t', 'T'] };
 const month = (t) => new Date(t).toLocaleDateString('de-DE', { month: 'long', year: 'numeric' });
 const time = (t) => new Date(t).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
 
