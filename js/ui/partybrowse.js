@@ -15,6 +15,17 @@ const ITEM = 250; // Breite eines Modus auf der Walze in px (muss zu .pcar-i in 
 const list = () => ALL_PARTY.filter((id) => partyInfo(id)?.playable);
 const nameOf = (id) => (id === 'x01' ? 'X01' : partyInfo(id).title);
 
+const GRID_ON = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>';
+const GRID_OFF = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="7" y="5" width="10" height="14" rx="2"/><path d="M3.5 8v8M20.5 8v8"/></svg>';
+/** „Alle Spiele“: Raster mit Suche – in 2 Sekunden zu Cricket, Shanghai, Bob's 27 … */
+function gridView(L) {
+  const q = (ui.pbQ || '').trim().toLowerCase();
+  const item = (id) => { const n = nameOf(id); return `<button class="pbg-i" data-act="pick" data-v="${id}" ${id === 'x01' ? 'data-var="other"' : ''} data-name="${esc(n.toLowerCase())}" ${q && !n.toLowerCase().includes(q) ? 'hidden' : ''}>
+      <span class="pbg-tile">${tileArt(id, 52)}</span><b>${esc(n)}</b></button>`; };
+  return `<div class="pbg-search"><input id="pbSearch" class="field search" type="search" value="${esc(ui.pbQ || '')}" placeholder="Spiel suchen …" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"></div>
+    <div class="pb-grid">${L.map(item).join('')}</div><p class="pbg-none foot" ${L.some((id) => !q || nameOf(id).toLowerCase().includes(q)) ? 'hidden' : ''}>Kein Spiel gefunden.</p>`;
+}
+
 export function partyBrowseView() {
   const L = list();
   if (ui.pbHi && L.includes(ui.pbHi)) { ui.pcarId = ui.pbHi; ui.pbHi = null; } // z. B. X01 aus dem Setup: gleich in die Mitte
@@ -22,12 +33,17 @@ export function partyBrowseView() {
   const i = L.indexOf(ui.pcarId);
   const item = (id, k) => `<button class="pcar-i ${k === i ? 'on' : ''}" data-act="pcarTap" data-v="${id}" data-i="${k}" ${id === 'x01' ? 'data-var="other"' : ''} aria-label="${esc(nameOf(id))}">
       <span class="pcar-tile">${tileArt(id, 130)}</span><b class="pcar-name">${esc(nameOf(id))}</b></button>`;
-  return `<header class="bar pb-bar"><button class="sq" data-act="home" aria-label="Zurück">${icon('chevL', 2.6)}</button><span class="bar-title">Partyspiele</span><span class="sq ghost"></span></header>
-  <main class="page pbrowse pcar-page">
-    <div class="pcar" data-i="${i}" tabindex="0" role="listbox" aria-label="Partyspiele – wischen zum Wechseln">
-      <div class="pcar-track">${L.map(item).join('')}</div>
+  return `<header class="bar pb-bar"><button class="sq" data-act="home" aria-label="Zurück">${icon('chevL', 2.6)}</button><span class="bar-title">Partyspiele</span>
+    <button class="sq pb-gridbtn ${ui.pbGrid ? 'on' : ''}" data-act="pbGrid" aria-label="${ui.pbGrid ? 'Walze' : 'Alle Spiele'}" title="${ui.pbGrid ? 'Walze' : 'Alle Spiele'}">${ui.pbGrid ? GRID_OFF : GRID_ON}</button></header>
+  ${ui.pbGrid ? `<main class="page pbrowse pb-gridpage">${gridView(L)}</main>` : `<main class="page pbrowse pcar-page">
+    <div class="pcar-wrap">
+      <button class="pcar-arrow l" data-act="pcarStep" data-v="-1" aria-label="Vorheriges Spiel" ${i === 0 ? 'disabled' : ''}>${icon('chevL', 2.4, 26)}</button>
+      <div class="pcar" data-i="${i}" tabindex="0" role="listbox" aria-label="Partyspiele – wischen oder Pfeiltasten, Enter = spielen">
+        <div class="pcar-track">${L.map(item).join('')}</div>
+      </div>
+      <button class="pcar-arrow r" data-act="pcarStep" data-v="1" aria-label="Nächstes Spiel" ${i === L.length - 1 ? 'disabled' : ''}>${icon('chevR', 2.4, 26)}</button>
     </div>
-  </main>`;
+  </main>`}`;
 }
 
 /* ---------------- Walze: Optik, Einrasten, Antippen, Ziehen mit der Maus ---------------- */
@@ -69,8 +85,12 @@ export function pcarTap(el) {
   return false;
 }
 document.addEventListener('keydown', (e) => {
-  const w = e.target.closest?.('.pcar');
-  if (!w || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
+  // Pfeiltasten/Enter wirken, wenn die Walze den Fokus hat – oder wenn sonst nichts fokussiert ist (Desktop)
+  const free = !e.target.closest?.('input, textarea, select, .sheet');
+  const w = e.target.closest?.('.pcar') || (free ? document.querySelector('.pcar') : null);
+  if (!w) return;
+  if (e.key === 'Enter') { const on = w.querySelector(`.pcar-i[data-i="${idxAt(w)}"]`); if (on) { e.preventDefault(); on.click(); } return; }
+  if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
   e.preventDefault();
   w.scrollBy({ left: e.key === 'ArrowRight' ? ITEM : -ITEM, behavior: 'smooth' });
 });

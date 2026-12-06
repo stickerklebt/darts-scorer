@@ -7,6 +7,7 @@ import { movingAvg, overview } from '../stats.js';
 import { camBlock } from './play.js';
 import { resultText } from '../history.js';
 import { GAMES } from '../games.js';
+import { legalFoot } from './legal.js';
 import { esc, fmt, pcVars } from './common.js';
 import { icon, fuse, stars, sparkles, goldSmoke, numRing, COLORS } from './svg.js';
 import { lineChart } from './charts.js';
@@ -124,6 +125,7 @@ export function friendsView() {
     <h2 class="label">Mehr</h2>
     ${camBlock()}
     <div class="bs-tiles">${tiles.map(([act, ic, t, sub], k) => `<button class="bs-tile glint" data-act="${act}" style="--gd:-${k * 1.7}s">${icon(ic, 1.9, 26)}<b>${t}</b></button>`).join('')}</div>
+    ${legalFoot()}
   </main>`;
 }
 

@@ -4841,3 +4841,80 @@ body .subpop { box-shadow: 0 0 20px 14px rgba(10,10,12,.88), 0 14px 34px rgba(0,
 .pcar-name, body .bar.pb-bar .bar-title { font-weight: 650 !important; font-variation-settings: 'opsz' 14 !important; letter-spacing: .02em; }
 body .bar.pb-bar .bar-title { letter-spacing: .12em !important; }
 .pcar-i:not(.on) .pcar-name { color: rgba(232,235,239,.82) !important; }
+
+/* ================= 501 im Hochformat (Handy) – echte Stapel-Struktur, nichts darf breiter als der Bildschirm werden =================
+   Oben die Spielerkarten (Rest, Pips, Ø/Letzte/Doppel, Checkout), unten die Eingabe (Zahl, Schnellwahl, Tastatur 0–9, Undo, OK). */
+@media (orientation: portrait) and (max-width: 767px) {
+  .game { width: 100%; max-width: 100vw; min-width: 0; overflow-x: hidden; }
+  .game .gmain { flex-direction: column !important; min-width: 0; width: 100%; gap: 8px !important; }
+  .game .gleft, .game .pad { min-width: 0 !important; width: 100% !important; max-width: 100% !important; flex-basis: auto !important; }
+  .game .duo { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; min-width: 0; }
+  .game .duo.solo { grid-template-columns: minmax(0, 1fr) !important; }
+  .game .sbp, .game .sbr { min-width: 0 !important; max-width: 100%; overflow: hidden; }
+  .game .sbp-head { min-width: 0; }
+  .game .sbp-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .game .sbp-rem { min-width: 0; }
+  .game .sbp-rem > span { font-size: clamp(44px, 16vw, 80px) !important; max-width: 100%; }
+  .game .sbp-co { max-width: 100%; overflow: hidden; flex-wrap: wrap; }
+  .game .keys { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  .game .keys .key { min-height: 52px; }
+  .game .quick { display: grid !important; grid-template-columns: repeat(6, minmax(0, 1fr)) !important; }
+  .game .quick button { min-height: 40px; font-size: 18px; }
+  .game .entry .val { font-size: 58px !important; }
+  .game .ahits, .game .aimbox, .game .boardrow, .game .slots, .game .dgrid { max-width: 100%; min-width: 0; }
+}
+
+/* ================= Landingpage (vor der Anmeldung) – Obsidian, Chrom, Akzentfarbe des Designs ================= */
+.stage.promo { max-width: 980px; margin: 0 auto; padding: calc(env(safe-area-inset-top, 0px) + 14px) 20px calc(env(safe-area-inset-bottom, 0px) + 24px); display: flex; flex-direction: column; gap: 40px; min-height: 100svh; }
+.pr-top { display: flex; align-items: center; justify-content: space-between; }
+.pr-brand { font-family: var(--f-display); font-weight: 700; font-size: 15px; letter-spacing: .32em; text-transform: uppercase; color: #e6e9ee; }
+.pr-signin { padding: 9px 16px; border-radius: 999px; border: 1px solid rgba(222,226,231,.3); font-family: var(--f-num); font-size: 15px; letter-spacing: .16em; text-transform: uppercase; color: #eef0f3; }
+.pr-hero { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; }
+.pr-crest { margin-bottom: 4px; }
+.pr-h { margin: 0; max-width: 760px; font-family: var(--f-display); font-weight: 700; font-size: clamp(30px, 6.4vw, 58px); line-height: 1.12; letter-spacing: .02em;
+  background: linear-gradient(180deg, #ffffff 0%, #d9dde3 45%, #9aa0a8 70%, #eef0f3 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.pr-lead { margin: 0; max-width: 620px; font-family: var(--f-text); font-size: clamp(16px, 2.2vw, 19px); line-height: 1.5; color: #c9ced5; }
+.pr-ctas { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; max-width: 380px; margin-top: 10px; }
+.pr-ctas .btn { width: 100%; }
+.pr-demo { box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 10px 34px rgba(179,36,63,.45) !important; }
+.pr-note { margin: 0 0 8px; font-family: var(--f-num); font-size: 14px; letter-spacing: .1em; color: #b9bec6; }
+.pr-feats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.pr-feat { padding: 22px 18px; border-radius: 16px; background: linear-gradient(180deg, #16161a, #0d0d10); border: 1px solid rgba(222,226,231,.16); box-shadow: inset 0 1px 0 rgba(255,255,255,.07); }
+.pr-ic { display: inline-flex; width: 46px; height: 46px; align-items: center; justify-content: center; border-radius: 12px; color: #fff; background: rgba(255,255,255,.05); border: 1px solid rgba(222,226,231,.2); margin-bottom: 12px; }
+.pr-ic svg { width: 26px; height: 26px; }
+.pr-feat h3 { margin: 0 0 8px; font-family: var(--f-display); font-weight: 700; font-size: 17px; letter-spacing: .04em; color: #f2f4f7; }
+.pr-feat p { margin: 0; font-family: var(--f-text); font-size: 15px; line-height: 1.5; color: #b9bec6; }
+.pr-free { padding: 22px 20px; border-radius: 16px; border: 1px solid rgba(222,226,231,.16); background: rgba(255,255,255,.025); text-align: center; }
+.pr-free h2 { margin: 0 0 8px; font-family: var(--f-display); font-weight: 700; font-size: 20px; letter-spacing: .06em; color: #f2f4f7; }
+.pr-free p { margin: 0 auto; max-width: 640px; font-family: var(--f-text); font-size: 15.5px; line-height: 1.55; color: #c9ced5; }
+@media (max-width: 760px) { .pr-feats { grid-template-columns: minmax(0, 1fr); } .stage.promo { gap: 30px; } }
+@media (hover: hover) and (pointer: fine) { .pr-feat { transition: border-color .25s; } .pr-feat:hover { border-color: rgba(222,226,231,.36); } }
+html.no-motion .pr-feat { transition: none; }
+/* Fußzeile Impressum · Datenschutz (Landingpage, Anmeldung, More) */
+.legal-foot { display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; margin: 22px 0 6px; font-family: var(--f-num); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
+.legal-foot button { color: rgba(222,226,231,.6); padding: 8px 4px; min-height: 36px; }
+.legal-foot button:hover { color: #fff; }
+.legal-foot i { font-style: normal; color: rgba(222,226,231,.3); }
+.auth-back-promo { display: block; margin: 18px auto 0; color: rgba(222,226,231,.6); font-family: var(--f-num); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
+/* Impressum/Datenschutz im Fenster */
+.sheet .legal h3 { font-family: var(--f-display) !important; }
+.sheet .legal-body { text-align: left; max-height: min(62vh, 640px); overflow-y: auto; padding-right: 6px; overscroll-behavior: contain; }
+.sheet .legal-body h4 { margin: 18px 0 6px; font-family: var(--f-num); font-weight: 400; font-size: 14px; letter-spacing: .16em; text-transform: uppercase; color: #e6e9ee; }
+.sheet .legal-body p { margin: 0 0 8px !important; font-size: 15px !important; line-height: 1.55; color: #c9ced5 !important; text-align: left !important; }
+
+/* ================= Partyspiele: Pfeile (Desktop) und „Alle Spiele“ mit Suche ================= */
+.pcar-wrap { position: relative; }
+.pcar-arrow { position: absolute; top: 50%; z-index: 4; transform: translateY(-80%); width: 48px; height: 48px; border-radius: 50%; display: none; align-items: center; justify-content: center;
+  background: rgba(14,14,16,.85); border: 1px solid rgba(222,226,231,.3); color: #eef0f3; }
+.pcar-arrow.l { left: 4px; } .pcar-arrow.r { right: 4px; }
+.pcar-arrow:disabled { opacity: .25; cursor: default; }
+@media (hover: hover) and (pointer: fine) { .pcar-arrow { display: flex; } .pcar-arrow:not(:disabled):hover { border-color: #fff; } }
+.pb-gridbtn { color: #eef0f3; }
+.pb-gridbtn.on { background: rgba(255,255,255,.1); border-radius: 10px; }
+.pbg-search { margin: 6px 0 14px; }
+.pb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 12px; }
+.pbg-i { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px 6px 10px; border-radius: 14px; background: linear-gradient(180deg, #16161a, #0d0d10); border: 1px solid rgba(222,226,231,.16); min-height: 44px; }
+.pbg-i[hidden] { display: none; }
+.pbg-tile { display: flex; width: 60px; height: 60px; align-items: center; justify-content: center; }
+.pbg-i b { font-family: 'Bodoni Moda', 'Bodoni 72', Didot, serif; font-weight: 650; font-variation-settings: 'opsz' 14; font-size: 14px; line-height: 1.2; color: #eef0f3; text-align: center; }
+@media (hover: hover) and (pointer: fine) { .pbg-i:hover { border-color: rgba(255,255,255,.6); } }

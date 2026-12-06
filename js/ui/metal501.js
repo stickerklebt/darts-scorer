@@ -111,8 +111,15 @@ export function sweep(dur = 600) {
 export function metalLight(still = false) {
   state.still = still;
   const el = document.querySelector('.silk-hero, .su-501'); // 501-Kachel und die 501 oben im Setup
-  if (!el) { if (state.io) { state.io.disconnect(); state.io = null; } state.el = null; return; }
-  if (el === state.el) { kick(); return; }
+  if (!el) { // Kachel weg (anderer Bildschirm): Beobachter, Listener und Lichtschleife sauber beenden
+    state.io?.disconnect(); state.io = null; state.ac?.abort(); state.ac = null; state.el = null;
+    if (state.raf) { cancelAnimationFrame(state.raf); state.raf = 0; }
+    state.follow = null; state.frac = null; state.press = false;
+    return;
+  }
+  if (el === state.el && el.isConnected) { kick(); return; }
+  state.ac?.abort(); state.ac = new AbortController();
+  const sig = { signal: state.ac.signal };
   state.el = el; state.t0 = performance.now(); schedule();
   state.io?.disconnect();
   if ('IntersectionObserver' in window) {
@@ -120,17 +127,19 @@ export function metalLight(still = false) {
     state.io.observe(el);
   }
   let rect = null, hrect = null;
-  const frac = (e) => { const r = hrect || (hrect = el.getBoundingClientRect()); return { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height }; };
+  const frac = (e) => { if (!el.isConnected) return null; const r = hrect || (hrect = el.getBoundingClientRect()); return r.width ? { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height } : null; };
   const toSvg = (e) => { // Finger → Koordinaten der Zahl (0–450 × 0–300); Rechteck nur beim Aufsetzen gemessen
-    const r = rect || (rect = el.querySelector('.m501').getBoundingClientRect());
-    return { x: ((e.clientX - r.left) / r.width) * 450, y: ((e.clientY - r.top) / r.height) * 300 };
+    const m = el.querySelector('.m501');
+    if (!m) return null; // Zahl (noch) nicht da – z. B. mitten im Bildschirmwechsel
+    const r = rect || (rect = m.getBoundingClientRect());
+    return r.width ? { x: ((e.clientX - r.left) / r.width) * 450, y: ((e.clientY - r.top) / r.height) * 300 } : null;
   };
-  el.addEventListener('pointerdown', (e) => { rect = null; hrect = null; state.frac = frac(e); state.press = true; state.follow = toSvg(e); state.cur.x = state.follow.x; state.cur.y = state.follow.y; el.classList.add('pressing'); kick(); });
-  el.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' || state.press) { state.follow = toSvg(e); state.frac = frac(e); kick(); } });
-  el.addEventListener('pointerenter', () => { rect = null; hrect = null; });
+  el.addEventListener('pointerdown', (e) => { rect = null; hrect = null; const p = toSvg(e); if (!p) return; state.frac = frac(e); state.press = true; state.follow = p; state.cur.x = p.x; state.cur.y = p.y; el.classList.add('pressing'); kick(); }, sig);
+  el.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' || state.press) { state.follow = toSvg(e); state.frac = frac(e); kick(); } }, sig);
+  el.addEventListener('pointerenter', () => { rect = null; hrect = null; }, sig);
   const up = () => { state.press = false; el.classList.remove('pressing'); };
-  el.addEventListener('pointerup', up); el.addEventListener('pointercancel', () => { up(); state.follow = null; state.frac = null; });
-  el.addEventListener('pointerleave', () => { up(); state.follow = null; state.frac = null; });
+  el.addEventListener('pointerup', up, sig); el.addEventListener('pointercancel', () => { up(); state.follow = null; state.frac = null; }, sig);
+  el.addEventListener('pointerleave', () => { up(); state.follow = null; state.frac = null; }, sig);
   kick();
 }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) kick(); });

@@ -18,6 +18,7 @@ import { dateStr } from './stats-view.js';
 import { legSheet } from './legdetail.js';
 import { bruchResult } from './bruch.js';
 import { histSheet } from './history.js';
+import { legalSheet } from './legal.js';
 import { link } from '../camera-link.js';
 import { stationMode } from './camstation.js';
 import { camBigView } from './camview.js';
@@ -142,6 +143,8 @@ export function sheetView() {
       <h3 class="sh-sub">Partyspiele</h3>
       <div class="slist"><button class="srow" data-act="statsParty" ${extra.length ? '' : 'disabled'}><span class="lbl">Partyspiele mitzählen<small>${extra.length ? 'X01-Varianten aus den Partyspielen (z. B. 301, Double In) zusätzlich zu 501' : 'Noch keine X01-Partyspiele gespielt'}</small></span><span class="tog ${on ? 'on' : ''}"></span></button></div>
       <div class="sbtns"><button class="btn line" data-act="closeModal">Schließen</button></div>`;
+  } else if (md.type === 'legal') {
+    inner = legalSheet(md.k);
   } else if (md.type === 'hist') {
     inner = histSheet(md.id);
   } else if (md.type === 'histDel') {
@@ -248,7 +251,7 @@ function addPlayerSheet() {
       <button class="btn red big" id="addNewBtn" data-act="addNew" disabled>Hinzufügen</button>`;
   } else {
     body = bots.length ? `<div class="slist">${bots.map((b) => `<button class="srow botrow" data-act="addProfile" data-v="${b.id}">${avatar(b.id, 44)}
-        <span class="lbl">${esc(b.name)}<small>Bot · Average ${b.avg}</small></span>${icon('plus', 2.6, 18)}</button>`).join('')}</div>`
+        <span class="lbl">${esc(b.name)}<small>Ø ${b.avg}${b.desc ? ` · ${esc(b.desc)}` : ''}</small></span>${icon('plus', 2.6, 18)}</button>`).join('')}</div>`
       : '<p class="ap-hint">Alle Bots spielen schon mit.</p>';
   }
   return `<div class="ap-head"><h3>Spieler hinzufügen</h3>${divider()}<p>Wer wirft heute mit?</p></div>

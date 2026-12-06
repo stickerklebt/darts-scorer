@@ -7,7 +7,7 @@ import { rng, throwAt, x01Aim, x01BotDart, partyValue, partyTurnDone, partyBotDa
 import { simStats, dblTarget } from '../tools/calibrate-bots.mjs';
 
 const CLASSIC = BOTS.filter((b) => !b.random);
-test('Bots: Averages 40, 42, … 50 (je einmal), Phil Taylor bleibt bei 100; Ereignis-Sprüche', () => {
+test('Bots: Averages 40, 42, … 50 (je einmal), der Stärkste bleibt bei 100; Ereignis-Sprüche', () => {
   const others = BOTS.filter((b) => b.id !== 'phil-taylor').map((b) => b.avg).sort((a, b) => a - b);
   assert.deepEqual(others, [40, 42, 44, 46, 48, 50]);
   assert.equal(bot('phil-taylor').avg, 100);
@@ -81,20 +81,18 @@ test('Bots: Partyspiele – Wertung wie bei menschlicher Eingabe', () => {
   }
 });
 
-test('Neue Bots: Namen, Averages, Avatare, Spruchlisten wörtlich', () => {
+test('Bots: eigene Charaktere (keine Fremdmarken), Monogramme, Zufallssprüche', () => {
   const nb = BOTS.filter((b) => b.random);
-  assert.deepEqual(nb.map((b) => b.name), ['Jensn Huang', 'Michael Jackson', 'Phil Taylor', 'Dreimac']);
-  for (const b of nb) assert.ok(b.art, `${b.name}: gezeichneter Avatar`);
-  assert.equal(bot('michael-jackson').startLine, 'Hee-hee!');
+  assert.deepEqual(nb.map((b) => b.name), ['Baron Volt', 'Madame Noir', 'Der Obsidian', 'Krähe']);
+  for (const b of BOTS) { assert.ok(!b.art, `${b.name}: kein gezeichnetes Porträt`); assert.ok(b.initials && b.desc, b.name); }
+  const banned = /mario|shrek|jackson|taylor|huang|nvidia|sensei|wu\b|dreimac/i;
+  for (const b of BOTS) { assert.ok(!banned.test(b.name), b.name); for (const l of [...Object.values(b.lines || {}).flat(), ...(b.random?.lines || []), b.startLine || '']) assert.ok(!banned.test(l), l); }
+  assert.equal(bot('michael-jackson').startLine, 'Bühne frei.');
   for (const id of ['jensn-huang', 'phil-taylor', 'dreimac']) assert.equal(bot(id).startLine, undefined, `${id}: kein Spruch zum Start`);
-  assert.equal(bot('jensn-huang').random.lines.length, 12);
-  assert.equal(bot('michael-jackson').random.lines.length, 12);
-  assert.equal(bot('dreimac').random.lines.length, 8);
-  assert.ok(bot('dreimac').random.lines.includes('"dieser song könnte dir auch gefallen" am arsch ich will everybody'));
-  assert.deepEqual(bot('phil-taylor').random.lines, ['Power!', 'Easy.', 'Lightwork.']);
+  assert.deepEqual(bot('phil-taylor').random.lines, ['Präzision.', 'Mühelos.', 'Nächster.']);
 });
 
-test('Neue Bots: pro Spiel 2 Sprüche nach Aufnahme 2–8, ohne Doppelte (außer Phil), Phil gewichtet 60/20/20', () => {
+test('Neue Bots: pro Spiel 2 Sprüche nach Aufnahme 2–8, ohne Doppelte (außer dem Obsidian), gewichtet 60/20/20', () => {
   for (const id of ['jensn-huang', 'michael-jackson', 'dreimac', 'phil-taylor']) {
     for (let i = 0; i < 400; i++) {
       const p = planLines(bot(id));
@@ -105,9 +103,9 @@ test('Neue Bots: pro Spiel 2 Sprüche nach Aufnahme 2–8, ohne Doppelte (außer
       for (const l of p.lines) assert.ok(bot(id).random.lines.includes(l));
     }
   }
-  const r = rng(7), cnt = { 'Power!': 0, 'Easy.': 0, 'Lightwork.': 0 };
+  const r = rng(7), cnt = { 'Präzision.': 0, 'Mühelos.': 0, 'Nächster.': 0 };
   for (let i = 0; i < 5000; i++) for (const l of planLines(bot('phil-taylor'), r).lines) cnt[l]++;
-  assert.ok(Math.abs(cnt['Power!'] / 10000 - 0.6) < 0.03 && Math.abs(cnt['Easy.'] / 10000 - 0.2) < 0.03, JSON.stringify(cnt));
+  assert.ok(Math.abs(cnt['Präzision.'] / 10000 - 0.6) < 0.03 && Math.abs(cnt['Mühelos.'] / 10000 - 0.2) < 0.03, JSON.stringify(cnt));
   let rep = 0; for (let i = 0; i < 300; i++) { const p = planLines(bot('phil-taylor')); if (p.lines[0] === p.lines[1]) rep++; }
   assert.ok(rep > 0, 'Phil darf sich wiederholen');
   assert.equal(planLines(bot('shrek')), null, 'bisherige Bots behalten ihre Ereignis-Sprüche');

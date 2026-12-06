@@ -88,7 +88,7 @@ test('Name: Regeln, reservierte Namen (Bots), Groß/Klein', () => {
   assert.equal(checkUsername('  Lasse_99 ').key, 'lasse_99');
   assert.throws(() => checkUsername('ab'), /mindestens/);
   assert.throws(() => checkUsername('mit leer'), /Erlaubt/);
-  assert.throws(() => checkUsername('Shrek'), /reserviert/);
+  assert.throws(() => checkUsername('Krähe'), /reserviert/);
   assert.equal(checkUsername('Jörg.Ü').name, 'Jörg.Ü');
 });
 

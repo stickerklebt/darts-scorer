@@ -1,7 +1,7 @@
 /* Auslieferung der PWA-Dateien. Nur eine feste Liste von Pfaden ist erreichbar (Allowlist) –
    server/, tests/, tools/, .git usw. werden nie ausgeliefert, auch wenn sie im Ordner liegen. */
-import { stat } from 'node:fs/promises';
-import { createReadStream } from 'node:fs';
+import { stat, access } from 'node:fs/promises';
+import { createReadStream, constants as FS } from 'node:fs';
 import { join, normalize, extname, sep } from 'node:path';
 
 const FILES = new Set(['index.html', 'manifest.webmanifest', 'sw.js', 'dartvader-180.png', 'dartvader-512.png', 'dartvader.svg', 'favicon.ico']);
@@ -28,6 +28,7 @@ export function createStatic(appDir) {
     let st;
     try { st = await stat(file); } catch { return false; }
     if (!st.isFile()) return false;
+    try { await access(file, FS.R_OK); } catch { return false; } // nicht lesbar (Rechte) → 404 statt abgebrochener Antwort (502)
 
     const etag = `W/"${st.size.toString(16)}-${Math.floor(st.mtimeMs).toString(16)}"`;
     // Schriften und Icons ändern sich selten → eine Woche cachen. HTML/JS/CSS immer neu prüfen (Service Worker cacht offline).

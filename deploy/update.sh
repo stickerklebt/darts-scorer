@@ -13,6 +13,8 @@ as_owner() { if [ "$OWNER" = root ]; then "$@"; else runuser -u "$OWNER" -- "$@"
 
 PREV="$(as_owner git rev-parse HEAD)"
 as_owner git pull --ff-only
+# Alle App-Dateien für den Dienst-Benutzer lesbar machen (eine Datei mit 600 ergab 502 beim Ausliefern)
+find . -path ./.git -prune -o -path ./.data -prune -o -type f ! -perm -o=r -exec chmod a+r {} + 2>/dev/null || true
 NEW="$(as_owner git rev-parse HEAD)"
 [ "$PREV" != "$NEW" ] || { echo "Schon aktuell ($NEW)."; exit 0; }
 

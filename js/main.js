@@ -670,6 +670,12 @@ document.addEventListener('input', (e) => {
   if (e.target.id === 'authName') checkAuthName(e.target.value);
   if (e.target.id === 'friendSearch') searchFriends(e.target.value.trim().replace(/^@/, ''));
   if (e.target.id === 'newPlayer') checkName();
+  if (e.target.id === 'pbSearch') {
+    const q = e.target.value.trim().toLowerCase(); ui.pbQ = e.target.value;
+    let n = 0;
+    document.querySelectorAll('.pb-grid .pbg-i').forEach((r) => { const ok = r.dataset.name.includes(q); r.hidden = !ok; if (ok) n++; });
+    const nr = document.querySelector('.pbg-none'); if (nr) nr.hidden = n > 0;
+  }
   if (e.target.id === 'pSearch') {
     const q = e.target.value.trim().toLowerCase();
     let n = 0;
@@ -757,11 +763,11 @@ const actions = {
     toast('Demo: ein Jahr gespielt, Ø 70'); render(); window.scrollTo(0, 0);
   },
   async logout() {
-    ui.modal = null; toast('Wird gesichert …'); render();
+    ui.modal = null; ui.showLogin = true; toast('Wird gesichert …'); render();
     if (!(await logout())) { ui.modal = { type: 'logoutUnsynced' }; render(); return; }
     ui.friends = null; ui.fsearch = null; ui.friend = null; ui.toast = null; clearCalls(); render();
   },
-  async logoutForce() { ui.modal = null; await logout(true); clearCalls(); ui.friends = null; ui.fsearch = null; ui.friend = null; render(); },
+  async logoutForce() { ui.modal = null; ui.showLogin = true; await logout(true); clearCalls(); ui.friends = null; ui.fsearch = null; ui.friend = null; render(); },
   pwOpen() { ui.modal = { type: 'password' }; render(); setTimeout(() => $('#pwOld')?.focus(), 60); },
   async pwSave() {
     const current = $('#pwOld')?.value || '', next = $('#pwNew')?.value || '';
@@ -1152,6 +1158,13 @@ const actions = {
   },
   startForce() { startGame(); },
   key(el) {
+    // Schnelles Tippen: steht noch eine fertige Aufnahme im Feld (automatische Übernahme läuft noch), wird sie JETZT gebucht
+    // und die neue Ziffer beginnt die nächste Aufnahme – nichts wird verschluckt
+    if (ui.entry && (ui.quickFlash || entryDone(ui.entry))) {
+      clearTimeout(autoTimer); ui.quickFlash = false; actions.ok();
+      const m = S.current;
+      if (S.screen !== 'game' || !m || m.done || ui.modal || isBot(curThrowerOf(m))) return;
+    }
     const next = (ui.entry + el.dataset.v).replace(/^0+(?=\d)/, '');
     if (Number(next) > 180) { toast('Maximal 180'); return render(); }
     if (!entryPossible(next)) { toast(`${next} ist nicht möglich`); return render(); }
@@ -1161,7 +1174,12 @@ const actions = {
     if (entryDone(next)) autoTimer = setTimeout(() => { if (ui.entry === next && S.screen === 'game' && !ui.modal) actions.ok(); }, 220);
   },
   back() { clearTimeout(autoTimer); if (ui.entry) { ui.entry = ui.entry.slice(0, -1); render(); } else undo(); },
-  ok() { actions.submit(ui.entry === '' ? 0 : parseInt(ui.entry, 10)); },
+  ok() {
+    clearTimeout(autoTimer); ui.quickFlash = false;
+    // Leeres OK direkt nach einer Buchung (Doppeltipp bzw. OK nach automatischer Übernahme) bucht KEINE 0
+    if (ui.entry === '' && Date.now() - (ui.lastSubmitAt || 0) < 700) return;
+    actions.submit(ui.entry === '' ? 0 : parseInt(ui.entry, 10));
+  },
   /** Schnellwahl: Zahl erst kurz groß im Eingabefeld zeigen (zur Kontrolle), dann übernehmen */
   quick(el) {
     const v = Number(el.dataset.v), m = S.current;
@@ -1169,11 +1187,11 @@ const actions = {
     ui.entry = String(v); ui.quickFlash = true; render();
     autoTimer = setTimeout(() => {
       ui.quickFlash = false;
-      if (S.current === m && ui.entry === String(v) && S.screen === 'game' && !ui.modal) actions.submit(v);
+      if (S.current === m && ui.entry === String(v) && S.screen === 'game' && !ui.modal) { clearTimeout(autoTimer); actions.submit(v); }
       else render();
     }, 420);
   },
-  submit(v) { ui.entry = ''; const m = S.current; handle(m.game === 'x01' ? X.submitSum(m, v) : G.submit(m, v)); },
+  submit(v) { ui.entry = ''; ui.lastSubmitAt = Date.now(); const m = S.current; handle(m.game === 'x01' ? X.submitSum(m, v) : G.submit(m, v)); },
   hits(el) { handle(G.submit(S.current, Number(el.dataset.v))); },
   mult(el) { ui.mult = Number(el.dataset.v); render(); },
   dart(el) {
@@ -1207,6 +1225,11 @@ const actions = {
   partyBrowse(el) { S.screen = 'partyBrowse'; ui.partyEdit = false; ui.pbHi = el?.dataset?.hi || null; render(); window.scrollTo(0, 0); }, // data-hi: diesen Modus hervorheben (z. B. X01 aus dem Setup)
   partyAdd(el) { addTile(S.prefs, el.dataset.v); toast('Auf deinem Play-Reiter'); render(); },
   partyDel(el) { removeTile(S.prefs, el.dataset.v); render(); },
+  promoLogin() { ui.showLogin = true; render(); window.scrollTo(0, 0); setTimeout(() => document.getElementById('authEmail')?.focus(), 60); }, // Landingpage → Anmeldung
+  promoBack() { ui.showLogin = false; render(); window.scrollTo(0, 0); },
+  legal(el) { ui.modal = { type: 'legal', k: el.dataset.v }; render(); document.querySelector('.sheet')?.scrollTo(0, 0); }, // Impressum · Datenschutz
+  pcarStep(el) { const w = document.querySelector('.pcar'); w?.scrollBy({ left: Number(el.dataset.v) * 250, behavior: 'smooth' }); },
+  pbGrid() { ui.pbGrid = !ui.pbGrid; ui.pbQ = ''; render(); window.scrollTo(0, 0); if (ui.pbGrid) setTimeout(() => document.getElementById('pbSearch')?.focus(), 60); }, // Partyspiele: Walze <-> alle Spiele (Raster + Suche)
   rulesToggle() { ui.rulesOpen = !ui.rulesOpen; render(); }, // Setup: Erklärung des Spiels auf-/zuklappen
   setupBack() { if (ui.setupFrom === 'partyBrowse') { S.screen = 'partyBrowse'; render(); window.scrollTo(0, 0); } else actions.home(); },
   pcarTap(el) { if (pcarTap(el)) actions.pick(el); }, // Partyspiele-Walze: Mitte antippen = spielen, sonst dorthin drehen

@@ -5,9 +5,48 @@ import { ui } from '../store.js';
 import { storedAccount } from '../sync.js';
 import { esc } from './common.js';
 import { crestLine } from './svg.js';
+import { legalFoot } from './legal.js';
+import { S } from '../store.js';
+
+/* Produkt-Einstieg vor der Anmeldung (nur für neue Besucher ohne gespeichertes Konto): Hero mit zwei Wegen
+   (Live-Demo sofort · Anmelden), drei Kernfunktionen, Hinweis was ein Konto bringt, Fußzeile mit Impressum/Datenschutz. */
+const FEAT_IC = {
+  cam: '<path d="M4 8.5h3l1.6-2.2h6.8L17 8.5h3v10H4z"/><circle cx="12" cy="13.3" r="3.4"/><path d="M12 11.6v3.4M10.3 13.3h3.4" stroke-width="1.2"/>',
+  stats: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/><circle cx="16" cy="9" r="1.4" fill="currentColor"/>',
+  party: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.6"/><circle cx="12" cy="12" r="1" fill="currentColor"/><path d="M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3"/>',
+};
+const feat = (ic, title, text) => `<article class="pr-feat"><span class="pr-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${FEAT_IC[ic]}</svg></span>
+  <h3>${title}</h3><p>${text}</p></article>`;
+export function promoView() {
+  const lang = S.prefs.lang === 'en' ? 'en' : 'de';
+  return `<div class="stage promo">
+    <header class="pr-top"><span class="pr-brand">DartVader</span><button class="pr-signin" data-act="promoLogin">Anmelden</button></header>
+    <section class="pr-hero">
+      <div class="pr-crest">${crestLine({ size: 170 })}</div>
+      <h1 class="pr-h">Darts auf Profi-Niveau. Direkt im Browser.</h1>
+      <p class="pr-lead">Kamera-Wurferkennung mit Handy und Tablet, Coaching-Statistiken, 501, Bots und 30 Partyspiele – und deine Freunde online.</p>
+      <div class="pr-ctas">
+        <button class="btn red big pr-demo" data-act="simUser">Live-Demo starten</button>
+        <p class="pr-note">Sofort testen · 184 Beispielspiele · Kein Konto nötig</p>
+        <button class="btn line big pr-go" data-act="promoLogin">Anmelden / Starten</button>
+      </div>
+    </section>
+    <section class="pr-feats">
+      ${feat('cam', 'Kamera-Erkennung im Browser', 'Das Handy filmt das Board, das Tablet zeigt das Scoreboard – ohne teure Spezial-Hardware.')}
+      ${feat('stats', 'Coaching-Statistiken', 'First 9, Break, Matchdart-Nerven, Leg-Analysen und eine Doppel-Heatmap, die zeigt, wo du wirklich triffst.')}
+      ${feat('party', '501, Bots & 30 Partyspiele', 'Von Cricket bis Bob’s 27 – dazu Bots von Ø 40 bis 100, ein eigener Voice-Caller und Mikrofon-Eingabe.')}
+    </section>
+    <section class="pr-free">
+      <h2>Kostenlos starten</h2>
+      <p>Mit deiner E-Mail legst du ein Konto an: Deine Spiele werden gesichert und auf allen Geräten abgeglichen, du kannst Freunde hinzufügen und online gegen sie spielen. DartVader ist kostenlos nutzbar – ohne Werbung und ohne Weitergabe deiner Daten.</p>
+    </section>
+    ${legalFoot(`<i>·</i><button data-act="lang" data-v="${lang === 'en' ? 'de' : 'en'}">${lang === 'en' ? 'Deutsch' : 'English'}</button>`)}
+  </div>`;
+}
 
 export function authView() {
   const a = ui.auth || (ui.auth = { step: 'email', email: '' });
+  if (a.step === 'email' && !ui.showLogin && !storedAccount()) return promoView();
   const err = a.error ? `<p class="auth-err" role="alert">${esc(a.error)}</p>` : '';
   const busy = a.busy ? 'disabled' : '';
   const type = a.show ? 'text' : 'password';
@@ -68,6 +107,8 @@ export function authView() {
   return `<div class="stage auth auth-min">
     <div class="auth-crest">${crestLine({ size: 150 })}</div>
     <section class="auth-card">${body}</section>
+    ${a.step === 'email' && !storedAccount() ? '<button class="auth-back-promo" data-act="promoBack">← Was ist DartVader?</button>' : ''}
+    ${legalFoot()}
   </div>`;
 }
 

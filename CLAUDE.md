@@ -615,3 +615,15 @@ Offen: E-Mail-Bestätigung.
 - Setup der 501-Karte ohne „Mehr Optionen“ (Teams entstehen automatisch ab dem 3. Spieler; X01-Varianten über Partyspiele).
 - Lichtlinie (`fuse`): 18 dünne Schichten + leichte Unschärfe → weicher Auslauf ohne Stufen; jede Linie startet an einer eigenen Stelle mit leicht eigenem Tempo (`fuseReset()` in render, k-te Linie stabil).
 - Reiter-Leiste und Statistik-Pille haben einen dunklen, weichen Schatten-Hof (box-shadow 20px/14px), damit Inhalt direkt daneben/dahinter zurücktritt – kein breiter Verwisch-Streifen.
+- **Landingpage (06.12.2026)** (`promoView` in ui/auth.js): neue Besucher ohne gespeichertes Konto sehen vor der Anmeldung Hero (Headline, Pitch, „Live-Demo starten“ = Demo-Spieler, „Anmelden / Starten“ → `ui.showLogin`),
+  drei Funktionen, „Kostenlos starten“, Fußzeile Impressum · Datenschutz · Sprache. Angemeldete kommen direkt in die App; Abmelden zeigt direkt die Anmeldung. SEO/Open-Graph in index.html.
+- **Impressum & Datenschutz** (`js/ui/legal.js`, Fenster `legal`, DE/EN direkt im Modul): Platzhalter [VORNAME NACHNAME] [STRASSE NR.] [PLZ ORT] [E-MAIL] vor dem Livegang ausfüllen.
+  Links: Landingpage, Anmeldung, More (unten).
+- **Bots = eigene Charaktere** (keine Fremdmarken/Promis): Meister Orin 46 · Der Kupferschmied 42 · Graf Morast 48 · Baron Volt 50 · Madame Noir 44 · Der Obsidian 100 · Krähe 40;
+  Monogramme statt gezeichneter Porträts (`ART` leer), `desc` je Bot (Bot-Auswahl). Interne ids bleiben (alte Spiele behalten ihre Gegner).
+- **Schnelles Tippen (X01-Summe)**: Steht eine fertige Zahl noch in der automatischen Übernahme (oder Schnellwahl), bucht die nächste Ziffer sie sofort und beginnt die neue Aufnahme;
+  leeres OK < 0,7 s nach einer Buchung bucht keine 0 (`ui.lastSubmitAt`).
+- **Hochformat-Spiel**: Block „501 im Hochformat“ am Ende von screens.css – alles `min-width: 0`, Raster `minmax(0,1fr)`, Schnellwahl auch am Handy (6 Spalten).
+- **Partyspiele**: Pfeile links/rechts (nur mit Maus), Pfeiltasten + Enter, Knopf oben rechts „Alle Spiele“ = Raster mit Suche (`ui.pbGrid`, `#pbSearch`).
+- **Server**: `static.js` prüft Lesbarkeit (sonst 404 statt abgebrochener Antwort/502); `deploy/update.sh` macht alle App-Dateien lesbar (silk.webp hatte 600).
+  `metal501.js`: Null-Checks, Listener per AbortController, Lichtschleife endet, wenn die Kachel weg ist.
