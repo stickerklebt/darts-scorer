@@ -4922,3 +4922,5 @@ html.no-motion .pr-feat { transition: none; }
 /* 501-Kachel ohne Seide-Hintergrund: ruhiges Obsidian-Schwarz */
 .silk-hero { background: radial-gradient(120% 90% at 50% 20%, #17171a 0%, #0c0c0e 60%, #08080a 100%) !important; }
 .silk-hero .silk, .silk-gl, .silk-css { display: none !important; }
+/* 501-Kachel genau wie der Partyspiele-Kasten darunter: gleicher Grund, gleicher Rand/Schatten */
+.silk-hero { background: radial-gradient(90% 70% at 50% 0%, rgba(255,255,255,.05), transparent 60%), #050505 !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 0 16px rgba(196,42,75,.22), 0 10px 26px rgba(0,0,0,.55) !important; }
