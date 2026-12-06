@@ -130,7 +130,7 @@ export function setupView() {
     ${remote ? `<p class="foot"><b class="solo-hint">Online gegen ${esc(remote.name)}:</b> jeder an seinem Gerät, der Anwurf wird ausgelost.</p>` : ''}
     <div class="opts">${mainOptions(id)}</div>
     ${camRow(id)}
-    ${moreOptions(id)}
+    ${id === 'x01' && ui.x01Var !== 'other' ? '' : moreOptions(id)}
   </main>
   <div class="dock su-dock"><div><button class="start-go" data-act="start"><span class="sg-bg" aria-hidden="true"></span><span class="sg-t">${remote ? `${esc(remote.name)} einladen` : !S.teamMode && L.length === 1 ? 'Solo starten' : 'Start'}</span></button></div></div>`;
 }

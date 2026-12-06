@@ -612,3 +612,4 @@ Offen: E-Mail-Bestätigung.
 - Zahlen in Karten (`.kv-c`, Rekorde, Average, Match-Stand) werden mit scaleX verbreitert – Ursprung immer die Mitte (`transform-origin: 50%`), sonst sitzen sie rechts von der Mitte.
 - Spielerkarte im Spiel: Werte unten (Letzte · Ø · Doppel) ohne Balken/Trennlinie, mittig, groß (32 px, Handy 24 px).
 - Statistik: Match-/Leg-Fenster (Rekord-Karten, Diagramm-Punkte) haben unten „Spiel löschen“ (gleiche Nachfrage wie in der Spielhistorie, `histDel`).
+- Setup der 501-Karte ohne „Mehr Optionen“ (Teams entstehen automatisch ab dem 3. Spieler; X01-Varianten über Partyspiele).
