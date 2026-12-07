@@ -46,39 +46,15 @@ export function cumulativeAvg(series, kind = 'avg') {
   let p = 0, d = 0;
   return series.map((s) => { p += (kind === 'f9' ? s.p9 : s.pts) || 0; d += (kind === 'f9' ? s.d9 : s.darts) || 0; return d ? (p / d) * 3 : null; });
 }
-/** Average pro Match – die letzten 20 Spiele, jeder Wert beschriftet, gestrichelt der Gesamt-Average, Zahlen an der y-Achse
-    und Datum unten (immer sichtbar, kein Zoom/Antippen nötig). Titel antippen → Menü Average · First 9. */
-export const AVG_LAST = 20;
+/** Average gesamt im Verlauf (wieder wie früher, auf Wunsch): nach jedem Match der Gesamt-Average bis dahin (kumuliert). */
 export function historyCharts(st, pid = '') {
   const kind = ui.avgKind === 'f9' ? 'f9' : 'avg';
-  const all = st.series.filter((s) => (kind === 'f9' ? s.d9 : s.darts));
-  const ser = all.slice(-AVG_LAST);
-  const label = AVG_KINDS.find(([k]) => k === kind)[1].replace(' gesamt', '');
-  const title = pickTitle('avg', AVG_KINDS.map(([k, l]) => [k, l.replace(' gesamt', '')]), kind, label);
-  if (!ser.length) return `<div class="chartbox avg20"><h3 class="ch-h">${title}</h3><p class="chart-empty">Noch keine Daten in diesem Zeitraum.</p></div>`;
-  const vals = ser.map((s) => (kind === 'f9' ? s.f9 : s.avg));
-  const tot = cumulativeAvg(all, kind).pop();
-  const W = 340, H = 190, L = 30, R = 12, T = 20, B = 28, iw = W - L - R, ih = H - T - B;
-  let lo = Math.floor(Math.min(...vals, tot) / 5) * 5, hi = Math.ceil(Math.max(...vals, tot) / 5) * 5;
-  if (hi - lo < 10) { lo -= 5; hi += 5; }
-  const n = vals.length, x = (i) => +(L + (n === 1 ? iw / 2 : (i / (n - 1)) * iw)).toFixed(1), y = (v) => +(T + ih - ((v - lo) / (hi - lo)) * ih).toFixed(1);
-  const f1 = (v) => String(Math.round(v * 10) / 10).replace('.', ',');
-  let g = '';
-  for (let k = 0; k <= 2; k++) { const v = lo + ((hi - lo) * k) / 2, yy = y(v); g += `<path d="M${L} ${yy}H${W - R}" stroke="#eef0f3" stroke-opacity=".1"/><text x="${L - 6}" y="${yy}" text-anchor="end" dominant-baseline="central" class="a2 ax">${Math.round(v)}</text>`; }
-  const ty = y(tot);
-  g += `<path d="M${L} ${ty}H${W - R}" stroke="#eef0f3" stroke-opacity=".55" stroke-dasharray="4 4"/><text x="${W - R}" y="${ty - 5}" class="a2 tot ax" text-anchor="end">Ø gesamt ${f1(tot)}</text>`;
-  const path = vals.map((v, i) => `${i ? 'L' : 'M'}${x(i)} ${y(v)}`).join('');
-  // Nur die wichtigen Werte stehen immer da: bester, schwächster und letzter; Achsen und Daten erst nach Antippen
-  const imax = vals.indexOf(Math.max(...vals)), imin = vals.indexOf(Math.min(...vals)), key = new Set([imax, imin, n - 1]);
-  const dots = vals.map((v, i) => { const tap = pid ? recAttrs({ mid: ser[i].id }, pid) : '';
-    return `<g class="dt-tap" ${tap}><circle cx="${x(i)}" cy="${y(v)}" r="9" fill="transparent"/><circle cx="${x(i)}" cy="${y(v)}" r="2.6" fill="${v >= tot ? '#ffffff' : '#9da3ab'}"/>
-      ${key.has(i) ? `<text x="${x(i)}" y="${i === imin ? y(v) + 14 : y(v) - 7}" class="a2 pv" text-anchor="${i === n - 1 && n > 1 ? 'end' : 'middle'}">${Math.round(v)}</text>` : ''}</g>`; }).join('');
-  const dl = (i) => `<text x="${x(i)}" y="${H - 8}" class="a2 ax" text-anchor="${i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle'}">${dateStr(ser[i].date)}</text>`;
-  const xs = n === 1 ? dl(0) : n < 5 ? dl(0) + dl(n - 1) : dl(0) + dl(Math.floor((n - 1) / 2)) + dl(n - 1);
-  return `<div class="chartbox avg20 has-tg"><h3 class="ch-h">${title} <small>letzte ${n} ${n === 1 ? 'Spiel' : 'Spiele'}</small></h3>
-    <svg class="chart avg20-svg" viewBox="${L - 8} ${T - 16} ${iw + 16} ${ih + 34}" data-crop="${L - 8} ${T - 16} ${iw + 16} ${ih + 34}" data-full="0 0 ${W} ${H}" role="img" aria-label="${label} der letzten ${n} Spiele">${g}
-      <path d="${path}" fill="none" stroke="#d6455f" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>${dots}${xs}</svg>
-    <div class="chart-key"><span><i style="background:#d6455f"></i>${label} pro Spiel</span><span><i class="dash"></i>Ø gesamt</span>${pid ? '<span class="ck-tap">Punkt antippen = Spiel</span>' : ''}</div></div>`;
+  const taps = pid ? st.series.map((s) => recAttrs({ mid: s.id }, pid)) : null;
+  const vals = cumulativeAvg(st.series, kind);
+  const label = AVG_KINDS.find(([k]) => k === kind)[1];
+  return chartBox(pickTitle('avg', AVG_KINDS, kind, label), kind === 'f9' ? 'First-9-Average insgesamt nach jedem Match' : 'Average insgesamt nach jedem Match',
+    lineChart(vals, vals, { ...ends(st), taps,
+      key: `<span><i style="background:var(--red)"></i>${kind === 'f9' ? 'First 9 Average' : 'Average'} insgesamt bis zu diesem Match</span>${taps ? '<span class="ck-tap">Punkt antippen = Match</span>' : ''}` }));
 }
 /** Doppelquote insgesamt im Verlauf: nach jedem Match die Gesamtquote bis dahin (kumuliert, nicht pro Match).
     Die Kurve beginnt erst ab DBL_MIN Doppelversuchen – vorher springt sie zu stark (100 % … 0 %). */
