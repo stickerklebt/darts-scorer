@@ -4929,3 +4929,7 @@ html.no-motion .pr-feat { transition: none; }
   conic-gradient(from var(--bmA), #ffffff 0deg, #9aa0a8 40deg, #e9ecf0 80deg, #6b1226 130deg, #e05a78 165deg, #3d0714 195deg, #c42a4b 225deg, #f2f4f7 270deg, #7d838d 310deg, #dfe3e8 360deg) border-box !important;
   animation: bmSpin 7s linear infinite; }
 html.no-motion .silk-hero { animation: none !important; }
+
+/* Haupt-Reiter: Bodoni leichter lesbar – kräftiger Schnitt, wenig Strichkontrast, inaktive etwas heller */
+body .tabs .tab, body .tabs .tab > span { font-weight: 650 !important; font-variation-settings: 'opsz' 14 !important; }
+body .tabs .tab:not(.on) > span { color: rgba(235,238,242,.62) !important; -webkit-text-fill-color: rgba(235,238,242,.62) !important; }
