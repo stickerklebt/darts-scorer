@@ -4924,3 +4924,8 @@ html.no-motion .pr-feat { transition: none; }
 .silk-hero .silk, .silk-gl, .silk-css { display: none !important; }
 /* 501-Kachel genau wie der Partyspiele-Kasten darunter: gleicher Grund, gleicher Rand/Schatten */
 .silk-hero { background: radial-gradient(90% 70% at 50% 0%, rgba(255,255,255,.05), transparent 60%), #050505 !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 0 16px rgba(196,42,75,.22), 0 10px 26px rgba(0,0,0,.55) !important; }
+/* 501-Kachel: rot-weißer Rahmen wie beim Partyspiele-Kasten wieder da (mein schlichter Grund hatte den Rahmen im background überschrieben) */
+.silk-hero { background: radial-gradient(90% 70% at 50% 0%, rgba(255,255,255,.05), transparent 60%) padding-box, linear-gradient(#050505, #050505) padding-box,
+  conic-gradient(from var(--bmA), #ffffff 0deg, #9aa0a8 40deg, #e9ecf0 80deg, #6b1226 130deg, #e05a78 165deg, #3d0714 195deg, #c42a4b 225deg, #f2f4f7 270deg, #7d838d 310deg, #dfe3e8 360deg) border-box !important;
+  animation: bmSpin 7s linear infinite; }
+html.no-motion .silk-hero { animation: none !important; }
