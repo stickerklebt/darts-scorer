@@ -5432,3 +5432,7 @@ body .game .entry .val { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro
 body .game .sbp.on .sbp-rem > span, body .game:not(.botturn) .sbp.on .sbp-rem > span, body .game.botturn .sbp.on .sbp-rem > span {
   color: #f5f5f7 !important; -webkit-text-fill-color: #f5f5f7 !important; background: none !important; filter: none !important; opacity: 1 !important; }
 body .game .sbp.off .sbp-rem > span, body .game.botturn .sbp.off .sbp-rem > span { color: rgba(245,245,247,.55) !important; -webkit-text-fill-color: rgba(245,245,247,.55) !important; opacity: 1 !important; filter: none !important; }
+
+/* Eingabefeld (eingegebene Zahl): kein Stoff-/Schwung-Hintergrund mehr – schlicht dunkel wie die Karten */
+body .game .entry, body .game .entry.cloth { background: #0e0e10 !important; background-image: none !important; }
+body .game .entry::before, body .game .entry::after, body .game .entry.cloth::before, body .game .entry.cloth::after { display: none !important; content: none !important; }
