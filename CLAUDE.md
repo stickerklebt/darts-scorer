@@ -631,3 +631,4 @@ Offen: E-Mail-Bestätigung.
 - Startseite in **Playfair Display** (`fonts/playfair.woff2`, OFL, wie die Sticker-Seite): Überschriften und Texte normal gewichtet, ohne Sperrung, Knöpfe ohne Versalien.
 - Startseite: deutlich weniger Text (je Abschnitt ein kurzer Satz, Statistik-Zitat und Zusatzzeilen raus); Schrift-Mischung: Überschriften Playfair Display, Texte/Knöpfe Apple-Systemschrift.
 - Startseite wie apple.com: gestapelte Kacheln (`.ap-tile`: Titel · eine Zeile · zwei Knöpfe · Bild) – Hero mit iPad, Kamera, Statistiken (Heatmap + Checkout-Balken), Raster 2×2 (Partyspiele, Freunde, Bots, Mikrofon/Caller), Schluss-Kachel. Keine Tabs/Erklärtexte mehr.
+- Startseite-Raster: 6 Kacheln (Mikrofon & Caller · Checkout-Hilfe · 30+ Partyspiele · Bots · Online · Jedes Leg), große Zahl jeweils in einem Handy-Rahmen (`.ap-phone`, fette Systemschrift, unscharfe Spiegelung darunter, kleine Pille), Handy unten angeschnitten.
