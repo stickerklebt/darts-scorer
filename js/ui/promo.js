@@ -192,34 +192,37 @@ export function promoView() {
           <h2 class="ap-h2"><em class="ap-metal">Kamera-Erkennung.</em> <span>Dein Handy filmt. Dein Tablet zählt.</span></h2>
         </div>
 
-        <div class="ap-bento ap-cam-simple">
-          <div class="ap-cam-min" aria-hidden="true">
-            <div class="ap-cm-box">
-              <svg viewBox="0 0 80 80" class="ap-cm-ic">
-                <circle cx="40" cy="40" r="30" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="1.2"/>
-                <circle cx="40" cy="40" r="24" fill="none" stroke="#b3243f" stroke-width="3" stroke-dasharray="9 5"/>
-                <circle cx="40" cy="40" r="4" fill="#b3243f"/>
-              </svg>
-              <span>Handy filmt Board</span>
+        <div class="ap-glass">
+          <i class="ap-gl-rail l" aria-hidden="true"></i>
+          <i class="ap-gl-rail r" aria-hidden="true"></i>
+          <div class="ap-glass-in ap-cam-simple">
+            <div class="ap-cam-min" aria-hidden="true">
+              <div class="ap-cm-node">
+                <svg viewBox="0 0 80 80" class="ap-cm-ic">
+                  <circle cx="40" cy="40" r="30" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1.2"/>
+                  <circle cx="40" cy="40" r="24" fill="none" stroke="#d93256" stroke-width="3" stroke-dasharray="9 5"/>
+                  <circle cx="40" cy="40" r="4" fill="#d93256"/>
+                </svg>
+                <span>Handy filmt Board</span>
+              </div>
+              <div class="ap-cm-arrow"><span class="ap-beam-line"></span><span class="ap-beam-pill">Code</span><span class="ap-beam-line"></span></div>
+              <div class="ap-cm-node">
+                <b class="ap-metal">T20 · 60</b>
+                <span>Scoreboard zählt</span>
+              </div>
             </div>
-            <div class="ap-cm-arrow"><span class="ap-beam-line"></span><span class="ap-beam-pill">Code</span><span class="ap-beam-line"></span></div>
-            <div class="ap-cm-box">
-              <b>T20 · 60</b>
-              <span>Scoreboard zählt</span>
+            <p class="ap-cam-note">Ohne Spezial-Hardware direkt im Browser: zwei Geräte per Code koppeln – oder einfach alles auf einem Gerät nutzen.</p>
+            <div class="ap-open-cols">
+              <div class="ap-open-col">
+                <h3>Mikrofon-Eingabe</h3>
+                <p>Punkte einfach laut ansagen – Hände frei am Oche, auch im Finish.</p>
+              </div>
+              <div class="ap-open-col">
+                <h3>Eigener Caller</h3>
+                <p>Sprich deine Lieblingszahlen selbst ein und hör deine eigene Stimme am Board.</p>
+              </div>
             </div>
           </div>
-          <p class="ap-cam-note">Ohne Spezial-Hardware direkt im Browser: zwei Geräte per Code koppeln – oder einfach alles auf einem Gerät nutzen.</p>
-        </div>
-
-        <div class="ap-bento-2 ap-simple-2">
-          <article class="ap-bento compact">
-            <h3>Mikrofon-Eingabe</h3>
-            <p>Punkte einfach laut ansagen – Hände frei am Oche, auch im Finish.</p>
-          </article>
-          <article class="ap-bento compact">
-            <h3>Eigener Caller</h3>
-            <p>Sprich deine Lieblingszahlen selbst ein und hör deine eigene Stimme am Board.</p>
-          </article>
         </div>
       </div>
     </section>
@@ -237,14 +240,19 @@ export function promoView() {
           <h2 class="ap-h2"><em class="ap-metal">Statistiken, die dich coachen.</em> <span>Jeder Dart wird zu Fortschritt.</span></h2>
         </div>
 
-        <div class="ap-tabs" role="tablist" aria-label="Statistik-Vorschau">
-          <button role="tab" aria-selected="${tab === 'heatmap'}" class="${tab === 'heatmap' ? 'on' : ''}" data-act="promoTab" data-v="heatmap">Doppel-Heatmap</button>
-          <button role="tab" aria-selected="${tab === 'co'}" class="${tab === 'co' ? 'on' : ''}" data-act="promoTab" data-v="co">Checkout &amp; Stellen</button>
-          <button role="tab" aria-selected="${tab === 'coach'}" class="${tab === 'coach' ? 'on' : ''}" data-act="promoTab" data-v="coach">Matchdart-Nerven</button>
-        </div>
-
-        <div class="ap-bento ap-stage-card">
-          ${statsStageBody(tab)}
+        <div class="ap-glass ap-glass-split">
+          <i class="ap-gl-rail l" aria-hidden="true"></i>
+          <i class="ap-gl-rail r" aria-hidden="true"></i>
+          <div class="ap-glass-in ap-split-in">
+            <div class="ap-vtabs" role="tablist" aria-label="Statistik-Vorschau">
+              <button role="tab" aria-selected="${tab === 'heatmap'}" class="${tab === 'heatmap' ? 'on' : ''}" data-act="promoTab" data-v="heatmap"><span>01</span><b>Doppel-Heatmap</b></button>
+              <button role="tab" aria-selected="${tab === 'co'}" class="${tab === 'co' ? 'on' : ''}" data-act="promoTab" data-v="co"><span>02</span><b>Checkout &amp; Stellen</b></button>
+              <button role="tab" aria-selected="${tab === 'coach'}" class="${tab === 'coach' ? 'on' : ''}" data-act="promoTab" data-v="coach"><span>03</span><b>Matchdart-Nerven</b></button>
+            </div>
+            <div class="ap-split-stage">
+              ${statsStageBody(tab)}
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -256,19 +264,23 @@ export function promoView() {
           <h2 class="ap-h2"><em class="ap-metal">Allein trainieren.</em> <span>Oder online gegen Freunde.</span></h2>
         </div>
 
-        <div class="ap-bento-2 ap-simple-2">
-          <article class="ap-bento compact">
-            <span class="ap-kicker">ONLINE &amp; LOKAL</span>
-            <h3>Spielen mit Freunden</h3>
-            <p>Füge Freunde über ihren Namen hinzu, vergleicht eure 501-Statistiken und spielt live gegeneinander – lokal auf einem Gerät oder jeder zu Hause an seinem eigenen Board.</p>
-            <div class="ap-friend-pill" aria-hidden="true"><i></i><span>Online-Match · Live synchronisiert</span></div>
-          </article>
-          <article class="ap-bento compact">
-            <span class="ap-kicker">TRAINING &amp; ABEND</span>
-            <h3>Bots &amp; 30+ Partyspiele</h3>
-            <p>Trainiere gegen kalibrierte Bots von Ø 30 bis Ø 100 oder spiel mit Gästen alle Klassiker – von Cricket und Shanghai bis Bob’s 27, Killer und Fußball.</p>
-            <div class="ap-friend-pill muted" aria-hidden="true"><span>501 · Cricket · Shanghai · Bob’s 27 · 30+ Modi</span></div>
-          </article>
+        <div class="ap-glass">
+          <i class="ap-gl-rail l" aria-hidden="true"></i>
+          <i class="ap-gl-rail r" aria-hidden="true"></i>
+          <div class="ap-glass-in ap-open-cols top">
+            <div class="ap-open-col">
+              <span class="ap-kicker">ONLINE &amp; LOKAL</span>
+              <h3>Spielen mit Freunden</h3>
+              <p>Füge Freunde über ihren Namen hinzu, vergleicht eure 501-Statistiken und spielt live gegeneinander – lokal auf einem Gerät oder jeder zu Hause an seinem eigenen Board.</p>
+              <div class="ap-friend-pill" aria-hidden="true"><i></i><span>Online-Match · Live synchronisiert</span></div>
+            </div>
+            <div class="ap-open-col">
+              <span class="ap-kicker">TRAINING &amp; ABEND</span>
+              <h3>Bots &amp; 30+ Partyspiele</h3>
+              <p>Trainiere gegen kalibrierte Bots von Ø 30 bis Ø 100 oder spiel mit Gästen alle Klassiker – von Cricket und Shanghai bis Bob’s 27, Killer und Fußball.</p>
+              <div class="ap-friend-pill muted" aria-hidden="true"><span>501 · Cricket · Shanghai · Bob’s 27 · 30+ Modi</span></div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
