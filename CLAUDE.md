@@ -643,3 +643,4 @@ Offen: E-Mail-Bestätigung.
 - Startseite: nie IM Fell – Grundschrift überall Apple-System (`body .stage.promo *`), Überschriften Playfair, große Zahlen League Gothic bzw. SF.
 - Haupt-Reiter: Leiste wie vorher; gewählter Reiter sehr hell (weißer Schein) mit weißem Rauch dahinter (radial, unscharf) – keine Pille, kein roter Ring.
 - Startseite › Kamera: zwei Geräte-Skizzen (Handy filmt Board · Tablet zählt automatisch, Rest 81 / T20 · 60) mit nummerierten Schritten und Code-Pille dazwischen, am Handy untereinander.
+- Demo-Spieler: eigene Streuung aufs Doppel (`dsigma` = 0,75 × sigma → Doppelquote ≈ 33 % statt 27 %) und an jedem Checkout-Doppel eine Trefferstelle (`addSpots` in demo.js; Bull als x/y). Treffer-Sterne im Doppel/Bull kleiner (6 bzw. RB × 0,085).

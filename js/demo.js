@@ -35,7 +35,8 @@ function playX01(sides, cfg, startedAt, target, r) {
       X.submitSum(m, sum);
     } else {
       const before = rem - X.pendingSum(m), left = 3 - m.pending.length;
-      const d = throwAt(aim(before, left, c.fav), sig, r);
+      const a = aim(before, left, c.fav);
+      const d = throwAt(a, a.m === 2 && c.dsigma ? c.dsigma * form[pid] : sig, r); // eigene Streuung aufs Doppel (Demo-Spieler trifft öfter)
       X.throwDart(m, d.n, d.m);
     }
   }
@@ -126,7 +127,7 @@ export function generateSimUser({ mainId, now = Date.now(), seed = 7070, count =
     const t = i / (count - 1), daysAgo = 365 - t * 364 + r() * 0.5;
     const start = Math.round(now - daysAgo * DAY);
     const opp = SIM_OPP[Math.floor(r() * SIM_OPP.length)];
-    const cfg = { [mainId]: { sigma: 12.6 - t * 2.2, fav: [16, 20, 8][Math.floor(r() * 3)] }, [opp]: { sigma: SIM_OPP_SIGMA[opp], fav: 16 } };
+    const cfg = { [mainId]: { sigma: 12.6 - t * 2.2, dsigma: (12.6 - t * 2.2) * 0.75, fav: [16, 20, 8][Math.floor(r() * 3)] }, [opp]: { sigma: SIM_OPP_SIGMA[opp], fav: 16 } };
     const m = playX01([[mainId], [opp]], cfg, start, r() < 0.6 ? 3 : r() < 0.7 ? 2 : 4, r);
     m.endedAt = start + (20 + Math.round(r() * 25)) * 6e4;
     matches.push(m);
@@ -140,5 +141,22 @@ export function generateSimUser({ mainId, now = Date.now(), seed = 7070, count =
   });
   matches.sort((a, b) => a.startedAt - b.startedAt);
   matches.forEach((m, i) => { m.id = `m_sim_${String(i).padStart(3, '0')}`; m.pending = []; m.demo = true; delete m.bull; });
+  addSpots(matches, mainId, r);
   return matches;
+}
+/** Demo: an jedem eigenen Checkout-Doppel die genaue Trefferstelle (wie nach „Wo hast du genau getroffen?“) –
+    quer um die Mitte gestreut, eher zur Feldmitte; Bull als Punkt im Kreis */
+function addSpots(matches, pid, r) {
+  const g = () => { let u = 0; while (!u) u = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * r()); };
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  for (const m of matches) {
+    if (m.game !== 'x01') continue;
+    for (const l of m.legs || []) for (const t of l.turns) {
+      if (t.pid !== pid || !t.out) continue;
+      const d = t.throws?.[t.throws.length - 1];
+      if (!d || d.m !== 2) continue;
+      if (d.n === 25) d.spot = { x: +clamp(g() * 0.42, -0.95, 0.95).toFixed(3), y: +clamp(g() * 0.42, -0.95, 0.95).toFixed(3) };
+      else if (d.n >= 1 && d.n <= 20) d.spot = { a: +clamp(g() * 0.42 + 0.08, -0.97, 0.97).toFixed(3), r: +clamp(0.52 + g() * 0.2, 0.04, 0.96).toFixed(3) };
+    }
+  }
 }

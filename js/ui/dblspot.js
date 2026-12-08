@@ -36,7 +36,7 @@ function starMark(x, y, r, cls) {
 /** Bull groß: nur das Bullseye (Kreis), Treffer als DartVader-Stern. Im Spiel rot, in der Statistik in der Farbe der eigenen Quote. */
 function bullSVG(spots, { tap, last, color }) {
   const m = RB * 0.5, vb = `${f1(-RB - m)} ${f1(-RB - m)} ${f1(2 * (RB + m))} ${f1(2 * (RB + m))}`;
-  const fill = tap ? '#9c1d3d' : color || '#8d939b', starR = RB * 0.135;
+  const fill = tap ? '#9c1d3d' : color || '#8d939b', starR = RB * 0.085;
   let s = `<circle r="${f1(RB)}" transform="translate(${f1(RB * 0.05)} ${f1(RB * 0.06)})" fill="#090909" opacity=".8"/><circle class="ds-field" r="${f1(RB)}" fill="${fill}"/>
     <defs><radialGradient id="dsBg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></radialGradient></defs>
     ${tap ? '' : `<circle r="${f1(RB)}" fill="url(#dsBg)"/><circle class="ds-rim" r="${f1(RB)}" fill="none" stroke="#f2f4f7" stroke-width="${f1(RB * 0.025)}"/>`}`;
@@ -71,7 +71,7 @@ export function spotSVG(n, spots = [], { tap = false, last = null, color = null 
     <animateTransform attributeName="gradientTransform" type="translate" values="-1.2 0;1.2 0;1.2 0" keyTimes="0;.45;1" dur="4.5s" repeatCount="indefinite"/></linearGradient></defs>`;
   s += `<path d="${fld}" fill="url(#dsSh)"/>`;
   s += `<path class="ds-rim" d="${fld}" fill="none" stroke="#f2f4f7" stroke-width="3"/>`;
-  for (const p of spots) { const [x, y] = spotXY(p, th); s += starMark(x, y, 9.5, 'ds-dot blk'); }
+  for (const p of spots) { const [x, y] = spotXY(p, th); s += starMark(x, y, 6, 'ds-dot blk'); }
   return `<svg class="dspot" viewBox="${box(R1, R2, th - HALF, th + HALF, 14)}" role="img" aria-label="Doppel ${n}: ${spots.length} Treffer">${s}</svg>`;
 }
 
