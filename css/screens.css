@@ -4867,7 +4867,7 @@ body .bar.pb-bar .bar-title { letter-spacing: .12em !important; }
 /* ================= Startseite (vor der Anmeldung) – App-Typografie (Bodoni Moda, League Gothic, IM Fell), Liquid Chrome & Bordeaux ================= */
 .stage.promo.ap {
   --ap-serif: 'Bodoni Moda', 'Bodoni 72', Didot, 'Cinzel', Georgia, serif;
-  --ap-sans: var(--f-text);
+  --ap-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif;
   --ap-bg: #000000; --ap-surf: #111114; --ap-surf2: #18181d; --ap-ink: #f5f5f7; --ap-mut: #9a9ea6; --ap-dim: #767b84; --ap-acc: #b3243f; --ap-acc-hi: #df3b5c;
   max-width: none !important; width: 100%; margin: 0; padding: 0; gap: 0;
   display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; text-align: left;
@@ -4876,7 +4876,7 @@ body .bar.pb-bar .bar-title { letter-spacing: .12em !important; }
   overflow-x: clip;
 }
 .ap * { box-sizing: border-box; }
-.stage.promo.ap p { font-family: var(--f-text) !important; }
+.stage.promo.ap p { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif !important; }
 .ap button, .ap a { font-family: var(--f-num); letter-spacing: .14em; text-transform: uppercase; }
 .ap button:focus:not(:focus-visible) { outline: none; }
 .ap-wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding-inline: clamp(20px, 4vw, 36px); }
@@ -5087,7 +5087,7 @@ html.no-motion .ap-ipad-float { animation: none; }
 .ap-insta:hover { border-color: rgba(226,88,116,.65); background: rgba(179,36,63,.16); }
 .ap-foot-col { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
 .ap-foot-col h4 { margin: 0 0 4px; font-family: var(--f-num); font-size: 14px; font-weight: 400; letter-spacing: .18em; text-transform: uppercase; color: #f5f5f7; }
-.ap-foot-col button, .ap-foot-col a { background: none; border: 0; padding: 2px 0; text-decoration: none; font-family: var(--f-text); font-size: 14.5px; letter-spacing: 0; text-transform: none; color: var(--ap-mut); cursor: pointer; text-align: left; transition: color .2s; }
+.ap-foot-col button, .ap-foot-col a { background: none; border: 0; padding: 2px 0; text-decoration: none; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif; font-size: 14.5px; letter-spacing: 0; text-transform: none; color: var(--ap-mut); cursor: pointer; text-align: left; transition: color .2s; }
 .ap-foot-col button:hover, .ap-foot-col a:hover { color: #ffffff; }
 .ap-foot-bot { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 22px; font-family: var(--f-num); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--ap-dim); }
 .ap-foot-mini { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
@@ -5571,3 +5571,6 @@ body .tabs .tab.on > span { color: #ffffff !important; -webkit-text-fill-color: 
 /* Startseite: „Demo ansehen“ oben rechts neben Anmelden (leiser Text-Link) */
 .promo .ap-nav-demo { margin-right: 16px; padding: 8px 4px; color: #c9ccd1; font-size: 15px !important; font-weight: 500 !important; }
 .promo .ap-nav-demo:hover { color: #fff; }
+/* Kamera-Schritte: ohne Code-Schritt, nur eine feine rote Verbindung zwischen Handy und Tablet */
+.promo .ap-step-link { gap: 0; }
+.promo .ap-step-link span { width: clamp(30px, 6vw, 90px) !important; }

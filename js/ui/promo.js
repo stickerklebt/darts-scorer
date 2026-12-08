@@ -179,7 +179,7 @@ export function promoView() {
             </svg></div>
             <b><i>1</i>Handy filmt das Board</b>
           </li>
-          <li class="ap-step-link" aria-hidden="true"><span></span><em>482 913</em><span></span></li>
+          <li class="ap-step-link" aria-hidden="true"><span></span><span></span></li>
           <li class="ap-step">
             <div class="ap-dev ap-dev-tab" aria-hidden="true"><div class="ap-dev-scr"><small>Rest</small><strong>81</strong><span>T20 · 60</span></div></div>
             <b><i>2</i>Tablet zählt automatisch</b>
