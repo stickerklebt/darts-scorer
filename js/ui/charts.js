@@ -67,23 +67,42 @@ export function lineChart(values, avg, { fmt = (v) => Math.round(v), maxHint = n
 }
 
 /** Balken: items [[label, count]] – der letzte (180) wird rot hervorgehoben. */
-/** opt.top(i) / opt.sub(i): eigene Beschriftung über dem Balken bzw. klein darunter (sonst Anteil in % und Anzahl×) */
+/** opt.top(i) / opt.sub(i): eigene Beschriftung über dem Balken bzw. klein darunter (sonst Anteil in % und Anzahl×)
+ *  opt.outer: optionale zweite (höhere, unausgemalte) Balken-Reihe auf derselben Skala (z. B. „Doppel gestellt“),
+ *  opt.outerTop(i): Prozent-Label über dem unausgemalten Balken, opt.key: Legende unter dem Diagramm. */
 export function barChart(items, opt = {}) {
-  const total = items.reduce((a, [, c]) => a + c, 0);
+  const outer = opt.outer || null;
+  const total = items.reduce((a, [, c]) => a + c, 0) + (outer ? outer.reduce((a, c) => a + c, 0) : 0);
   if (!total) return '<p class="chart-empty">Noch keine Daten in diesem Zeitraum.</p>';
-  const max = Math.max(...items.map(([, c]) => c));
+  const max = Math.max(...items.map(([, c]) => c), ...(outer || [0]));
   const n = items.length, iw = W - 12, ih = H - PAD.t - 34, bw = iw / n;
   let s = `<path d="M6 ${PAD.t + ih}H${W - 6}" stroke="${COLORS.cream2}" stroke-opacity=".6"/>`;
   items.forEach(([lbl, c], i) => {
     const h = max ? (c / max) * (ih - 24) : 0, x0 = r1(6 + i * bw + 4), w = r1(bw - 8), y0 = r1(PAD.t + ih - h);
+    const outVal = outer ? Math.max(c, outer[i] || 0) : 0;
+    const hOut = outer && max ? (outVal / max) * (ih - 24) : 0, yOut = r1(PAD.t + ih - hOut);
     const col = i === n - 1 ? COLORS.red : i >= n - 3 ? COLORS.gold : COLORS.cream;
-    s += `<rect class="bar" style="--k:${i}" x="${x0}" y="${y0}" width="${w}" height="${r1(h)}" fill="${col}" stroke="${COLORS.ink}" stroke-width="1"/>`;
-    s += `<text x="${r1(x0 + w / 2)}" y="${y0 - 4}" class="bv pc" text-anchor="middle">${opt.top ? opt.top(i) : `${Math.round((c / total) * 100)}%`}</text>`;
-    s += `<text x="${r1(x0 + w / 2)}" y="${H - 14}" class="ax keep" text-anchor="middle">${lbl}</text>`; // Bereich immer sichtbar
-    s += `<text x="${r1(x0 + w / 2)}" y="${H - 2}" class="ax dim" text-anchor="middle">${opt.sub ? opt.sub(i) : `${c}×`}</text>`;
+    if (outer && hOut > 0.5) {
+      s += `<rect class="bar bar-out" style="--k:${i}" x="${x0}" y="${yOut}" width="${w}" height="${r1(hOut)}" rx="1.5" fill="none"/>`;
+    }
+    if (h > 0 || !outer) {
+      s += `<rect class="bar" style="--k:${i}" x="${x0}" y="${y0}" width="${w}" height="${r1(h)}" fill="${col}" stroke="${COLORS.ink}" stroke-width="1"/>`;
+    }
+    const cx = r1(x0 + w / 2);
+    const topTxt = opt.top ? opt.top(i) : `${Math.round((c / total) * 100)}%`;
+    if (outer && outVal > c) {
+      const gap = y0 - yOut;
+      if (opt.outerTop) s += `<text x="${cx}" y="${r1(yOut - 4)}" class="bv pc out" text-anchor="middle">${opt.outerTop(i)}</text>`;
+      if (h >= 15) s += `<text x="${cx}" y="${r1(y0 + 11.5)}" class="bv pc in" text-anchor="middle">${topTxt}</text>`;
+      else if (gap >= 14) s += `<text x="${cx}" y="${r1(y0 - 3)}" class="bv pc" text-anchor="middle">${topTxt}</text>`;
+    } else {
+      s += `<text x="${cx}" y="${r1(Math.min(y0, outer ? yOut : y0) - 4)}" class="bv pc" text-anchor="middle">${topTxt}</text>`;
+    }
+    s += `<text x="${cx}" y="${H - 14}" class="ax keep" text-anchor="middle">${lbl}</text>`; // Bereich immer sichtbar
+    s += `<text x="${cx}" y="${H - 2}" class="ax dim" text-anchor="middle">${opt.sub ? opt.sub(i) : `${c}×`}</text>`;
   });
   const crop = `0 ${PAD.t - 2} ${W} ${H - 9 - (PAD.t - 2)}`; // Balken, Prozente und Bereich; die Anzahl erst beim Herauszoomen
-  return `<svg class="chart" viewBox="${crop}" data-crop="${crop}" data-full="0 0 ${W} ${H}" role="img">${s}</svg>`;
+  return `<svg class="chart" viewBox="${crop}" data-crop="${crop}" data-full="0 0 ${W} ${H}" role="img">${s}</svg>${opt.key ? `<div class="chart-key co-key">${opt.key}</div>` : ''}`;
 }
 
 /**

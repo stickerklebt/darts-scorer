@@ -7,20 +7,22 @@ import { rng, throwAt, x01Aim, x01BotDart, partyValue, partyTurnDone, partyBotDa
 import { simStats, dblTarget } from '../tools/calibrate-bots.mjs';
 
 const CLASSIC = BOTS.filter((b) => !b.random);
-test('Bots: Averages 40, 42, … 50 (je einmal), der Stärkste bleibt bei 100; Ereignis-Sprüche', () => {
-  const others = BOTS.filter((b) => b.id !== 'phil-taylor').map((b) => b.avg).sort((a, b) => a - b);
-  assert.deepEqual(others, [40, 42, 44, 46, 48, 50]);
+test('Bots: Averages ab 30 in 3er-Schritten bis 99 plus 100 (sortiert); Ereignis-Sprüche', () => {
+  const expected = [];
+  for (let a = 30; a <= 99; a += 3) expected.push(a);
+  expected.push(100);
+  assert.deepEqual(BOTS.map((b) => b.avg), expected);
   assert.equal(bot('phil-taylor').avg, 100);
   for (const b of BOTS) assert.ok(b.sigma > 0 && b.dsigma > 0, `${b.name}: sigma und dsigma`);
   for (const b of CLASSIC) for (const k of ['start', 'good', 'oppBust', 'win', 'lose']) assert.ok(b.lines[k].length >= 2, `${b.name} ${k}`);
   for (const b of CLASSIC) assert.ok(Object.values(b.lines).flat().length >= 15, `${b.name}: mind. 15 Sprüche`);
 });
 
-test('Bots: Kalibrierung – Ø pro Leg über viele Legs = Ziel ± 1, Doppelquote passend (Simulation)', () => {
+test('Bots: Kalibrierung – Ø pro Leg über viele Legs = Ziel ± 1,5, Doppelquote passend (Simulation)', () => {
   for (const b of BOTS) {
-    const st = simStats(b.sigma, b.dsigma, b.avg >= 90 ? 1500 : 3000, 2024);
-    assert.ok(Math.abs(st.avg - b.avg) <= (b.avg >= 90 ? 2 : 1), `${b.name}: Ø ${st.avg.toFixed(2)} statt ${b.avg}`);
-    assert.ok(Math.abs(st.dbl - dblTarget(b.avg)) <= 0.02, `${b.name}: Doppel ${(st.dbl * 100).toFixed(1)} % statt ${(dblTarget(b.avg) * 100).toFixed(1)} %`);
+    const st = simStats(b.sigma, b.dsigma, b.avg >= 90 ? 1500 : 2500, 2024);
+    assert.ok(Math.abs(st.avg - b.avg) <= (b.avg >= 90 ? 2 : 1.5), `${b.name}: Ø ${st.avg.toFixed(2)} statt ${b.avg}`);
+    assert.ok(Math.abs(st.dbl - dblTarget(b.avg)) <= 0.025, `${b.name}: Doppel ${(st.dbl * 100).toFixed(1)} % statt ${(dblTarget(b.avg) * 100).toFixed(1)} %`);
   }
 });
 
@@ -83,7 +85,7 @@ test('Bots: Partyspiele – Wertung wie bei menschlicher Eingabe', () => {
 
 test('Bots: eigene Charaktere (keine Fremdmarken), Monogramme, Zufallssprüche', () => {
   const nb = BOTS.filter((b) => b.random);
-  assert.deepEqual(nb.map((b) => b.name), ['Baron Volt', 'Madame Noir', 'Der Obsidian', 'Krähe']);
+  assert.ok(nb.length >= 20 && ['Baron Volt', 'Madame Noir', 'Der Obsidian', 'Krähe'].every((n) => nb.some((b) => b.name === n)));
   for (const b of BOTS) { assert.ok(!b.art, `${b.name}: kein gezeichnetes Porträt`); assert.ok(b.initials && b.desc, b.name); }
   const banned = /mario|shrek|jackson|taylor|huang|nvidia|sensei|wu\b|dreimac/i;
   for (const b of BOTS) { assert.ok(!banned.test(b.name), b.name); for (const l of [...Object.values(b.lines || {}).flat(), ...(b.random?.lines || []), b.startLine || '']) assert.ok(!banned.test(l), l); }

@@ -252,3 +252,18 @@ test('Doppel gestellt: nach Dart 1 oder 2 steht ein Doppel (2–40 gerade oder B
   assert.equal(isSetUp({ before: 75, n: 25, m: 1 }), true);    // 50 = Bull
   assert.equal(isSetUp({ before: 61, n: 20, m: 1 }), false);   // 41 ungerade
 });
+
+test('Checkout-Quote je Rest: setups zählt Gecheckt + Doppel gestellt pro Bereich', () => {
+  const m = createMatch('x01', [['a']], { start: 501, out: 'double', mode: 'legs', target: 1 });
+  X.submitSum(m, 180); X.submitSum(m, 180); // 141 Rest
+  // 141 → 101 gestellt? nein: 141 - 101 = 40 (D20 gestellt mit 3 Darts, kein Checkout!)
+  dart(m, 20, 3); dart(m, 19, 1); dart(m, 22 > 20 ? 11 : 11, 2); // 60 + 19 + 22 = 101 → 40 Rest (D20!)
+  // Jetzt bei 40 (Bereich 2–40): Checkout auf D20!
+  dart(m, 20, 2);
+  m.endedAt = Date.now();
+  const st = fullStats([m], 'a');
+  const r141 = st.ranges.find((r) => r.name === '141–160');
+  const r2 = st.ranges.find((r) => r.name === '2–40');
+  assert.equal(r141.chances, 1); assert.equal(r141.hits, 0); assert.equal(r141.setups, 1); assert.equal(r141.setupRate, 1);
+  assert.equal(r2.chances, 1); assert.equal(r2.hits, 1); assert.equal(r2.setups, 1); assert.equal(r2.setupRate, 1);
+});

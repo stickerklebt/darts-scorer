@@ -180,13 +180,17 @@ export function doublesBlock(st, sel, withList = true) {
     mit weichem Leuchten und Lichtern, die durch die Linie wandern (gleicher Verlauf wie ratioColor in board.js) */
 const DBL_SCALE = '<div class="dbl-scale" role="img" aria-label="Farbskala: links schwach, rechts stark"><i class="ds-glow"></i><i class="ds-line"></i><i class="ds-run"></i><i class="ds-run r2"></i></div>';
 
-/** Checkout-Quote je Rest-Bereich als Balken (statt 8 einzelner Karten): Quote über dem Balken, Bereich darunter, gecheckt/Versuche klein */
+/** Checkout-Quote je Rest-Bereich als Balken: gefüllt = gecheckt, darüber unausgemalt = Doppel gestellt */
 function coRangeChart(st, title) {
-  // gleiche Balken wie „Verteilung der Aufnahmen“: Höhe = Quote, darüber die Quote, darunter Bereich, nach Antippen „gecheckt/Versuche“
   const R = st.ranges;
   if (!R.some((r) => r.chances > 0)) return chartBox(title, '', '<p class="chart-empty">Noch keine Checkout-Versuche.</p>');
-  return chartBox(title, 'gecheckt / Versuche je Rest-Bereich', barChart(R.map((r) => [r.name, r.chances ? Math.round(r.rate * 1000) : 0]),
-    { top: (i) => `${Math.round((R[i].rate || 0) * 100)}%`, sub: (i) => `${R[i].hits}/${R[i].chances}` }));
+  return chartBox(title, 'gecheckt & Doppel gestellt je Rest-Bereich', barChart(R.map((r) => [r.name, r.chances ? Math.round((r.rate || 0) * 1000) : 0]), {
+    outer: R.map((r) => (r.chances ? Math.round((r.setupRate || 0) * 1000) : 0)),
+    top: (i) => `${Math.round((R[i].rate || 0) * 100)}%`,
+    outerTop: (i) => `${Math.round((R[i].setupRate || 0) * 100)}%`,
+    sub: (i) => `${R[i].hits}/${R[i].setups}/${R[i].chances}`,
+    key: '<span><i class="ck-fill"></i>Gecheckt</span><span><i class="ck-out"></i>Doppel gestellt</span>',
+  }));
 }
 /** „Scoring“: zuerst die Verläufe, darunter alles Weitere eingeklappt */
 function moreTab(st, pid) {

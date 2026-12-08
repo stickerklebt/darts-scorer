@@ -125,7 +125,7 @@ export function setupView() {
     ${id === 'x01' && ui.x01Var !== 'other'
     ? `<div class="su-title su-501">${metal501(S.opts.x01.out === 'single' ? 'Single Out' : 'Double Out', 'small')}</div>`
     : `<div class="su-title su-metal">${metalBadge(id, 54)}<h1>${id === 'x01' ? 'X01' : g.title}</h1>${id === 'x01' ? '<small>Double In · Single Out</small>' : ''}</div>`}
-    ${id === 'x01' && ui.x01Var !== 'other' ? '' : `<div class="su-how ${ui.rulesOpen ? 'open' : ''}"><button class="su-how-b" data-act="rulesToggle" aria-expanded="${ui.rulesOpen ? 'true' : 'false'}">So geht’s ${icon('chevR', 2.4, 14)}</button>${ui.rulesOpen ? `<p class="su-how-t">${g.desc}</p>` : ''}</div>`}
+    ${id === 'x01' && ui.x01Var !== 'other' ? '' : `<div class="su-how ${ui.rulesOpen ? 'open' : ''}"><button class="su-how-b" data-act="rulesToggle" aria-expanded="${ui.rulesOpen ? 'true' : 'false'}"><span class="sh-bg" aria-hidden="true"></span><span class="sh-t">So geht’s</span>${icon('chevR', 2.4, 15)}</button>${ui.rulesOpen ? `<p class="su-how-t">${g.desc}</p>` : ''}</div>`}
     ${plist}
     ${remote ? `<p class="foot"><b class="solo-hint">Online gegen ${esc(remote.name)}:</b> jeder an seinem Gerät, der Anwurf wird ausgelost.</p>` : ''}
     <div class="opts">${mainOptions(id)}</div>

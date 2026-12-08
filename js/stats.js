@@ -76,10 +76,10 @@ export function overview(matches, pid, period = 'all', now = Date.now()) {
 export const BUCKETS = [['0–19', 0, 19], ['20–39', 20, 39], ['40–59', 40, 59], ['60–79', 60, 79], ['80–99', 80, 99], ['100–139', 100, 139], ['140–179', 140, 179], ['180', 180, 180]];
 // Checkout-Quote nach Rest in 20er-Schritten (bis 40 zusammen, oben 161–170)
 /** Steht nach diesem Dart ein Doppel (2–40 gerade oder Bull)? before = Rest vor dem Dart */
+const isDblRem = (v) => v === 50 || (v >= 2 && v <= 40 && v % 2 === 0);
 export function isSetUp(th) {
   if (!th || th.before == null || th.x) return false;
-  const after = th.before - th.n * th.m;
-  return after === 50 || (after >= 2 && after <= 40 && after % 2 === 0);
+  return isDblRem(th.before - th.n * th.m);
 }
 export const RANGES = [['2–40', 2, 40], ['41–60', 41, 60], ['61–80', 61, 80], ['81–100', 81, 100], ['101–120', 101, 120], ['121–140', 121, 140], ['141–160', 141, 160], ['161–170', 161, 170]];
 const when = (m) => m.endedAt ?? m.startedAt;
@@ -99,7 +99,7 @@ export function fullStats(matches, pid, period = 'all', now = Date.now()) {
   let streak = 0, bestStreak = 0, bestMatchAvg = null, nine = 0, le15 = 0;
   const counts = { t180: 0, t140: 0, t100: 0, t60: 0 };
   const buckets = BUCKETS.map(() => 0);
-  const ranges = RANGES.map(() => ({ chances: 0, hits: 0, setTries: 0, setHits: 0 })); // setHits/setTries: Doppel nach Dart 1 oder 2 gestellt
+  const ranges = RANGES.map(() => ({ chances: 0, hits: 0, setups: 0, setTries: 0, setHits: 0 })); // setups: gecheckt oder Doppel gestellt (am Ende bzw. nach Dart 1/2)
   const setup = { tries: 0, hits: 0 };
   const top = [], cos = [], legDarts = [], favourite = {}, series = [], list = [], spots = {}; // spots: genaue Trefferstellen im Doppel (throw.spot)
   let bestLegRef = null, bestAvgRef = null, t180Ref = null; // t180Ref: die letzte 180 (Karte „180er“ antippen → Match)
@@ -145,7 +145,11 @@ export function fullStats(matches, pid, period = 'all', now = Date.now()) {
         }
         if (m.opts.out === 'double' && route(t.startRem, 3)) {
           const ri = RANGES.findIndex(([, lo, hi]) => t.startRem >= lo && t.startRem <= hi);
-          ranges[ri].chances++; if (t.out) ranges[ri].hits++;
+          ranges[ri].chances++;
+          if (t.out) ranges[ri].hits++;
+          const after = t.bust ? t.startRem : t.startRem - t.score;
+          const reachedDbl = !!t.out || (!t.bust && isDblRem(after)) || (t.throws?.some((th) => isSetUp(th)) ?? false);
+          if (reachedDbl) ranges[ri].setups++;
         }
       }
     }
@@ -168,7 +172,11 @@ export function fullStats(matches, pid, period = 'all', now = Date.now()) {
     top5: top.sort(byScoreThenDate).slice(0, 5), counts, perTurn: turns ? pts / turns : null, bustRate: turns ? busts / turns : null,
     highestCo: cos.length ? Math.max(...cos.map((c) => c.score)) : null, topCo: cos.slice().sort(byScoreThenDate).slice(0, 10),
     setup: { ...setup, rate: setup.tries ? setup.hits / setup.tries : null },
-    doubles, ranges: RANGES.map(([name], i) => ({ name, ...ranges[i], rate: ranges[i].chances ? ranges[i].hits / ranges[i].chances : null })),
+    doubles, ranges: RANGES.map(([name], i) => ({
+      name, ...ranges[i],
+      rate: ranges[i].chances ? ranges[i].hits / ranges[i].chances : null,
+      setupRate: ranges[i].chances ? ranges[i].setups / ranges[i].chances : null,
+    })),
     favourite: fav ? { field: fav[0], count: fav[1] } : null,
     dartsPerCheckout: doubles.hits ? doubles.attempts / doubles.hits : null,
     bestLeg: legDarts.length ? Math.min(...legDarts) : null, avgLegDarts: legDarts.length ? legDarts.reduce((a, b) => a + b, 0) / legDarts.length : null,

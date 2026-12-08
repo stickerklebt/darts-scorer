@@ -4933,3 +4933,68 @@ html.no-motion .silk-hero { animation: none !important; }
 /* Haupt-Reiter: Bodoni leichter lesbar – kräftiger Schnitt, wenig Strichkontrast, inaktive etwas heller */
 body .tabs .tab, body .tabs .tab > span { font-weight: 650 !important; font-variation-settings: 'opsz' 14 !important; }
 body .tabs .tab:not(.on) > span { color: rgba(235,238,242,.62) !important; -webkit-text-fill-color: rgba(235,238,242,.62) !important; }
+
+/* ================= UPDATE 08.12.2026 ================= */
+/* 1) Partyspiele: „So geht’s“-Knopf im Stil von „Start“ (League Gothic, Obsidian, metallischer Lichtring) */
+.su-how-b { position: relative; overflow: hidden; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 42px; padding: 0 22px; border-radius: 12px; border: 0; background: #0e0e0e;
+  box-shadow: 0 6px 18px rgba(0,0,0,.5); font-family: var(--f-num); font-weight: 400; font-size: 18px; letter-spacing: .2em; text-transform: uppercase; color: #f2f4f7; cursor: pointer; }
+.su-how-b::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.2px; z-index: 2; pointer-events: none;
+  background: conic-gradient(from var(--sgA), rgba(206,210,216,.38) 0deg, var(--sgC) 40deg, rgba(206,210,216,.38) 80deg, rgba(206,210,216,.38) 180deg, var(--sgC) 220deg, rgba(206,210,216,.38) 260deg, rgba(206,210,216,.38) 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: sgRing 6.5s linear infinite, sgRingRed2 11s ease-in-out infinite; }
+.su-how-b .sh-bg { position: absolute; inset: -40%; z-index: 0; pointer-events: none;
+  background: radial-gradient(35% 45% at 30% 50%, rgba(255,255,255,.15), transparent 70%), radial-gradient(32% 48% at 72% 45%, rgba(196,42,75,.24), transparent 70%);
+  animation: sgDrift 9s ease-in-out infinite alternate; }
+.su-how-b .sh-t { position: relative; z-index: 1; padding-left: .12em; color: #f2f4f7; text-shadow: 0 0 10px rgba(255,255,255,.28); }
+.su-how-b svg { position: relative; z-index: 1; color: #d6dae0; transition: transform .22s ease; }
+html.no-motion .su-how-b::before, html.no-motion .su-how-b .sh-bg { animation: none !important; }
+@media (hover: hover) and (pointer: fine) { .su-how-b { transition: filter .25s ease; } .su-how-b:hover { filter: brightness(1.25); } }
+
+/* 2) Checkout-Quote je Rest: höherer unausgemalter Outline-Balken („Doppel gestellt“) + Legende */
+.chart .bar.bar-out { fill: none !important; stroke: rgba(238,240,243,.62); stroke-width: 1.4; }
+.chart .bv.out { fill: rgba(222,226,231,.72); font-size: 9.5px; font-weight: 400; }
+.chart .bv.in { fill: #ffffff; font-size: 10.5px; text-shadow: 0 1px 2px rgba(0,0,0,.75); }
+.has-tg .chart-key.co-key { opacity: 1 !important; max-height: 36px !important; margin-top: 8px !important; align-items: center; }
+.co-key i.ck-fill { width: 10px; height: 10px; border-radius: 2px; background: #b3243f; vertical-align: -1px; }
+.co-key i.ck-out { width: 10px; height: 10px; border-radius: 2px; background: transparent; border: 1.4px solid rgba(238,240,243,.72); vertical-align: -1px; }
+
+/* 3) Doppelfelder: Treffer als DartVader-4-Zacken-Stern (kontraststark auf dunklen & hellen Feldern) */
+.dspot .ds-dot.blk { fill: #f4f6f9; stroke: #08080a; stroke-width: 2.2; stroke-linejoin: round; paint-order: stroke fill;
+  filter: drop-shadow(0 0 2.5px rgba(0,0,0,.85)); }
+.dspot.bull .ds-dot.blk { stroke-width: .95; filter: drop-shadow(0 0 1.2px rgba(0,0,0,.85)); }
+.dspot .ds-dot.last { fill: #ffffff; stroke: #08080a; stroke-width: 2.6; stroke-linejoin: round; paint-order: stroke fill;
+  filter: drop-shadow(0 0 4px rgba(255,255,255,.75)); animation: dsPop .35s ease-out; }
+.dspot.bull .ds-dot.last { stroke-width: 1.1; }
+
+/* 4) Bestes Leg (Leg-Detail-Modal): ruhig, schlank, 3 Kernzahlen + 3-Spalten-Verlauf + eingeklappter Gegner */
+.ld-hero { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 4px 0 10px; border-radius: var(--r-panel, 10px);
+  background: linear-gradient(180deg, #151518, #0d0d10); border: 1px solid rgba(222,226,231,.18); box-shadow: inset 0 1px 0 rgba(255,255,255,.07); overflow: hidden; }
+.ld-h-item { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 13px 8px 12px; position: relative; }
+.ld-h-item + .ld-h-item::before { content: ""; position: absolute; left: 0; top: 18%; bottom: 18%; width: 1px; background: rgba(222,226,231,.12); }
+.ld-h-item small { font-family: var(--f-num); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: rgba(222,226,231,.6); }
+.ld-h-item b { font-family: var(--f-num); font-weight: 400; font-size: 32px; line-height: 1.05; margin-top: 3px; color: #eef0f3; }
+.ld-h-item.main b { font-size: 36px; color: #ffffff; text-shadow: 0 0 14px rgba(196,42,75,.5); }
+.ld-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 0 0 12px; }
+.ld-chips span { padding: 3px 9px; border-radius: 6px; background: rgba(255,255,255,.045); border: 1px solid rgba(222,226,231,.14);
+  font-family: var(--f-num); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: rgba(222,226,231,.78); }
+.ld-wrap { margin-top: 2px; }
+.ld-tbl.ld-min td, .ld-tbl.ld-min th { padding: 8px 10px; }
+.ld-tbl.ld-min .ld-n { width: 32px; text-align: center; font-size: 13px; color: rgba(222,226,231,.48); }
+.ld-tbl.ld-min .ld-sc { text-align: left; }
+.ld-tbl.ld-min .ld-sc b { font-family: var(--f-num); font-weight: 400; font-size: 20px; color: #f2f4f7; margin-right: 8px; }
+.ld-tbl.ld-min tr.co .ld-sc b, .ld-tbl.ld-min tr.co .ld-rem { color: var(--gold-l, #f2d479); }
+.ld-tbl.ld-min tr.bust .ld-sc b { color: var(--red, #b3243f); }
+.ld-tbl.ld-min .ld-darts { display: inline-flex; flex-wrap: wrap; gap: 4px; vertical-align: 1px; }
+.ld-tbl.ld-min .ld-darts i { display: inline-block; min-width: 30px; padding: 1px 5px; border: 1px solid rgba(222,226,231,.18); border-radius: 4px;
+  font-style: normal; font-size: 13px; text-align: center; color: rgba(238,240,243,.85); background: rgba(255,255,255,.03); }
+.ld-tbl.ld-min .ld-darts i.miss { color: rgba(222,226,231,.42); }
+.ld-tbl.ld-min .ld-rem { width: 58px; text-align: right; font-family: var(--f-num); font-size: 18px; color: rgba(222,226,231,.72); }
+.ld-opp { margin-top: 12px; border-radius: var(--r-panel, 10px); border: 1px solid rgba(222,226,231,.14); background: rgba(255,255,255,.025); overflow: hidden; }
+.ld-opp > summary { display: flex; align-items: center; gap: 10px; padding: 11px 14px; cursor: pointer; list-style: none; user-select: none; }
+.ld-opp > summary::-webkit-details-marker { display: none; }
+.ld-opp-name { font-family: var(--f-display); font-weight: 700; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; color: #e6e9ee; }
+.ld-opp-meta { margin-left: auto; font-family: var(--f-num); font-size: 13px; letter-spacing: .08em; color: rgba(222,226,231,.62); }
+.ld-opp-ar { font-style: normal; font-size: 18px; line-height: 1; color: rgba(222,226,231,.5); transition: transform .2s ease; }
+.ld-opp[open] .ld-opp-ar { transform: rotate(90deg); }
+.ld-opp .ld-wrap { border: 0; border-top: 1px solid rgba(222,226,231,.1); border-radius: 0; margin: 0; }

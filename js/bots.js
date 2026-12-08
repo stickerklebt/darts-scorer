@@ -10,19 +10,36 @@
             start = Spielbeginn · good = eigener starker Wurf (100+ oder Finish ab 60) ·
             oppBust = Gegner überwirft · oppGood = Gegner wirft 140+ · win/lose = Spielende. */
 
-/* Eigene DartVader-Charaktere (keine Fremdmarken/Promis). Die ids bleiben wie früher, damit alte Spiele ihre Gegner behalten. */
+/* Eigene DartVader-Charaktere (keine Fremdmarken/Promis), streng sortiert von Ø 30 bis Ø 100 in 3er-Schritten (+ 100).
+   Die bisherigen ids bleiben erhalten, damit alte Spiele ihre Gegner behalten. */
 export const BOTS = [
   {
-    id: 'sensei-wu', name: 'Meister Orin', initials: 'MO', avg: 46, sigma: 20, dsigma: 15.84, color: '#eef0f3', ink: '#08080a',
-    desc: 'Ruhiger Lehrmeister. Wirft, als hätte er alle Zeit der Welt.',
-    lines: {
-      start: ['Ein Pfeil, der zögert, findet nie sein Ziel.', 'Atme ein. Wirf aus. Mehr ist es nicht.', 'Die Scheibe ist geduldig. Sei es auch.', 'Wer das Bull sucht, muss zuerst sich selbst finden.'],
-      good: ['Der Arm war still, der Geist war leer.', 'Treffen ist kein Glück. Treffen ist Übung, die man nicht mehr sieht.', 'Siehst du? Der Draht hat sich verneigt.'],
-      oppBust: ['Zu viel Wille, zu wenig Rest.', 'Auch der Fluss läuft manchmal über. Er fließt trotzdem weiter.', 'Zähle, bevor du wirfst. Nicht danach.'],
-      oppGood: ['Ein guter Wurf. Der Schüler wächst.', 'Interessant. Sehr interessant.'],
-      win: ['Der Sieg gehört dem, der ruhig blieb.', 'Verbeuge dich vor der Scheibe, nicht vor mir.'],
-      lose: ['Heute war ich der Schüler. Danke für die Lektion.', 'Auch der Meister verfehlt. Darum bleibt er Meister.'],
-    },
+    id: 'bot-30', name: 'Knappe Bjarne', initials: 'KB', avg: 30, sigma: 39.42, dsigma: 22.67, color: '#6b7280', ink: '#eef0f3',
+    desc: 'Frisch am Oche. Zielt mutig, trifft manchmal sogar das richtige Segment.',
+    random: { count: 2, lines: [
+      'Hauptsache, er steckt in der Scheibe.', 'War das schon meine beste Aufnahme?', 'Ich übe noch den Stand.', 'Nächster Pfeil wird besser – versprochen.',
+    ] },
+  },
+  {
+    id: 'bot-33', name: 'Tante Frieda', initials: 'TF', avg: 33, sigma: 33.48, dsigma: 20.94, color: '#b85d79', ink: '#eef0f3',
+    desc: 'Wirft gemütlich beim Kaffee und freut sich über jede 20.',
+    random: { count: 2, lines: [
+      'Immer mit der Ruhe, wir haben doch Zeit.', 'Ach, knapp daneben ist auch ganz hübsch.', 'Noch einen Schluck, dann geht’s weiter.', 'Siehst du, Übung macht die Meisterin.',
+    ] },
+  },
+  {
+    id: 'bot-36', name: 'Kneipen-Kalle', initials: 'KK', avg: 36, sigma: 28.61, dsigma: 19.45, color: '#a16207', ink: '#eef0f3',
+    desc: 'Stammgast an Board zwei. Kennt jeden Spruch, selten das Doppel.',
+    random: { count: 2, lines: [
+      'Auf dem alten Board wär der drin gewesen.', 'Noch eine Runde, dann bin ich warm.', 'Das Licht blendet heute aber auch.', 'Wer die 26 wirft, hat Charakter.',
+    ] },
+  },
+  {
+    id: 'dreimac', name: 'Krähe', initials: 'KR', avg: 39, sigma: 25.16, dsigma: 18.25, color: '#8b5cf6', ink: '#eef0f3',
+    desc: 'Chaotischer Spaßvogel – trifft selten, redet viel.',
+    random: { count: 2, lines: [
+      'Krah! Daneben ist auch eine Richtung.', 'Ich ziele immer auf die 20. Meistens.', 'Wer zählt hier eigentlich mit?', 'Das Board hat sich bewegt, ich schwöre.', 'Unterschätz mich mal nicht.', 'Glänzt da was? Das will ich haben.',
+    ] },
   },
   {
     id: 'super-mario', name: 'Der Kupferschmied', initials: 'KS', avg: 42, sigma: 22.72, dsigma: 17.17, color: '#c8743a', ink: '#eef0f3',
@@ -37,6 +54,14 @@ export const BOTS = [
     },
   },
   {
+    id: 'michael-jackson', name: 'Madame Noir', initials: 'MN', avg: 45, sigma: 20.64, dsigma: 16.08, color: '#9b2c4a', ink: '#eef0f3',
+    desc: 'Elegant, theatralisch, liebt den großen Auftritt am Oche.',
+    startLine: 'Bühne frei.',
+    random: { count: 2, lines: [
+      'Applaus, bitte.', 'Ein Wurf wie ein Walzer.', 'Das Licht steht mir heute.', 'Darling, das war Absicht.', 'Noch eine Runde – für das Publikum.', 'Eleganz ist eine Frage des Handgelenks.',
+    ] },
+  },
+  {
     id: 'shrek', name: 'Graf Morast', initials: 'GM', avg: 48, sigma: 19.09, dsigma: 15.33, color: '#3f7d5a', ink: '#eef0f3',
     desc: 'Grantiger Einsiedler aus dem Moor. Spielt nur, damit man ihn danach in Ruhe lässt.',
     lines: {
@@ -48,10 +73,20 @@ export const BOTS = [
       lose: ['Pfff. War eh langweilig.', 'Verloren. Ist mir egal. Wirklich. Lasst mich in Ruhe.'],
     },
   },
-  /* ---- Bots mit Zufallssprüchen: Sprüche hängen an zufällig ausgelosten Aufnahmen (aus den ersten 8, nie der ersten).
-     random.count = Sprüche pro Spiel, random.weights = gewichtete Ziehung, random.repeat = Wiederholung erlaubt, startLine = immer zum Spielstart. ---- */
   {
-    id: 'jensn-huang', name: 'Baron Volt', initials: 'BV', avg: 50, sigma: 18.14, dsigma: 14.87, color: '#2f6fe4', ink: '#eef0f3',
+    id: 'sensei-wu', name: 'Meister Orin', initials: 'MO', avg: 51, sigma: 17.64, dsigma: 14.47, color: '#eef0f3', ink: '#08080a',
+    desc: 'Ruhiger Lehrmeister. Wirft, als hätte er alle Zeit der Welt.',
+    lines: {
+      start: ['Ein Pfeil, der zögert, findet nie sein Ziel.', 'Atme ein. Wirf aus. Mehr ist es nicht.', 'Die Scheibe ist geduldig. Sei es auch.', 'Wer das Bull sucht, muss zuerst sich selbst finden.'],
+      good: ['Der Arm war still, der Geist war leer.', 'Treffen ist kein Glück. Treffen ist Übung, die man nicht mehr sieht.', 'Siehst du? Der Draht hat sich verneigt.'],
+      oppBust: ['Zu viel Wille, zu wenig Rest.', 'Auch der Fluss läuft manchmal über. Er fließt trotzdem weiter.', 'Zähle, bevor du wirfst. Nicht danach.'],
+      oppGood: ['Ein guter Wurf. Der Schüler wächst.', 'Interessant. Sehr interessant.'],
+      win: ['Der Sieg gehört dem, der ruhig blieb.', 'Verbeuge dich vor der Scheibe, nicht vor mir.'],
+      lose: ['Heute war ich der Schüler. Danke für die Lektion.', 'Auch der Meister verfehlt. Darum bleibt er Meister.'],
+    },
+  },
+  {
+    id: 'jensn-huang', name: 'Baron Volt', initials: 'BV', avg: 54, sigma: 16.5, dsigma: 13.97, color: '#2f6fe4', ink: '#eef0f3',
     desc: 'Tüftler mit zu vielen Dart-Sets. Probiert ständig neue Barrels aus.',
     random: { count: 2, lines: [
       'Ich glaube, ich brauche schwerere Barrels.', 'Neue Flights, neues Glück.', 'Ob 24 Gramm besser wären als 22?', 'Heute fühlt sich der Grip genau richtig an.',
@@ -59,24 +94,114 @@ export const BOTS = [
     ] },
   },
   {
-    id: 'michael-jackson', name: 'Madame Noir', initials: 'MN', avg: 44, sigma: 21.16, dsigma: 16.23, color: '#9b2c4a', ink: '#eef0f3',
-    desc: 'Elegant, theatralisch, liebt den großen Auftritt am Oche.',
-    startLine: 'Bühne frei.',
+    id: 'bot-57', name: 'Nachtwächter Voss', initials: 'NV', avg: 57, sigma: 15.48, dsigma: 13.32, color: '#334155', ink: '#eef0f3',
+    desc: 'Spielt spät, wirft gleichmäßig und verliert nie die Geduld.',
     random: { count: 2, lines: [
-      'Applaus, bitte.', 'Ein Wurf wie ein Walzer.', 'Das Licht steht mir heute.', 'Darling, das war Absicht.', 'Noch eine Runde – für das Publikum.', 'Eleganz ist eine Frage des Handgelenks.',
+      'Spät am Abend fällt der Arm ruhiger.', 'Solide Arbeit, Stück für Stück.', 'Nichts überstürzen – die Nacht ist lang.', 'Sauber gestellt, jetzt dranbleiben.',
+    ] },
+  },
+  {
+    id: 'bot-60', name: 'Silberfuchs', initials: 'SF', avg: 60, sigma: 14.46, dsigma: 12.6, color: '#94a3b8', ink: '#08080a',
+    desc: 'Abgezockter Routinier. Wartet still auf deine Fehler am Doppel.',
+    random: { count: 2, lines: [
+      'Erfahrung schlägt Hektik.', 'Lass mir kein Doppel stehen.', 'Jede 60 bringt mich näher ans Ziel.', 'Ruhige Hand gewinnt das Leg.',
+    ] },
+  },
+  {
+    id: 'bot-63', name: 'Lady Karmesin', initials: 'LK', avg: 63, sigma: 13.75, dsigma: 11.95, color: '#b3243f', ink: '#eef0f3',
+    desc: 'Scharfer Blick, spitzer Ton – liebt Druck auf dem letzten Dart.',
+    random: { count: 2, lines: [
+      'Rot steht diesem Board einfach gut.', 'Jetzt wird es langsam interessant.', 'Druck? Dafür spiele ich überhaupt erst.', 'Ein sauberer Zug – deine Antwort?',
+    ] },
+  },
+  {
+    id: 'bot-66', name: 'Der Uhrmacher', initials: 'UM', avg: 66, sigma: 12.9, dsigma: 11.29, color: '#b45309', ink: '#eef0f3',
+    desc: 'Exakter Rhythmus, kein Dart zu schnell und keiner zu langsam.',
+    random: { count: 2, lines: [
+      'Takt halten. Der Rest kommt von allein.', 'Ein Zahnrad greift ins nächste.', 'Präzision ist reine Gewohnheit.', 'Auf die Sekunde genau.',
+    ] },
+  },
+  {
+    id: 'bot-69', name: 'Kapitän Nord', initials: 'KN', avg: 69, sigma: 12.21, dsigma: 10.91, color: '#0f766e', ink: '#eef0f3',
+    desc: 'Hält Kurs auch bei Gegenwind und checkt eiskalt aus der Mitte.',
+    random: { count: 2, lines: [
+      'Kurs halten, T20 anpeilen.', 'Raues Wasser macht ruhige Hände.', 'Kein Grund zur Panik an Deck.', 'Sauber angelegt.',
+    ] },
+  },
+  {
+    id: 'bot-72', name: 'Valkyre', initials: 'VK', avg: 72, sigma: 11.55, dsigma: 10.5, color: '#7c3aed', ink: '#eef0f3',
+    desc: 'Offensiv, kompromisslos, greift jedes High Finish direkt an.',
+    random: { count: 2, lines: [
+      'Kein Sicherheitswurf – voll drauf.', 'Wer zögert, verliert das Leg.', 'Die 20 brennt heute.', 'Zeig, was du gegen Tempo hast.',
+    ] },
+  },
+  {
+    id: 'bot-75', name: 'Ritter Stahl', initials: 'RS', avg: 75, sigma: 10.89, dsigma: 10, color: '#475569', ink: '#eef0f3',
+    desc: 'Hart im Scoring, diszipliniert beim Stellen – kaum ein Ausrutscher.',
+    random: { count: 2, lines: [
+      'Keine Gnade im Finish-Bereich.', 'Stahl auf Sisal – so muss das klingen.', 'Erst sauber stellen, dann zumachen.', 'Bleib dran, sonst bin ich weg.',
+    ] },
+  },
+  {
+    id: 'bot-78', name: 'Der Alchemist', initials: 'AL', avg: 78, sigma: 10.29, dsigma: 9.52, color: '#15803d', ink: '#eef0f3',
+    desc: 'Verwandelt schiefe Restwerte in saubere Lieblingsdoppel.',
+    random: { count: 2, lines: [
+      'Die richtige Mischung aus Triple und Ruhe.', 'Aus jedem Rest lässt sich Gold machen.', 'Wechsel auf die 19? Gute Idee.', 'Fein abgestimmt.',
+    ] },
+  },
+  {
+    id: 'bot-81', name: 'Herzogin Eis', initials: 'HE', avg: 81, sigma: 9.69, dsigma: 9.15, color: '#0284c7', ink: '#eef0f3',
+    desc: 'Unterkühlt, gnadenlos konstant und eiskalt auf D16 und D20.',
+    random: { count: 2, lines: [
+      'Kein Puls über 70.', 'Ein Fehler reicht mir.', 'Sauber, klar, ohne Umwege.', 'Kälte gewinnt Entscheidungslegs.',
+    ] },
+  },
+  {
+    id: 'bot-84', name: 'Kardinal Glut', initials: 'KG', avg: 84, sigma: 9.21, dsigma: 8.82, color: '#991b1b', ink: '#eef0f3',
+    desc: 'Brennt sich Aufnahme für Aufnahme mit hohen Scores ins Leg.',
+    random: { count: 2, lines: [
+      'Erst ein Triple, dann das nächste.', 'Jetzt kommt Hitze ins Match.', 'Lass mir keinen Vorsprung.', 'Der Druck steigt.',
+    ] },
+  },
+  {
+    id: 'bot-87', name: 'Phantom', initials: 'PH', avg: 87, sigma: 8.68, dsigma: 8.5, color: '#374151', ink: '#eef0f3',
+    desc: 'Lautlos im Scoring – plötzlich steht das Finish schon auf Null.',
+    random: { count: 2, lines: [
+      'Schon im Finish-Bereich.', 'Zu spät bemerkt.', 'Kein Lärm, nur Treffer.', 'Nächstes Leg gehört mir.',
+    ] },
+  },
+  {
+    id: 'bot-90', name: 'Der Architekt', initials: 'AR', avg: 90, sigma: 8.17, dsigma: 8.13, color: '#d97706', ink: '#08080a',
+    desc: 'Plant jedes Leg zwei Aufnahmen voraus. Kaum ein Dart verschwendet.',
+    random: { count: 2, lines: [
+      'Alles nach Plan.', 'Perfekter Winkel fürs Doppel.', 'Jeder Dart hat seinen Platz.', 'Saubere Statik bis zur Null.',
+    ] },
+  },
+  {
+    id: 'bot-93', name: 'Souverän', initials: 'SV', avg: 93, sigma: 7.72, dsigma: 7.81, color: '#5b21b6', ink: '#eef0f3',
+    desc: 'Beherrscht das Board von der ersten Aufnahme bis zum Matchdart.',
+    random: { count: 2, lines: [
+      'Kontrolle von Anfang bis Ende.', 'Du brauchst jetzt dein bestes Leg.', 'Kein Zittern am Draht.', 'Souverän runtergespielt.',
+    ] },
+  },
+  {
+    id: 'bot-96', name: 'Chronos', initials: 'CH', avg: 96, sigma: 7.22, dsigma: 7.44, color: '#cbd5e1', ink: '#08080a',
+    desc: 'Unerbittlich wie ein Uhrwerk – lässt dir kaum eine Chance aufs Doppel.',
+    random: { count: 2, lines: [
+      'Deine Zeit im Leg läuft ab.', 'Wieder drei saubere Pfeile.', 'Keine Sekunde verschenkt.', 'Auf Profi-Niveau gibt es kein Zurück.',
+    ] },
+  },
+  {
+    id: 'bot-99', name: 'Der Schatten', initials: 'DS', avg: 99, sigma: 6.78, dsigma: 7.13, color: '#18181b', ink: '#eef0f3',
+    desc: 'Nur einen Hauch unter Perfektion. Verzeiht keine schwache Aufnahme.',
+    random: { count: 2, lines: [
+      'Fast makellos.', 'Bleib fehlerfrei – sonst ist es vorbei.', 'Jede Lücke wird bestraft.', 'Direkt auf die Null.',
     ] },
   },
   {
     id: 'phil-taylor', name: 'Der Obsidian', initials: 'OB', avg: 100, sigma: 6.7, dsigma: 6.86, color: '#eef1f6', ink: '#08080a',
     desc: 'Schwarz, kalt, fehlerlos. Der stärkste Gegner im Roster.',
     random: { count: 2, repeat: true, lines: ['Präzision.', 'Mühelos.', 'Nächster.'], weights: [60, 20, 20] },
-  },
-  {
-    id: 'dreimac', name: 'Krähe', initials: 'KR', avg: 40, sigma: 24.31, dsigma: 17.77, color: '#8b5cf6', ink: '#eef0f3',
-    desc: 'Chaotischer Spaßvogel – trifft selten, redet viel.',
-    random: { count: 2, lines: [
-      'Krah! Daneben ist auch eine Richtung.', 'Ich ziele immer auf die 20. Meistens.', 'Wer zählt hier eigentlich mit?', 'Das Board hat sich bewegt, ich schwöre.', 'Unterschätz mich mal nicht.', 'Glänzt da was? Das will ich haben.',
-    ] },
   },
 ];
 

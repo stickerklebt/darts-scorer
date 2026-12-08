@@ -9,8 +9,11 @@ test('Doppel-Stelle: Mitte innen/außen liegt auf der Achse, Punkte werden gezei
   const [xl] = spotXY({ a: -1, r: 0.5 }), [xr] = spotXY({ a: 1, r: 0.5 });
   assert.ok(xl < 0 && xr > 0);
   const svg = spotSVG(16, [{ a: 0, r: 0.5 }, { a: 0.4, r: 0.2 }]);
-  assert.equal((svg.match(/class="ds-dot blk"/g) || []).length, 2);
+  assert.equal((svg.match(/<path class="ds-dot blk"/g) || []).length, 2, 'Treffer als DartVader-Stern-Path');
+  assert.ok(!svg.includes('<circle class="ds-dot'), 'keine schwarzen Kreispunkte mehr');
   assert.ok(svg.includes('Doppel 16'));
+  const bull = spotSVG(25, [{ x: 0.1, y: -0.2 }]);
+  assert.equal((bull.match(/<path class="ds-dot blk"/g) || []).length, 1, 'Bull-Treffer als DartVader-Stern-Path');
 });
 
 test('Doppel-Stelle: Statistik sammelt throw.spot je Doppel', () => {
