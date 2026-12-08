@@ -56,8 +56,6 @@ function coPreviewSvg() {
     const cx = x + w / 2;
     return `<rect x="${x.toFixed(1)}" y="${yOut.toFixed(1)}" width="${w.toFixed(1)}" height="${hOut.toFixed(1)}" rx="3" fill="none" stroke="rgba(238,240,243,.58)" stroke-width="1.4"/>
       ${hIn > 0 ? `<rect x="${x.toFixed(1)}" y="${yIn.toFixed(1)}" width="${w.toFixed(1)}" height="${hIn.toFixed(1)}" rx="2.5" fill="#b3243f"/>` : ''}
-      <text x="${cx.toFixed(1)}" y="${(yOut - 6).toFixed(1)}" class="ap-cb-out" text-anchor="middle">${set}%</text>
-      ${co > 0 ? `<text x="${cx.toFixed(1)}" y="${(hIn >= 18 ? yIn + 14 : yIn - 5).toFixed(1)}" class="ap-cb-in" text-anchor="middle">${co}%</text>` : ''}
       <text x="${cx.toFixed(1)}" y="${H - 8}" class="ap-cb-x" text-anchor="middle">${lbl}</text>`;
   }).join('');
   return `<svg class="ap-co-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Checkout-Quote je Rest">
