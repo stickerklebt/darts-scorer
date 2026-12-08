@@ -26,8 +26,6 @@ export async function statsImage(st, name, en = false) {
   g.fillStyle = '#9da3ab'; g.font = `600 28px ${SYS}`; g.fillText(en ? '3-DART AVERAGE' : 'AVERAGE', W / 2, 360);
   g.fillStyle = '#ffffff'; g.font = "400 260px 'League Gothic', Impact, sans-serif";
   g.fillText(fmt(st.avg, 2), W / 2, 600);
-  // Spiegelung unter der Zahl
-  g.save(); g.translate(0, 1220); g.scale(1, -1); g.globalAlpha = 0.08; g.filter = 'blur(6px)'; g.fillText(fmt(st.avg, 2), W / 2, 600); g.restore();
   // Raster 2 × 3 mit Haarlinien
   const cells = [
     [en ? 'Checkout %' : 'Doppelquote', pct(st.doubles?.rate)], [en ? 'Highest checkout' : 'Höchstes Checkout', st.highestCo ?? '–'],
