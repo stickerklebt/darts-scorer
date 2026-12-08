@@ -154,6 +154,14 @@ function heroCollage() {
   return `<div class="hc" aria-hidden="true">${parts.map(([k, h]) => `<div class="hc-p ${k}">${h}</div>`).join('')}</div>`;
 }
 
+const BENTO = {
+  k501: '<div class="bk-501"><b>501</b><small>DOUBLE OUT</small></div>',
+  score: '<div class="bk-score"><span>REST</span><b>81</b><i>T20 · T19 · D12</i></div>',
+  k180: '<div class="bk-180"><small>ANGESAGT</small><b>180</b></div>',
+  avg: '<div class="bk-avg"><small>AVERAGE</small><b>72,04</b><em>Doppelquote 33 %</em></div>',
+  tiles: () => `<div class="bk-tiles">${[['cricket', 'Cricket'], ['killer', 'Killer'], ['football', 'Fußball'], ['shanghai', 'Shanghai']].map(([id, n]) => `<div class="bk-pt">${metalBadge(id, 54)}<b>${n}</b></div>`).join('')}</div>`,
+};
+
 export function promoView() {
   const lang = S.prefs.lang === 'en' ? 'en' : 'de';
   const tab = ['heatmap', 'co', 'coach'].includes(ui.promoTab) ? ui.promoTab : 'heatmap';
@@ -171,13 +179,19 @@ export function promoView() {
 
     <!-- Wie die Apple-Startseite: übereinander gestapelte Kacheln, je Kachel EINE Aussage (Titel · eine Zeile · zwei Knöpfe · Bild),
          darunter ein Raster kleinerer Kacheln. Wer nur scrollt, kennt nach wenigen Sekunden alles Wichtige. -->
-    <section id="pr-top" class="ap-tile ap-t-hero">
-        <div class="ap-dart-hero">
-          ${heroCollage()}
-          <div class="ap-hero-dart">${renderDart(HERO_DART, 'Dartpfeil', 'ddart ap-hd')}</div>
-        </div>
+    <section id="pr-top" class="ap-bento">
+      <!-- Wie die Apple-Startseite: Mosaik aus großen, farbigen Kacheln mit je einem App-Teil, in der Mitte Headline + Knopf -->
+      <div class="bt bt-501">${BENTO.k501}</div>
+      <div class="bt bt-heat">${heatmapPreviewSvg()}</div>
+      <div class="bt bt-score">${BENTO.score}</div>
+      <div class="bt bt-tiles">${BENTO.tiles()}</div>
+      <div class="bt bt-180">${BENTO.k180}</div>
+      <div class="bt bt-main">
         <h1 class="ap-t-h">Darts auf Profi-Niveau.</h1>
+        <p class="bt-sub">Kamera-Erkennung, Coaching-Statistiken, 30+ Partyspiele.</p>
         <div class="ap-t-links"><button class="ap-pill" data-act="promoLogin">Kostenlos anmelden</button></div>
+      </div>
+      <div class="bt bt-avg">${BENTO.avg}</div>
     </section>
 
     <section id="pr-cam" class="ap-tile ap-rev">

@@ -5634,3 +5634,41 @@ html.no-motion .promo .ap-hero-dart { animation: none; }
   .promo .cheat, .promo .cbars, .promo .chist, .promo .cbot, .promo .ctabs { display: none; }
   .promo .c501 { left: -6%; } .promo .cscore { right: -6%; } .promo .ctiles { right: -10%; }
 }
+
+/* ================= Startseite-Hero wie apple.com (Feiertags-Mosaik): farbige Kacheln mit je einem App-Teil, Mitte Headline + Knopf ================= */
+.promo .ap-dart-hero { display: none !important; }
+.promo .ap-bento { display: grid; grid-template-columns: 1.1fr .7fr 1fr 1.4fr; grid-template-rows: clamp(220px, 26vw, 360px) clamp(240px, 24vw, 340px); gap: 0; margin: 0 0 12px; overflow: hidden; }
+.promo .bt { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.promo .bt-501 { background: #2a0811; }
+.promo .bt-heat { background: #161619; }
+.promo .bt-heat .ap-hm-svg { width: 150%; max-width: none; transform: translateX(18%); }
+.promo .bt-score { background: #e9ecf0; color: #0b0b0d; }
+.promo .bt-tiles { background: #b3243f; }
+.promo .bt-180 { background: #0f0f12; }
+.promo .bt-main { grid-column: span 2; background: #5c0f22; flex-direction: column; text-align: center; padding: 24px; }
+.promo .bt-avg { background: #1c1c20; }
+.promo .bt-main .ap-t-h { font-size: clamp(34px, 4.6vw, 64px) !important; color: #fff !important; -webkit-text-fill-color: #fff !important; }
+.promo .bt-sub { margin: 10px 0 0 !important; font-size: clamp(16px, 1.8vw, 22px) !important; color: rgba(255,255,255,.82) !important; }
+.promo .bt-main .ap-pill { background: #fff; color: #5c0f22; font-weight: 600 !important; }
+.promo .bk-501 { text-align: center; color: #f5f5f7; }
+.promo .bk-501 b { display: block; font-family: 'Playfair Display', serif !important; font-weight: 500; font-size: clamp(70px, 9vw, 130px); line-height: .95; background: linear-gradient(180deg, #fff, #c9cdd3 55%, #f5f5f7); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.promo .bk-501 small { letter-spacing: .4em; font-size: 12px; color: #e6c9cf; }
+.promo .bk-score { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.promo .bk-score span { font-size: 12px; font-weight: 700; letter-spacing: .2em; color: #6b7078; }
+.promo .bk-score b { font-weight: 800; font-size: clamp(90px, 11vw, 160px); line-height: .9; letter-spacing: -.04em; }
+.promo .bk-score i { font-style: normal; font-size: 13px; font-weight: 600; padding: 5px 12px; border-radius: 999px; background: #b3243f; color: #fff; }
+.promo .bk-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: 80%; }
+.promo .bk-pt { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 6px; border-radius: 18px; background: rgba(0,0,0,.28); }
+.promo .bk-pt b { font-size: 12px; font-weight: 600; color: #fff; }
+.promo .bk-180 { text-align: center; }
+.promo .bk-180 small { font-size: 11px; letter-spacing: .2em; color: #8d939b; }
+.promo .bk-180 b { display: block; font-weight: 800; font-size: clamp(80px, 10vw, 140px); line-height: .9; letter-spacing: -.04em; color: #f5f5f7; }
+.promo .bk-avg { text-align: center; display: flex; flex-direction: column; gap: 6px; }
+.promo .bk-avg small { font-size: 11px; letter-spacing: .2em; color: #9da3ab; }
+.promo .bk-avg b { font-family: 'League Gothic', sans-serif !important; font-weight: 400; font-size: clamp(80px, 9vw, 130px); line-height: .9; color: #fff; }
+.promo .bk-avg em { font-style: normal; font-size: 13px; color: #c9ced5; }
+@media (max-width: 760px) {
+  .promo .ap-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: 190px; }
+  .promo .bt-main { grid-column: 1 / -1; grid-row: 1; min-height: 260px; }
+  .promo .bt-tiles .bk-tiles { width: 92%; gap: 8px; } .promo .bk-pt { padding: 8px 4px; }
+}
