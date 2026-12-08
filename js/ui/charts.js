@@ -93,8 +93,8 @@ export function barChart(items, opt = {}) {
     if (outer && outVal > c) {
       const gap = y0 - yOut;
       if (opt.outerTop) s += `<text x="${cx}" y="${r1(yOut - 4)}" class="bv pc out" text-anchor="middle">${opt.outerTop(i)}</text>`;
-      if (h >= 15) s += `<text x="${cx}" y="${r1(y0 + 11.5)}" class="bv pc in" text-anchor="middle">${topTxt}</text>`;
-      else if (gap >= 14) s += `<text x="${cx}" y="${r1(y0 - 3)}" class="bv pc" text-anchor="middle">${topTxt}</text>`;
+      if (h >= 16) s += `<text x="${cx}" y="${r1(y0 + 11.5)}" class="bv pc in" text-anchor="middle">${topTxt}</text>`;
+      else if (gap >= 17) s += `<text x="${cx}" y="${r1(y0 - 5)}" class="bv pc" text-anchor="middle">${topTxt}</text>`;
     } else {
       s += `<text x="${cx}" y="${r1(Math.min(y0, outer ? yOut : y0) - 4)}" class="bv pc" text-anchor="middle">${topTxt}</text>`;
     }

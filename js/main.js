@@ -24,6 +24,7 @@ import { tabsBar, playView, tabIndex } from './ui/play.js';
 import { partyBrowseView, initPcar, pcarTap } from './ui/partybrowse.js';
 import { addTile, removeTile, partyTiles } from './partygames.js';
 import { authView, landingView } from './ui/auth.js';
+import { initPromoReveal } from './ui/promo.js';
 import { friendsView, friendView } from './ui/friends.js';
 import { historyView } from './ui/history.js';
 import { historyRows, deleteMatch } from './history.js';
@@ -188,6 +189,7 @@ function render() {
   const app = $('#app');
   morph(app, html);
   metalLight(S.prefs.motion === false || matchMedia('(prefers-reduced-motion: reduce)').matches); // Licht auf der Titan-501 (pausiert, wenn unsichtbar)
+  initPromoReveal(S.prefs.motion === false || matchMedia('(prefers-reduced-motion: reduce)').matches);
   syncHistory();
   const key = `${S.screen}:${S.tab}`;
   if (ui.lastKey && ui.lastKey !== key) { app.classList.remove('enter'); void app.offsetWidth; app.classList.add('enter'); }
@@ -1222,6 +1224,13 @@ const actions = {
   partyDel(el) { removeTile(S.prefs, el.dataset.v); render(); },
   promoLogin() { ui.showLogin = true; render(); window.scrollTo(0, 0); setTimeout(() => document.getElementById('authEmail')?.focus(), 60); }, // Landingpage → Anmeldung
   promoBack() { ui.showLogin = false; render(); window.scrollTo(0, 0); },
+  promoTab(el) { ui.promoTab = el.dataset.v; render(); },
+  promoJump(el) {
+    const t = document.getElementById(el.dataset.v);
+    if (!t) return;
+    const y = t.getBoundingClientRect().top + window.scrollY - 64;
+    window.scrollTo({ top: Math.max(0, y), behavior: S.prefs.motion === false ? 'auto' : 'smooth' });
+  },
   legal(el) { ui.modal = { type: 'legal', k: el.dataset.v }; render(); document.querySelector('.sheet')?.scrollTo(0, 0); }, // Impressum · Datenschutz
   pcarStep(el) { const w = document.querySelector('.pcar'); w?.scrollBy({ left: Number(el.dataset.v) * 250, behavior: 'smooth' }); },
   pbGrid() { ui.pbGrid = !ui.pbGrid; ui.pbQ = ''; render(); window.scrollTo(0, 0); if (ui.pbGrid) setTimeout(() => document.getElementById('pbSearch')?.focus(), 60); }, // Partyspiele: Walze <-> alle Spiele (Raster + Suche)
