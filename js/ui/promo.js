@@ -209,8 +209,11 @@ export function promoView() {
 
     <!-- Wie die Apple-Startseite: übereinander gestapelte Kacheln, je Kachel EINE Aussage (Titel · eine Zeile · zwei Knöpfe · Bild),
          darunter ein Raster kleinerer Kacheln. Wer nur scrollt, kennt nach wenigen Sekunden alles Wichtige. -->
-    <section id="pr-top" class="ap-tile ap-t-hero ap-hand">
-      <!-- Hand mit iPhone (freigestellt), im Bildschirm der echte Play-Reiter der App – gezeichnet, damit er gestochen scharf ist -->
+    <section id="pr-top" class="ap-tile ap-t-hero ap-dc">
+      <!-- Großer Satz links oben und rechts unten, dazwischen schräg das iPhone mit der App – Text läuft hinter dem Handy -->
+      <div class="dc-stage">
+        <h1 class="dc-h"><span class="dc-l">Darts<br>auf</span> <span class="dc-r">Profi-<br>Niveau.</span></h1>
+        <div class="dc-phone">
       <div class="ap-iph">
         <div class="ap-iph-btn l1"></div><div class="ap-iph-btn l2"></div><div class="ap-iph-btn r1"></div>
         <div class="ap-hand2-scr" role="img" aria-label="DartVader auf dem iPhone: 501 Double Out und Partyspiele">
@@ -221,7 +224,8 @@ export function promoView() {
           <i class="ps-island"></i>
         </div>
       </div>
-      <h1 class="ap-t-h">Darts auf Profi-Niveau.</h1>
+        </div>
+      </div>
       <div class="ap-t-links"><button class="ap-pill" data-act="promoLogin">Kostenlos anmelden</button></div>
     </section>
 

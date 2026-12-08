@@ -644,5 +644,5 @@ Offen: E-Mail-Bestätigung.
 - Haupt-Reiter: Leiste wie vorher; gewählter Reiter sehr hell (weißer Schein) mit weißem Rauch dahinter (radial, unscharf) – keine Pille, kein roter Ring.
 - Startseite › Kamera: zwei Geräte-Skizzen (Handy filmt Board · Tablet zählt automatisch, Rest 81 / T20 · 60) mit nummerierten Schritten und Code-Pille dazwischen, am Handy untereinander.
 - Demo-Spieler: eigene Streuung aufs Doppel (`dsigma` = 0,75 × sigma → Doppelquote ≈ 33 % statt 27 %) und an jedem Checkout-Doppel eine Trefferstelle (`addSpots` in demo.js; Bull als x/y). Treffer-Sterne im Doppel/Bull kleiner (6 bzw. RB × 0,085).
-- Startseite-Hero: nur ein gezeichnetes iPhone (`.ap-iph`, CSS-Rahmen in Titan-Grau, Tasten, Dynamic Island), im Bildschirm der Play-Reiter als HTML (metal501, Partyspiele, Reiter). Keine Hand, keine Fotos. Darunter „Darts auf Profi-Niveau.“ + „Kostenlos anmelden“.
+- Startseite-Hero (`.ap-dc`): riesiger Satz in League Gothic – links oben „DARTS AUF“, rechts unten „PROFI-NIVEAU.“ (Silber) –, dazwischen schräg (3D) das gezeichnete iPhone mit dem Play-Reiter, roter Schein dahinter; darunter „Kostenlos anmelden“.
 - Startseite › Statistiken: unter Heatmap/Balken „Und das ist erst der Anfang.“ + zwei gegenläufige Laufbänder mit 24 Kennzahlen-Chips (`STAT_ROWS` in promo.js), stehen still bei „Bewegung aus“.
