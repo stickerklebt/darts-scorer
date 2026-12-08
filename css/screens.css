@@ -5456,3 +5456,5 @@ body .game .sbp-rem > span.rn::after, body .game .entry .val.rn::after { content
   -webkit-mask-image: linear-gradient(to top, #000 0%, rgba(0,0,0,.45) 35%, transparent 75%) !important; mask-image: linear-gradient(to top, #000 0%, rgba(0,0,0,.45) 35%, transparent 75%) !important; }
 body .game .entry .val.rn { position: relative; display: inline-block; }
 body .game .entry .val.rn.is-empty::after { opacity: .1; }
+/* Eingabefeld (Zahl rechts oben): keine Spiegelung */
+body .game .entry .val.rn::after { display: none !important; content: none !important; }
