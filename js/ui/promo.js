@@ -152,13 +152,6 @@ export function promoView() {
         <div class="ap-room-floor"></div>
       </div>
       <div class="ap-wrap ap-hero-in">
-        <h1 class="ap-h1 ap-metal">Darts.<br>Auf Profi-Niveau.</h1>
-        <p class="ap-sub">Kamera-Wurferkennung, Coaching-Statistiken, Bots und über 30 Partyspiele. Direkt im Browser.</p>
-        <div class="ap-actions">
-          <button class="ap-btn-primary" data-act="simUser">Live-Demo starten</button>
-          <button class="ap-link-cta" data-act="promoLogin">Kostenlos anmelden <span aria-hidden="true">›</span></button>
-        </div>
-
         <div class="ap-ipad-stage ap-rev" data-rev-now="1">
           <div class="ap-ipad-float">
             <div class="ap-ipad-bezel">
@@ -172,6 +165,13 @@ export function promoView() {
             <img src="assets/promo/play-screen.jpg" alt="">
           </div>
         </div>
+        <h1 class="ap-h1 ap-metal">Darts.<br>Auf Profi-Niveau.</h1>
+        <p class="ap-sub">Kamera-Wurferkennung, Coaching-Statistiken, Bots und über 30 Partyspiele. Direkt im Browser.</p>
+        <div class="ap-actions">
+          <button class="ap-btn-primary" data-act="simUser">Live-Demo starten</button>
+          <button class="ap-link-cta" data-act="promoLogin">Kostenlos anmelden <span aria-hidden="true">›</span></button>
+        </div>
+
       </div>
     </section>
 

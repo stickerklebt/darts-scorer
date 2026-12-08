@@ -5332,3 +5332,6 @@ html.no-motion .su-how-b::before, html.no-motion .su-how-b .sh-bg { animation: n
 /* Startseite: Metall-Schrift nur noch einmal (Hero-Headline). Sonst schlicht wie bei Apple: Hervorhebung weiß, Rest grau, gleiche Schriftfamilie */
 .ap-h2 em { font-style: normal; color: #f5f5f7; font-weight: 600; }
 .ap-spec b { color: #f5f5f7; font-family: var(--f-num); font-weight: 400; letter-spacing: .02em; }
+/* Startseite: iPad ganz oben, Headline darunter */
+.ap-hero-in > .ap-ipad-stage:first-child { margin-top: 0 !important; margin-bottom: clamp(28px, 5vw, 56px) !important; }
+.ap-hero-in > .ap-ipad-stage:first-child + .ap-h1 { margin-top: 0 !important; }
