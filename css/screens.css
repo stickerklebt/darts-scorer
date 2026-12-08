@@ -5428,3 +5428,7 @@ body .game .entry .val { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro
 .promo .ap-t-hero .ap-t-sub { font-size: clamp(19px, 2.2vw, 24px) !important; }
 .promo .ap-t-hero .ap-t-links { margin-top: 26px; }
 .promo .ap-t-hero .ap-demo-link { margin-top: 10px; color: #a1a1a6; font-size: 15px !important; }
+/* Fix: Restzahl des Spielers am Zug war unsichtbar (ältere Regel mit höherer Spezifität setzte color: transparent) */
+body .game .sbp.on .sbp-rem > span, body .game:not(.botturn) .sbp.on .sbp-rem > span, body .game.botturn .sbp.on .sbp-rem > span {
+  color: #f5f5f7 !important; -webkit-text-fill-color: #f5f5f7 !important; background: none !important; filter: none !important; opacity: 1 !important; }
+body .game .sbp.off .sbp-rem > span, body .game.botturn .sbp.off .sbp-rem > span { color: rgba(245,245,247,.55) !important; -webkit-text-fill-color: rgba(245,245,247,.55) !important; opacity: 1 !important; filter: none !important; }
