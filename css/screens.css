@@ -5778,3 +5778,6 @@ html.no-motion .promo .ap-iph { animation: none; }
 .promo .ap-iph .ps-501 { border-radius: 9cqw; }
 .promo .ap-iph .ps-tabs { font-size: 3.4cqw; gap: 6cqw; padding: 3cqw 6cqw; bottom: 3.5%; }
 .promo .ap-hand2 { display: none !important; }
+/* Startseite › Statistiken rechts: Average-Verlauf (steigende Linie) statt Balken */
+.promo .ap-avgline .ap-line-svg { display: block; width: 100%; height: auto; }
+.promo .ap-line-v { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif !important; font-weight: 800; font-size: 20px; fill: #fff; }

@@ -413,6 +413,7 @@ export const DICT = {
   'High Finish 3 Darts': 'High finish 3 darts',
   'Average-Verlauf': 'Average trend',
   'Spiele in der Historie': 'Games in history',
+  'Dein Average – Spiel für Spiel nach oben.': 'Your average – climbing game by game.',
 };
 
 /** Texte mit Zahlen/Namen */

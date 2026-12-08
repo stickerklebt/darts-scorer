@@ -45,6 +45,26 @@ function heatmapPreviewSvg() {
   </svg>`;
 }
 
+/* Average-Verlauf wie im Statistik-Reiter (Scoring › Average gesamt): rote Linie mit weißen Punkten, die über die Spiele ansteigt */
+function avgLinePreviewSvg() {
+  const vals = [48.2, 46.9, 50.4, 52.1, 51.6, 54.8, 56.2, 55.4, 58.9, 60.3, 59.1, 62.4, 63.8, 63.1, 65.7, 67.2, 66.4, 68.9, 70.6, 72.0];
+  const W = 420, H = 230, L = 14, R = 14, T = 22, B = 26, lo = 44, hi = 76, n = vals.length;
+  const x = (i) => L + (i / (n - 1)) * (W - L - R), y = (v) => T + (H - T - B) * (1 - (v - lo) / (hi - lo));
+  const grid = [50, 60, 70].map((v) => `<path d="M${L} ${y(v).toFixed(1)}H${W - R}" stroke="rgba(238,240,243,.16)" stroke-dasharray="3 5"/>`).join('');
+  const pts = vals.map((v, i) => `${x(i).toFixed(1)} ${y(v).toFixed(1)}`);
+  const area = `M${pts[0]}L${pts.slice(1).join('L')}L${x(n - 1).toFixed(1)} ${H - B}L${x(0).toFixed(1)} ${H - B}Z`;
+  const dots = vals.map((v, i) => `<rect x="${(x(i) - 3.2).toFixed(1)}" y="${(y(v) - 3.2).toFixed(1)}" width="6.4" height="6.4" fill="#f5f5f7" stroke="#08080a" stroke-width="1"/>`).join('');
+  return `<svg class="ap-line-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Average-Verlauf steigt">
+    <defs><linearGradient id="apAvgFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b3243f" stop-opacity=".35"/><stop offset="1" stop-color="#b3243f" stop-opacity="0"/></linearGradient>
+      <linearGradient id="apAvgLine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8f1c33"/><stop offset="1" stop-color="#ff5a7a"/></linearGradient></defs>
+    ${grid}<path d="M${L} ${H - B}H${W - R}" stroke="rgba(238,240,243,.35)"/>
+    <path d="${area}" fill="url(#apAvgFill)"/>
+    <path d="M${pts.join('L')}" fill="none" stroke="url(#apAvgLine)" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+    ${dots}
+    <text x="${x(n - 1).toFixed(1)}" y="${(y(vals[n - 1]) - 12).toFixed(1)}" text-anchor="end" class="ap-line-v">72,0</text>
+  </svg>`;
+}
+
 /* Mini-Balkendiagramm für die interaktive Bühne („Checkout & Doppel gestellt“) */
 function coPreviewSvg() {
   const data = [
@@ -235,7 +255,7 @@ export function promoView() {
       <h2 class="ap-t-h">Statistiken, die coachen.</h2>
       <div class="ap-t-vis ap-t-duo">
         <div class="ap-hm-wrap">${heatmapPreviewSvg()}<p class="ap-vis-cap">Für jedes Doppel deine Quote.</p></div>
-        <div class="ap-t-co">${coPreviewSvg()}</div>
+        <div class="ap-t-co ap-avgline">${avgLinePreviewSvg()}<p class="ap-vis-cap">Dein Average – Spiel für Spiel nach oben.</p></div>
       </div>
       <!-- Die ganze Bandbreite: zwei Laufbänder mit allem, was der Statistik-Reiter misst -->
       <h3 class="ap-wall-h">Und das ist erst der Anfang.</h3>
