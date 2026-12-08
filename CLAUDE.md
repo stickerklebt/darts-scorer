@@ -636,3 +636,4 @@ Offen: E-Mail-Bestätigung.
 - Startseite strategisch: Hero-Versprechen = Unterschied zuerst („Kamera-Wurferkennung mit deinem Handy. Kostenlos.“), Vertrauenszeile am Knopf, Kachel „Kurz gefragt.“ (Kosten · Kamera nötig? · Daten) vor dem Schluss, am Handy klebt „Kostenlos anmelden“ unten.
 - Spiel: Restzahl (`.sbp-rem > span`) in fetter Systemschrift (SF, 800) weiß mit unscharfer Spiegelung (`::after` mit `data-n`), eingegebene Zahl ebenfalls in SF 800 – wie die Zahlen auf der Startseite.
 - Startseite-Hero: nur iPad · „Darts auf Profi-Niveau.“ (schlicht weiß, keine Metall-Schrift mehr) · „Kostenlos. Mit Kamera-Erkennung.“ · Knopf „Kostenlos anmelden“ · Link „Demo ansehen ›“ – keine Vertrauenszeile.
+- Überblick-Abschnitte (Scoring/Finishing/Mental): ein Block mit Haarlinien (gap 1px), je Zelle Begriff klein oben, Zahl groß darunter, linksbündig, ohne roten Druck/Lichtstrich; Pfeil oben rechts bei antippbaren Karten.

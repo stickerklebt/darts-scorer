@@ -5443,3 +5443,20 @@ body .game .entry::before, body .game .entry::after, body .game .entry.cloth::be
 .game .pips i.w.h, .game .sp-legs i.w.h, .game .sp-sets i.w.h {
   background: linear-gradient(45deg, transparent 40%, rgba(120,126,135,.4) 47%, rgba(140,146,155,.45) 50%, rgba(120,126,135,.4) 53%, transparent 60%),
     linear-gradient(135deg, #ffffff 0%, #d3d7dd 38%, #a9aeb6 50%, #f4f6f9 62%, #c9cdd3 100%) !important; }
+
+/* ================= Überblick-Abschnitte (Scoring · Finishing · Mental) elegant: EIN ruhiger Block mit Haarlinien statt Einzelkästen =================
+   Je Zelle: Begriff klein oben, Zahl groß darunter, alles linksbündig; Pfeil oben rechts nur, wenn sich etwas öffnet. Kein roter Druck, kein Lichtstrich. */
+.stats .ov-sec .kv { gap: 1px !important; background: rgba(255,255,255,.09) !important; border: 1px solid rgba(255,255,255,.12) !important; border-radius: 16px !important; overflow: hidden; }
+.stats .ov-sec .kv-c { position: relative; display: flex !important; flex-direction: column !important; align-items: flex-start !important; justify-content: center !important; text-align: left !important;
+  min-height: 92px !important; height: auto !important; margin: 0 !important; padding: 16px 18px !important; border: 0 !important; border-radius: 0 !important;
+  background: #0d0d10 !important; box-shadow: none !important; filter: none !important; transform: none !important; }
+.stats .ov-sec .kv-c::before, .stats .ov-sec .kv-c::after, .stats .ov-sec .kv-c .fuse { display: none !important; content: none !important; }
+.stats .ov-sec .kv-c small { order: 0; width: auto !important; margin: 0 0 6px !important; text-align: left !important; font-family: var(--f-num); font-size: 12.5px !important; letter-spacing: .16em; text-transform: uppercase; color: #9da3ab !important; -webkit-text-fill-color: #9da3ab !important; }
+.stats .ov-sec .kv-c b, .stats .ov-sec .kv-row b { order: 1; width: auto !important; margin: 0 !important; text-align: left !important; font-size: 34px !important; line-height: 1 !important; color: #f5f5f7 !important; -webkit-text-fill-color: #f5f5f7 !important;
+  text-shadow: none !important; filter: none !important; transform: none !important; background: none !important; }
+.stats .ov-sec .kv-row { order: 1; display: flex !important; flex-direction: column !important; align-items: flex-start !important; width: auto !important; position: relative; }
+.stats .ov-sec .kv-row em { position: static !important; transform: none !important; margin-top: 4px !important; text-align: left; }
+.stats .ov-sec .kv-c em { order: 2; text-align: left !important; margin-top: 4px !important; color: #8d939b !important; }
+.stats .ov-sec .kv-c .kv-go { position: absolute; top: 14px; right: 14px; color: #6f757e; font-style: normal; font-size: 18px; line-height: 1; }
+@media (hover: hover) and (pointer: fine) { .stats .ov-sec .kv-c.tap:hover { background: #141418 !important; box-shadow: none !important; filter: none !important; } .stats .ov-sec .kv-c.tap:hover .kv-go { color: #fff; } }
+.stats .ov-sec-h { margin-bottom: 10px; color: #c9ced5; }
