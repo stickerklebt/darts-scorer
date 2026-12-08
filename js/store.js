@@ -10,7 +10,8 @@ const DEF = () => ({
   profiles: [],                 // { id, name, createdAt }
   matches: [],                  // abgeschlossene Matches
   current: null,                // laufendes Match
-  parked: [],                   // weitere offene Matches (bis zu 2 – zusammen mit current höchstens 3), nur lokal
+  parked: [],
+  trash: [],                    // Papierkorb der Spielhistorie (gelöschte Spiele, 30 Tage, nur lokal)                   // weitere offene Matches (bis zu 2 – zusammen mit current höchstens 3), nur lokal
   lineup: [],                   // [{ id, team }]
   teamMode: false,
   demoSeeded: false,            // Testdaten wurden schon einmal eingefügt

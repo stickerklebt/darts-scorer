@@ -1,7 +1,7 @@
 /* Screen „Spielhistorie“: alle gespielten Spiele, neueste zuerst, nach Monat gruppiert, Filter nach Modus.
    Antippen öffnet ein Fenster in der Mitte mit den Details (Statistik-Tabelle bzw. Platzierung) – dort lässt sich das Spiel löschen. */
 import { S, ui, nameOf, sideName } from '../store.js';
-import { historyRows } from '../history.js';
+import { historyRows, pruneTrash, resultText } from '../history.js';
 import { GAMES } from '../games.js';
 import { esc, fmt, seg } from './common.js';
 import { icon, badge } from './svg.js';
@@ -35,10 +35,25 @@ export function histSheet(id) {
     <div class="sbtns md-btns"><button class="btn red" data-act="closeModal">Schließen</button><button class="md-del" data-act="histDel" data-v="${esc(m.id)}">Spiel löschen</button></div>`;
 }
 
+const TRASH_IC = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v6M14 11v6"/></svg>';
+/** Papierkorb (Fenster): gelöschte Spiele der letzten 30 Tage – zurückholen oder endgültig löschen */
+export function trashSheet() {
+  const list = pruneTrash(S);
+  const day = (t) => new Date(t).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' });
+  const rows = list.map((m) => { const r = historyRows([{ ...m, done: true }], S.mainId)[0];
+    return `<div class="tr-row"><span class="tr-t"><b>${r ? whoText(r) : esc(GAMES[m.game]?.title || m.game)}</b><small>${esc(GAMES[m.game]?.title || m.game)} · ${day(m.endedAt ?? m.startedAt)} · ${esc(resultText(m))}</small></span>
+      <button class="btn line sm-btn" data-act="trashRestore" data-v="${esc(m.id)}">Zurückholen</button><button class="tr-x" data-act="trashPurge" data-v="${esc(m.id)}" aria-label="Endgültig löschen">✕</button></div>`; }).join('');
+  return `<h3>Papierkorb</h3><p>Gelöschte Spiele bleiben 30 Tage hier auf diesem Gerät. Zurückgeholte zählen wieder in der Statistik.</p>
+    ${list.length ? `<div class="tr-list">${rows}</div>` : '<p class="foot">Der Papierkorb ist leer.</p>'}
+    <div class="sbtns"><button class="btn red" data-act="closeModal">Schließen</button></div>`;
+}
+
 export function historyView() {
   const filter = HISTORY_FILTER_OPTS.some(([k]) => k === ui.histFilter) ? ui.histFilter : 'all';
   const rows = historyRows(S.matches, S.mainId, filter);
-  const head = `<header class="bar"><button class="sq" data-act="histBack" aria-label="Zurück">${icon('chevL', 2.6)}</button><span class="bar-title">Spielhistorie</span><span class="sq ghost"></span></header>`;
+  const nTrash = pruneTrash(S).length;
+  const head = `<header class="bar"><button class="sq" data-act="histBack" aria-label="Zurück">${icon('chevL', 2.6)}</button><span class="bar-title">Spielhistorie</span>
+    <button class="sq hist-trash-btn" data-act="trashOpen" aria-label="Papierkorb" title="Papierkorb">${TRASH_IC}${nTrash ? `<i class="ht-n">${nTrash}</i>` : ''}</button></header>`;
   let body = '', cur = null, group = [];
   const flush = () => { if (group.length) body += `<h2 class="label">${cur}</h2><div class="mlist">${group.join('')}</div>`; group = []; };
   for (const r of rows) {

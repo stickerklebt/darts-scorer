@@ -385,6 +385,12 @@ export const DICT = {
   'Statistiken teilen': 'Share stats',
   'Bild gespeichert': 'Image saved',
   'Teilen hat nicht geklappt': 'Sharing failed',
+  'Papierkorb': 'Trash',
+  'Zurückholen': 'Restore',
+  'Spiel zurückgeholt': 'Game restored',
+  'Der Papierkorb ist leer.': 'The trash is empty.',
+  'Gelöschte Spiele bleiben 30 Tage hier auf diesem Gerät. Zurückgeholte zählen wieder in der Statistik.': 'Deleted games stay here on this device for 30 days. Restored games count in your stats again.',
+  'Endgültig löschen': 'Delete permanently',
 };
 
 /** Texte mit Zahlen/Namen */

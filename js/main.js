@@ -27,7 +27,7 @@ import { authView, landingView } from './ui/auth.js';
 import { initPromoReveal } from './ui/promo.js';
 import { friendsView, friendView } from './ui/friends.js';
 import { historyView } from './ui/history.js';
-import { historyRows, deleteMatch } from './history.js';
+import { restoreMatch, purgeMatch, historyRows, deleteMatch } from './history.js';
 import { api } from './api.js';
 import { auth, bootAuth, login, logout, forget, setUser, setOnChange, ensureMainProfile, syncNow, startDemo, exitDemo } from './sync.js';
 import { statsView, SUBTABS, statsForShare } from './ui/stats-view.js';
@@ -1264,6 +1264,9 @@ const actions = {
     try { const { st, name } = statsForShare(); const r = await shareStats(st, name, S.prefs.lang === 'en'); if (r === 'downloaded') toast('Bild gespeichert'); }
     catch (e) { toast('Teilen hat nicht geklappt'); }
   },
+  trashOpen() { ui.modal = { type: 'trash' }; render(); },
+  trashRestore(el) { if (restoreMatch(S, el.dataset.v)) { toast('Spiel zurückgeholt'); } render(); },
+  trashPurge(el) { purgeMatch(S, el.dataset.v); render(); },
   promoLogin() { ui.showLogin = true; render(); window.scrollTo(0, 0); setTimeout(() => document.getElementById('authEmail')?.focus(), 60); }, // Landingpage → Anmeldung
   promoBack() { ui.showLogin = false; render(); window.scrollTo(0, 0); },
   promoTab(el) { ui.promoTab = el.dataset.v; render(); },

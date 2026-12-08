@@ -82,8 +82,29 @@ export function historyRows(matches, pid, filter = 'all') {
 }
 
 /** Ein gespeichertes Spiel endgültig löschen. Gibt true zurück, wenn es das Spiel gab. */
+export const TRASH_DAYS = 30, TRASH_MAX = 100;
+/** Papierkorb (nur auf diesem Gerät): gelöschte Spiele bleiben 30 Tage (höchstens 100) und lassen sich zurückholen */
+export function pruneTrash(S, now = Date.now()) {
+  S.trash = (S.trash || []).filter((m) => m && now - (m.deletedAt || 0) < TRASH_DAYS * 864e5).slice(0, TRASH_MAX);
+  return S.trash;
+}
+/** Spiel aus dem Papierkorb zurückholen → wieder in S.matches (Sync lädt es wieder hoch) */
+export function restoreMatch(S, id) {
+  const m = (S.trash || []).find((x) => x.id === id);
+  if (!m) return false;
+  S.trash = S.trash.filter((x) => x.id !== id);
+  const { deletedAt, ...back } = m;
+  if (!S.matches.some((x) => x.id === id)) S.matches = [...S.matches, back];
+  S.pendingRemove = (S.pendingRemove || []).filter((x) => x !== id);
+  return true;
+}
+/** Endgültig aus dem Papierkorb entfernen */
+export function purgeMatch(S, id) { const n = (S.trash || []).length; S.trash = (S.trash || []).filter((x) => x.id !== id); return S.trash.length < n; }
+
 export function deleteMatch(S, id) {
   const before = S.matches.length;
+  const gone = S.matches.find((m) => m.id === id);
+  if (gone) { S.trash = [{ ...gone, deletedAt: Date.now() }, ...(S.trash || []).filter((x) => x.id !== id)]; pruneTrash(S); }
   S.matches = S.matches.filter((m) => m.id !== id);
   if (S.matches.length < before) S.pendingRemove = [...new Set([...(S.pendingRemove || []), id])]; // ausdrücklich gelöscht → Server
   if (S.current && S.current.id === id && S.current.done) S.current = null; // Ergebnis-Screen dieses Spiels nicht wiederbeleben

@@ -17,7 +17,7 @@ import { USERNAME_MIN, USERNAME_MAX } from '../limits.js';
 import { dateStr } from './stats-view.js';
 import { legSheet } from './legdetail.js';
 import { bruchResult } from './bruch.js';
-import { histSheet } from './history.js';
+import { histSheet, trashSheet } from './history.js';
 import { legalSheet } from './legal.js';
 import { link } from '../camera-link.js';
 import { stationMode } from './camstation.js';
@@ -143,12 +143,14 @@ export function sheetView() {
       <h3 class="sh-sub">Partyspiele</h3>
       <div class="slist"><button class="srow" data-act="statsParty" ${extra.length ? '' : 'disabled'}><span class="lbl">Partyspiele mitzählen<small>${extra.length ? 'X01-Varianten aus den Partyspielen (z. B. 301, Double In) zusätzlich zu 501' : 'Noch keine X01-Partyspiele gespielt'}</small></span><span class="tog ${on ? 'on' : ''}"></span></button></div>
       <div class="sbtns"><button class="btn line" data-act="closeModal">Schließen</button></div>`;
+  } else if (md.type === 'trash') {
+    inner = trashSheet();
   } else if (md.type === 'legal') {
     inner = legalSheet(md.k);
   } else if (md.type === 'hist') {
     inner = histSheet(md.id);
   } else if (md.type === 'histDel') {
-    inner = `<h3>Spiel löschen?</h3><p>${esc(md.label)}<br>Das Spiel verschwindet aus der Historie und zählt nicht mehr in der Statistik – auch auf deinen anderen Geräten und bei deinen Freunden. Das lässt sich nicht rückgängig machen.</p>
+    inner = `<h3>Spiel löschen?</h3><p>${esc(md.label)}<br>Das Spiel verschwindet aus der Historie und zählt nicht mehr in der Statistik – auch auf deinen anderen Geräten und bei deinen Freunden. 30 Tage lang kannst du es auf diesem Gerät aus dem Papierkorb zurückholen.</p>
       <div class="sbtns"><button class="btn line" data-act="closeModal">Abbrechen</button><button class="btn red" data-act="histDelForce">Löschen</button></div>`;
   } else if (md.type === 'friendRemove') {
     inner = `<h3>Freund entfernen?</h3><p>${esc(md.name)} verschwindet aus deiner Freundesliste, und ihr seht gegenseitig keine Statistik mehr.</p>

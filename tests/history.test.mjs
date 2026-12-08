@@ -71,3 +71,15 @@ test('Löschen ist ausdrücklich: deleteMatch merkt die id für den Server vor',
   assert.equal(deleteMatch(S, 'zz'), false);
   assert.deepEqual(S.pendingRemove, ['a']);
 });
+
+import { restoreMatch, purgeMatch, pruneTrash } from '../js/history.js';
+test('Papierkorb: gelöschtes Spiel liegt im Papierkorb, zurückholen bringt es wieder, endgültig löschen entfernt es', () => {
+  const S = { matches: [{ id: 'a', game: 'x01', done: true, sides: [['p']], playerIds: ['p'], legs: [] }, { id: 'b', game: 'x01', done: true, sides: [['p']], playerIds: ['p'], legs: [] }], pendingRemove: [] };
+  assert.equal(deleteMatch(S, 'a'), true);
+  assert.deepEqual(S.trash.map((m) => m.id), ['a']); assert.ok(S.pendingRemove.includes('a'));
+  assert.equal(restoreMatch(S, 'a'), true);
+  assert.ok(S.matches.some((m) => m.id === 'a')); assert.equal(S.trash.length, 0); assert.ok(!S.pendingRemove.includes('a'));
+  assert.ok(!('deletedAt' in S.matches.find((m) => m.id === 'a')));
+  deleteMatch(S, 'b'); assert.equal(purgeMatch(S, 'b'), true); assert.equal(S.trash.length, 0);
+  S.trash = [{ id: 'old', deletedAt: Date.now() - 31 * 864e5 }]; assert.equal(pruneTrash(S).length, 0);
+});
