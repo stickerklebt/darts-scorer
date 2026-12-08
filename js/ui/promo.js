@@ -229,19 +229,6 @@ export function promoView() {
       <div class="ap-t-links"><button class="ap-pill" data-act="promoLogin">Kostenlos anmelden</button></div>
     </section>
 
-    <section id="pr-stats" class="ap-tile ap-t-alt ap-rev">
-      <h2 class="ap-t-h">Statistiken, die coachen.</h2>
-      <div class="ap-t-vis ap-t-duo">
-        <div class="ap-hm-wrap">${heatmapPreviewSvg()}<p class="ap-vis-cap">Für jedes Doppel deine Quote.</p></div>
-        <div class="ap-t-co ap-avgline">${avgLinePreviewSvg()}<p class="ap-vis-cap">Dein Average – Spiel für Spiel nach oben.</p></div>
-      </div>
-      <!-- Die ganze Bandbreite: zwei Laufbänder mit allem, was der Statistik-Reiter misst -->
-      <h3 class="ap-wall-h">Und das ist erst der Anfang.</h3>
-      <div class="ap-wall" aria-label="Alle Statistiken">
-        ${STAT_ROWS.map((row, k) => `<div class="ap-wall-row ${k % 2 ? 'rev' : ''}"><div class="ap-wall-track">${[...row, ...row].map(([v, l]) => `<span class="ap-chip"><b>${v}</b>${l}</span>`).join('')}</div></div>`).join('')}
-      </div>
-    </section>
-
     <section id="pr-cam" class="ap-tile ap-rev">
       <h2 class="ap-t-h">Kamera-Erkennung.</h2>
       <div class="ap-t-vis">
@@ -260,6 +247,19 @@ export function promoView() {
             <b>Tablet zählt automatisch</b>
           </li>
         </ol>
+      </div>
+    </section>
+
+    <section id="pr-stats" class="ap-tile ap-t-alt ap-rev">
+      <h2 class="ap-t-h">Statistiken, die coachen.</h2>
+      <div class="ap-t-vis ap-t-duo">
+        <div class="ap-hm-wrap">${heatmapPreviewSvg()}<p class="ap-vis-cap">Für jedes Doppel deine Quote.</p></div>
+        <div class="ap-t-co ap-avgline">${avgLinePreviewSvg()}<p class="ap-vis-cap">Dein Average – Spiel für Spiel nach oben.</p></div>
+      </div>
+      <!-- Die ganze Bandbreite: zwei Laufbänder mit allem, was der Statistik-Reiter misst -->
+      <h3 class="ap-wall-h">Und das ist erst der Anfang.</h3>
+      <div class="ap-wall" aria-label="Alle Statistiken">
+        ${STAT_ROWS.map((row, k) => `<div class="ap-wall-row ${k % 2 ? 'rev' : ''}"><div class="ap-wall-track">${[...row, ...row].map(([v, l]) => `<span class="ap-chip"><b>${v}</b>${l}</span>`).join('')}</div></div>`).join('')}
       </div>
     </section>
 
