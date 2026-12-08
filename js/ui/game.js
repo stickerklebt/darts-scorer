@@ -347,7 +347,7 @@ function sumPad(m, thrower, locked = false) {
   const k = (v) => `<button class="key" data-act="key" data-v="${v}"${dis}>${v}</button>`;
   const okLabel = (m.game === 'halveit' || m.game === 'bermuda') && !ui.entry ? 'Verfehlt' : 'OK';
   const entry = locked ? '' : ui.entry;
-  return `<div class="entry cloth ${locked ? 'locked' : ''}"><span class="who">${esc(nameOf(thrower))}</span><span class="val ${entry ? '' : 'is-empty'} ${ui.quickFlash ? 'flash' : ''}">${entry || '0'}</span></div>
+  return `<div class="entry cloth ${locked ? 'locked' : ''}"><span class="who">${esc(nameOf(thrower))}</span><span class="val rn ${entry ? '' : 'is-empty'} ${ui.quickFlash ? 'flash' : ''}" data-n="${entry || '0'}">${entry || '0'}</span></div>
     ${quick.length ? `<div class="quick" style="grid-template-columns:repeat(${quick.length},1fr)">${quick.map((v) => `<button data-act="quick" data-v="${v}">${v}</button>`).join('')}</div>` : ''}
     <div class="keys ${locked ? 'locked' : ''}">${k(1)}${k(2)}${k(3)}${k(4)}${k(5)}${k(6)}${k(7)}${k(8)}${k(9)}
       <button class="key back" data-act="back" aria-label="${entry ? 'Löschen' : 'Rückgängig'}">${entry ? '⌫' : icon('undo', 2.4, 26)}</button>
