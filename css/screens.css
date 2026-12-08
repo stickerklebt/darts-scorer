@@ -5462,3 +5462,7 @@ body .game .entry .val.rn::after { display: none !important; content: none !impo
 /* Statistik: Titel über den Diagrammen größer und besser lesbar */
 body .stats .chartbox .ch-h, body .stats .ch-h { font-size: 21px !important; letter-spacing: .1em !important; color: #eef0f3 !important; -webkit-text-fill-color: #eef0f3 !important; margin-bottom: 12px !important; line-height: 1.2; }
 @media (max-width: 600px) { body .stats .chartbox .ch-h, body .stats .ch-h { font-size: 18px !important; } }
+
+/* Diagramm-Karussell: Höhe folgt dem sichtbaren Diagramm (JS fitChCar) – Punkte immer im gleichen Abstand darunter */
+.ch-pages { align-items: flex-start; transition: height .3s ease; }
+html.no-motion .ch-pages { transition: none; }

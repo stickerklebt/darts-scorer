@@ -123,7 +123,15 @@ document.addEventListener('scroll', (e) => {
   const pg = Math.round(el.scrollLeft / Math.max(1, el.clientWidth));
   const k = el.dataset.k || 'hfPage';
   if (pg !== ui[k]) { ui[k] = pg; const d = el.closest('.hf-card, .fc-card, .kv-carousel, .ch-car')?.querySelectorAll('.hf-dots button'); d?.forEach((x, i) => x.classList.toggle('on', i === pg)); }
+  if (el.classList.contains('ch-pages')) fitChCar(el, pg);
 }, true);
+/** Diagramm-Karussell: so hoch wie das gerade sichtbare Diagramm – sonst sitzen die Punkte unter einem kürzeren Diagramm zu weit unten */
+function fitChCar(p, pg = Math.round(p.scrollLeft / Math.max(1, p.clientWidth))) {
+  const sl = p.querySelectorAll('.ch-slide')[pg];
+  if (sl) p.style.height = `${sl.offsetHeight}px`;
+}
+const fitChCars = () => document.querySelectorAll('.ch-car .ch-pages').forEach((p) => fitChCar(p));
+window.addEventListener('resize', () => fitChCars());
 /* Browser-Verlauf: Zurück/Vor im Browser bleibt in der App. Ganz unten liegt die Startseite (Anmeldung bzw. Logo + „Weiter“),
    darüber ein Eintrag je Wechsel von Bildschirm/Reiter (Spielen, Statistik, More, Setup, Spiel, Historie …). Unter-Reiter/Fenster nicht. */
 let navRestoring = false;
@@ -200,6 +208,7 @@ function render() {
   fitDblList();
   fitCoRight();
   initWheels((k, v) => { if (S.screen === 'setup' && S.opts[S.game]) { S.opts[S.game][k] = v; render(); } });
+  fitChCars();
   initPcar((id) => { if (S.screen === 'partyBrowse' && ui.pcarId !== id) { ui.pcarId = id; render(); } });
   const pad = app.querySelector('.game .pad');
   if (pad) {
