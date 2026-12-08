@@ -200,9 +200,13 @@ function moreTab(st, pid) {
   const distBox = chartCarousel('distPage', [
     { title: 'Verteilung der Aufnahmen', html: distChart(st, 'Verteilung der Aufnahmen') },
     { title: 'Aufnahmen im Leg', html: chartBox('Aufnahmen im Leg', `Ø Punkte je Aufnahme von 501 bis 170${lc.avgTurns ? ` · im Schnitt ${fmt(lc.avgTurns, 1)} Aufnahmen` : ''}`, legCurveChart(lc.points)) },
+  ]);
+  // Dritter Block: Doppelquote gesamt und Checkout-Quote je Rest zum Wischen (beides Finishing)
+  const finBox = chartCarousel('dblPage', [
+    { title: 'Doppelquote gesamt', html: doubleChart(st, pid) },
     { title: 'Checkout-Quote je Rest', html: coRangeChart(st, 'Checkout-Quote je Rest') },
   ]);
-  return block('', historyCharts(st, pid) + distBox + doubleChart(st, pid));
+  return block('', historyCharts(st, pid) + distBox + finBox);
 }
 
 export function emptyState(pid, any) {

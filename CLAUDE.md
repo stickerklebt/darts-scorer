@@ -637,3 +637,4 @@ Offen: E-Mail-Bestätigung.
 - Spiel: Restzahl (`.sbp-rem > span`) in fetter Systemschrift (SF, 800) weiß mit unscharfer Spiegelung (`::after` mit `data-n`), eingegebene Zahl ebenfalls in SF 800 – wie die Zahlen auf der Startseite.
 - Startseite-Hero: nur iPad · „Darts auf Profi-Niveau.“ (schlicht weiß, keine Metall-Schrift mehr) · „Kostenlos. Mit Kamera-Erkennung.“ · Knopf „Kostenlos anmelden“ · Link „Demo ansehen ›“ – keine Vertrauenszeile.
 - Statistik › Überblick ganz unten „Statistiken teilen“ (`js/ui/sharecard.js`): Bild 1080×1350 (Average groß, ohne Spiegelung, Raster Doppelquote · Höchstes Checkout · First 9 · 180 · Bestes Leg · Spiele, dartvader.pro), Teilen-Menü mit Datei, sonst Download.
+- Statistik › Scoring: Checkout-Quote je Rest wischt jetzt im dritten Block zusammen mit „Doppelquote gesamt“ (`ui.dblPage`); mittlerer Block nur Verteilung · Aufnahmen im Leg.
