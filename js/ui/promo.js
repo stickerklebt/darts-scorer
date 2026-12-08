@@ -191,8 +191,8 @@ export function promoView() {
          darunter ein Raster kleinerer Kacheln. Wer nur scrollt, kennt nach wenigen Sekunden alles Wichtige. -->
     <section id="pr-top" class="ap-tile ap-t-hero ap-hand">
       <!-- Hand mit iPhone (freigestellt), im Bildschirm der echte Play-Reiter der App – gezeichnet, damit er gestochen scharf ist -->
-      <div class="ap-hand2">
-        <img class="ap-hand2-img" src="assets/promo/hand-iphone.png" alt="" width="1120" height="1820" loading="eager" decoding="async">
+      <div class="ap-iph">
+        <div class="ap-iph-btn l1"></div><div class="ap-iph-btn l2"></div><div class="ap-iph-btn r1"></div>
         <div class="ap-hand2-scr" role="img" aria-label="DartVader auf dem iPhone: 501 Double Out und Partyspiele">
           <div class="ps-status"><b>9:41</b><span></span></div>
           <div class="ps-501">${metal501('Double Out')}</div>
