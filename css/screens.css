@@ -5152,6 +5152,17 @@ html.no-motion .ap-ipad-float { animation: none; }
 @keyframes dsStarIn { from { opacity: 0; transform: scale(.65) rotate(-18deg); } to { opacity: 1; transform: scale(1) rotate(0deg); } }
 @keyframes dsWordIn { from { opacity: 0; letter-spacing: .52em; transform: translateY(10px); } to { opacity: 1; letter-spacing: .28em; transform: translateY(0); } }
 @keyframes dsLineIn { from { opacity: 0; transform: scaleX(.15); } to { opacity: 1; transform: scaleX(1); } }
+
+/* Spieler hinzufügen: FREUNDE / GAST / BOT sauber volle Breite (3 gleich breite Segmente) + schlichte Freundeszeilen */
+.sheet .seg.ap-tabs { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; width: 100% !important; gap: 4px !important;
+  padding: 4px !important; margin: 0 0 14px !important; border-radius: 10px !important;
+  background: rgba(255,255,255,.04) !important; border: 1px solid rgba(222,226,231,.22) !important; }
+.sheet .seg.ap-tabs button { width: 100% !important; height: 44px !important; padding: 0 6px !important; border-radius: 7px !important;
+  font-family: var(--f-num) !important; font-size: 18px !important; letter-spacing: .12em !important; text-transform: uppercase !important;
+  color: rgba(238,240,243,.72) !important; background: transparent !important; border: 0 !important; transition: background .2s, color .2s; }
+.sheet .seg.ap-tabs button.on { background: #eef0f3 !important; color: #08080a !important; box-shadow: 0 2px 10px rgba(0,0,0,.4); }
+.sheet .srow.ap-frow { min-height: 48px; padding: 12px 14px; }
+.sheet .srow.ap-frow .lbl { font-size: 19px; }
 /* Fußzeile Impressum · Datenschutz (Landingpage, Anmeldung, More) */
 .legal-foot { display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; margin: 22px 0 6px; font-family: var(--f-num); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
 .legal-foot button { color: rgba(222,226,231,.6); padding: 8px 4px; min-height: 36px; }
