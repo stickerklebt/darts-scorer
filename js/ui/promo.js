@@ -1,13 +1,14 @@
 /* Produkt-Startseite (Apple-Produktseiten-Ästhetik für DartVader):
-   6 Akte auf tiefem Schwarz – schwebende Glas-Leiste, Kino-Hero mit studio-beleuchteter iPad-Scoreboard-Bühne,
-   Big Statement + Kennzahlen, Kamera & Stimme Bento, interaktive Coaching-/Heatmap-Bühne, 25 Bots & 30 Partyspiele,
-   ruhiges Finale & sauberer Footer. */
+   Schwebendes iPad im dunklen Studio-Raum mit dem echten PLAY-Reiter, ruhige Statements,
+   schlanke Kamera-Sektion, Statistik-Statement + interaktive Bühne, schlichte Freunde-Sektion,
+   offizieller Website-Footer inkl. Instagram @dartvaderpro. */
 import { S, ui } from '../store.js';
 
 const STAR_PATH = 'M12 1C12.48 9.28 14.72 11.52 23 12C14.72 12.48 12.48 14.72 12 23C11.52 14.72 9.28 12.48 1 12C9.28 11.52 11.52 9.28 12 1Z';
 const starSvg = (size, cls = '') => `<svg class="${cls}" width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><path d="${STAR_PATH}" fill="currentColor"/></svg>`;
+const instaSvg = () => `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".9" fill="currentColor" stroke="none"/></svg>`;
 
-/* Mini-Doppel-Heatmap-SVG für die interaktive Bühne (20 Segmente im Doppelring + Zoom-Badge mit DartVader-Stern-Treffern) */
+/* Mini-Doppel-Heatmap-SVG für die interaktive Bühne */
 function heatmapPreviewSvg() {
   const hot = [0.92, 0.35, 0.28, 0.86, 0.45, 0.72, 0.22, 0.62, 0.3, 0.78, 0.4, 0.55, 0.25, 0.68, 0.32, 0.96, 0.48, 0.74, 0.38, 0.88];
   const colorOf = (t) => (t > 0.9 ? '#f4f6f9' : t > 0.78 ? '#e24c6b' : t > 0.6 ? '#b3243f' : t > 0.4 ? '#6e1429' : '#2a0913');
@@ -27,7 +28,6 @@ function heatmapPreviewSvg() {
     segs += `<path d="M${x1} ${y1}A${r2} ${r2} 0 0 1 ${x2} ${y2}L${x3} ${y3}A${r1} ${r1} 0 0 0 ${x4} ${y4}Z" fill="${colorOf(hot[i])}" stroke="#08080a" stroke-width="1.2"/>`;
     segs += `<path d="M${tx1} ${ty1}A${rOut} ${rOut} 0 0 1 ${tx2} ${ty2}L${tx3} ${ty3}A${rIn} ${rIn} 0 0 0 ${tx4} ${ty4}Z" fill="rgba(255,255,255,.04)" stroke="#08080a" stroke-width="1"/>`;
   }
-  // Zoomed D16-Trefferpunkte als DartVader-Sterne (links oben)
   const stars = [[-54, -67], [-47, -71], [-51, -63], [-42, -74], [-58, -62]].map(([x, y]) =>
     `<g transform="translate(${x} ${y}) scale(0.32) translate(-12 -12)"><path d="${STAR_PATH}" fill="#ffffff" stroke="#08080a" stroke-width="4" paint-order="stroke fill"/></g>`
   ).join('');
@@ -57,7 +57,7 @@ function coPreviewSvg() {
     return `<rect x="${x.toFixed(1)}" y="${yOut.toFixed(1)}" width="${w.toFixed(1)}" height="${hOut.toFixed(1)}" rx="3" fill="none" stroke="rgba(238,240,243,.58)" stroke-width="1.4"/>
       ${hIn > 0 ? `<rect x="${x.toFixed(1)}" y="${yIn.toFixed(1)}" width="${w.toFixed(1)}" height="${hIn.toFixed(1)}" rx="2.5" fill="#b3243f"/>` : ''}
       <text x="${cx.toFixed(1)}" y="${(yOut - 6).toFixed(1)}" class="ap-cb-out" text-anchor="middle">${set}%</text>
-      ${co > 0 ? `<text x="${cx.toFixed(1)}" y="${(hIn >= 18 ? yIn + 14 : yIn - 4).toFixed(1)}" class="ap-cb-in" text-anchor="middle">${co}%</text>` : ''}
+      ${co > 0 ? `<text x="${cx.toFixed(1)}" y="${(hIn >= 18 ? yIn + 14 : yIn - 5).toFixed(1)}" class="ap-cb-in" text-anchor="middle">${co}%</text>` : ''}
       <text x="${cx.toFixed(1)}" y="${H - 8}" class="ap-cb-x" text-anchor="middle">${lbl}</text>`;
   }).join('');
   return `<svg class="ap-co-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Checkout-Quote je Rest">
@@ -132,24 +132,11 @@ function statsStageBody(tab) {
 export function promoView() {
   const lang = S.prefs.lang === 'en' ? 'en' : 'de';
   const tab = ['heatmap', 'co', 'coach'].includes(ui.promoTab) ? ui.promoTab : 'heatmap';
-  const botsSample = [
-    ['KB', 'Knappe Bjarne', 30, '#6b7280', '#eef0f3'],
-    ['KS', 'Der Kupferschmied', 42, '#c8743a', '#eef0f3'],
-    ['SF', 'Silberfuchs', 60, '#94a3b8', '#08080a'],
-    ['AR', 'Der Architekt', 90, '#d97706', '#08080a'],
-    ['OB', 'Der Obsidian', 100, '#eef1f6', '#08080a'],
-  ];
-  const modes = ['501 Double Out', 'Cricket', 'Shanghai', 'Bob’s 27', 'Fußball', 'Killer', 'Around the Clock', 'Bermuda', 'Tic Tac Toe', 'Highscore', 'Halbieren', '+ 19 weitere'];
 
   return `<div class="stage promo ap">
     <header class="ap-nav">
       <div class="ap-wrap ap-nav-in">
         <button class="ap-brand" data-act="promoJump" data-v="pr-top">${starSvg(18, 'ap-brand-ic')}<span>DartVader</span></button>
-        <nav class="ap-links" aria-label="Bereiche">
-          <button data-act="promoJump" data-v="pr-cam">Kamera</button>
-          <button data-act="promoJump" data-v="pr-stats">Statistiken</button>
-          <button data-act="promoJump" data-v="pr-modes">Spielmodi</button>
-        </nav>
         <div class="ap-nav-act">
           <button class="ap-nav-in-btn" data-act="promoLogin">Anmelden</button>
           <button class="ap-nav-cta" data-act="simUser">Demo starten</button>
@@ -158,70 +145,57 @@ export function promoView() {
     </header>
 
     <section id="pr-top" class="ap-hero">
-      <div class="ap-spotlight" aria-hidden="true"></div>
+      <div class="ap-room" aria-hidden="true">
+        <div class="ap-room-spot"></div>
+        <div class="ap-room-floor"></div>
+      </div>
       <div class="ap-wrap ap-hero-in">
-        <div class="ap-eyebrow">${starSvg(14, 'ap-ey-ic')}<span>Für Handy, Tablet &amp; PC · Im Browser</span></div>
         <h1 class="ap-h1">Darts.<br>Auf Profi-Niveau.</h1>
-        <p class="ap-sub">Kamera-Wurferkennung, Coaching-Statistiken, 25 Bots und 30 Partyspiele. Keine teure Hardware. Kein Download.</p>
+        <p class="ap-sub">Kamera-Wurferkennung, Coaching-Statistiken, Bots und über 30 Partyspiele. Direkt im Browser.</p>
         <div class="ap-actions">
           <button class="ap-btn-primary" data-act="simUser">Live-Demo starten</button>
           <button class="ap-link-cta" data-act="promoLogin">Kostenlos anmelden <span aria-hidden="true">›</span></button>
         </div>
-        <p class="ap-micro">Sofort testen · 184 Beispielspiele · Ohne Konto</p>
 
-        <div class="ap-device ap-rev" data-rev-now="1">
-          <div class="ap-bezel">
-            <div class="ap-screen">
-              <div class="ap-sc-bar">
-                <span class="ap-sc-mode">501 DOUBLE OUT · FIRST TO 5 LEGS</span>
-                <span class="ap-sc-cam"><i></i>KAMERA AKTIV · HANDY → TABLET</span>
-              </div>
-              <div class="ap-sc-grid">
-                <div class="ap-sc-card on">
-                  <div class="ap-sc-head">
-                    <span class="ap-sc-name">LASSE</span>
-                    <span class="ap-sc-pips" aria-hidden="true"><i class="w"></i><i class="w"></i><i></i><i></i><i></i></span>
-                  </div>
-                  <div class="ap-sc-rem">170</div>
-                  <div class="ap-sc-route"><i>T20</i><i>T20</i><i>BULL</i></div>
-                  <div class="ap-sc-stats">
-                    <span><small>Average</small><b>74,82</b></span>
-                    <span><small>Letzte</small><b>140</b></span>
-                    <span><small>Doppel</small><b>33,3 %</b></span>
-                  </div>
-                </div>
-                <div class="ap-sc-right">
-                  <div class="ap-sc-card off">
-                    <div class="ap-sc-head">
-                      <span class="ap-sc-name">DER OBSIDIAN</span>
-                      <span class="ap-sc-pips" aria-hidden="true"><i class="w"></i><i></i><i></i><i></i><i></i></span>
-                    </div>
-                    <div class="ap-sc-rem sm">142</div>
-                    <div class="ap-sc-stats">
-                      <span><small>Average</small><b>98,40</b></span>
-                      <span><small>Letzte</small><b>121</b></span>
+        <div class="ap-ipad-stage ap-rev" data-rev-now="1">
+          <div class="ap-ipad-float">
+            <div class="ap-ipad-bezel">
+              <div class="ap-ipad-screen">
+                <div class="ap-play-ui">
+                  <div class="ap-play-top">
+                    <span class="ap-play-lbl">THE GAME</span>
+                    <div class="ap-play-501">
+                      <span class="ap-play-501-num">501</span>
+                      <span class="ap-play-501-sub">DOUBLE OUT</span>
                     </div>
                   </div>
-                  <div class="ap-sc-detect">
-                    <div class="ap-sc-dt-top"><span>ERKANNT · AUFNAHME</span><b>170</b></div>
-                    <div class="ap-sc-darts"><span><b>T20</b><small>60</small></span><span><b>T20</b><small>60</small></span><span class="hi"><b>BULL</b><small>50</small></span></div>
+                  <div class="ap-play-party-wrap">
+                    <span class="ap-play-plbl">PARTYSPIELE</span>
+                    <div class="ap-play-party">
+                      <span class="ap-play-p-ic">${starSvg(24)}</span>
+                      <span class="ap-play-p-t"><b>Partyspiele</b><small>30+ Spiele · Cricket · Shanghai · Bob’s 27</small></span>
+                      <span class="ap-play-p-ar" aria-hidden="true">›</span>
+                    </div>
+                  </div>
+                  <div class="ap-play-dock" aria-hidden="true">
+                    <span class="on">PLAY</span>
+                    <span>STATS</span>
+                    <span>MORE</span>
                   </div>
                 </div>
               </div>
             </div>
           </div>
-          <div class="ap-device-glow" aria-hidden="true"></div>
+          <div class="ap-ipad-shadow" aria-hidden="true"></div>
         </div>
       </div>
     </section>
 
     <section class="ap-statement ap-rev">
       <div class="ap-wrap">
-        <p class="ap-big-quote">Kein 800-€-Kameraring. Keine App-Store-Hürde. <strong>Einfach dein Handy ans Board, dein Tablet ans Oche – und jeder Dart zählt automatisch.</strong></p>
-        <div class="ap-specs">
-          <div class="ap-spec"><b>25</b><span>Bots · Ø 30 bis 100</span></div>
-          <div class="ap-spec"><b>30</b><span>Partyspiele</span></div>
-          <div class="ap-spec"><b>184</b><span>Demo-Spiele sofort</span></div>
+        <p class="ap-big-quote">Kein 800-€-Kameraring. <strong>Einfach dein Handy ans Board, dein Tablet ans Oche – und jeder Dart zählt automatisch.</strong></p>
+        <div class="ap-specs two">
+          <div class="ap-spec"><b>30+</b><span>Partyspiele</span></div>
           <div class="ap-spec"><b>0 €</b><span>Kostenlos &amp; werbefrei</span></div>
         </div>
       </div>
@@ -230,73 +204,52 @@ export function promoView() {
     <section id="pr-cam" class="ap-sec ap-rev">
       <div class="ap-wrap">
         <div class="ap-sec-head">
-          <span class="ap-kicker">COMPUTER VISION &amp; AUDIO</span>
+          <span class="ap-kicker">KAMERA</span>
           <h2 class="ap-h2">Kamera-Erkennung. <span>Dein Handy filmt. Dein Tablet zählt.</span></h2>
         </div>
 
-        <div class="ap-bento wide">
-          <div class="ap-cam-flow" aria-hidden="true">
-            <div class="ap-node phone">
-              <div class="ap-phone-frame">
-                <svg viewBox="0 0 120 120" class="ap-mini-board">
-                  <circle cx="60" cy="60" r="46" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="1.2"/>
-                  <circle cx="60" cy="60" r="39" fill="none" stroke="#b3243f" stroke-width="4" stroke-dasharray="12 6"/>
-                  <circle cx="60" cy="60" r="24" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="2.5"/>
-                  <circle cx="60" cy="60" r="5" fill="#b3243f"/>
-                  <path d="M22 28V20H30M90 20H98V28M98 92V100H90M30 100H22V92" fill="none" stroke="#f5f5f7" stroke-width="1.5" stroke-linecap="round"/>
-                  <g transform="translate(60 36) scale(0.45) translate(-12 -12)"><path d="${STAR_PATH}" fill="#ffffff"/></g>
-                </svg>
-                <span class="ap-node-tag">KAMERA-GERÄT</span>
-              </div>
+        <div class="ap-bento ap-cam-simple">
+          <div class="ap-cam-min" aria-hidden="true">
+            <div class="ap-cm-box">
+              <svg viewBox="0 0 80 80" class="ap-cm-ic">
+                <circle cx="40" cy="40" r="30" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="1.2"/>
+                <circle cx="40" cy="40" r="24" fill="none" stroke="#b3243f" stroke-width="3" stroke-dasharray="9 5"/>
+                <circle cx="40" cy="40" r="4" fill="#b3243f"/>
+              </svg>
+              <span>Handy filmt Board</span>
             </div>
-            <div class="ap-beam">
-              <span class="ap-beam-line"></span>
-              <span class="ap-beam-pill">CODE · 482 910</span>
-              <span class="ap-beam-line"></span>
-            </div>
-            <div class="ap-node tab">
-              <div class="ap-tab-frame">
-                <div class="ap-tab-row"><span>AUTO-ERKANNT</span><i>● LIVE</i></div>
-                <div class="ap-tab-hit"><b>T20</b><em>60 Punkte</em></div>
-                <div class="ap-tab-foot">1-Tap Korrektur · Ein- oder Zwei-Geräte-Modus</div>
-              </div>
+            <div class="ap-cm-arrow"><span class="ap-beam-line"></span><span class="ap-beam-pill">Code</span><span class="ap-beam-line"></span></div>
+            <div class="ap-cm-box">
+              <b>T20 · 60</b>
+              <span>Scoreboard zählt</span>
             </div>
           </div>
-          <div class="ap-bento-foot">
-            <div><strong>Ohne Spezial-Hardware</strong><span>Jedes moderne Smartphone reicht als Kamera.</span></div>
-            <div><strong>In Sekunden gekoppelt</strong><span>6-stelliger Code verbindet Handy und Scoreboard.</span></div>
-            <div><strong>Direkt im Browser</strong><span>Funktioniert als PWA auf iPhone, iPad, Android &amp; Desktop.</span></div>
-          </div>
+          <p class="ap-cam-note">Ohne Spezial-Hardware direkt im Browser: zwei Geräte per Code koppeln – oder einfach alles auf einem Gerät nutzen.</p>
         </div>
 
-        <div class="ap-bento-2">
-          <article class="ap-bento">
-            <span class="ap-kicker">MIKROFON-EINGABE</span>
-            <h3>Sag einfach „60“.</h3>
-            <p>Hände frei am Oche: Punkte laut ansagen – im Finish auch Dart für Dart mit Single, Double, Triple und Bull.</p>
-            <div class="ap-audio-vis" aria-hidden="true">
-              <div class="ap-waves"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-              <span class="ap-audio-chip">„Einhundertvierzig“ → <b>140</b></span>
-            </div>
+        <div class="ap-bento-2 ap-simple-2">
+          <article class="ap-bento compact">
+            <h3>Mikrofon-Eingabe</h3>
+            <p>Punkte einfach laut ansagen – Hände frei am Oche, auch im Finish.</p>
           </article>
-          <article class="ap-bento">
-            <span class="ap-kicker">EIGENER CALLER</span>
-            <h3>Deine Stimme am Board.</h3>
-            <p>Sprich deine Lieblingszahlen selbst ein. Wirfst du 180 oder 140, hörst du deine eigene Ansage statt Computer-Stimme.</p>
-            <div class="ap-caller-vis" aria-hidden="true">
-              <span class="ap-c-pill on"><b>180</b><small>Eingesprochen</small></span>
-              <span class="ap-c-pill on"><b>140</b><small>Eingesprochen</small></span>
-              <span class="ap-c-pill"><b>100</b><small>Bereit</small></span>
-            </div>
+          <article class="ap-bento compact">
+            <h3>Eigener Caller</h3>
+            <p>Sprich deine Lieblingszahlen selbst ein und hör deine eigene Stimme am Board.</p>
           </article>
         </div>
+      </div>
+    </section>
+
+    <section class="ap-statement ap-rev">
+      <div class="ap-wrap">
+        <p class="ap-big-quote">Vergiss Zettel und einfache Durchschnittswerte. <strong>Alle erdenklichen Statistiken an einem Ort – automatisch nach jedem Leg.</strong></p>
       </div>
     </section>
 
     <section id="pr-stats" class="ap-sec ap-rev">
       <div class="ap-wrap">
         <div class="ap-sec-head">
-          <span class="ap-kicker">COACHING &amp; ANALYTIK</span>
+          <span class="ap-kicker">STATISTIKEN</span>
           <h2 class="ap-h2">Statistiken, die dich coachen. <span>Jeder Dart wird zu Fortschritt.</span></h2>
         </div>
 
@@ -315,30 +268,22 @@ export function promoView() {
     <section id="pr-modes" class="ap-sec ap-rev">
       <div class="ap-wrap">
         <div class="ap-sec-head">
-          <span class="ap-kicker">TRAINING &amp; ABEND</span>
-          <h2 class="ap-h2">Allein trainieren. Zusammen feiern. <span>Vom Ligamatch bis zum Partyspiel.</span></h2>
+          <span class="ap-kicker">ZUSAMMEN SPIELEN</span>
+          <h2 class="ap-h2">Allein trainieren. <span>Oder online gegen Freunde.</span></h2>
         </div>
 
-        <div class="ap-bento-2">
-          <article class="ap-bento">
-            <span class="ap-kicker">25 KALIBRIERTE BOTS</span>
-            <h3>Ein Gegner für jedes Level.</h3>
-            <p>Ab Ø 30 in exakten 3er-Schritten bis Ø 100 – realistisch auf der echten Board-Geometrie simuliert, inklusive eigener Sprüche.</p>
-            <div class="ap-bot-ladder">
-              ${botsSample.map(([ini, name, avg, col, ink]) => `<div class="ap-bot-row">
-                <i class="ap-bot-av" style="background:${col};color:${ink}">${ini}</i>
-                <span class="ap-bot-nm">${name}</span>
-                <b class="ap-bot-avg">Ø ${avg}</b>
-              </div>`).join('')}
-            </div>
+        <div class="ap-bento-2 ap-simple-2">
+          <article class="ap-bento compact">
+            <span class="ap-kicker">ONLINE &amp; LOKAL</span>
+            <h3>Spielen mit Freunden</h3>
+            <p>Füge Freunde über ihren Namen hinzu, vergleicht eure 501-Statistiken und spielt live gegeneinander – lokal auf einem Gerät oder jeder zu Hause an seinem eigenen Board.</p>
+            <div class="ap-friend-pill" aria-hidden="true"><i></i><span>Online-Match · Live synchronisiert</span></div>
           </article>
-          <article class="ap-bento">
-            <span class="ap-kicker">30 PARTYSPIELE &amp; FREUNDE</span>
-            <h3>Alle Klassiker. Ein Ort.</h3>
-            <p>Spiele lokal mit Gästen ohne Statistik-Chaos oder fordere Freunde online heraus – jeder an seinem eigenen Gerät.</p>
-            <div class="ap-mode-grid">
-              ${modes.map((m, i) => `<span class="${i === modes.length - 1 ? 'more' : ''}">${m}</span>`).join('')}
-            </div>
+          <article class="ap-bento compact">
+            <span class="ap-kicker">TRAINING &amp; ABEND</span>
+            <h3>Bots &amp; 30+ Partyspiele</h3>
+            <p>Trainiere gegen kalibrierte Bots von Ø 30 bis Ø 100 oder spiel mit Gästen alle Klassiker – von Cricket und Shanghai bis Bob’s 27, Killer und Fußball.</p>
+            <div class="ap-friend-pill muted" aria-hidden="true"><span>501 · Cricket · Shanghai · Bob’s 27 · 30+ Modi</span></div>
           </article>
         </div>
       </div>
@@ -346,9 +291,9 @@ export function promoView() {
 
     <section class="ap-close ap-rev">
       <div class="ap-wrap ap-close-in">
-        <div class="ap-close-star" aria-hidden="true">${starSvg(54)}</div>
+        <div class="ap-close-star" aria-hidden="true">${starSvg(50)}</div>
         <h2 class="ap-h2 center">Bereit fürs Oche?</h2>
-        <p class="ap-close-p">Teste alle Funktionen sofort im Demo-Modus mit einem ganzen Jahr Beispielspielen – oder starte kostenlos mit deiner E-Mail und synchronisiere alle Geräte. Ohne Werbung, ohne Weitergabe deiner Daten.</p>
+        <p class="ap-close-p">Kostenlos, werbefrei und ohne Datenweitergabe. Direkt testen oder mit deiner E-Mail starten und alle Geräte synchronisieren.</p>
         <div class="ap-actions">
           <button class="ap-btn-primary" data-act="simUser">Live-Demo starten</button>
           <button class="ap-link-cta" data-act="promoLogin">Kostenloses Konto anlegen <span aria-hidden="true">›</span></button>
@@ -357,12 +302,39 @@ export function promoView() {
     </section>
 
     <footer class="ap-foot">
-      <div class="ap-wrap ap-foot-in">
-        <span class="ap-foot-copy">${starSvg(12)} DartVader</span>
-        <div class="ap-foot-links">
-          <button data-act="legal" data-v="impressum">Impressum</button>
-          <button data-act="legal" data-v="datenschutz">Datenschutz</button>
-          <button data-act="lang" data-v="${lang === 'en' ? 'de' : 'en'}">${lang === 'en' ? 'Deutsch' : 'English'}</button>
+      <div class="ap-wrap">
+        <div class="ap-foot-grid">
+          <div class="ap-foot-brand">
+            <span class="ap-foot-logo">${starSvg(14)} <b>DartVader</b></span>
+            <p class="ap-foot-desc">Darts-Scorer im Browser mit Kamera-Erkennung, Statistiken, Bots und über 30 Partyspielen. Kostenlos &amp; werbefrei.</p>
+            <a class="ap-insta" href="https://www.instagram.com/dartvaderpro" target="_blank" rel="noopener noreferrer">${instaSvg()}<span>@dartvaderpro</span></a>
+          </div>
+          <div class="ap-foot-col">
+            <h4>Produkt</h4>
+            <button data-act="simUser">Live-Demo starten</button>
+            <button data-act="promoLogin">Anmelden / Konto anlegen</button>
+            <button data-act="lang" data-v="${lang === 'en' ? 'de' : 'en'}">${lang === 'en' ? 'Sprache: Deutsch' : 'Language: English'}</button>
+          </div>
+          <div class="ap-foot-col">
+            <h4>Rechtliches</h4>
+            <button data-act="legal" data-v="imprint">Impressum</button>
+            <button data-act="legal" data-v="privacy">Datenschutz</button>
+            <button data-act="legal" data-v="terms">Nutzungsbedingungen</button>
+          </div>
+          <div class="ap-foot-col">
+            <h4>Community</h4>
+            <a href="https://www.instagram.com/dartvaderpro" target="_blank" rel="noopener noreferrer">Instagram (@dartvaderpro)</a>
+            <button data-act="legal" data-v="imprint">Kontakt</button>
+          </div>
+        </div>
+        <div class="ap-foot-bot">
+          <span>© 2026 DartVader. Alle Rechte vorbehalten.</span>
+          <div class="ap-foot-mini">
+            <button data-act="legal" data-v="imprint">Impressum</button>
+            <button data-act="legal" data-v="privacy">Datenschutz</button>
+            <button data-act="legal" data-v="terms">Nutzungsbedingungen</button>
+            <a href="https://www.instagram.com/dartvaderpro" target="_blank" rel="noopener noreferrer">Instagram</a>
+          </div>
         </div>
       </div>
     </footer>

@@ -29,6 +29,15 @@ const DE = {
     <p>Beim Aufruf verarbeitet unser Server technisch notwendige Daten (Zeitpunkt, angefragte Adresse, gekürzte IP-Adresse) zur Sicherheit und Fehlersuche. Es gibt kein Tracking, keine Werbung und keine Weitergabe an Dritte.</p>
     <h4>7. Deine Rechte</h4>
     <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch sowie das Recht auf Beschwerde bei einer Datenschutz-Aufsichtsbehörde. Schreib uns dafür an ${OP.mail}.</p>` },
+  terms: { title: 'Nutzungsbedingungen', body: `
+    <h4>1. Geltungsbereich</h4>
+    <p>DartVader ist eine kostenlose Web-App zum Zählen und Auswerten von Dartspielen. Mit der Nutzung der Website bzw. dem Anlegen eines Kontos gelten diese Nutzungsbedingungen.</p>
+    <h4>2. Kostenlose Nutzung &amp; Konto</h4>
+    <p>Die Nutzung ist kostenlos und werbefrei. Du bist dafür verantwortlich, deine Zugangsdaten sicher aufzubewahren. Du kannst dein Konto und alle zugehörigen Spieldaten jederzeit selbst in den Profileinstellungen löschen.</p>
+    <h4>3. Verfügbarkeit &amp; Haftung</h4>
+    <p>Wir bemühen uns um einen störungsfreien Betrieb, können jedoch keine ununterbrochene Verfügbarkeit garantieren. Für Datenverluste oder Schäden durch vorübergehende Ausfälle haften wir nur bei Vorsatz und grober Fahrlässigkeit.</p>
+    <h4>4. Urheberrecht</h4>
+    <p>Design, Code, Grafiken und Inhalte von DartVader sind urheberrechtlich geschützt. Eine kommerzielle Weiterverwendung ohne ausdrückliche Zustimmung ist nicht gestattet.</p>` },
 };
 const EN = {
   imprint: { title: 'Legal notice', body: `
@@ -55,11 +64,21 @@ const EN = {
     <p>When you use the app, our server processes technically necessary data (time, requested address, shortened IP address) for security and troubleshooting. There is no tracking, no advertising and no sharing with third parties.</p>
     <h4>7. Your rights</h4>
     <p>You have the right to access, rectification, erasure, restriction of processing, data portability and objection, and the right to lodge a complaint with a data protection supervisory authority. Write to ${OP.mail}.</p>` },
+  terms: { title: 'Terms of use', body: `
+    <h4>1. Scope</h4>
+    <p>DartVader is a free web app for scoring and analysing darts matches. By using the website or creating an account, you agree to these terms.</p>
+    <h4>2. Free use &amp; account</h4>
+    <p>Use is free and ad-free. You are responsible for keeping your credentials safe. You can delete your account and all associated match data at any time in your profile settings.</p>
+    <h4>3. Availability &amp; liability</h4>
+    <p>We strive for reliable operation but cannot guarantee uninterrupted availability. Liability for data loss or temporary outages is limited to intent and gross negligence.</p>
+    <h4>4. Copyright</h4>
+    <p>Design, code, graphics and content of DartVader are protected by copyright. Commercial reuse without explicit permission is prohibited.</p>` },
 };
 
-/** Inhalt des Fensters (k = 'imprint' | 'privacy') */
+/** Inhalt des Fensters (k = 'imprint' | 'privacy' | 'terms') */
 export function legalSheet(k) {
-  const L = (S.prefs.lang === 'en' ? EN : DE)[k === 'privacy' ? 'privacy' : 'imprint'];
+  const dict = S.prefs.lang === 'en' ? EN : DE;
+  const L = dict[k === 'privacy' ? 'privacy' : k === 'terms' ? 'terms' : 'imprint'];
   return `<div class="legal" data-notr><h3>${L.title}</h3><div class="legal-body">${L.body}</div></div>
     <div class="sbtns"><button class="btn red" data-act="closeModal">${S.prefs.lang === 'en' ? 'Close' : 'Schließen'}</button></div>`;
 }
