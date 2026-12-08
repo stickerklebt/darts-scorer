@@ -5349,3 +5349,33 @@ html.no-motion .su-how-b::before, html.no-motion .su-how-b .sh-bg { animation: n
 .promo .ap-h1, .promo .ap-h2, .promo .ap-h2 em, .promo .ap-h2 span, .promo .ap-big-quote, .promo .ap-big-quote strong, .promo h3 { font-family: 'Playfair Display', Georgia, serif !important; }
 .promo .ap-spec b { font-family: var(--f-num) !important; }
 .promo .ap-btn-primary, .promo .ap-link-cta { font-weight: 500 !important; }
+
+/* ================= Startseite wie apple.com: gestapelte Kacheln (Titel · eine Zeile · zwei Knöpfe · Bild), dann Raster ================= */
+.promo .ap-tile { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 56px 20px 0; background: #000; overflow: hidden; margin: 0 0 12px; }
+.promo .ap-tile.ap-t-alt { background: #0e0e11; }
+.promo .ap-tile.ap-t-hero { padding-top: 24px; padding-bottom: 56px; }
+.promo .ap-t-h { margin: 0; font-family: 'Playfair Display', Georgia, serif !important; font-weight: 500 !important; font-size: clamp(36px, 6vw, 56px); line-height: 1.08; letter-spacing: -.01em; color: #f5f5f7; }
+.promo .ap-t-hero .ap-t-h { font-size: clamp(42px, 7.4vw, 80px); }
+.promo .ap-t-sub { margin: 10px 0 0 !important; font-size: clamp(19px, 2.6vw, 26px) !important; line-height: 1.25; color: #c9ccd1 !important; font-weight: 400; max-width: 680px; }
+.promo .ap-t-links { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 22px; }
+.promo .ap-pill { padding: 11px 22px; border-radius: 999px; font-size: 17px !important; font-weight: 500 !important; background: var(--red); color: #fff; border: 1px solid transparent; min-height: 44px; }
+.promo .ap-pill.line { background: transparent; color: #f5f5f7; border-color: rgba(245,245,247,.55); }
+@media (hover: hover) and (pointer: fine) { .promo .ap-pill { transition: filter .2s; } .promo .ap-pill:hover { filter: brightness(1.15); } }
+html.no-motion .promo .ap-pill { transition: none; }
+.promo .ap-t-vis { width: 100%; max-width: 900px; margin: 40px auto 0; padding-bottom: 48px; }
+.promo .ap-t-hero .ap-ipad-stage { margin: 0 auto 36px !important; }
+.promo .ap-t-duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 28px; align-items: center; }
+.promo .ap-t-duo .ap-hm-svg { width: 100%; max-width: 300px; margin: 0 auto; display: block; }
+@media (max-width: 760px) { .promo .ap-t-duo { grid-template-columns: minmax(0, 1fr); } }
+.promo .ap-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0 0 12px; }
+.promo .ap-grid .ap-tile { margin: 0; min-height: 400px; padding: 48px 22px 40px; justify-content: flex-start; }
+.promo .ap-grid .ap-t-h { font-size: clamp(28px, 3.6vw, 40px); }
+.promo .ap-grid .ap-t-sub { font-size: clamp(17px, 2vw, 21px) !important; }
+.promo .ap-t-big { margin-top: auto; padding-top: 28px; font-family: var(--f-num); font-weight: 400; font-size: clamp(96px, 14vw, 150px); line-height: .9; letter-spacing: .02em;
+  background: linear-gradient(180deg, #ffffff, #8f949c); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.promo .ap-t-dots { margin-top: auto; padding-top: 28px; display: flex; align-items: center; gap: 0; }
+.promo .ap-t-dots i { width: 64px; height: 64px; border-radius: 50%; border: 1.5px solid rgba(245,245,247,.6); background: #141418; }
+.promo .ap-t-dots span { width: 90px; height: 1.5px; background: linear-gradient(90deg, rgba(245,245,247,.6), var(--red), rgba(245,245,247,.6)); }
+@media (max-width: 760px) { .promo .ap-grid { grid-template-columns: minmax(0, 1fr); } .promo .ap-grid .ap-tile { min-height: 320px; } }
+.promo .ap-t-close { padding: 64px 20px 64px; }
+.promo .ap-t-close .ap-close-star { color: #f5f5f7; margin-bottom: 14px; }

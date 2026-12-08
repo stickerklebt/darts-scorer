@@ -144,14 +144,9 @@ export function promoView() {
       </div>
     </header>
 
-    <section id="pr-top" class="ap-hero">
-      <div class="ap-room" aria-hidden="true">
-        <div class="ap-room-lamp"></div>
-        <div class="ap-room-cone"></div>
-        <div class="ap-room-spot"></div>
-        <div class="ap-room-floor"></div>
-      </div>
-      <div class="ap-wrap ap-hero-in">
+    <!-- Wie die Apple-Startseite: übereinander gestapelte Kacheln, je Kachel EINE Aussage (Titel · eine Zeile · zwei Knöpfe · Bild),
+         darunter ein Raster kleinerer Kacheln. Wer nur scrollt, kennt nach wenigen Sekunden alles Wichtige. -->
+    <section id="pr-top" class="ap-tile ap-t-hero">
         <div class="ap-ipad-stage ap-rev" data-rev-now="1">
           <div class="ap-ipad-float">
             <div class="ap-ipad-bezel">
@@ -165,36 +160,16 @@ export function promoView() {
             <img src="assets/promo/play-screen.jpg" alt="">
           </div>
         </div>
-        <h1 class="ap-h1 ap-metal">Darts.<br>Auf Profi-Niveau.</h1>
-        <div class="ap-actions">
-          <button class="ap-btn-primary" data-act="simUser">Live-Demo starten</button>
-          <button class="ap-link-cta" data-act="promoLogin">Kostenlos anmelden <span aria-hidden="true">›</span></button>
-        </div>
-
-      </div>
+        <h1 class="ap-t-h ap-metal">Darts. Auf Profi-Niveau.</h1>
+        <p class="ap-t-sub">Der Darts-Scorer für Handy, Tablet und Browser.</p>
+        <div class="ap-t-links"><button class="ap-pill" data-act="simUser">Live-Demo starten</button><button class="ap-pill line" data-act="promoLogin">Kostenlos anmelden</button></div>
     </section>
 
-    <section class="ap-statement ap-rev">
-      <div class="ap-wrap">
-        <p class="ap-big-quote">Kein teurer Kameraring. <strong>Handy ans Board – jeder Dart zählt.</strong></p>
-        <div class="ap-specs two">
-          <div class="ap-spec"><b>30+</b><span>Partyspiele</span></div>
-          <div class="ap-spec"><b>0 €</b><span>Kostenlos &amp; werbefrei</span></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="pr-cam" class="ap-sec ap-rev">
-      <div class="ap-wrap">
-        <div class="ap-sec-head">
-          <span class="ap-kicker">KAMERA</span>
-          <h2 class="ap-h2"><em>Kamera-Erkennung.</em> <span>Dein Handy filmt. Dein Tablet zählt.</span></h2>
-        </div>
-
-        <div class="ap-glass">
-          <i class="ap-gl-rail l" aria-hidden="true"></i>
-          <i class="ap-gl-rail r" aria-hidden="true"></i>
-          <div class="ap-glass-in ap-cam-simple">
+    <section id="pr-cam" class="ap-tile ap-rev">
+      <h2 class="ap-t-h">Kamera-Erkennung.</h2>
+      <p class="ap-t-sub">Handy ans Board. Jeder Dart zählt automatisch.</p>
+      <div class="ap-t-links"><button class="ap-pill" data-act="simUser">Demo testen</button><button class="ap-pill line" data-act="promoLogin">Anmelden</button></div>
+      <div class="ap-t-vis ap-cam-simple">
             <div class="ap-cam-min" aria-hidden="true">
               <div class="ap-cm-node">
                 <svg viewBox="0 0 80 80" class="ap-cm-ic">
@@ -210,79 +185,31 @@ export function promoView() {
                 <span>Scoreboard zählt</span>
               </div>
             </div>
-            <div class="ap-open-cols">
-              <div class="ap-open-col">
-                <h3>Mikrofon-Eingabe</h3>
-                <p>Punkte laut ansagen.</p>
-              </div>
-              <div class="ap-open-col">
-                <h3>Eigener Caller</h3>
-                <p>Deine Stimme als Caller.</p>
-              </div>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
 
-    <section id="pr-stats" class="ap-sec ap-rev">
-      <div class="ap-wrap">
-        <div class="ap-sec-head">
-          <span class="ap-kicker">STATISTIKEN</span>
-          <h2 class="ap-h2"><em>Statistiken, die dich coachen.</em> <span>Jeder Dart wird zu Fortschritt.</span></h2>
-        </div>
-
-        <div class="ap-glass ap-glass-split">
-          <i class="ap-gl-rail l" aria-hidden="true"></i>
-          <i class="ap-gl-rail r" aria-hidden="true"></i>
-          <div class="ap-glass-in ap-split-in">
-            <div class="ap-vtabs" role="tablist" aria-label="Statistik-Vorschau">
-              <button role="tab" aria-selected="${tab === 'heatmap'}" class="${tab === 'heatmap' ? 'on' : ''}" data-act="promoTab" data-v="heatmap"><span>01</span><b>Doppel-Heatmap</b></button>
-              <button role="tab" aria-selected="${tab === 'co'}" class="${tab === 'co' ? 'on' : ''}" data-act="promoTab" data-v="co"><span>02</span><b>Checkout &amp; Stellen</b></button>
-              <button role="tab" aria-selected="${tab === 'coach'}" class="${tab === 'coach' ? 'on' : ''}" data-act="promoTab" data-v="coach"><span>03</span><b>Matchdart-Nerven</b></button>
-            </div>
-            <div class="ap-split-stage">
-              ${statsStageBody(tab)}
-            </div>
-          </div>
-        </div>
+    <section id="pr-stats" class="ap-tile ap-t-alt ap-rev">
+      <h2 class="ap-t-h">Statistiken, die coachen.</h2>
+      <p class="ap-t-sub">Doppel-Heatmap, Checkout-Quote, Matchdart-Nerven.</p>
+      <div class="ap-t-links"><button class="ap-pill" data-act="simUser">Demo testen</button></div>
+      <div class="ap-t-vis ap-t-duo">
+        <div class="ap-hm-wrap">${heatmapPreviewSvg()}</div>
+        <div class="ap-t-co">${coPreviewSvg()}</div>
       </div>
     </section>
 
-    <section id="pr-modes" class="ap-sec ap-rev">
-      <div class="ap-wrap">
-        <div class="ap-sec-head">
-          <span class="ap-kicker">ZUSAMMEN SPIELEN</span>
-          <h2 class="ap-h2"><em>Allein trainieren.</em> <span>Oder online gegen Freunde.</span></h2>
-        </div>
-
-        <div class="ap-glass">
-          <i class="ap-gl-rail l" aria-hidden="true"></i>
-          <i class="ap-gl-rail r" aria-hidden="true"></i>
-          <div class="ap-glass-in ap-open-cols top">
-            <div class="ap-open-col">
-              <h3>Spielen mit Freunden</h3>
-              <p>Statistiken vergleichen, live gegeneinander spielen.</p>
-            </div>
-            <div class="ap-open-col">
-              <h3>Bots &amp; 30+ Partyspiele</h3>
-              <p>Bots von Ø 30 bis 100 und alle Klassiker.</p>
-            </div>
-          </div>
-        </div>
-      </div>
+    <section id="pr-modes" class="ap-grid ap-rev">
+      <div class="ap-tile sm"><h3 class="ap-t-h">30+ Partyspiele.</h3><p class="ap-t-sub">Cricket, Shanghai, Killer, Bob’s 27 …</p><b class="ap-t-big">30+</b></div>
+      <div class="ap-tile sm ap-t-alt"><h3 class="ap-t-h">Online mit Freunden.</h3><p class="ap-t-sub">Statistiken vergleichen, live gegeneinander spielen.</p><div class="ap-t-dots" aria-hidden="true"><i></i><span></span><i></i></div></div>
+      <div class="ap-tile sm ap-t-alt"><h3 class="ap-t-h">Bots von Ø 30 bis 100.</h3><p class="ap-t-sub">Ein Gegner für jede Stärke.</p><b class="ap-t-big">Ø 100</b></div>
+      <div class="ap-tile sm"><h3 class="ap-t-h">Mikrofon &amp; Caller.</h3><p class="ap-t-sub">Punkte ansagen. Deine Stimme als Caller.</p><b class="ap-t-big">180</b></div>
     </section>
 
-    <section class="ap-close ap-rev">
-      <div class="ap-wrap ap-close-in">
-        <div class="ap-close-star" aria-hidden="true">${starSvg(50)}</div>
-        <h2 class="ap-h2 center">Bereit fürs Oche?</h2>
-        <p class="ap-close-p">Kostenlos und werbefrei.</p>
-        <div class="ap-actions">
-          <button class="ap-btn-primary" data-act="simUser">Live-Demo starten</button>
-          <button class="ap-link-cta" data-act="promoLogin">Kostenloses Konto anlegen <span aria-hidden="true">›</span></button>
-        </div>
-      </div>
+    <section class="ap-tile ap-t-close ap-rev">
+      <div class="ap-close-star" aria-hidden="true">${starSvg(44)}</div>
+      <h2 class="ap-t-h">Kostenlos. Werbefrei.</h2>
+      <p class="ap-t-sub">Sofort testen – ohne Konto.</p>
+      <div class="ap-t-links"><button class="ap-pill" data-act="simUser">Live-Demo starten</button><button class="ap-pill line" data-act="promoLogin">Konto anlegen</button></div>
     </section>
 
     <footer class="ap-foot">
