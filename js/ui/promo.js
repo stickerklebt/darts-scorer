@@ -74,7 +74,7 @@ function statsStageBody(tab) {
       <div class="ap-stage-copy">
         <span class="ap-kicker">CHECKOUT-ANALYSE</span>
         <h3>Nicht nur wie oft du checkst – sondern wie oft du dich stellst.</h3>
-        <p>Für jeden Rest-Bereich von 2 bis 170 siehst du auf einen Blick, wie oft du das Leg direkt zumachst und wie oft du dir sauber das Doppel stellst.</p>
+        <p>Checkout-Quote je Rest – auf einen Blick.</p>
         <div class="ap-mini-metrics">
           <div><b>57 %</b><small>Checkout 2–40</small></div>
           <div><b>84 %</b><small>Gestellt 41–60</small></div>
@@ -104,7 +104,7 @@ function statsStageBody(tab) {
       <div class="ap-stage-copy">
         <span class="ap-kicker">AUTOMATISCHES COACHING</span>
         <h3>Erkenne deine Muster, wenn es wirklich zählt.</h3>
-        <p>DartVader vergleicht deine Würfe unter Druck mit deinem normalen Spiel – von Matchdart-Nerven und Entscheidungslegs bis zu First 9 und Break-Quote.</p>
+        <p>Wie du unter Druck wirfst.</p>
         <div class="ap-mini-metrics">
           <div><b>81,45</b><small>First 9 Average</small></div>
           <div><b>83,5 %</b><small>Break-Quote</small></div>
@@ -120,7 +120,7 @@ function statsStageBody(tab) {
     <div class="ap-stage-copy">
       <span class="ap-kicker">PRÄZISION AUF DOPPEL</span>
       <h3>Sieh auf den Millimeter, wo du im Doppel triffst.</h3>
-      <p>Die Heatmap färbt jedes Doppelfeld relativ zu deiner eigenen Gesamtquote ein. Jeder Treffer erscheint als Stern genau an der Stelle im Feld – inklusive Inside/Outside-Auswertung.</p>
+      <p>Wo du deine Doppel wirklich triffst.</p>
       <div class="ap-mini-metrics">
         <div><b>26,8 %</b><small>Doppelquote</small></div>
         <div><b>3,7</b><small>Ø Darts pro Check</small></div>
@@ -176,7 +176,7 @@ export function promoView() {
 
     <section class="ap-statement ap-rev">
       <div class="ap-wrap">
-        <p class="ap-big-quote">Kein 800-€-Kameraring. <strong>Einfach dein Handy ans Board, dein Tablet ans Oche – und jeder Dart zählt automatisch.</strong></p>
+        <p class="ap-big-quote">Kein teurer Kameraring. <strong>Handy ans Board – jeder Dart zählt.</strong></p>
         <div class="ap-specs two">
           <div class="ap-spec"><b>30+</b><span>Partyspiele</span></div>
           <div class="ap-spec"><b>0 €</b><span>Kostenlos &amp; werbefrei</span></div>
@@ -210,25 +210,18 @@ export function promoView() {
                 <span>Scoreboard zählt</span>
               </div>
             </div>
-            <p class="ap-cam-note">Ohne Spezial-Hardware direkt im Browser: zwei Geräte per Code koppeln – oder einfach alles auf einem Gerät nutzen.</p>
             <div class="ap-open-cols">
               <div class="ap-open-col">
                 <h3>Mikrofon-Eingabe</h3>
-                <p>Punkte einfach laut ansagen – Hände frei am Oche, auch im Finish.</p>
+                <p>Punkte laut ansagen.</p>
               </div>
               <div class="ap-open-col">
                 <h3>Eigener Caller</h3>
-                <p>Sprich deine Lieblingszahlen selbst ein und hör deine eigene Stimme am Board.</p>
+                <p>Deine Stimme als Caller.</p>
               </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
-
-    <section class="ap-statement ap-rev">
-      <div class="ap-wrap">
-        <p class="ap-big-quote">Vergiss Zettel und einfache Durchschnittswerte. <strong>Alle erdenklichen Statistiken an einem Ort – automatisch nach jedem Leg.</strong></p>
       </div>
     </section>
 
@@ -268,16 +261,12 @@ export function promoView() {
           <i class="ap-gl-rail r" aria-hidden="true"></i>
           <div class="ap-glass-in ap-open-cols top">
             <div class="ap-open-col">
-              <span class="ap-kicker">ONLINE &amp; LOKAL</span>
               <h3>Spielen mit Freunden</h3>
-              <p>Füge Freunde über ihren Namen hinzu, vergleicht eure 501-Statistiken und spielt live gegeneinander – lokal auf einem Gerät oder jeder zu Hause an seinem eigenen Board.</p>
-              <div class="ap-friend-pill" aria-hidden="true"><i></i><span>Online-Match · Live synchronisiert</span></div>
+              <p>Statistiken vergleichen, live gegeneinander spielen.</p>
             </div>
             <div class="ap-open-col">
-              <span class="ap-kicker">TRAINING &amp; ABEND</span>
               <h3>Bots &amp; 30+ Partyspiele</h3>
-              <p>Trainiere gegen kalibrierte Bots von Ø 30 bis Ø 100 oder spiel mit Gästen alle Klassiker – von Cricket und Shanghai bis Bob’s 27, Killer und Fußball.</p>
-              <div class="ap-friend-pill muted" aria-hidden="true"><span>501 · Cricket · Shanghai · Bob’s 27 · 30+ Modi</span></div>
+              <p>Bots von Ø 30 bis 100 und alle Klassiker.</p>
             </div>
           </div>
         </div>
@@ -288,7 +277,7 @@ export function promoView() {
       <div class="ap-wrap ap-close-in">
         <div class="ap-close-star" aria-hidden="true">${starSvg(50)}</div>
         <h2 class="ap-h2 center">Bereit fürs Oche?</h2>
-        <p class="ap-close-p">Kostenlos, werbefrei und ohne Datenweitergabe. Direkt testen oder mit deiner E-Mail starten und alle Geräte synchronisieren.</p>
+        <p class="ap-close-p">Kostenlos und werbefrei.</p>
         <div class="ap-actions">
           <button class="ap-btn-primary" data-act="simUser">Live-Demo starten</button>
           <button class="ap-link-cta" data-act="promoLogin">Kostenloses Konto anlegen <span aria-hidden="true">›</span></button>

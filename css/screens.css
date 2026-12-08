@@ -5342,3 +5342,10 @@ html.no-motion .su-how-b::before, html.no-motion .su-how-b .sh-bg { animation: n
 .promo .ap-h2 em { font-weight: 400; }
 .promo, .promo p, .promo li, .promo small, .promo .ap-sub, .promo .ap-big-quote, .promo button, .promo a, .promo nav, .promo h3, .promo h4 { font-family: 'Playfair Display', Georgia, serif !important; font-variant-numeric: lining-nums; }
 .promo button, .promo a { letter-spacing: .01em !important; text-transform: none !important; }
+
+/* Startseite: Mischung – Überschriften in Playfair Display, alles andere (Texte, Knöpfe, Navigation, Kicker) in Apples Systemschrift */
+.promo p, .promo li, .promo small, .promo span, .promo button, .promo a, .promo nav, .promo .ap-kicker, .promo .ap-cam-note, .promo .ap-close-p, .promo .ap-open-col p {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif !important; }
+.promo .ap-h1, .promo .ap-h2, .promo .ap-h2 em, .promo .ap-h2 span, .promo .ap-big-quote, .promo .ap-big-quote strong, .promo h3 { font-family: 'Playfair Display', Georgia, serif !important; }
+.promo .ap-spec b { font-family: var(--f-num) !important; }
+.promo .ap-btn-primary, .promo .ap-link-cta { font-weight: 500 !important; }
