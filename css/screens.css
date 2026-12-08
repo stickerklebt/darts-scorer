@@ -5508,3 +5508,9 @@ html.no-motion .ch-pages { transition: none; }
 .tr-t small { font-size: 12px; color: #9da3ab; }
 .tr-x { width: 36px; height: 36px; border-radius: 50%; color: #9da3ab; }
 .tr-x:hover { color: var(--red); }
+/* Spielhistorie: Papierkorb als eigene Box rechts in der Filterzeile */
+.hist-filters { display: flex; align-items: stretch; gap: 10px; }
+.hist-filters > .seg { flex: 1; min-width: 0; margin: 0 !important; }
+.hist-filters .hist-trash-btn { flex: none; width: 58px; display: flex; align-items: center; justify-content: center; border-radius: var(--r-panel, 10px); border: 1px solid rgba(222,226,231,.3); background: rgba(255,255,255,.03); }
+@media (hover: hover) and (pointer: fine) { .hist-filters .hist-trash-btn:hover { border-color: #fff; color: #fff; } }
+.hist-filters .hist-trash-btn .ht-n { top: -6px; right: -6px; }

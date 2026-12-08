@@ -52,8 +52,7 @@ export function historyView() {
   const filter = HISTORY_FILTER_OPTS.some(([k]) => k === ui.histFilter) ? ui.histFilter : 'all';
   const rows = historyRows(S.matches, S.mainId, filter);
   const nTrash = pruneTrash(S).length;
-  const head = `<header class="bar"><button class="sq" data-act="histBack" aria-label="Zurück">${icon('chevL', 2.6)}</button><span class="bar-title">Spielhistorie</span>
-    <button class="sq hist-trash-btn" data-act="trashOpen" aria-label="Papierkorb" title="Papierkorb">${TRASH_IC}${nTrash ? `<i class="ht-n">${nTrash}</i>` : ''}</button></header>`;
+  const head = `<header class="bar"><button class="sq" data-act="histBack" aria-label="Zurück">${icon('chevL', 2.6)}</button><span class="bar-title">Spielhistorie</span><span class="sq ghost"></span></header>`;
   let body = '', cur = null, group = [];
   const flush = () => { if (group.length) body += `<h2 class="label">${cur}</h2><div class="mlist">${group.join('')}</div>`; group = []; };
   for (const r of rows) {
@@ -67,7 +66,7 @@ export function historyView() {
       <p>Jedes fertig gespielte Spiel landet hier. Gelöschte Spiele zählen nicht mehr in der Statistik.</p></div></div>`;
   }
   return `${head}<main class="page history">
-    ${seg('histFilter', 'v', HISTORY_FILTER_OPTS, filter)}
+    <div class="hist-filters">${seg('histFilter', 'v', HISTORY_FILTER_OPTS, filter)}<button class="hist-trash-btn" data-act="trashOpen" aria-label="Papierkorb" title="Papierkorb">${TRASH_IC}${nTrash ? `<i class="ht-n">${nTrash}</i>` : ''}</button></div>
     ${body}
   </main>`;
 }
