@@ -50,13 +50,14 @@ function odoDigits(str, prevStr, dir, seq) {
 function odoScore(val, key) {
   const str = String(val ?? '');
   let st = odoState.get(key);
-  if (!st) { st = { val: str, prev: null, dir: 'dn', seq: 0 }; odoState.set(key, st); }
+  let animatePrev = null;
+  if (!st) { st = { val: str, dir: 'dn', seq: 0 }; odoState.set(key, st); }
   else if (st.val !== str) {
     const a = Number(st.val), b = Number(str);
     st.dir = Number.isFinite(a) && Number.isFinite(b) && b > a ? 'up' : 'dn';
-    st.prev = st.val; st.val = str; st.seq++;
+    animatePrev = st.val; st.val = str; st.seq++;
   }
-  const inner = odoDigits(st.val, st.prev, st.dir, st.seq);
+  const inner = odoDigits(st.val, animatePrev, st.dir, st.seq);
   return `<span class="od-wrap"><span class="od-main">${inner}</span><span class="od-ref" aria-hidden="true">${inner}</span></span>`;
 }
 
