@@ -640,3 +640,4 @@ Offen: E-Mail-Bestätigung.
 - Statistik › Scoring: Checkout-Quote je Rest wischt jetzt im dritten Block zusammen mit „Doppelquote gesamt“ (`ui.dblPage`); mittlerer Block nur Verteilung · Aufnahmen im Leg.
 - Spielhistorie › Papierkorb (Symbol oben rechts, Zahl = Anzahl): gelöschte Spiele landen in `S.trash` (nur auf diesem Gerät, 30 Tage, max. 100); „Zurückholen“ legt sie wieder in `S.matches` (Sync lädt sie erneut hoch, Server setzt deleted = 0), ✕ = endgültig (`restoreMatch`/`purgeMatch`/`pruneTrash` in history.js).
 - Partyspiele-Kacheln (Walze + Raster) im Stil der Play-Kästen: schwarzer Grund, drehender Silber/Bordeaux-Metallrand (bmSpin, versetzt), Namen in Silber-Metall.
+- Startseite: nie IM Fell – Grundschrift überall Apple-System (`body .stage.promo *`), Überschriften Playfair, große Zahlen League Gothic bzw. SF.
