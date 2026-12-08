@@ -5534,3 +5534,12 @@ body .stage.promo, body .stage.promo * { font-family: -apple-system, BlinkMacSys
 body .stage.promo h1, body .stage.promo h2, body .stage.promo h3, body .stage.promo .ap-t-h, body .stage.promo .ap-big-quote, body .stage.promo .ap-big-quote strong { font-family: 'Playfair Display', Georgia, serif !important; }
 body .stage.promo .ap-t-big, body .stage.promo .ap-spec b, body .stage.promo .ap-co-svg text, body .stage.promo .ap-hm-svg text { font-family: 'League Gothic', 'Arial Narrow', sans-serif !important; }
 body .stage.promo .ap-ph-n, body .stage.promo .ap-ph-refl { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif !important; }
+
+/* Haupt-Reiter wie die Instagram-Leiste: Glas-Pille, der gewählte Reiter bekommt eine eigene helle Pille dahinter (klar erkennbar) */
+body .tabs { background: rgba(22,22,26,.86) !important; border: 1px solid rgba(255,255,255,.14) !important; padding: 6px !important; }
+body .tabs .tabs-in { gap: 4px; }
+body .tabs .tab { border-radius: 999px !important; padding: 10px 18px !important; transition: background-color .25s ease; }
+body .tabs .tab.on { background: rgba(255,255,255,.16) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.12) !important; }
+body .tabs .tab.on > span { color: #fff !important; -webkit-text-fill-color: #fff !important; text-shadow: none !important; }
+body .tabs .tab:not(.on) > span { color: rgba(235,238,242,.6) !important; -webkit-text-fill-color: rgba(235,238,242,.6) !important; }
+html.no-motion body .tabs .tab { transition: none; }
