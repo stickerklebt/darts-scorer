@@ -5259,9 +5259,10 @@ html.no-motion .ap-ipad-float { animation: none; }
   animation: bmSpin 7s linear infinite !important; }
 html.no-motion .silk-hero .hero-ring { animation: none !important; }
 
-/* Haupt-Reiter: Bodoni leichter lesbar – kräftiger Schnitt, wenig Strichkontrast, inaktive etwas heller */
-body .tabs .tab, body .tabs .tab > span { font-weight: 650 !important; font-variation-settings: 'opsz' 14 !important; }
-body .tabs .tab:not(.on) > span { color: rgba(235,238,242,.62) !important; -webkit-text-fill-color: rgba(235,238,242,.62) !important; }
+/* Haupt-Reiter: Cinzel (fette, gleichmäßige Striche statt haarfeiner Bodoni-Linien) für knackscharfe Lesbarkeit */
+body .tabs .tab, body .tabs .tab > span { font-family: 'Cinzel', Georgia, serif !important; font-weight: 700 !important; font-size: 14.5px !important; letter-spacing: .16em !important; text-transform: uppercase !important; font-variation-settings: normal !important; }
+body .tabs .tab.on > span { color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; text-shadow: 0 0 8px rgba(255,255,255,.32) !important; }
+body .tabs .tab:not(.on) > span { color: rgba(238,240,243,.74) !important; -webkit-text-fill-color: rgba(238,240,243,.74) !important; text-shadow: none !important; }
 
 /* ================= UPDATE 08.12.2026 ================= */
 /* 1) Partyspiele: „So geht’s“-Knopf im Stil von „Start“ (League Gothic, Obsidian, metallischer Lichtring) */
