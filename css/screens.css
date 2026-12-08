@@ -1148,9 +1148,9 @@
 @keyframes num-flash { 0%, 76%, 100% { color: var(--cream); text-shadow: none; } 84% { color: #fff8e4; text-shadow: 0 0 12px rgba(212,214,219,.55); } }
 
 /* Diagramme: Linien zeichnen sich beim Öffnen ein, Punkte und Balken wachsen nacheinander, der Schnitt glimmt */
-.chart .ln { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.4s cubic-bezier(.3,.7,.2,1) forwards; }
+.chart .ln { stroke-dasharray: 1.06; stroke-dashoffset: 1.06; animation: draw 1.4s cubic-bezier(.3,.7,.2,1) both; }
 .chart .ln.avg { animation-delay: .35s; filter: drop-shadow(0 0 4px rgba(179,36,63,.6)); }
-@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes draw { 0% { stroke-dashoffset: 1.06; opacity: 0; } 2% { opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 1; } }
 .chart .dt { transform-box: fill-box; transform-origin: center; animation: pop-in .35s ease-out both; animation-delay: calc(var(--k, 0) * 18ms + .2s); }
 @keyframes pop-in { from { transform: scale(0); opacity: 0; } }
 .chart .bar { transform-box: fill-box; transform-origin: bottom; animation: grow-up .7s cubic-bezier(.2,.9,.3,1) both; animation-delay: calc(var(--k, 0) * 70ms); }
