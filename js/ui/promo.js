@@ -187,13 +187,11 @@ export function promoView() {
             <b><i>2</i>Tablet zählt automatisch</b>
           </li>
         </ol>
-        <p class="ap-steps-note">Mit einem Code verbunden – ohne Kabel, ohne Spezial-Hardware.</p>
       </div>
     </section>
 
     <section id="pr-stats" class="ap-tile ap-t-alt ap-rev">
       <h2 class="ap-t-h">Statistiken, die coachen.</h2>
-      <p class="ap-t-sub">Doppel-Heatmap, Checkout-Quote, Matchdart-Nerven.</p>
       <div class="ap-t-vis ap-t-duo">
         <div class="ap-hm-wrap">${heatmapPreviewSvg()}</div>
         <div class="ap-t-co">${coPreviewSvg()}</div>
