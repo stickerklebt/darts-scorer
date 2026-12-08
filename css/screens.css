@@ -5720,3 +5720,14 @@ html.no-motion .promo .ap-hero-dart { animation: none; }
 .promo .ap-wall-row:nth-child(2) .ap-chip:nth-child(4n+1) b { color: #ff6b85; }
 html.no-motion .promo .ap-wall-track { animation: none; }
 @media (prefers-reduced-motion: reduce) { .promo .ap-wall-track { animation: none; } .promo .ap-wall-row { overflow-x: auto; } }
+
+/* ================= Startseite-Hero: nur Hand + Handy (freigestellt auf Schwarz), darunter Satz + Anmelden ================= */
+.promo .ap-bento { display: none !important; }
+.promo .ap-hand { background: #000 !important; padding-top: 8px !important; }
+.promo .ap-hand-img { position: relative; width: min(440px, 78vw); margin: 0 auto -40px; }
+.promo .ap-hand-img img { display: block; width: 100%; height: auto; -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 100%); mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+  animation: handIn 1.2s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes handIn { from { opacity: 0; transform: translateY(40px) scale(.98); } to { opacity: 1; transform: none; } }
+html.no-motion .promo .ap-hand-img img { animation: none; }
+@media (prefers-reduced-motion: reduce) { .promo .ap-hand-img img { animation: none; } }
+.promo .ap-hand .ap-t-h { position: relative; z-index: 1; font-size: clamp(40px, 6.4vw, 80px) !important; }

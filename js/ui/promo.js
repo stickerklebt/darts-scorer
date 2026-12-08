@@ -188,19 +188,11 @@ export function promoView() {
 
     <!-- Wie die Apple-Startseite: übereinander gestapelte Kacheln, je Kachel EINE Aussage (Titel · eine Zeile · zwei Knöpfe · Bild),
          darunter ein Raster kleinerer Kacheln. Wer nur scrollt, kennt nach wenigen Sekunden alles Wichtige. -->
-    <section id="pr-top" class="ap-bento feel">
-      <!-- Gefühl statt Zahlen: der Abend am Board, der Moment der 180, das Game Shot, der Kumpel gegenüber -->
-      <div class="bt f-board"><div class="fb-light"></div>${realBoard([{ x: 0, y: -103, color: '#f5f5f7' }, { x: 6, y: -98, color: '#f5f5f7' }, { x: -5, y: -101, color: '#f5f5f7' }], 9)}</div>
-      <div class="bt f-night"><p><small>Freitag, 22:47</small><b>Noch ein Leg?</b></p></div>
-      <div class="bt f-180"><b>180!</b><small>Und alle stehen auf.</small></div>
-      <div class="bt f-shot"><em>Game shot.</em><small>Doppel 16.</small></div>
-      <div class="bt f-duel"><p><span>Du</span><i></i><span>Tim</span></p><small>Live. Jeder an seinem Board.</small></div>
-      <div class="bt bt-main">
-        <h1 class="ap-t-h">Dein Abend am Board.</h1>
-        <p class="bt-sub">DartVader zählt mit, coacht dich – und feiert jede 180 mit dir.</p>
-        <div class="ap-t-links"><button class="ap-pill" data-act="promoLogin">Kostenlos anmelden</button></div>
-      </div>
-      <div class="bt f-better"><b>Morgen<br>besser.</b><small>Dein Fortschritt, Wurf für Wurf.</small></div>
+    <section id="pr-top" class="ap-tile ap-t-hero ap-hand">
+      <!-- Ganz oben nur Hand und Handy mit der App, darunter der Satz und Anmelden -->
+      <div class="ap-hand-img"><img src="assets/promo/hand-phone.jpg" alt="Eine Hand hält ein iPhone mit der DartVader-App: 501 Double Out und Partyspiele" width="970" height="1640" loading="eager" decoding="async"></div>
+      <h1 class="ap-t-h">Darts auf Profi-Niveau.</h1>
+      <div class="ap-t-links"><button class="ap-pill" data-act="promoLogin">Kostenlos anmelden</button></div>
     </section>
 
     <section id="pr-cam" class="ap-tile ap-rev">
