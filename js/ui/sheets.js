@@ -245,8 +245,7 @@ function addPlayerSheet() {
         <span class="pc sm" style="${pcVars(3)}">${esc(f.username.slice(0, 1).toUpperCase())}</span><span class="lbl">${esc(f.username)}<small>${inLineup.has(f.pid) ? 'spielt schon mit' : f.avg ? `Ø 501 ${String(Math.round(f.avg * 10) / 10).replace('.', ',')}` : 'Freund'}</small></span>${icon('chevR', 2.4, 18)}</button>`).join('')}</div>`
       : `<p class="ap-hint">${ui.friends?.data ? 'Du hast noch keine Freunde – füge sie unter „More“ hinzu.' : 'Lade Freunde …'}</p>`;
   } else if (tab === 'guest') {
-    body = `<p class="ap-hint">Wie heißt dein Gast? Er spielt nur dieses Spiel mit – nichts wird für ihn gespeichert, beim nächsten Spiel gibst du den Namen neu ein. Wer seine Statistik behalten will, legt ein Konto an und wird dein Freund.</p>
-      <input id="newPlayer" class="field" placeholder="Name" maxlength="16" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="done">
+    body = `<input id="newPlayer" class="field" placeholder="Name" maxlength="16" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="done">
       <p id="nameHint" class="name-hint" aria-live="polite"></p>
       <button class="btn red big" id="addNewBtn" data-act="addNew" disabled>Hinzufügen</button>`;
   } else {
