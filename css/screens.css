@@ -5565,3 +5565,4 @@ html.no-motion body .tabs .tab { transition: none; }
   .promo .ap-step-link span { width: 1.5px; height: 22px; background: linear-gradient(180deg, transparent, rgba(217,50,86,.9)); }
   .promo .ap-step-link span:last-child { background: linear-gradient(180deg, rgba(217,50,86,.9), transparent); }
 }
+.promo .ap-vis-cap { margin: 18px 0 0 !important; text-align: center; font-size: 17px !important; color: #a1a1a6 !important; }

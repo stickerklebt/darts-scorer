@@ -394,6 +394,7 @@ export const DICT = {
   'Handy filmt das Board': 'Phone films the board',
   'Tablet zählt automatisch': 'Tablet scores automatically',
   'Mit einem Code verbunden – ohne Kabel, ohne Spezial-Hardware.': 'Linked with a code – no cables, no special hardware.',
+  'Für jedes Doppel deine Quote.': 'Your hit rate on every double.',
 };
 
 /** Texte mit Zahlen/Namen */

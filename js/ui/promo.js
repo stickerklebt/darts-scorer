@@ -191,7 +191,7 @@ export function promoView() {
     <section id="pr-stats" class="ap-tile ap-t-alt ap-rev">
       <h2 class="ap-t-h">Statistiken, die coachen.</h2>
       <div class="ap-t-vis ap-t-duo">
-        <div class="ap-hm-wrap">${heatmapPreviewSvg()}</div>
+        <div class="ap-hm-wrap">${heatmapPreviewSvg()}<p class="ap-vis-cap">Für jedes Doppel deine Quote.</p></div>
         <div class="ap-t-co">${coPreviewSvg()}</div>
       </div>
     </section>
