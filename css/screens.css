@@ -5216,6 +5216,36 @@ html.no-motion .ap-ipad-float { animation: none; }
   .ch-car-stage:hover .ch-nav { opacity: .88; }
   .ch-nav:hover { opacity: 1 !important; border-color: rgba(255,255,255,.65); }
 }
+
+/* Spiel-Scoreboard: Ziffern-Roller-Animation + synchrone Boden-Spiegelung (Pushr-Stil) */
+.game .sbp-rem > span.od-wrap { position: relative; display: inline-flex; flex-direction: column; align-items: center; line-height: .94;
+  transform: scaleX(1.12); transform-origin: center; background: none !important; -webkit-background-clip: border-box !important; background-clip: border-box !important; filter: none !important; }
+.game .sbp-rem .od-main { position: relative; z-index: 2; display: inline-flex; align-items: baseline; justify-content: center; }
+.game .sbp-rem .od-ref { position: relative; z-index: 1; display: inline-flex; align-items: flex-end; justify-content: center;
+  height: .46em; margin-top: -.04em; overflow: hidden; pointer-events: none; user-select: none;
+  transform: scaleY(-1); transform-origin: center center; opacity: .34; filter: blur(1.4px);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,.38) 55%, rgba(0,0,0,.95) 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,.38) 55%, rgba(0,0,0,.95) 100%); }
+.game .sbp.off .sbp-rem .od-ref { opacity: .18; }
+.game .sbp-rem .od-d { position: relative; display: inline-grid; place-items: center; overflow: hidden; padding: .04em .01em; margin: -.04em 0; font-style: normal; }
+.game .sbp-rem .od-d b { grid-area: 1 / 1; display: block; font-weight: inherit; line-height: .94; will-change: transform, opacity, filter; }
+.game .sbp.on .sbp-rem .od-main .od-d b {
+  background: linear-gradient(180deg, #ffffff 0%, #eef0f3 38%, #c5cad2 58%, #f7f8fa 76%, #ffffff 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 2px 10px rgba(255,255,255,.22)); }
+.game .sbp.on .sbp-rem .od-ref .od-d b { color: rgba(242,244,247,.9); }
+.game .sbp.off .sbp-rem .od-d b { color: rgba(222,226,231,.48); }
+.game .sbp-rem .od-d.roll.dn .od-old { animation: odOutDn .44s cubic-bezier(.22,1,.36,1) both; }
+.game .sbp-rem .od-d.roll.dn .od-new { animation: odInDn .44s cubic-bezier(.22,1,.36,1) both; }
+.game .sbp-rem .od-d.roll.up .od-old { animation: odOutUp .44s cubic-bezier(.22,1,.36,1) both; }
+.game .sbp-rem .od-d.roll.up .od-new { animation: odInUp .44s cubic-bezier(.22,1,.36,1) both; }
+@keyframes odOutDn { 0% { transform: translateY(0) scaleY(1); opacity: 1; filter: blur(0); } 100% { transform: translateY(72%) scaleY(.82); opacity: 0; filter: blur(3px); } }
+@keyframes odInDn { 0% { transform: translateY(-72%) scaleY(.82); opacity: 0; filter: blur(3px); } 100% { transform: translateY(0) scaleY(1); opacity: 1; filter: blur(0); } }
+@keyframes odOutUp { 0% { transform: translateY(0) scaleY(1); opacity: 1; filter: blur(0); } 100% { transform: translateY(-72%) scaleY(.82); opacity: 0; filter: blur(3px); } }
+@keyframes odInUp { 0% { transform: translateY(72%) scaleY(.82); opacity: 0; filter: blur(3px); } 100% { transform: translateY(0) scaleY(1); opacity: 1; filter: blur(0); } }
+html.no-motion .game .sbp-rem .od-old { display: none; }
+html.no-motion .game .sbp-rem .od-new { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .game .sbp-rem .od-old { display: none; } .game .sbp-rem .od-new { animation: none !important; } }
 /* Fußzeile Impressum · Datenschutz (Landingpage, Anmeldung, More) */
 .legal-foot { display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; margin: 22px 0 6px; font-family: var(--f-num); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
 .legal-foot button { color: rgba(222,226,231,.6); padding: 8px 4px; min-height: 36px; }

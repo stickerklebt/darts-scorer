@@ -32,14 +32,43 @@ const humans = (m) => m.playerIds.filter((id) => !isBot(id)).length;
 export const showWho = (m) => m.sides.length > 2 && humans(m) > 1;
 const pctTxt = (r) => (r === null || r === undefined ? '–' : `${Math.round(r * 100)} %`);
 
+/* Ziffern-Roller mit Boden-Spiegelung (wie im Pushr-Stil): nur geänderte Ziffern rollen weich ein,
+   unveränderte Ziffern bleiben ruhig stehen, Spiegelung darunter läuft synchron mit. */
+const odoState = new Map();
+function odoDigits(str, prevStr, dir, seq) {
+  const cur = String(str ?? ''), prev = prevStr == null ? null : String(prevStr);
+  const chars = [...cur], pChars = prev ? [...prev] : null;
+  const off = pChars ? pChars.length - chars.length : 0;
+  return chars.map((ch, i) => {
+    const oldCh = pChars ? (pChars[i + off] ?? '') : ch;
+    if (!pChars || oldCh === ch) return `<i class="od-d"><b class="od-cur">${esc(ch)}</b></i>`;
+    return `<i class="od-d roll ${dir}" data-key="od-${seq}-${i}">`
+      + (oldCh ? `<b class="od-old" aria-hidden="true">${esc(oldCh)}</b>` : '')
+      + `<b class="od-new">${esc(ch)}</b></i>`;
+  }).join('');
+}
+function odoScore(val, key) {
+  const str = String(val ?? '');
+  let st = odoState.get(key);
+  if (!st) { st = { val: str, prev: null, dir: 'dn', seq: 0 }; odoState.set(key, st); }
+  else if (st.val !== str) {
+    const a = Number(st.val), b = Number(str);
+    st.dir = Number.isFinite(a) && Number.isFinite(b) && b > a ? 'up' : 'dn';
+    st.prev = st.val; st.val = str; st.seq++;
+  }
+  const inner = odoDigits(st.val, st.prev, st.dir, st.seq);
+  return `<span class="od-wrap"><span class="od-main">${inner}</span><span class="od-ref" aria-hidden="true">${inner}</span></span>`;
+}
+
 function scoreboard(items, cur, swap) {
   items = items.map((it) => ({ ...it, stats: statsShown(it.stats) }));
   const anim = (s) => (s === cur && swap ? 'swap' : '');
+  const mid = S.current?.id || 'g';
   if (items.length <= 2) {
     return `<div class="duo ${items.length === 1 ? 'solo' : ''}">${items.map((it, s) => `<div class="sbp ${s === cur ? 'on' : 'off'} ${anim(s)}" style="${pcVars(s)}">
       <div class="sbp-head"><span class="sbp-name">${esc(it.name)}</span>${it.extra || ''}<span class="sbp-gap"></span>${it.right}</div>
       ${it.team ? `<div class="sbp-team">${it.team}</div>` : ''}
-      <div class="sbp-rem"><span ${/^[0-9]+$/.test(String(it.big)) ? `class="rn" data-n="${it.big}"` : ""}>${it.big}</span><div class="sbp-co ${it.co ? '' : 'empty'}">${it.co || '&nbsp;'}</div></div>
+      <div class="sbp-rem">${odoScore(it.big, `${mid}:${s}`)}<div class="sbp-co ${it.co ? '' : 'empty'}">${it.co || '&nbsp;'}</div></div>
       <div class="sbp-stats">${it.stats.map(([k, v]) => `<span><small>${k}</small><b>${v}</b></span>`).join('')}</div>
     </div>`).join('')}</div>`;
   }
