@@ -138,7 +138,6 @@ export function promoView() {
       <div class="ap-wrap ap-nav-in">
         <button class="ap-brand" data-act="promoJump" data-v="pr-top">${starSvg(18, 'ap-brand-ic')}<span>DartVader</span></button>
         <div class="ap-nav-act">
-          <a class="ap-nav-insta" href="https://www.instagram.com/dartvader.pro" target="_blank" rel="noopener noreferrer" aria-label="Instagram @dartvader.pro">${instaSvg()}<span>@dartvader.pro</span></a>
           <button class="ap-nav-cta" data-act="promoLogin">Anmelden</button>
         </div>
       </div>
