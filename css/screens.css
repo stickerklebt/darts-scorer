@@ -5392,3 +5392,10 @@ html.no-motion .promo .ap-pill { transition: none; }
   font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif !important; font-size: 12px; font-weight: 500; color: #d6d8dc; white-space: nowrap; }
 .promo .ap-grid .ap-tile { padding-bottom: 0; min-height: 460px; }
 @media (max-width: 760px) { .promo .ap-grid .ap-tile { min-height: 430px; } }
+
+/* Startseite: EIN Hauptknopf (Anmelden), die Demo als leiser Link darunter; Instagram immer oben */
+.promo .ap-demo-link { margin-top: 14px; padding: 8px 6px; color: #c9ccd1; font-size: 16px !important; font-weight: 400 !important; }
+.promo .ap-demo-link:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+.promo .ap-nav-insta { display: inline-flex; align-items: center; gap: 6px; margin-right: 14px; color: #d6d8dc; font-size: 14px; text-decoration: none; }
+.promo .ap-nav-insta:hover { color: #fff; }
+@media (max-width: 520px) { .promo .ap-nav-insta span { display: none; } .promo .ap-nav-insta svg { width: 22px; height: 22px; } }

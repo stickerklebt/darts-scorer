@@ -1,7 +1,7 @@
 /* Produkt-Startseite (Apple-Produktseiten-Ästhetik für DartVader):
    Schwebendes iPad im dunklen Studio-Raum mit dem echten PLAY-Reiter, ruhige Statements,
    schlanke Kamera-Sektion, Statistik-Statement + interaktive Bühne, schlichte Freunde-Sektion,
-   offizieller Website-Footer inkl. Instagram @dartvaderpro. */
+   offizieller Website-Footer inkl. Instagram @dartvader.pro. */
 import { S, ui } from '../store.js';
 
 const STAR_PATH = 'M12 1C12.48 9.28 14.72 11.52 23 12C14.72 12.48 12.48 14.72 12 23C11.52 14.72 9.28 12.48 1 12C9.28 11.52 11.52 9.28 12 1Z';
@@ -138,8 +138,8 @@ export function promoView() {
       <div class="ap-wrap ap-nav-in">
         <button class="ap-brand" data-act="promoJump" data-v="pr-top">${starSvg(18, 'ap-brand-ic')}<span>DartVader</span></button>
         <div class="ap-nav-act">
-          <button class="ap-nav-in-btn" data-act="promoLogin">Anmelden</button>
-          <button class="ap-nav-cta" data-act="simUser">Demo starten</button>
+          <a class="ap-nav-insta" href="https://www.instagram.com/dartvader.pro" target="_blank" rel="noopener noreferrer" aria-label="Instagram @dartvader.pro">${instaSvg()}<span>@dartvader.pro</span></a>
+          <button class="ap-nav-cta" data-act="promoLogin">Anmelden</button>
         </div>
       </div>
     </header>
@@ -162,13 +162,12 @@ export function promoView() {
         </div>
         <h1 class="ap-t-h ap-metal">Darts. Auf Profi-Niveau.</h1>
         <p class="ap-t-sub">Der Darts-Scorer für Handy, Tablet und Browser.</p>
-        <div class="ap-t-links"><button class="ap-pill" data-act="simUser">Live-Demo starten</button><button class="ap-pill line" data-act="promoLogin">Kostenlos anmelden</button></div>
+        <div class="ap-t-links"><button class="ap-pill" data-act="promoLogin">Kostenlos anmelden</button></div><button class="ap-demo-link" data-act="simUser">Oder erst die Demo ansehen ›</button>
     </section>
 
     <section id="pr-cam" class="ap-tile ap-rev">
       <h2 class="ap-t-h">Kamera-Erkennung.</h2>
       <p class="ap-t-sub">Handy ans Board. Jeder Dart zählt automatisch.</p>
-      <div class="ap-t-links"><button class="ap-pill" data-act="simUser">Demo testen</button><button class="ap-pill line" data-act="promoLogin">Anmelden</button></div>
       <div class="ap-t-vis ap-cam-simple">
             <div class="ap-cam-min" aria-hidden="true">
               <div class="ap-cm-node">
@@ -191,7 +190,6 @@ export function promoView() {
     <section id="pr-stats" class="ap-tile ap-t-alt ap-rev">
       <h2 class="ap-t-h">Statistiken, die coachen.</h2>
       <p class="ap-t-sub">Doppel-Heatmap, Checkout-Quote, Matchdart-Nerven.</p>
-      <div class="ap-t-links"><button class="ap-pill" data-act="simUser">Demo testen</button></div>
       <div class="ap-t-vis ap-t-duo">
         <div class="ap-hm-wrap">${heatmapPreviewSvg()}</div>
         <div class="ap-t-co">${coPreviewSvg()}</div>
@@ -210,8 +208,8 @@ export function promoView() {
     <section class="ap-tile ap-t-close ap-rev">
       <div class="ap-close-star" aria-hidden="true">${starSvg(44)}</div>
       <h2 class="ap-t-h">Kostenlos. Werbefrei.</h2>
-      <p class="ap-t-sub">Sofort testen – ohne Konto.</p>
-      <div class="ap-t-links"><button class="ap-pill" data-act="simUser">Live-Demo starten</button><button class="ap-pill line" data-act="promoLogin">Konto anlegen</button></div>
+      <p class="ap-t-sub">Ein Konto, alle Geräte.</p>
+      <div class="ap-t-links"><button class="ap-pill" data-act="promoLogin">Kostenlos anmelden</button></div><button class="ap-demo-link" data-act="simUser">Oder erst die Demo ansehen ›</button>
     </section>
 
     <footer class="ap-foot">
@@ -220,7 +218,7 @@ export function promoView() {
           <div class="ap-foot-brand">
             <span class="ap-foot-logo">${starSvg(14)} <b>DartVader</b></span>
             <p class="ap-foot-desc">Darts-Scorer im Browser mit Kamera-Erkennung, Statistiken, Bots und über 30 Partyspielen. Kostenlos &amp; werbefrei.</p>
-            <a class="ap-insta" href="https://www.instagram.com/dartvaderpro" target="_blank" rel="noopener noreferrer">${instaSvg()}<span>@dartvaderpro</span></a>
+            <a class="ap-insta" href="https://www.instagram.com/dartvader.pro" target="_blank" rel="noopener noreferrer">${instaSvg()}<span>@dartvader.pro</span></a>
           </div>
           <div class="ap-foot-col">
             <h4>Produkt</h4>
@@ -236,7 +234,7 @@ export function promoView() {
           </div>
           <div class="ap-foot-col">
             <h4>Community</h4>
-            <a href="https://www.instagram.com/dartvaderpro" target="_blank" rel="noopener noreferrer">Instagram (@dartvaderpro)</a>
+            <a href="https://www.instagram.com/dartvader.pro" target="_blank" rel="noopener noreferrer">Instagram (@dartvader.pro)</a>
             <button data-act="legal" data-v="imprint">Kontakt</button>
           </div>
         </div>
@@ -246,7 +244,7 @@ export function promoView() {
             <button data-act="legal" data-v="imprint">Impressum</button>
             <button data-act="legal" data-v="privacy">Datenschutz</button>
             <button data-act="legal" data-v="terms">Nutzungsbedingungen</button>
-            <a href="https://www.instagram.com/dartvaderpro" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="https://www.instagram.com/dartvader.pro" target="_blank" rel="noopener noreferrer">Instagram</a>
           </div>
         </div>
       </div>
