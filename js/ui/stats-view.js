@@ -90,8 +90,10 @@ function overviewTab(st, pid) {
     <button class="ov-more-btn ${ui.ovMore ? 'on' : ''}" data-act="ovMore">${ui.ovMore ? 'Weniger' : 'Mehr'} ${icon('chevR', 2.4, 16)}</button>
     ${ui.ovMore ? `<div class="ov-more">
     ${insightsBlock(cachedInsights(pid))}
-    ${hfCard(pid)}</div>` : ''}`;
+    ${hfCard(pid)}</div>` : ''}
+    <button class="st-share" data-act="shareStats"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 7.5L12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/></svg><span>Statistiken teilen</span></button>`;
 }
+export const statsForShare = () => { const pid = statsPid(); return { st: cachedStats(pid), name: nameOf(pid) }; };
 
 /** Unter „Quote nach Bereich“: Break · zuerst im Finish ⇄ Comeback (wischen oder Punkt antippen) · meistgetroffenes Triple im Finish */
 let fxCache = { key: '', r: null };

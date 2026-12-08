@@ -382,6 +382,9 @@ export const DICT = {
   'Darts auf Profi-Niveau.': 'Pro-level darts.',
   'Kostenlos. Mit Kamera-Erkennung.': 'Free. With camera detection.',
   'Demo ansehen ›': 'Try the demo ›',
+  'Statistiken teilen': 'Share stats',
+  'Bild gespeichert': 'Image saved',
+  'Teilen hat nicht geklappt': 'Sharing failed',
 };
 
 /** Texte mit Zahlen/Namen */

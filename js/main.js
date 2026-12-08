@@ -30,7 +30,8 @@ import { historyView } from './ui/history.js';
 import { historyRows, deleteMatch } from './history.js';
 import { api } from './api.js';
 import { auth, bootAuth, login, logout, forget, setUser, setOnChange, ensureMainProfile, syncNow, startDemo, exitDemo } from './sync.js';
-import { statsView, SUBTABS } from './ui/stats-view.js';
+import { statsView, SUBTABS, statsForShare } from './ui/stats-view.js';
+import { shareStats } from './ui/sharecard.js';
 import { initWheels } from './ui/wheel.js';
 import { dartFromFile } from './dartscan.js';
 import { cleanSpec, MAX_RINGS } from './dartspec.js';
@@ -1250,6 +1251,10 @@ const actions = {
   partyBrowse(el) { S.screen = 'partyBrowse'; ui.partyEdit = false; ui.pbHi = el?.dataset?.hi || null; render(); window.scrollTo(0, 0); }, // data-hi: diesen Modus hervorheben (z. B. X01 aus dem Setup)
   partyAdd(el) { addTile(S.prefs, el.dataset.v); toast('Auf deinem Play-Reiter'); render(); },
   partyDel(el) { removeTile(S.prefs, el.dataset.v); render(); },
+  async shareStats() { // Statistik › Überblick ganz unten: wichtigste Zahlen als Bild teilen
+    try { const { st, name } = statsForShare(); const r = await shareStats(st, name, S.prefs.lang === 'en'); if (r === 'downloaded') toast('Bild gespeichert'); }
+    catch (e) { toast('Teilen hat nicht geklappt'); }
+  },
   promoLogin() { ui.showLogin = true; render(); window.scrollTo(0, 0); setTimeout(() => document.getElementById('authEmail')?.focus(), 60); }, // Landingpage → Anmeldung
   promoBack() { ui.showLogin = false; render(); window.scrollTo(0, 0); },
   promoTab(el) { ui.promoTab = el.dataset.v; render(); },
