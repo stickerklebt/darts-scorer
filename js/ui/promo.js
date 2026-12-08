@@ -179,8 +179,8 @@ export function promoView() {
       <div class="ap-wrap">
         <p class="ap-big-quote">Kein 800-€-Kameraring. <strong>Einfach dein Handy ans Board, dein Tablet ans Oche – und jeder Dart zählt automatisch.</strong></p>
         <div class="ap-specs two">
-          <div class="ap-spec"><b class="ap-metal">30+</b><span>Partyspiele</span></div>
-          <div class="ap-spec"><b class="ap-metal">0 €</b><span>Kostenlos &amp; werbefrei</span></div>
+          <div class="ap-spec"><b>30+</b><span>Partyspiele</span></div>
+          <div class="ap-spec"><b>0 €</b><span>Kostenlos &amp; werbefrei</span></div>
         </div>
       </div>
     </section>
@@ -189,7 +189,7 @@ export function promoView() {
       <div class="ap-wrap">
         <div class="ap-sec-head">
           <span class="ap-kicker">KAMERA</span>
-          <h2 class="ap-h2"><em class="ap-metal">Kamera-Erkennung.</em> <span>Dein Handy filmt. Dein Tablet zählt.</span></h2>
+          <h2 class="ap-h2"><em>Kamera-Erkennung.</em> <span>Dein Handy filmt. Dein Tablet zählt.</span></h2>
         </div>
 
         <div class="ap-glass">
@@ -207,7 +207,7 @@ export function promoView() {
               </div>
               <div class="ap-cm-arrow"><span class="ap-beam-line"></span><span class="ap-beam-pill">Code</span><span class="ap-beam-line"></span></div>
               <div class="ap-cm-node">
-                <b class="ap-metal">T20 · 60</b>
+                <b>T20 · 60</b>
                 <span>Scoreboard zählt</span>
               </div>
             </div>
@@ -237,7 +237,7 @@ export function promoView() {
       <div class="ap-wrap">
         <div class="ap-sec-head">
           <span class="ap-kicker">STATISTIKEN</span>
-          <h2 class="ap-h2"><em class="ap-metal">Statistiken, die dich coachen.</em> <span>Jeder Dart wird zu Fortschritt.</span></h2>
+          <h2 class="ap-h2"><em>Statistiken, die dich coachen.</em> <span>Jeder Dart wird zu Fortschritt.</span></h2>
         </div>
 
         <div class="ap-glass ap-glass-split">
@@ -261,7 +261,7 @@ export function promoView() {
       <div class="ap-wrap">
         <div class="ap-sec-head">
           <span class="ap-kicker">ZUSAMMEN SPIELEN</span>
-          <h2 class="ap-h2"><em class="ap-metal">Allein trainieren.</em> <span>Oder online gegen Freunde.</span></h2>
+          <h2 class="ap-h2"><em>Allein trainieren.</em> <span>Oder online gegen Freunde.</span></h2>
         </div>
 
         <div class="ap-glass">
@@ -288,7 +288,7 @@ export function promoView() {
     <section class="ap-close ap-rev">
       <div class="ap-wrap ap-close-in">
         <div class="ap-close-star" aria-hidden="true">${starSvg(50)}</div>
-        <h2 class="ap-h2 center ap-metal">Bereit fürs Oche?</h2>
+        <h2 class="ap-h2 center">Bereit fürs Oche?</h2>
         <p class="ap-close-p">Kostenlos, werbefrei und ohne Datenweitergabe. Direkt testen oder mit deiner E-Mail starten und alle Geräte synchronisieren.</p>
         <div class="ap-actions">
           <button class="ap-btn-primary" data-act="simUser">Live-Demo starten</button>
