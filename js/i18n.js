@@ -365,6 +365,8 @@ export const DICT = {
   'Nutzungsbedingungen': 'Terms of use',
   'Kontakt': 'Contact',
   '© 2026 DartVader. Alle Rechte vorbehalten.': '© 2026 DartVader. All rights reserved.',
+  '‹ Startseite': '‹ Home',
+  'Zurück zur Startseite': 'Back to home',
 };
 
 /** Texte mit Zahlen/Namen */

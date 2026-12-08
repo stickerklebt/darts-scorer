@@ -146,11 +146,13 @@ export function promoView() {
 
     <section id="pr-top" class="ap-hero">
       <div class="ap-room" aria-hidden="true">
+        <div class="ap-room-lamp"></div>
+        <div class="ap-room-cone"></div>
         <div class="ap-room-spot"></div>
         <div class="ap-room-floor"></div>
       </div>
       <div class="ap-wrap ap-hero-in">
-        <h1 class="ap-h1">Darts.<br>Auf Profi-Niveau.</h1>
+        <h1 class="ap-h1 ap-metal">Darts.<br>Auf Profi-Niveau.</h1>
         <p class="ap-sub">Kamera-Wurferkennung, Coaching-Statistiken, Bots und über 30 Partyspiele. Direkt im Browser.</p>
         <div class="ap-actions">
           <button class="ap-btn-primary" data-act="simUser">Live-Demo starten</button>
@@ -160,33 +162,15 @@ export function promoView() {
         <div class="ap-ipad-stage ap-rev" data-rev-now="1">
           <div class="ap-ipad-float">
             <div class="ap-ipad-bezel">
-              <div class="ap-ipad-screen">
-                <div class="ap-play-ui">
-                  <div class="ap-play-top">
-                    <span class="ap-play-lbl">THE GAME</span>
-                    <div class="ap-play-501">
-                      <span class="ap-play-501-num">501</span>
-                      <span class="ap-play-501-sub">DOUBLE OUT</span>
-                    </div>
-                  </div>
-                  <div class="ap-play-party-wrap">
-                    <span class="ap-play-plbl">PARTYSPIELE</span>
-                    <div class="ap-play-party">
-                      <span class="ap-play-p-ic">${starSvg(24)}</span>
-                      <span class="ap-play-p-t"><b>Partyspiele</b><small>30+ Spiele · Cricket · Shanghai · Bob’s 27</small></span>
-                      <span class="ap-play-p-ar" aria-hidden="true">›</span>
-                    </div>
-                  </div>
-                  <div class="ap-play-dock" aria-hidden="true">
-                    <span class="on">PLAY</span>
-                    <span>STATS</span>
-                    <span>MORE</span>
-                  </div>
-                </div>
+              <div class="ap-ipad-screen is-img">
+                <img class="ap-ipad-img" src="assets/promo/play-screen.jpg" alt="DartVader Play-Ansicht: 501 Double Out und Partyspiele" loading="eager">
               </div>
             </div>
           </div>
           <div class="ap-ipad-shadow" aria-hidden="true"></div>
+          <div class="ap-ipad-reflect" aria-hidden="true">
+            <img src="assets/promo/play-screen.jpg" alt="">
+          </div>
         </div>
       </div>
     </section>
@@ -195,8 +179,8 @@ export function promoView() {
       <div class="ap-wrap">
         <p class="ap-big-quote">Kein 800-€-Kameraring. <strong>Einfach dein Handy ans Board, dein Tablet ans Oche – und jeder Dart zählt automatisch.</strong></p>
         <div class="ap-specs two">
-          <div class="ap-spec"><b>30+</b><span>Partyspiele</span></div>
-          <div class="ap-spec"><b>0 €</b><span>Kostenlos &amp; werbefrei</span></div>
+          <div class="ap-spec"><b class="ap-metal">30+</b><span>Partyspiele</span></div>
+          <div class="ap-spec"><b class="ap-metal">0 €</b><span>Kostenlos &amp; werbefrei</span></div>
         </div>
       </div>
     </section>
@@ -205,7 +189,7 @@ export function promoView() {
       <div class="ap-wrap">
         <div class="ap-sec-head">
           <span class="ap-kicker">KAMERA</span>
-          <h2 class="ap-h2">Kamera-Erkennung. <span>Dein Handy filmt. Dein Tablet zählt.</span></h2>
+          <h2 class="ap-h2"><em class="ap-metal">Kamera-Erkennung.</em> <span>Dein Handy filmt. Dein Tablet zählt.</span></h2>
         </div>
 
         <div class="ap-bento ap-cam-simple">
@@ -250,7 +234,7 @@ export function promoView() {
       <div class="ap-wrap">
         <div class="ap-sec-head">
           <span class="ap-kicker">STATISTIKEN</span>
-          <h2 class="ap-h2">Statistiken, die dich coachen. <span>Jeder Dart wird zu Fortschritt.</span></h2>
+          <h2 class="ap-h2"><em class="ap-metal">Statistiken, die dich coachen.</em> <span>Jeder Dart wird zu Fortschritt.</span></h2>
         </div>
 
         <div class="ap-tabs" role="tablist" aria-label="Statistik-Vorschau">
@@ -269,7 +253,7 @@ export function promoView() {
       <div class="ap-wrap">
         <div class="ap-sec-head">
           <span class="ap-kicker">ZUSAMMEN SPIELEN</span>
-          <h2 class="ap-h2">Allein trainieren. <span>Oder online gegen Freunde.</span></h2>
+          <h2 class="ap-h2"><em class="ap-metal">Allein trainieren.</em> <span>Oder online gegen Freunde.</span></h2>
         </div>
 
         <div class="ap-bento-2 ap-simple-2">
@@ -292,7 +276,7 @@ export function promoView() {
     <section class="ap-close ap-rev">
       <div class="ap-wrap ap-close-in">
         <div class="ap-close-star" aria-hidden="true">${starSvg(50)}</div>
-        <h2 class="ap-h2 center">Bereit fürs Oche?</h2>
+        <h2 class="ap-h2 center ap-metal">Bereit fürs Oche?</h2>
         <p class="ap-close-p">Kostenlos, werbefrei und ohne Datenweitergabe. Direkt testen oder mit deiner E-Mail starten und alle Geräte synchronisieren.</p>
         <div class="ap-actions">
           <button class="ap-btn-primary" data-act="simUser">Live-Demo starten</button>

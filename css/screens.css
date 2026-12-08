@@ -4904,70 +4904,56 @@ body .bar.pb-bar .bar-title { letter-spacing: .12em !important; }
 html.no-motion .ap-rev { opacity: 1; transform: none; transition: none; }
 @media (prefers-reduced-motion: reduce) { .ap-rev { opacity: 1; transform: none; transition: none; } }
 
-/* Akt 1: Kino-Hero + schwebendes Studio-iPad im dunklen Raum (ohne Rauch) */
-.ap-hero { position: relative; padding: clamp(52px, 8vh, 92px) 0 clamp(72px, 10vh, 120px); text-align: center; overflow: hidden; }
+/* Akt 1: Kino-Hero + dramatischer Decken-Spot (Bild 1) + Liquid-Chrome Metallschrift (501-Stil) + schwebendes iPad mit Spiegelung (Bilder 2–4) */
+.ap-metal { font-family: 'Bodoni Moda', 'Bodoni 72', Didot, 'Cinzel', Georgia, serif !important; font-style: normal; font-weight: 700 !important;
+  background: linear-gradient(172deg, #8f959f 0%, #e5e8ee 14%, #ffffff 25%, #d6dbe2 38%, #5e636c 51%, #9da3ad 62%, #ffffff 76%, #cfd4dc 88%, #8c929c 100%) !important;
+  -webkit-background-clip: text !important; background-clip: text !important; color: transparent !important;
+  filter: drop-shadow(0 0 18px rgba(255,255,255,.24)) drop-shadow(0 2px 6px rgba(0,0,0,.92)); }
+.ap-hero { position: relative; padding: clamp(58px, 8.5vh, 98px) 0 clamp(64px, 9vh, 110px); text-align: center; overflow: hidden; }
 .ap-room { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
-.ap-room-spot { position: absolute; left: 50%; top: -80px; width: min(1100px, 140vw); height: 780px; transform: translateX(-50%);
-  background: radial-gradient(48% 54% at 50% 24%, rgba(255,255,255,.075), rgba(179,36,63,.13) 34%, rgba(16,18,24,.35) 58%, transparent 78%); }
+.ap-room-lamp { position: absolute; left: 50%; top: -14px; width: 120px; height: 28px; transform: translateX(-50%); border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 50%, #ffffff 0%, rgba(255,255,255,.85) 38%, rgba(255,255,255,0) 75%);
+  filter: blur(6px); opacity: .78; }
+.ap-room-cone { position: absolute; left: 50%; top: 0; width: min(980px, 130vw); height: 740px; transform: translateX(-50%);
+  clip-path: polygon(46% 0%, 54% 0%, 100% 100%, 0% 100%);
+  background: linear-gradient(180deg, rgba(255,255,255,.18) 0%, rgba(238,242,248,.075) 24%, rgba(179,36,63,.085) 56%, transparent 92%);
+  filter: blur(22px); }
+.ap-room-spot { position: absolute; left: 50%; top: -60px; width: min(1100px, 140vw); height: 780px; transform: translateX(-50%);
+  background: radial-gradient(46% 52% at 50% 24%, rgba(255,255,255,.06), rgba(179,36,63,.12) 38%, transparent 74%); }
 .ap-room-floor { position: absolute; left: 0; right: 0; bottom: 0; height: 220px;
-  background: linear-gradient(180deg, transparent 0%, rgba(255,255,255,.028) 46%, rgba(12,13,17,.65) 50%, #000000 100%); }
-.ap-room-floor::before { content: ""; position: absolute; left: 10%; right: 10%; top: 47%; height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,.11) 30%, rgba(255,255,255,.16) 50%, rgba(255,255,255,.11) 70%, transparent); }
+  background: linear-gradient(180deg, transparent 0%, rgba(255,255,255,.03) 44%, rgba(10,10,14,.72) 50%, #000000 100%); }
+.ap-room-floor::before { content: ""; position: absolute; left: 8%; right: 8%; top: 45%; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.12) 28%, rgba(255,255,255,.22) 50%, rgba(255,255,255,.12) 72%, transparent); }
 .ap-hero-in { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; }
-.ap-h1 { margin: 0; font-family: var(--ap-sans); font-weight: 700; font-size: clamp(44px, 7.6vw, 88px); line-height: 1.03; letter-spacing: -.04em;
-  background: linear-gradient(180deg, #ffffff 0%, #f5f5f7 52%, #9a9ea8 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.stage.promo.ap .ap-sub { margin: 20px auto 0 !important; max-width: 580px !important; font-size: clamp(17px, 2.1vw, 21px) !important; line-height: 1.45 !important; font-weight: 400; color: var(--ap-mut) !important; }
+.ap-h1 { margin: 0; font-size: clamp(46px, 7.6vw, 88px); line-height: 1.04; letter-spacing: -.015em; }
+.stage.promo.ap .ap-sub { margin: 22px auto 0 !important; max-width: 580px !important; font-size: clamp(17px, 2.1vw, 20.5px) !important; line-height: 1.48 !important; font-weight: 400; color: var(--ap-mut) !important; }
 .ap-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 22px; margin-top: 30px; }
-.ap-btn-primary { height: 48px; padding: 0 28px; border-radius: 999px; border: 0;
-  background: linear-gradient(180deg, #cf2d4d, #9f1b36); color: #ffffff; font-size: 16px; font-weight: 500; letter-spacing: -.01em;
-  box-shadow: 0 1px 0 rgba(255,255,255,.22) inset, 0 12px 34px rgba(179,36,63,.42); cursor: pointer; transition: transform .22s ease, filter .22s ease; }
-.ap-btn-primary:hover { filter: brightness(1.1); transform: translateY(-1px); }
+.ap-btn-primary { height: 48px; padding: 0 28px; border-radius: 999px; border: 1px solid rgba(255,255,255,.22);
+  background: linear-gradient(180deg, #c92948 0%, #8e152e 100%); color: #ffffff; font-size: 16px; font-weight: 500; letter-spacing: -.01em;
+  box-shadow: 0 1px 0 rgba(255,255,255,.3) inset, 0 14px 36px rgba(179,36,63,.46); cursor: pointer; transition: transform .22s ease, filter .22s ease; }
+.ap-btn-primary:hover { filter: brightness(1.12); transform: translateY(-1px); }
 .ap-link-cta { background: none; border: 0; padding: 8px 4px; font-size: 17px; font-weight: 500; color: #f5f5f7; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: color .2s; }
 .ap-link-cta span { display: inline-block; font-size: 20px; line-height: 1; color: #e25874; transition: transform .2s ease; }
 .ap-link-cta:hover { color: #ffffff; }
 .ap-link-cta:hover span { transform: translateX(3px); }
 
-/* Schwebendes iPad im dunklen Studio-Raum mit dem echten PLAY-Reiter */
-.ap-ipad-stage { position: relative; width: 100%; max-width: 740px; margin: clamp(48px, 7vh, 78px) auto 0; padding-bottom: 54px; perspective: 1400px; }
-.ap-ipad-float { position: relative; z-index: 2; animation: apFloat 6.5s ease-in-out infinite; }
+/* Schwebendes Liquid-Chrome iPad mit echtem Play-Screenshot + Boden-Spiegelung (Bild 2 + 4) */
+.ap-ipad-stage { position: relative; width: 100%; max-width: 780px; margin: clamp(46px, 7vh, 74px) auto 0; padding-bottom: 72px; }
+.ap-ipad-float { position: relative; z-index: 3; animation: apFloat 6.5s ease-in-out infinite; }
 @keyframes apFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-10px); } }
 html.no-motion .ap-ipad-float { animation: none; }
 @media (prefers-reduced-motion: reduce) { .ap-ipad-float { animation: none; } }
-.ap-ipad-bezel { padding: 13px; border-radius: 30px;
-  background: linear-gradient(160deg, #32333a 0%, #16171c 38%, #09090c 100%);
-  box-shadow: 0 38px 90px rgba(0,0,0,.92), 0 0 0 1px rgba(255,255,255,.17), inset 0 1px 0 rgba(255,255,255,.28); }
-.ap-ipad-screen { border-radius: 19px; overflow: hidden; background: radial-gradient(90% 60% at 50% 0%, #131318, #060608 65%);
-  border: 1px solid rgba(255,255,255,.07); padding: clamp(20px, 3vw, 32px) clamp(20px, 3.6vw, 40px) 18px; }
-.ap-ipad-shadow { position: absolute; left: 14%; right: 14%; bottom: 4px; height: 34px; z-index: 1; pointer-events: none;
-  background: radial-gradient(ellipse at 50% 50%, rgba(0,0,0,.95) 0%, rgba(179,36,63,.22) 45%, transparent 74%); filter: blur(14px); }
-
-/* PLAY-Reiter im iPad */
-.ap-play-ui { display: flex; flex-direction: column; align-items: stretch; gap: 20px; text-align: left; }
-.ap-play-lbl { display: block; margin-bottom: 10px; font-family: var(--f-num); font-size: 13px; letter-spacing: .24em; color: rgba(238,240,243,.6); }
-.ap-play-501 { position: relative; height: clamp(160px, 24vw, 224px); border-radius: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center;
-  border: 1.5px solid transparent;
-  background: radial-gradient(90% 70% at 50% 0%, rgba(255,255,255,.06), transparent 60%) padding-box, linear-gradient(#060608, #060608) padding-box,
-    linear-gradient(135deg, rgba(255,255,255,.75) 0%, rgba(154,160,168,.35) 32%, rgba(179,36,63,.85) 64%, rgba(238,240,243,.65) 100%) border-box;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 0 28px rgba(179,36,63,.22), 0 14px 32px rgba(0,0,0,.6); }
-.ap-play-501-num { font-family: 'Bodoni Moda', 'Cinzel', Georgia, serif; font-weight: 700; font-size: clamp(64px, 10vw, 108px); line-height: .95; letter-spacing: .04em;
-  background: linear-gradient(180deg, #ffffff 0%, #dde1e7 46%, #8e949f 62%, #eef0f3 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.ap-play-501-sub { margin-top: 6px; font-family: var(--f-num); font-size: 14px; letter-spacing: .34em; color: rgba(238,240,243,.68); }
-.ap-play-plbl { display: block; margin-bottom: 10px; padding-bottom: 7px; font-family: var(--f-num); font-size: 13px; letter-spacing: .24em; color: rgba(238,240,243,.62);
-  background: linear-gradient(90deg, rgba(196,42,75,.95), rgba(196,42,75,.4) 42%, transparent 100%) left bottom / 100% 1px no-repeat; }
-.ap-play-party { display: flex; align-items: center; gap: 14px; padding: 14px 18px; border-radius: 14px;
-  background: linear-gradient(180deg, #141418, #0b0b0e); border: 1px solid rgba(255,255,255,.13); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); }
-.ap-play-p-ic { width: 42px; height: 42px; border-radius: 11px; display: inline-flex; align-items: center; justify-content: center; flex: none;
-  background: rgba(179,36,63,.16); border: 1px solid rgba(226,88,116,.38); color: #f5f5f7; }
-.ap-play-p-t { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.ap-play-p-t b { font-family: 'Bodoni Moda', 'Cinzel', Georgia, serif; font-weight: 600; font-size: 18px; color: #f5f5f7; }
-.ap-play-p-t small { font-size: 12.5px; color: var(--ap-mut); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ap-play-p-ar { margin-left: auto; font-size: 22px; color: rgba(245,245,247,.45); }
-.ap-play-dock { margin: 8px auto 0; display: inline-grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 6px 10px; border-radius: 999px;
-  background: rgba(16,16,20,.9); border: 1px solid rgba(255,255,255,.12); min-width: min(300px, 100%); text-align: center; }
-.ap-play-dock span { position: relative; padding: 7px 14px; font-family: 'Bodoni Moda', Georgia, serif; font-size: 11.5px; font-weight: 600; letter-spacing: .16em; color: rgba(245,245,247,.52); }
-.ap-play-dock span.on { color: #ffffff; }
-.ap-play-dock span.on::after { content: ""; position: absolute; left: 22%; right: 22%; bottom: 2px; height: 2px; border-radius: 2px;
-  background: linear-gradient(90deg, transparent, #e03a5d, transparent); box-shadow: 0 0 8px rgba(224,58,93,.9); }
+.ap-ipad-bezel { padding: 12px; border-radius: 28px;
+  background: linear-gradient(148deg, #747882 0%, #24252b 18%, #101014 48%, #34363e 76%, #0b0b0e 100%);
+  box-shadow: 0 40px 96px rgba(0,0,0,.95), 0 0 0 1px rgba(255,255,255,.26), 0 0 38px rgba(179,36,63,.22), inset 0 1px 0 rgba(255,255,255,.42); }
+.ap-ipad-screen.is-img { border-radius: 18px; overflow: hidden; background: #070709; border: 1px solid rgba(255,255,255,.1); padding: 0; line-height: 0; }
+.ap-ipad-img { display: block; width: 100%; height: auto; aspect-ratio: 1024 / 577; object-fit: cover; }
+.ap-ipad-shadow { position: absolute; left: 12%; right: 12%; bottom: 48px; height: 28px; z-index: 2; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 50%, rgba(0,0,0,.96) 0%, rgba(179,36,63,.24) 50%, transparent 76%); filter: blur(12px); }
+.ap-ipad-reflect { position: absolute; left: 3%; right: 3%; bottom: 0; height: 68px; z-index: 1; overflow: hidden; pointer-events: none; border-radius: 0 0 22px 22px;
+  opacity: .24; filter: blur(2.5px);
+  -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,.75) 0%, transparent 88%); mask-image: linear-gradient(180deg, rgba(0,0,0,.75) 0%, transparent 88%); }
+.ap-ipad-reflect img { display: block; width: 100%; height: auto; transform: scaleY(-1) translateY(72%); }
 
 /* Akt 2: Big Statement + Monumentale Zahlen (zentriert für 2 Kennzahlen) */
 .ap-statement { padding: clamp(72px, 10vw, 132px) 0; background: #000000; }
@@ -4989,8 +4975,10 @@ html.no-motion .ap-ipad-float { animation: none; }
 .ap-h2 span { color: var(--ap-mut); }
 .ap-h2.center { text-align: center; }
 
-.ap-bento { border-radius: 24px; padding: clamp(24px, 3.6vw, 40px); background: linear-gradient(180deg, #141418 0%, #0d0d10 100%);
-  border: 1px solid rgba(255,255,255,.09); box-shadow: inset 0 1px 0 rgba(255,255,255,.09); display: flex; flex-direction: column; justify-content: space-between; }
+.ap-bento { border-radius: 24px; padding: clamp(24px, 3.6vw, 40px);
+  background: radial-gradient(90% 60% at 50% 0%, rgba(255,255,255,.045), transparent 62%), linear-gradient(180deg, #131317 0%, #0a0a0d 100%);
+  border: 1px solid rgba(255,255,255,.12); box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 18px 46px rgba(0,0,0,.65);
+  display: flex; flex-direction: column; justify-content: space-between; }
 .ap-bento h3 { margin: 0 0 10px; font-family: var(--ap-sans); font-weight: 600; font-size: clamp(22px, 2.4vw, 28px); line-height: 1.18; letter-spacing: -.022em; color: #f5f5f7; }
 .stage.promo.ap .ap-bento p { margin: 0 !important; font-size: 15.5px !important; line-height: 1.55 !important; color: var(--ap-mut) !important; max-width: 48ch !important; text-align: left !important; }
 .ap-bento-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 20px; }
@@ -5103,6 +5091,39 @@ html.no-motion .ap-ipad-float { animation: none; }
   .ap-foot-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .ap-foot-bot { flex-direction: column; align-items: flex-start; gap: 10px; }
 }
+
+/* ================= Demo-Modus: immer erreichbarer Zurück-Knopf + episches Apple-Intro ================= */
+.demo-back-pill { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 10px); right: 14px; z-index: 60;
+  height: 32px; padding: 0 14px; border-radius: 999px;
+  background: rgba(10,10,14,.78); -webkit-backdrop-filter: saturate(180%) blur(16px); backdrop-filter: saturate(180%) blur(16px);
+  border: 1px solid rgba(255,255,255,.22); color: #f5f5f7;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif; font-size: 12.5px; font-weight: 500; letter-spacing: .02em;
+  box-shadow: 0 6px 20px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.16); cursor: pointer; transition: border-color .2s, background .2s; }
+.demo-back-pill:hover { border-color: rgba(226,88,116,.7); background: rgba(179,36,63,.24); }
+
+.demo-splash { position: fixed; inset: 0; z-index: 9999; background: #000000; display: flex; align-items: center; justify-content: center;
+  cursor: pointer; overflow: hidden; transition: opacity .52s cubic-bezier(.16,1,.3,1), transform .52s cubic-bezier(.16,1,.3,1); }
+.demo-splash.out { opacity: 0; transform: scale(1.03); pointer-events: none; }
+.demo-splash .ds-spot { position: absolute; left: 50%; top: -10%; width: min(860px, 140vw); height: 80vh; transform: translateX(-50%); pointer-events: none;
+  background: radial-gradient(46% 52% at 50% 34%, rgba(255,255,255,.12), rgba(179,36,63,.18) 38%, transparent 72%);
+  animation: dsSpotIn 1.4s cubic-bezier(.16,1,.3,1) both; }
+.demo-splash .ds-core { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+.demo-splash .ds-star { width: 78px; height: 78px; color: #ffffff;
+  filter: drop-shadow(0 0 24px rgba(255,255,255,.7)) drop-shadow(0 0 56px rgba(179,36,63,.55));
+  animation: dsStarIn 1s cubic-bezier(.16,1,.3,1) both; }
+.demo-splash .ds-word { font-family: 'Bodoni Moda', 'Cinzel', Georgia, serif; font-weight: 700; font-size: clamp(28px, 6.2vw, 50px); line-height: 1;
+  background: linear-gradient(172deg, #8f959f 0%, #e5e8ee 14%, #ffffff 28%, #5e636c 52%, #ffffff 78%, #9ca2ac 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 20px rgba(255,255,255,.32));
+  animation: dsWordIn 1.05s cubic-bezier(.16,1,.3,1) .48s both; }
+.demo-splash .ds-line { display: block; width: 120px; height: 1.5px; border-radius: 2px;
+  background: linear-gradient(90deg, transparent, #e03a5d 35%, #ffffff 50%, #e03a5d 65%, transparent);
+  box-shadow: 0 0 14px rgba(224,58,93,.85);
+  animation: dsLineIn .85s cubic-bezier(.16,1,.3,1) .82s both; }
+@keyframes dsSpotIn { from { opacity: 0; transform: translateX(-50%) scale(.85); } to { opacity: 1; transform: translateX(-50%) scale(1); } }
+@keyframes dsStarIn { from { opacity: 0; transform: scale(.65) rotate(-18deg); } to { opacity: 1; transform: scale(1) rotate(0deg); } }
+@keyframes dsWordIn { from { opacity: 0; letter-spacing: .52em; transform: translateY(10px); } to { opacity: 1; letter-spacing: .28em; transform: translateY(0); } }
+@keyframes dsLineIn { from { opacity: 0; transform: scaleX(.15); } to { opacity: 1; transform: scaleX(1); } }
 /* Fußzeile Impressum · Datenschutz (Landingpage, Anmeldung, More) */
 .legal-foot { display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; margin: 22px 0 6px; font-family: var(--f-num); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
 .legal-foot button { color: rgba(222,226,231,.6); padding: 8px 4px; min-height: 36px; }

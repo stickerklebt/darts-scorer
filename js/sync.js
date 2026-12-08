@@ -270,6 +270,13 @@ export function startDemo(name, makeMatches) {
   save(); onChange();
   return true;
 }
+/** Demo-Modus sauber beenden und zurück zur Startseite. */
+export function exitDemo() {
+  if (!auth.user?.demo) return;
+  clearLocal();
+  auth.user = null; apiGate.demo = false; sync.state = 'idle';
+  onChange();
+}
 export function endDemo() {
   clearTimeout(timer);
   clearLocal(); save();

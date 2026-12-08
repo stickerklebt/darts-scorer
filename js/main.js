@@ -29,7 +29,7 @@ import { friendsView, friendView } from './ui/friends.js';
 import { historyView } from './ui/history.js';
 import { historyRows, deleteMatch } from './history.js';
 import { api } from './api.js';
-import { auth, bootAuth, login, logout, forget, setUser, setOnChange, ensureMainProfile, syncNow, startDemo } from './sync.js';
+import { auth, bootAuth, login, logout, forget, setUser, setOnChange, ensureMainProfile, syncNow, startDemo, exitDemo } from './sync.js';
 import { statsView, SUBTABS } from './ui/stats-view.js';
 import { initWheels } from './ui/wheel.js';
 import { dartFromFile } from './dartscan.js';
@@ -175,6 +175,7 @@ function render() {
   else { S.screen = 'home'; html = tabsBar() + (S.tab === 'stats' ? statsView() : S.tab === 'friends' ? friendsView() : playView()); }
   ui.camLive = camLiveFor(m);
   html += sheetView() + camPill() + spotAskView(ui.dblSpot) + (S.screen === 'game' && ui.kbDart && S.prefs.dartInput === 'keys' ? `<div class="kbd-buf" aria-live="polite"><b>${ui.kbDart}</b><i></i></div>` : '');
+  if (auth.user?.demo) html += `<button class="demo-back-pill" data-act="demoExit" aria-label="Zurück zur Startseite">‹ Startseite</button>`;
   if (ui.toast) html += `<div class="toast">${esc(ui.toast)}</div>`;
   // Einstellungen: Sprache (nur Oberfläche, per Übersetzung des fertigen HTML) und Bewegung in den Kästen
   const root = document.documentElement, lang = S.prefs.lang === 'en' ? 'en' : 'de';
@@ -758,11 +759,38 @@ const actions = {
       loadFriends(); loadCalls(r.user.id);
     });
   },
-  /** Anmeldung › „Nutzer simulieren“: ein Jahr Spiele mit Ø 70, nur auf diesem Gerät (Abmelden/Neuladen beendet es) */
+  /** Anmeldung / Startseite › Demo starten: episches Apple-Intro (Stern + DARTVADER Metallschrift), dahinter lädt sofort die Demo */
   simUser() {
     if (!startDemo('Demo-Spieler', (pid) => generateSimUser({ mainId: pid }))) { toast('Erst mit deinem Konto anmelden'); return; }
     ui.auth = null; S.screen = 'home'; S.tab = 'play';
-    toast('Demo: ein Jahr gespielt, Ø 70'); render(); window.scrollTo(0, 0);
+    const reduced = S.prefs.motion === false || matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduced) {
+      document.querySelector('.demo-splash')?.remove();
+      const sp = document.createElement('div');
+      sp.className = 'demo-splash';
+      sp.setAttribute('role', 'status');
+      sp.setAttribute('aria-label', 'DartVader Demo startet');
+      sp.innerHTML = `<div class="ds-spot" aria-hidden="true"></div>
+        <div class="ds-core">
+          <svg class="ds-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1C12.48 9.28 14.72 11.52 23 12C14.72 12.48 12.48 14.72 12 23C11.52 14.72 9.28 12.48 1 12C9.28 11.52 11.52 9.28 12 1Z" fill="currentColor"/></svg>
+          <span class="ds-word">DARTVADER</span>
+          <i class="ds-line" aria-hidden="true"></i>
+        </div>`;
+      const done = () => {
+        if (sp.dataset.bye) return;
+        sp.dataset.bye = '1';
+        sp.classList.add('out');
+        setTimeout(() => sp.remove(), 520);
+      };
+      sp.addEventListener('click', done);
+      document.body.appendChild(sp);
+      setTimeout(done, 2050);
+    }
+    render(); window.scrollTo(0, 0);
+  },
+  demoExit() {
+    ui.modal = null; ui.showLogin = false; ui.auth = null; ui.toast = null;
+    exitDemo(); render(); window.scrollTo(0, 0);
   },
   async logout() {
     ui.modal = null; ui.showLogin = true; toast('Wird gesichert …'); render();
