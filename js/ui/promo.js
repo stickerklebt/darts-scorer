@@ -3,6 +3,8 @@
    schlanke Kamera-Sektion, Statistik-Statement + interaktive Bühne, schlichte Freunde-Sektion,
    offizieller Website-Footer inkl. Instagram @dartvader.pro. */
 import { S, ui } from '../store.js';
+import { renderDart } from './dartart.js';
+import { metalBadge } from './svg.js';
 
 const STAR_PATH = 'M12 1C12.48 9.28 14.72 11.52 23 12C14.72 12.48 12.48 14.72 12 23C11.52 14.72 9.28 12.48 1 12C9.28 11.52 11.52 9.28 12 1Z';
 const starSvg = (size, cls = '') => `<svg class="${cls}" width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><path d="${STAR_PATH}" fill="currentColor"/></svg>`;
@@ -127,6 +129,31 @@ function statsStageBody(tab) {
   </div>`;
 }
 
+
+/* Hero: ein Dartpfeil (wie ein echter: klare Flight, gerillter Silber-Barrel, lange Spitze) zeigt nach rechts,
+   dahinter klein und leicht unscharf viele Teile der App – damit man auf einen Blick alles sieht. */
+const HERO_DART = { v: 1, len: { flight: 0.25, shaft: 0.17, barrel: 0.3, tip: 0.28 }, profile: [0.78, 0.9, 0.96, 1, 1, 1, 1, 1, 1, 0.97, 0.9, 0.8], thick: 0.05,
+  rings: Array.from({ length: 16 }, (_, i) => +(0.12 + i * 0.05).toFixed(2)), metal: 'silver', tone: '#a9aeb6', shaft: '#d8dce2',
+  flight: { shape: 'standard', colors: ['#e9ecf0'], aspect: 1.15 } };
+function heroCollage() {
+  const tile = (id, name) => `<div class="hc-ptile">${metalBadge(id, 44)}<b>${name}</b></div>`;
+  const parts = [
+    ['c501', '<div class="hc-501"><b>501</b><small>DOUBLE OUT</small></div>'],
+    ['cparty', '<div class="hc-party">PARTYSPIELE</div>'],
+    ['cavg', '<div class="hc-stat"><small>AVERAGE</small><b>40,04</b></div>'],
+    ['cdbl', '<div class="hc-stat"><small>DOPPELQUOTE</small><b>33,2 %</b></div>'],
+    ['cheat', `<div class="hc-heat">${heatmapPreviewSvg()}</div>`],
+    ['cbars', `<div class="hc-bars">${coPreviewSvg()}</div>`],
+    ['cscore', '<div class="hc-score"><span>LASSE</span><b>81</b><i>T20 · T19 · D12</i></div>'],
+    ['ctiles', `<div class="hc-tiles">${tile('cricket', 'Cricket')}${tile('killer', 'Killer')}${tile('football', 'Fußball')}${tile('shanghai', 'Shanghai')}</div>`],
+    ['ctabs', '<div class="hc-tabs"><b>PLAY</b><span>STATS</span><span>MORE</span></div>'],
+    ['c180', '<div class="hc-180"><small>ANGESAGT</small><b>180</b></div>'],
+    ['chist', '<div class="hc-hist"><p><i class="w">W</i>gegen Krähe<em>07.12.</em></p><p><i class="l">L</i>gegen Graf Morast<em>06.12.</em></p><p><i class="w">W</i>gegen Baron Volt<em>05.12.</em></p></div>'],
+    ['cbot', '<div class="hc-stat"><small>BESTES LEG</small><b>15 Darts</b></div>'],
+  ];
+  return `<div class="hc" aria-hidden="true">${parts.map(([k, h]) => `<div class="hc-p ${k}">${h}</div>`).join('')}</div>`;
+}
+
 export function promoView() {
   const lang = S.prefs.lang === 'en' ? 'en' : 'de';
   const tab = ['heatmap', 'co', 'coach'].includes(ui.promoTab) ? ui.promoTab : 'heatmap';
@@ -145,18 +172,9 @@ export function promoView() {
     <!-- Wie die Apple-Startseite: übereinander gestapelte Kacheln, je Kachel EINE Aussage (Titel · eine Zeile · zwei Knöpfe · Bild),
          darunter ein Raster kleinerer Kacheln. Wer nur scrollt, kennt nach wenigen Sekunden alles Wichtige. -->
     <section id="pr-top" class="ap-tile ap-t-hero">
-        <div class="ap-ipad-stage ap-rev" data-rev-now="1">
-          <div class="ap-ipad-float">
-            <div class="ap-ipad-bezel">
-              <div class="ap-ipad-screen is-img">
-                <img class="ap-ipad-img" src="assets/promo/play-screen.jpg" alt="DartVader Play-Ansicht: 501 Double Out und Partyspiele" loading="eager">
-              </div>
-            </div>
-          </div>
-          <div class="ap-ipad-shadow" aria-hidden="true"></div>
-          <div class="ap-ipad-reflect" aria-hidden="true">
-            <img src="assets/promo/play-screen.jpg" alt="">
-          </div>
+        <div class="ap-dart-hero">
+          ${heroCollage()}
+          <div class="ap-hero-dart">${renderDart(HERO_DART, 'Dartpfeil', 'ddart ap-hd')}</div>
         </div>
         <h1 class="ap-t-h">Darts auf Profi-Niveau.</h1>
         <div class="ap-t-links"><button class="ap-pill" data-act="promoLogin">Kostenlos anmelden</button></div>

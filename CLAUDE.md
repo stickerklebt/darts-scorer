@@ -644,3 +644,4 @@ Offen: E-Mail-Bestätigung.
 - Haupt-Reiter: Leiste wie vorher; gewählter Reiter sehr hell (weißer Schein) mit weißem Rauch dahinter (radial, unscharf) – keine Pille, kein roter Ring.
 - Startseite › Kamera: zwei Geräte-Skizzen (Handy filmt Board · Tablet zählt automatisch, Rest 81 / T20 · 60) mit nummerierten Schritten und Code-Pille dazwischen, am Handy untereinander.
 - Demo-Spieler: eigene Streuung aufs Doppel (`dsigma` = 0,75 × sigma → Doppelquote ≈ 33 % statt 27 %) und an jedem Checkout-Doppel eine Trefferstelle (`addSpots` in demo.js; Bull als x/y). Treffer-Sterne im Doppel/Bull kleiner (6 bzw. RB × 0,085).
+- Startseite-Hero: statt iPad ein großer Dartpfeil nach rechts (renderDart, klare Flight, gerillter Silber-Barrel), leicht schwebend; dahinter Collage aus App-Teilen (501, Partyspiele, Average, Doppelquote, Heatmap, Checkout-Balken, Scoreboard, Partyspiel-Kacheln, Reiter, 180, Historie, Bestes Leg) – klein, gedreht, unscharf (`heroCollage` in promo.js).
