@@ -159,10 +159,9 @@ export function promoView() {
             <img src="assets/promo/play-screen.jpg" alt="">
           </div>
         </div>
-        <h1 class="ap-t-h ap-metal">Darts. Auf Profi-Niveau.</h1>
-        <p class="ap-t-sub">Kamera-Wurferkennung mit deinem Handy. Kostenlos.</p>
-        <div class="ap-t-links"><button class="ap-pill" data-act="promoLogin">Kostenlos anmelden</button></div><button class="ap-demo-link" data-act="simUser">Oder erst die Demo ansehen ›</button>
-        <p class="ap-trust">Ohne Spezial-Hardware · iPhone, iPad, Android &amp; Desktop · Keine Werbung</p>
+        <h1 class="ap-t-h">Darts auf Profi-Niveau.</h1>
+        <p class="ap-t-sub">Kostenlos. Mit Kamera-Erkennung.</p>
+        <div class="ap-t-links"><button class="ap-pill" data-act="promoLogin">Kostenlos anmelden</button></div><button class="ap-demo-link" data-act="simUser">Demo ansehen ›</button>
     </section>
 
     <section id="pr-cam" class="ap-tile ap-rev">
@@ -216,7 +215,7 @@ export function promoView() {
       <div class="ap-close-star" aria-hidden="true">${starSvg(44)}</div>
       <h2 class="ap-t-h">Kostenlos. Werbefrei.</h2>
       <p class="ap-t-sub">Ein Konto, alle Geräte.</p>
-      <div class="ap-t-links"><button class="ap-pill" data-act="promoLogin">Kostenlos anmelden</button></div><button class="ap-demo-link" data-act="simUser">Oder erst die Demo ansehen ›</button>
+      <div class="ap-t-links"><button class="ap-pill" data-act="promoLogin">Kostenlos anmelden</button></div><button class="ap-demo-link" data-act="simUser">Demo ansehen ›</button>
     </section>
 
     <div class="ap-sticky" aria-hidden="false"><button class="ap-pill" data-act="promoLogin">Kostenlos anmelden</button></div>

@@ -635,3 +635,4 @@ Offen: E-Mail-Bestätigung.
 - Startseite: ein Hauptknopf „Kostenlos anmelden“/„Anmelden“, die Demo nur als leiser Link darunter („Oder erst die Demo ansehen ›“); Funktions-Kacheln ohne Knöpfe; Instagram @dartvader.pro NUR ganz unten in der Fußzeile (nicht oben in der Leiste).
 - Startseite strategisch: Hero-Versprechen = Unterschied zuerst („Kamera-Wurferkennung mit deinem Handy. Kostenlos.“), Vertrauenszeile am Knopf, Kachel „Kurz gefragt.“ (Kosten · Kamera nötig? · Daten) vor dem Schluss, am Handy klebt „Kostenlos anmelden“ unten.
 - Spiel: Restzahl (`.sbp-rem > span`) in fetter Systemschrift (SF, 800) weiß mit unscharfer Spiegelung (`::after` mit `data-n`), eingegebene Zahl ebenfalls in SF 800 – wie die Zahlen auf der Startseite.
+- Startseite-Hero: nur iPad · „Darts auf Profi-Niveau.“ (schlicht weiß, keine Metall-Schrift mehr) · „Kostenlos. Mit Kamera-Erkennung.“ · Knopf „Kostenlos anmelden“ · Link „Demo ansehen ›“ – keine Vertrauenszeile.

@@ -379,6 +379,9 @@ export const DICT = {
   'Kostenlos anmelden': 'Sign up free',
   'Oder erst die Demo ansehen ›': 'Or try the demo first ›',
   'Ein Konto, alle Geräte.': 'One account, all devices.',
+  'Darts auf Profi-Niveau.': 'Pro-level darts.',
+  'Kostenlos. Mit Kamera-Erkennung.': 'Free. With camera detection.',
+  'Demo ansehen ›': 'Try the demo ›',
 };
 
 /** Texte mit Zahlen/Namen */
