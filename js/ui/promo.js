@@ -166,7 +166,6 @@ export function promoView() {
           </div>
         </div>
         <h1 class="ap-h1 ap-metal">Darts.<br>Auf Profi-Niveau.</h1>
-        <p class="ap-sub">Kamera-Wurferkennung, Coaching-Statistiken, Bots und über 30 Partyspiele. Direkt im Browser.</p>
         <div class="ap-actions">
           <button class="ap-btn-primary" data-act="simUser">Live-Demo starten</button>
           <button class="ap-link-cta" data-act="promoLogin">Kostenlos anmelden <span aria-hidden="true">›</span></button>
