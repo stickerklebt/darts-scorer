@@ -406,6 +406,13 @@ export const DICT = {
   'DartVader zählt mit, coacht dich – und feiert jede 180 mit dir.': 'DartVader keeps score, coaches you – and celebrates every 180 with you.',
   'Morgen<br>besser.': 'Better<br>tomorrow.',
   'Dein Fortschritt, Wurf für Wurf.': 'Your progress, dart by dart.',
+  'Und das ist erst der Anfang.': 'And that is just the beginning.',
+  'Inside / Outside': 'Inside / outside',
+  'Darts pro Checkout': 'Darts per checkout',
+  'Checkout 2–40': 'Checkout 2–40',
+  'High Finish 3 Darts': 'High finish 3 darts',
+  'Average-Verlauf': 'Average trend',
+  'Spiele in der Historie': 'Games in history',
 };
 
 /** Texte mit Zahlen/Namen */

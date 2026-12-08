@@ -163,6 +163,14 @@ const BENTO = {
   tiles: () => `<div class="bk-tiles">${[['cricket', 'Cricket'], ['killer', 'Killer'], ['football', 'Fußball'], ['shanghai', 'Shanghai']].map(([id, n]) => `<div class="bk-pt">${metalBadge(id, 54)}<b>${n}</b></div>`).join('')}</div>`,
 };
 
+/** Was der Statistik-Reiter alles zeigt (Beispielwerte) – läuft als zwei Bänder durchs Bild */
+const STAT_ROWS = [
+  [['72,04', 'Average'], ['81,45', 'First 9'], ['33 %', 'Doppelquote'], ['141', 'Höchstes Checkout'], ['15', 'Bestes Leg'], ['12', '180er'], ['48', '140+'], ['212', '100+'],
+   ['D16', 'Lieblingsdoppel'], ['3,2', 'Darts pro Checkout'], ['T19', 'Triple im Finish'], ['64 %', 'Inside / Outside']],
+  [['38 %', 'Break-Quote'], ['61 %', 'Zuerst im Finish'], ['27 %', 'Comeback'], ['28 %', 'Matchdart-Nerven'], ['+4,8', 'Entscheidungsleg'], ['31 %', 'Erster Versuch'],
+   ['57 %', 'Checkout 2–40'], ['84 %', 'Doppel gestellt'], ['22 %', 'High Finish 3 Darts'], ['↗', 'Average-Verlauf'], ['▮▮▮', 'Verteilung der Aufnahmen'], ['184', 'Spiele in der Historie']],
+];
+
 export function promoView() {
   const lang = S.prefs.lang === 'en' ? 'en' : 'de';
   const tab = ['heatmap', 'co', 'coach'].includes(ui.promoTab) ? ui.promoTab : 'heatmap';
@@ -226,6 +234,11 @@ export function promoView() {
       <div class="ap-t-vis ap-t-duo">
         <div class="ap-hm-wrap">${heatmapPreviewSvg()}<p class="ap-vis-cap">Für jedes Doppel deine Quote.</p></div>
         <div class="ap-t-co">${coPreviewSvg()}</div>
+      </div>
+      <!-- Die ganze Bandbreite: zwei Laufbänder mit allem, was der Statistik-Reiter misst -->
+      <h3 class="ap-wall-h">Und das ist erst der Anfang.</h3>
+      <div class="ap-wall" aria-label="Alle Statistiken">
+        ${STAT_ROWS.map((row, k) => `<div class="ap-wall-row ${k % 2 ? 'rev' : ''}"><div class="ap-wall-track">${[...row, ...row].map(([v, l]) => `<span class="ap-chip"><b>${v}</b>${l}</span>`).join('')}</div></div>`).join('')}
       </div>
     </section>
 
