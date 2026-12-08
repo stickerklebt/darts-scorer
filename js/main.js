@@ -121,7 +121,7 @@ document.addEventListener('scroll', (e) => {
   if (!el?.classList?.contains('hf-pages')) return;
   const pg = Math.round(el.scrollLeft / Math.max(1, el.clientWidth));
   const k = el.dataset.k || 'hfPage';
-  if (pg !== ui[k]) { ui[k] = pg; const d = el.parentElement.querySelectorAll('.hf-dots button'); d.forEach((x, i) => x.classList.toggle('on', i === pg)); }
+  if (pg !== ui[k]) { ui[k] = pg; const d = el.closest('.hf-card, .fc-card, .kv-carousel, .ch-car')?.querySelectorAll('.hf-dots button'); d?.forEach((x, i) => x.classList.toggle('on', i === pg)); }
 }, true);
 /* Browser-Verlauf: Zurück/Vor im Browser bleibt in der App. Ganz unten liegt die Startseite (Anmeldung bzw. Logo + „Weiter“),
    darüber ein Eintrag je Wechsel von Bildschirm/Reiter (Spielen, Statistik, More, Setup, Spiel, Historie …). Unter-Reiter/Fenster nicht. */
@@ -1287,7 +1287,16 @@ const actions = {
   boDone() { finishBulloff(); },
   boTie() { clearTimeout(boTimer); ui.boResult = null; render(); },
   dblCurve(el) { ui.dblCurve = ui.dblCurve === el.dataset.v ? null : el.dataset.v; render(); },
-  hfPage(el) { const k = Number(el.dataset.v); ui[el.dataset.k || 'hfPage'] = k; const p = el.closest('.hf-card, .fc-card, .kv-carousel')?.querySelector('.hf-pages'); p?.scrollTo({ left: k * p.clientWidth, behavior: 'smooth' }); render(); },
+  hfPage(el) { const k = Number(el.dataset.v); ui[el.dataset.k || 'hfPage'] = k; const p = el.closest('.hf-card, .fc-card, .kv-carousel, .ch-car')?.querySelector('.hf-pages'); p?.scrollTo({ left: k * p.clientWidth, behavior: 'smooth' }); const d = el.closest('.hf-card, .fc-card, .kv-carousel, .ch-car')?.querySelectorAll('.hf-dots button'); d?.forEach((x, i) => x.classList.toggle('on', i === k)); },
+  chStep(el) {
+    const box = el.closest('.ch-car'), p = box?.querySelector('.hf-pages');
+    if (!p) return;
+    const n = p.children.length, cur = Math.round(p.scrollLeft / Math.max(1, p.clientWidth));
+    const next = Math.max(0, Math.min(n - 1, cur + Number(el.dataset.v)));
+    ui[el.dataset.k || 'avgPage'] = next;
+    p.scrollTo({ left: next * p.clientWidth, behavior: 'smooth' });
+    box.querySelectorAll('.hf-dots button').forEach((x, i) => x.classList.toggle('on', i === next));
+  },
   /* Spiel: Kamera und Mikrofon erscheinen erst nach Tipp auf den leeren Bereich oben (blenden ein, nach 6 s wieder aus) */
   gbarTap() { ui.gbarOpen = Date.now(); render(); clearTimeout(gbarTimer); gbarTimer = setTimeout(() => { ui.gbarOpen = 0; render(); }, 6000); },
   momentClose() { ui.moment = null; clearTimeout(momentTimer); render(); },

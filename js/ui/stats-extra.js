@@ -33,28 +33,39 @@ function legsDetail(m) {
 
 const ends = (st) => (st.series.length ? { labelL: dateStr(st.series[0].date), labelR: dateStr(st.series[st.series.length - 1].date) } : {});
 
-/** Titel mit Umschalt-Menü (lange drücken → kleines Menü oben links, `ui.chMenu` = welches Menü offen ist) */
-export function pickTitle(id, kinds, kind, label) {
-  const menu = ui.chMenu === id ? `<span class="ch-menu" role="menu">${kinds.map(([k, l]) => `<button role="menuitemradio" aria-checked="${k === kind}" class="${k === kind ? 'on' : ''}" data-act="chKind" data-m="${id}" data-v="${k}">${l}</button>`).join('')}</span>` : '';
-  return `<span class="ch-pick" data-m="${id}" title="Antippen zum Umschalten">${label}<i aria-hidden="true">▾</i></span>${menu}`;
+/** Instagram-artiges Wisch-Karussell für Diagramme: horizontal wischen (oder Desktop-Pfeile) + Punkte unten */
+export function chartCarousel(key, slides) {
+  const pg = Math.max(0, Math.min(slides.length - 1, Number(ui[key]) || 0));
+  return `<div class="ch-car">
+    <div class="ch-car-stage">
+      <button class="ch-nav l" data-act="chStep" data-k="${key}" data-v="-1" aria-label="Vorheriges Diagramm">‹</button>
+      <div class="hf-pages ch-pages" data-k="${key}">${slides.map((sl) => `<div class="ch-slide">${sl.html}</div>`).join('')}</div>
+      <button class="ch-nav r" data-act="chStep" data-k="${key}" data-v="1" aria-label="Nächstes Diagramm">›</button>
+    </div>
+    <div class="ch-dots hf-dots">${slides.map((sl, i) => `<button class="${pg === i ? 'on' : ''}" data-act="hfPage" data-k="${key}" data-v="${i}" aria-label="${esc(sl.title)}"></button>`).join('')}</div>
+  </div>`;
 }
 
-/** Verlauf wie bei der Doppelquote: nach jedem Match der Gesamt-Average bis dahin (kumuliert: alle Punkte / alle Darts × 3).
-    Titel antippen → Menü: Average · First 9 Average (Standard: Average) */
+/** Verlauf wie bei der Doppelquote: nach jedem Match der Gesamt-Average bis dahin (kumuliert). Wischen zwischen Average & First 9. */
 export const AVG_KINDS = [['avg', 'Average gesamt'], ['f9', 'First 9 Average gesamt']];
 export function cumulativeAvg(series, kind = 'avg') {
   let p = 0, d = 0;
   return series.map((s) => { p += (kind === 'f9' ? s.p9 : s.pts) || 0; d += (kind === 'f9' ? s.d9 : s.darts) || 0; return d ? (p / d) * 3 : null; });
 }
-/** Average gesamt im Verlauf (wieder wie früher, auf Wunsch): nach jedem Match der Gesamt-Average bis dahin (kumuliert). */
 export function historyCharts(st, pid = '') {
-  const kind = ui.avgKind === 'f9' ? 'f9' : 'avg';
   const taps = pid ? st.series.map((s) => recAttrs({ mid: s.id }, pid)) : null;
-  const vals = cumulativeAvg(st.series, kind);
-  const label = AVG_KINDS.find(([k]) => k === kind)[1];
-  return chartBox(pickTitle('avg', AVG_KINDS, kind, label), kind === 'f9' ? 'First-9-Average insgesamt nach jedem Match' : 'Average insgesamt nach jedem Match',
-    lineChart(vals, vals, { ...ends(st), taps,
-      key: `<span><i style="background:var(--red)"></i>${kind === 'f9' ? 'First 9 Average' : 'Average'} insgesamt bis zu diesem Match</span>${taps ? '<span class="ck-tap">Punkt antippen = Match</span>' : ''}` }));
+  const slide = (kind, title, sub, lbl) => {
+    const vals = cumulativeAvg(st.series, kind);
+    return {
+      title,
+      html: chartBox(title, sub, lineChart(vals, vals, { ...ends(st), taps,
+        key: `<span><i style="background:var(--red)"></i>${lbl} insgesamt bis zu diesem Match</span>${taps ? '<span class="ck-tap">Punkt antippen = Match</span>' : ''}` })),
+    };
+  };
+  return chartCarousel('avgPage', [
+    slide('avg', 'Average gesamt', 'Average insgesamt nach jedem Match', 'Average'),
+    slide('f9', 'First 9 Average gesamt', 'First-9-Average insgesamt nach jedem Match', 'First 9 Average'),
+  ]);
 }
 /** Doppelquote insgesamt im Verlauf: nach jedem Match die Gesamtquote bis dahin (kumuliert, nicht pro Match).
     Die Kurve beginnt erst ab DBL_MIN Doppelversuchen – vorher springt sie zu stark (100 % … 0 %). */

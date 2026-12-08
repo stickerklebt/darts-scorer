@@ -6,7 +6,7 @@ import { esc, fmt, pcVars } from './common.js';
 import { icon, stars, fuse, sparkles, numRing } from './svg.js';
 import { heatBoard, ratingColor } from './board.js';
 import { spotSVG } from './dblspot.js';
-import { historyCharts, distChart, doubleChart, pickTitle } from './stats-extra.js';
+import { historyCharts, distChart, doubleChart, chartCarousel } from './stats-extra.js';
 import { recAttrs } from './legdetail.js';
 import { rv } from './reveal.js';
 import { legCurve } from '../situations.js';
@@ -194,15 +194,12 @@ function coRangeChart(st, title) {
 }
 /** „Scoring“: zuerst die Verläufe, darunter alles Weitere eingeklappt */
 function moreTab(st, pid) {
-  // Average-Verlauf, Aufnahmen im Leg, Doppelquote-Verlauf, Verteilung der Aufnahmen. Checkout steht im Reiter Doppel.
   const lc = legCurve(matchesOf(S.matches, pid, S.statsPeriod), pid);
-  // Verteilung der Aufnahmen (Standard) und Aufnahmen im Leg teilen sich einen Kasten – lange auf den Titel drücken schaltet um
-  const DIST_KINDS = [['dist', 'Verteilung der Aufnahmen'], ['leg', 'Aufnahmen im Leg'], ['co', 'Checkout-Quote je Rest']];
-  const dk = ui.distKind === 'leg' || ui.distKind === 'co' ? ui.distKind : 'dist';
-  const title = pickTitle('dist', DIST_KINDS, dk, DIST_KINDS.find(([k]) => k === dk)[1]);
-  const distBox = dk === 'co' ? coRangeChart(st, title) : dk === 'leg'
-    ? chartBox(title, `Ø Punkte je Aufnahme von 501 bis 170${lc.avgTurns ? ` · im Schnitt ${fmt(lc.avgTurns, 1)} Aufnahmen` : ''}`, legCurveChart(lc.points))
-    : distChart(st, title);
+  const distBox = chartCarousel('distPage', [
+    { title: 'Verteilung der Aufnahmen', html: distChart(st, 'Verteilung der Aufnahmen') },
+    { title: 'Aufnahmen im Leg', html: chartBox('Aufnahmen im Leg', `Ø Punkte je Aufnahme von 501 bis 170${lc.avgTurns ? ` · im Schnitt ${fmt(lc.avgTurns, 1)} Aufnahmen` : ''}`, legCurveChart(lc.points)) },
+    { title: 'Checkout-Quote je Rest', html: coRangeChart(st, 'Checkout-Quote je Rest') },
+  ]);
   return block('', historyCharts(st, pid) + distBox + doubleChart(st, pid));
 }
 
