@@ -642,3 +642,4 @@ Offen: E-Mail-Bestätigung.
 - Partyspiele-Kacheln (Walze + Raster) im Stil der Play-Kästen: schwarzer Grund, drehender Silber/Bordeaux-Metallrand (bmSpin, versetzt), Namen in Silber-Metall.
 - Startseite: nie IM Fell – Grundschrift überall Apple-System (`body .stage.promo *`), Überschriften Playfair, große Zahlen League Gothic bzw. SF.
 - Haupt-Reiter wie die Instagram-Leiste: gewählter Reiter mit eigener heller Pille dahinter (rgba weiß .16), inaktive 60 % Weiß, Leiste dunkles Glas.
+- Startseite › Kamera: zwei Geräte-Skizzen (Handy filmt Board · Tablet zählt automatisch, Rest 81 / T20 · 60) mit nummerierten Schritten und Code-Pille dazwischen, am Handy untereinander.

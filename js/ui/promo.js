@@ -167,22 +167,27 @@ export function promoView() {
     <section id="pr-cam" class="ap-tile ap-rev">
       <h2 class="ap-t-h">Kamera-Erkennung.</h2>
       <p class="ap-t-sub">Handy ans Board. Jeder Dart zählt automatisch.</p>
-      <div class="ap-t-vis ap-cam-simple">
-            <div class="ap-cam-min" aria-hidden="true">
-              <div class="ap-cm-node">
-                <svg viewBox="0 0 80 80" class="ap-cm-ic">
-                  <circle cx="40" cy="40" r="30" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1.2"/>
-                  <circle cx="40" cy="40" r="24" fill="none" stroke="#d93256" stroke-width="3" stroke-dasharray="9 5"/>
-                  <circle cx="40" cy="40" r="4" fill="#d93256"/>
-                </svg>
-                <span>Handy filmt Board</span>
-              </div>
-              <div class="ap-cm-arrow"><span class="ap-beam-line"></span><span class="ap-beam-pill">Code</span><span class="ap-beam-line"></span></div>
-              <div class="ap-cm-node">
-                <b>T20 · 60</b>
-                <span>Scoreboard zählt</span>
-              </div>
-            </div>
+      <div class="ap-t-vis">
+        <!-- In drei Schritten erklärt: Handy filmt · Code verbindet · Scoreboard zählt -->
+        <ol class="ap-steps">
+          <li class="ap-step">
+            <div class="ap-dev ap-dev-phone" aria-hidden="true"><i class="ap-dev-lens"></i><svg viewBox="0 0 100 100" class="ap-dev-board">
+              <circle cx="50" cy="50" r="44" fill="#141418" stroke="rgba(255,255,255,.25)" stroke-width="1.5"/>
+              <circle cx="50" cy="50" r="34" fill="none" stroke="#b3243f" stroke-width="5" stroke-dasharray="7 6"/>
+              <circle cx="50" cy="50" r="20" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1.2"/>
+              <circle cx="50" cy="50" r="5" fill="#d93256"/>
+              <path d="M58 26 l14 -12" stroke="#f5f5f7" stroke-width="2.4" stroke-linecap="round"/><circle cx="58" cy="26" r="2.2" fill="#fff"/>
+              <rect x="6" y="6" width="88" height="88" rx="10" fill="none" stroke="#3fdc8a" stroke-width="1.4" stroke-dasharray="10 70" opacity=".8"/>
+            </svg></div>
+            <b><i>1</i>Handy filmt das Board</b>
+          </li>
+          <li class="ap-step-link" aria-hidden="true"><span></span><em>482 913</em><span></span></li>
+          <li class="ap-step">
+            <div class="ap-dev ap-dev-tab" aria-hidden="true"><div class="ap-dev-scr"><small>Rest</small><strong>81</strong><span>T20 · 60</span></div></div>
+            <b><i>2</i>Tablet zählt automatisch</b>
+          </li>
+        </ol>
+        <p class="ap-steps-note">Mit einem Code verbunden – ohne Kabel, ohne Spezial-Hardware.</p>
       </div>
     </section>
 
