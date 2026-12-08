@@ -646,3 +646,4 @@ Offen: E-Mail-Bestätigung.
 - Demo-Spieler: eigene Streuung aufs Doppel (`dsigma` = 0,75 × sigma → Doppelquote ≈ 33 % statt 27 %) und an jedem Checkout-Doppel eine Trefferstelle (`addSpots` in demo.js; Bull als x/y). Treffer-Sterne im Doppel/Bull kleiner (6 bzw. RB × 0,085).
 - Startseite-Hero (`.ap-dc`): riesiger Satz in League Gothic – links oben „DARTS AUF“, rechts unten „PROFI-NIVEAU.“ (Silber) –, dazwischen schräg (3D) das gezeichnete iPhone mit dem Play-Reiter, roter Schein dahinter; darunter „Kostenlos anmelden“.
 - Startseite › Statistiken: unter Heatmap/Balken „Und das ist erst der Anfang.“ + zwei gegenläufige Laufbänder mit 24 Kennzahlen-Chips (`STAT_ROWS` in promo.js), stehen still bei „Bewegung aus“.
+- Startseite: Statistiken direkt nach dem Hero, danach Kamera (nur Titel, keine Unterzeile, Schritte ohne Nummern); linkes Handy zeigt das echte Board-Foto `assets/promo/board-cam.jpg` mit grünem Erkennungsrahmen, Treffer-Kreis und REC.

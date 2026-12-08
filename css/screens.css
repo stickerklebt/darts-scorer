@@ -5809,3 +5809,21 @@ body .game .sbp-rem .od-d.roll.up .od-new { animation: odInUp .36s cubic-bezier(
 html.no-motion .game .sbp-rem .od-old { display: none; }
 html.no-motion .game .sbp-rem .od-new { animation: none !important; }
 @media (prefers-reduced-motion: reduce) { .game .sbp-rem .od-old { display: none; } .game .sbp-rem .od-new { animation: none !important; } }
+
+/* Startseite › Kamera: echtes Board-Foto im Handy (Kamerabild), Erkennungsrahmen + Treffer, keine Schritt-Nummern */
+.promo .ap-dev-cam { padding: 6px !important; overflow: hidden; }
+.promo .ap-dev-cam img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; border-radius: 20px; display: block; }
+.promo .ap-dev-cam .ap-dev-lens { z-index: 2; }
+.promo .ap-cam-frame { position: absolute; left: 21%; right: 6%; top: 20%; bottom: 19%; z-index: 1; pointer-events: none;
+  background:
+    linear-gradient(#3fdc8a, #3fdc8a) left top / 16px 2px no-repeat, linear-gradient(#3fdc8a, #3fdc8a) left top / 2px 16px no-repeat,
+    linear-gradient(#3fdc8a, #3fdc8a) right top / 16px 2px no-repeat, linear-gradient(#3fdc8a, #3fdc8a) right top / 2px 16px no-repeat,
+    linear-gradient(#3fdc8a, #3fdc8a) left bottom / 16px 2px no-repeat, linear-gradient(#3fdc8a, #3fdc8a) left bottom / 2px 16px no-repeat,
+    linear-gradient(#3fdc8a, #3fdc8a) right bottom / 16px 2px no-repeat, linear-gradient(#3fdc8a, #3fdc8a) right bottom / 2px 16px no-repeat; }
+.promo .ap-cam-hit { position: absolute; left: 47%; top: 37.5%; width: 16px; height: 16px; margin: -8px 0 0 -8px; z-index: 1; border-radius: 50%;
+  border: 2px solid #ff3b5c; box-shadow: 0 0 0 3px rgba(255,59,92,.25), 0 0 12px rgba(255,59,92,.7); animation: apCamHit 2.4s ease-in-out infinite; }
+@keyframes apCamHit { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.35); opacity: .7; } }
+.promo .ap-cam-rec { position: absolute; top: 34px; right: 16px; z-index: 2; font-style: normal; font-size: 9px; font-weight: 700; letter-spacing: .1em; color: #fff;
+  padding: 2px 6px 2px 14px; border-radius: 999px; background: rgba(0,0,0,.55); }
+.promo .ap-cam-rec::before { content: ''; position: absolute; left: 5px; top: 50%; width: 5px; height: 5px; margin-top: -2.5px; border-radius: 50%; background: #ff3b30; }
+html.no-motion .promo .ap-cam-hit { animation: none; }
