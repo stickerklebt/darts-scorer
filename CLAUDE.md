@@ -641,5 +641,5 @@ Offen: E-Mail-Bestätigung.
 - Spielhistorie › Papierkorb (Symbol oben rechts, Zahl = Anzahl): gelöschte Spiele landen in `S.trash` (nur auf diesem Gerät, 30 Tage, max. 100); „Zurückholen“ legt sie wieder in `S.matches` (Sync lädt sie erneut hoch, Server setzt deleted = 0), ✕ = endgültig (`restoreMatch`/`purgeMatch`/`pruneTrash` in history.js).
 - Partyspiele-Kacheln (Walze + Raster) im Stil der Play-Kästen: schwarzer Grund, drehender Silber/Bordeaux-Metallrand (bmSpin, versetzt), Namen in Silber-Metall.
 - Startseite: nie IM Fell – Grundschrift überall Apple-System (`body .stage.promo *`), Überschriften Playfair, große Zahlen League Gothic bzw. SF.
-- Haupt-Reiter: Leiste wie vorher; gewählter Reiter mit eigener Pille (leicht hell) und feinem roten Ring + Schein, wie die Auswahl bei Instagram.
+- Haupt-Reiter: Leiste wie vorher; gewählter Reiter sehr hell (weißer Schein) mit weißem Rauch dahinter (radial, unscharf) – keine Pille, kein roter Ring.
 - Startseite › Kamera: zwei Geräte-Skizzen (Handy filmt Board · Tablet zählt automatisch, Rest 81 / T20 · 60) mit nummerierten Schritten und Code-Pille dazwischen, am Handy untereinander.
