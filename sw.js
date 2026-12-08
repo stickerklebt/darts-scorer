@@ -1,5 +1,5 @@
 // Offline-Cache: App startet ohne Internet, Updates werden im Hintergrund geladen.
-const CACHE = 'dartscorer-v558';
+const CACHE = 'dartscorer-v559';
 const ASSETS = [
   './', './index.html', './manifest.webmanifest', './dartvader-180.png', './dartvader-512.png', './dartvader.svg', './favicon.ico',
   './css/tokens.css', './css/base.css', './css/screens.css', './css/fx.css',

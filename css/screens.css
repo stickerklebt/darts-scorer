@@ -5568,3 +5568,6 @@ body .tabs .tab.on > span { color: #ffffff !important; -webkit-text-fill-color: 
   .promo .ap-step-link span:last-child { background: linear-gradient(180deg, rgba(217,50,86,.9), transparent); }
 }
 .promo .ap-vis-cap { margin: 18px 0 0 !important; text-align: center; font-size: 17px !important; color: #a1a1a6 !important; }
+/* Startseite: „Demo ansehen“ oben rechts neben Anmelden (leiser Text-Link) */
+.promo .ap-nav-demo { margin-right: 16px; padding: 8px 4px; color: #c9ccd1; font-size: 15px !important; font-weight: 500 !important; }
+.promo .ap-nav-demo:hover { color: #fff; }

@@ -136,6 +136,7 @@ export function promoView() {
       <div class="ap-wrap ap-nav-in">
         <button class="ap-brand" data-act="promoJump" data-v="pr-top">${starSvg(18, 'ap-brand-ic')}<span>DartVader</span></button>
         <div class="ap-nav-act">
+          <button class="ap-nav-demo" data-act="simUser">Demo ansehen</button>
           <button class="ap-nav-cta" data-act="promoLogin">Anmelden</button>
         </div>
       </div>
@@ -158,8 +159,7 @@ export function promoView() {
           </div>
         </div>
         <h1 class="ap-t-h">Darts auf Profi-Niveau.</h1>
-        <p class="ap-t-sub">Kostenlos. Mit Kamera-Erkennung.</p>
-        <div class="ap-t-links"><button class="ap-pill" data-act="promoLogin">Kostenlos anmelden</button></div><button class="ap-demo-link" data-act="simUser">Demo ansehen ›</button>
+        <div class="ap-t-links"><button class="ap-pill" data-act="promoLogin">Kostenlos anmelden</button></div>
     </section>
 
     <section id="pr-cam" class="ap-tile ap-rev">
