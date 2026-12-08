@@ -5335,3 +5335,10 @@ html.no-motion .su-how-b::before, html.no-motion .su-how-b .sh-bg { animation: n
 /* Startseite: iPad ganz oben, Headline darunter */
 .ap-hero-in > .ap-ipad-stage:first-child { margin-top: 0 !important; margin-bottom: clamp(28px, 5vw, 56px) !important; }
 .ap-hero-in > .ap-ipad-stage:first-child + .ap-h1 { margin-top: 0 !important; }
+
+/* Startseite in Playfair Display (wie „sticker“): ruhig, normal gewichtet, ohne Sperrung */
+.promo, .promo .ap-h1, .promo .ap-h2, .promo .ap-metal, .promo .ap-big-quote { --ap-serif: 'Playfair Display', Georgia, serif; }
+.promo .ap-h1, .promo .ap-h2, .promo .ap-big-quote, .promo .ap-metal { font-family: 'Playfair Display', Georgia, serif !important; font-weight: 400 !important; letter-spacing: -.005em !important; font-variant-numeric: lining-nums; }
+.promo .ap-h2 em { font-weight: 400; }
+.promo, .promo p, .promo li, .promo small, .promo .ap-sub, .promo .ap-big-quote, .promo button, .promo a, .promo nav, .promo h3, .promo h4 { font-family: 'Playfair Display', Georgia, serif !important; font-variant-numeric: lining-nums; }
+.promo button, .promo a { letter-spacing: .01em !important; text-transform: none !important; }
