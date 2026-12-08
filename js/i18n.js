@@ -367,6 +367,18 @@ export const DICT = {
   '© 2026 DartVader. Alle Rechte vorbehalten.': '© 2026 DartVader. All rights reserved.',
   '‹ Startseite': '‹ Home',
   'Zurück zur Startseite': 'Back to home',
+  'Kamera-Wurferkennung mit deinem Handy. Kostenlos.': 'Camera dart detection with your phone. Free.',
+  'Ohne Spezial-Hardware · iPhone, iPad, Android & Desktop · Keine Werbung': 'No special hardware · iPhone, iPad, Android & desktop · No ads',
+  'Kurz gefragt.': 'Quick answers.',
+  'Was kostet DartVader?': 'What does DartVader cost?',
+  'Nichts. Keine Werbung, kein Abo.': 'Nothing. No ads, no subscription.',
+  'Brauche ich eine Kamera?': 'Do I need a camera?',
+  'Nein. Tippen geht immer – die Kamera ist ein Extra mit deinem Handy.': 'No. Tapping always works – the camera is an extra with your phone.',
+  'Was passiert mit meinen Daten?': 'What happens to my data?',
+  'Sie gehören dir: gesichert in deinem Konto, nie weitergegeben.': 'It is yours: backed up in your account, never shared.',
+  'Kostenlos anmelden': 'Sign up free',
+  'Oder erst die Demo ansehen ›': 'Or try the demo first ›',
+  'Ein Konto, alle Geräte.': 'One account, all devices.',
 };
 
 /** Texte mit Zahlen/Namen */

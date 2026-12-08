@@ -161,8 +161,9 @@ export function promoView() {
           </div>
         </div>
         <h1 class="ap-t-h ap-metal">Darts. Auf Profi-Niveau.</h1>
-        <p class="ap-t-sub">Der Darts-Scorer für Handy, Tablet und Browser.</p>
+        <p class="ap-t-sub">Kamera-Wurferkennung mit deinem Handy. Kostenlos.</p>
         <div class="ap-t-links"><button class="ap-pill" data-act="promoLogin">Kostenlos anmelden</button></div><button class="ap-demo-link" data-act="simUser">Oder erst die Demo ansehen ›</button>
+        <p class="ap-trust">Ohne Spezial-Hardware · iPhone, iPad, Android &amp; Desktop · Keine Werbung</p>
     </section>
 
     <section id="pr-cam" class="ap-tile ap-rev">
@@ -205,12 +206,23 @@ export function promoView() {
       <div class="ap-tile sm ap-t-alt"><h3 class="ap-t-h">Jedes Leg gespeichert.</h3><p class="ap-t-sub">Bestes Leg, jede Aufnahme, ganze Historie.</p><div class="ap-phone" aria-hidden="true"><i class="ap-ph-isl"></i><div class="ap-ph-scr"><small>BESTES LEG</small><b class="ap-ph-n">12</b><b class="ap-ph-refl">12</b><span class="ap-ph-foot">Darts</span></div></div></div>
     </section>
 
+    <section class="ap-tile ap-t-alt ap-faq ap-rev">
+      <h2 class="ap-t-h">Kurz gefragt.</h2>
+      <dl class="ap-faq-l">
+        <div><dt>Was kostet DartVader?</dt><dd>Nichts. Keine Werbung, kein Abo.</dd></div>
+        <div><dt>Brauche ich eine Kamera?</dt><dd>Nein. Tippen geht immer – die Kamera ist ein Extra mit deinem Handy.</dd></div>
+        <div><dt>Was passiert mit meinen Daten?</dt><dd>Sie gehören dir: gesichert in deinem Konto, nie weitergegeben.</dd></div>
+      </dl>
+    </section>
+
     <section class="ap-tile ap-t-close ap-rev">
       <div class="ap-close-star" aria-hidden="true">${starSvg(44)}</div>
       <h2 class="ap-t-h">Kostenlos. Werbefrei.</h2>
       <p class="ap-t-sub">Ein Konto, alle Geräte.</p>
       <div class="ap-t-links"><button class="ap-pill" data-act="promoLogin">Kostenlos anmelden</button></div><button class="ap-demo-link" data-act="simUser">Oder erst die Demo ansehen ›</button>
     </section>
+
+    <div class="ap-sticky" aria-hidden="false"><button class="ap-pill" data-act="promoLogin">Kostenlos anmelden</button></div>
 
     <footer class="ap-foot">
       <div class="ap-wrap">

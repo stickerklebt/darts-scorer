@@ -5399,3 +5399,16 @@ html.no-motion .promo .ap-pill { transition: none; }
 .promo .ap-nav-insta { display: inline-flex; align-items: center; gap: 6px; margin-right: 14px; color: #d6d8dc; font-size: 14px; text-decoration: none; }
 .promo .ap-nav-insta:hover { color: #fff; }
 @media (max-width: 520px) { .promo .ap-nav-insta span { display: none; } .promo .ap-nav-insta svg { width: 22px; height: 22px; } }
+
+/* Startseite strategisch: Vertrauenszeile, kurze Antworten auf Einwände, Anmelde-Knopf am Handy immer erreichbar */
+.promo .ap-trust { margin: 18px 0 0 !important; font-size: 13.5px !important; color: #8e939b !important; letter-spacing: .01em; }
+.promo .ap-faq { padding-bottom: 48px; }
+.promo .ap-faq-l { width: 100%; max-width: 640px; margin: 28px auto 0; display: flex; flex-direction: column; gap: 0; text-align: left; }
+.promo .ap-faq-l > div { padding: 16px 4px; border-top: 1px solid rgba(255,255,255,.1); }
+.promo .ap-faq-l dt { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif; font-weight: 600; font-size: 17px; color: #f5f5f7; }
+.promo .ap-faq-l dd { margin: 4px 0 0; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif; font-size: 16px; line-height: 1.45; color: #a9adb4; }
+.promo .ap-sticky { display: none; }
+@media (max-width: 760px) {
+  .promo .ap-sticky { display: block; position: sticky; bottom: calc(env(safe-area-inset-bottom, 0px) + 12px); z-index: 30; text-align: center; margin: -8px 0 12px; pointer-events: none; }
+  .promo .ap-sticky .ap-pill { pointer-events: auto; box-shadow: 0 10px 30px rgba(0,0,0,.6); min-width: 70%; }
+}
