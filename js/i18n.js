@@ -395,6 +395,17 @@ export const DICT = {
   'Tablet zählt automatisch': 'Tablet scores automatically',
   'Mit einem Code verbunden – ohne Kabel, ohne Spezial-Hardware.': 'Linked with a code – no cables, no special hardware.',
   'Für jedes Doppel deine Quote.': 'Your hit rate on every double.',
+  'Freitag, 22:47': 'Friday, 10:47 pm',
+  'Noch ein Leg?': 'One more leg?',
+  'Und alle stehen auf.': 'And everyone stands up.',
+  'Game shot.': 'Game shot.',
+  'Doppel 16.': 'Double 16.',
+  'Du': 'You',
+  'Live. Jeder an seinem Board.': 'Live. Each at their own board.',
+  'Dein Abend am Board.': 'Your night at the board.',
+  'DartVader zählt mit, coacht dich – und feiert jede 180 mit dir.': 'DartVader keeps score, coaches you – and celebrates every 180 with you.',
+  'Morgen<br>besser.': 'Better<br>tomorrow.',
+  'Dein Fortschritt, Wurf für Wurf.': 'Your progress, dart by dart.',
 };
 
 /** Texte mit Zahlen/Namen */

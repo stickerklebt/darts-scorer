@@ -5,6 +5,7 @@
 import { S, ui } from '../store.js';
 import { renderDart } from './dartart.js';
 import { metalBadge } from './svg.js';
+import { realBoard } from './board.js';
 
 const STAR_PATH = 'M12 1C12.48 9.28 14.72 11.52 23 12C14.72 12.48 12.48 14.72 12 23C11.52 14.72 9.28 12.48 1 12C9.28 11.52 11.52 9.28 12 1Z';
 const starSvg = (size, cls = '') => `<svg class="${cls}" width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><path d="${STAR_PATH}" fill="currentColor"/></svg>`;
@@ -179,19 +180,19 @@ export function promoView() {
 
     <!-- Wie die Apple-Startseite: übereinander gestapelte Kacheln, je Kachel EINE Aussage (Titel · eine Zeile · zwei Knöpfe · Bild),
          darunter ein Raster kleinerer Kacheln. Wer nur scrollt, kennt nach wenigen Sekunden alles Wichtige. -->
-    <section id="pr-top" class="ap-bento">
-      <!-- Wie die Apple-Startseite: Mosaik aus großen, farbigen Kacheln mit je einem App-Teil, in der Mitte Headline + Knopf -->
-      <div class="bt bt-501">${BENTO.k501}</div>
-      <div class="bt bt-heat">${heatmapPreviewSvg()}</div>
-      <div class="bt bt-score">${BENTO.score}</div>
-      <div class="bt bt-tiles">${BENTO.tiles()}</div>
-      <div class="bt bt-180">${BENTO.k180}</div>
+    <section id="pr-top" class="ap-bento feel">
+      <!-- Gefühl statt Zahlen: der Abend am Board, der Moment der 180, das Game Shot, der Kumpel gegenüber -->
+      <div class="bt f-board"><div class="fb-light"></div>${realBoard([{ x: 0, y: -103, color: '#f5f5f7' }, { x: 6, y: -98, color: '#f5f5f7' }, { x: -5, y: -101, color: '#f5f5f7' }], 9)}</div>
+      <div class="bt f-night"><p><small>Freitag, 22:47</small><b>Noch ein Leg?</b></p></div>
+      <div class="bt f-180"><b>180!</b><small>Und alle stehen auf.</small></div>
+      <div class="bt f-shot"><em>Game shot.</em><small>Doppel 16.</small></div>
+      <div class="bt f-duel"><p><span>Du</span><i></i><span>Tim</span></p><small>Live. Jeder an seinem Board.</small></div>
       <div class="bt bt-main">
-        <h1 class="ap-t-h">Darts auf Profi-Niveau.</h1>
-        <p class="bt-sub">Kamera-Erkennung, Coaching-Statistiken, 30+ Partyspiele.</p>
+        <h1 class="ap-t-h">Dein Abend am Board.</h1>
+        <p class="bt-sub">DartVader zählt mit, coacht dich – und feiert jede 180 mit dir.</p>
         <div class="ap-t-links"><button class="ap-pill" data-act="promoLogin">Kostenlos anmelden</button></div>
       </div>
-      <div class="bt bt-avg">${BENTO.avg}</div>
+      <div class="bt f-better"><b>Morgen<br>besser.</b><small>Dein Fortschritt, Wurf für Wurf.</small></div>
     </section>
 
     <section id="pr-cam" class="ap-tile ap-rev">
