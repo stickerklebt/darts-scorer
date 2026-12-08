@@ -5,6 +5,7 @@
 import { S, ui } from '../store.js';
 import { renderDart } from './dartart.js';
 import { metalBadge } from './svg.js';
+import { metal501 } from './metal501.js';
 import { realBoard } from './board.js';
 
 const STAR_PATH = 'M12 1C12.48 9.28 14.72 11.52 23 12C14.72 12.48 12.48 14.72 12 23C11.52 14.72 9.28 12.48 1 12C9.28 11.52 11.52 9.28 12 1Z';
@@ -189,8 +190,17 @@ export function promoView() {
     <!-- Wie die Apple-Startseite: übereinander gestapelte Kacheln, je Kachel EINE Aussage (Titel · eine Zeile · zwei Knöpfe · Bild),
          darunter ein Raster kleinerer Kacheln. Wer nur scrollt, kennt nach wenigen Sekunden alles Wichtige. -->
     <section id="pr-top" class="ap-tile ap-t-hero ap-hand">
-      <!-- Ganz oben nur Hand und Handy mit der App, darunter der Satz und Anmelden -->
-      <div class="ap-hand-img"><img src="assets/promo/hand-phone.jpg" alt="Eine Hand hält ein iPhone mit der DartVader-App: 501 Double Out und Partyspiele" width="970" height="1640" loading="eager" decoding="async"></div>
+      <!-- Hand mit iPhone (freigestellt), im Bildschirm der echte Play-Reiter der App – gezeichnet, damit er gestochen scharf ist -->
+      <div class="ap-hand2">
+        <img class="ap-hand2-img" src="assets/promo/hand-iphone.png" alt="" width="1120" height="1820" loading="eager" decoding="async">
+        <div class="ap-hand2-scr" role="img" aria-label="DartVader auf dem iPhone: 501 Double Out und Partyspiele">
+          <div class="ps-status"><b>9:41</b><span></span></div>
+          <div class="ps-501">${metal501('Double Out')}</div>
+          <div class="ps-party">Partyspiele</div>
+          <div class="ps-tabs"><b>PLAY</b><span>STATS</span><span>MORE</span></div>
+          <i class="ps-island"></i>
+        </div>
+      </div>
       <h1 class="ap-t-h">Darts auf Profi-Niveau.</h1>
       <div class="ap-t-links"><button class="ap-pill" data-act="promoLogin">Kostenlos anmelden</button></div>
     </section>

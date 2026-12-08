@@ -5731,3 +5731,30 @@ html.no-motion .promo .ap-wall-track { animation: none; }
 html.no-motion .promo .ap-hand-img img { animation: none; }
 @media (prefers-reduced-motion: reduce) { .promo .ap-hand-img img { animation: none; } }
 .promo .ap-hand .ap-t-h { position: relative; z-index: 1; font-size: clamp(40px, 6.4vw, 80px) !important; }
+
+/* ================= Startseite-Hero: Hand mit iPhone, im Bildschirm der Play-Reiter (gezeichnet, scharf) ================= */
+.promo .ap-hand-img { display: none !important; }
+.promo .ap-hand2 { position: relative; width: min(560px, 96vw); margin: -10px auto -60px; container-type: inline-size; }
+.promo .ap-hand2-img { display: block; width: 100%; height: auto; -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 98%); mask-image: linear-gradient(to bottom, #000 72%, transparent 98%); }
+/* Bildschirmfläche aus dem Foto gemessen: links 38,84 %, oben 13,05 %, Breite 29,91 %, Höhe 39,56 % */
+.promo .ap-hand2-scr { position: absolute; left: 38.84%; top: 13.05%; width: 29.91%; height: 39.56%; border-radius: 9% / 4.4%; overflow: hidden;
+  background: #0a0a0c; display: flex; flex-direction: column; align-items: center; padding: 14% 6% 6%; gap: 4%; box-sizing: border-box; }
+.promo .ps-status { position: absolute; top: 2.2%; left: 9%; right: 9%; display: flex; justify-content: space-between; align-items: center; }
+.promo .ps-status b { font-size: 2.1cqw; font-weight: 600; color: #fff; }
+.promo .ps-status span { width: 4cqw; height: 1.3cqw; border-radius: 3px; border: 1px solid rgba(255,255,255,.8); }
+.promo .ps-island { position: absolute; top: 1.3%; left: 34.5%; width: 31%; height: 4.6%; border-radius: 999px; background: #000; }
+.promo .ps-501 { width: 100%; aspect-ratio: 1 / .78; border-radius: 6cqw; display: flex; align-items: center; justify-content: center; border: 1.5px solid transparent;
+  background: linear-gradient(#050505, #050505) padding-box, conic-gradient(from var(--bmA), #ffffff 0deg, #9aa0a8 40deg, #e9ecf0 80deg, #6b1226 130deg, #e05a78 165deg, #3d0714 195deg, #c42a4b 225deg, #f2f4f7 270deg, #7d838d 310deg, #dfe3e8 360deg) border-box;
+  animation: bmSpin 7s linear infinite; }
+.promo .ps-501 .m501 { width: 78%; }
+.promo .ps-party { width: 100%; padding: 3.2cqw 0; border-radius: 3cqw; text-align: center; border: 1.5px solid transparent;
+  background: linear-gradient(#050505, #050505) padding-box, conic-gradient(from var(--bmA), #ffffff 0deg, #9aa0a8 40deg, #e9ecf0 80deg, #6b1226 130deg, #e05a78 165deg, #3d0714 195deg, #c42a4b 225deg, #f2f4f7 270deg, #7d838d 310deg, #dfe3e8 360deg) border-box;
+  animation: bmSpin 7s linear infinite; animation-delay: -3.5s;
+  font-family: 'Playfair Display', serif !important; font-size: 3.6cqw; letter-spacing: .18em; text-transform: uppercase;
+  background-clip: padding-box, border-box; color: #eef0f3; }
+.promo .ps-tabs { position: absolute; bottom: 4%; left: 50%; transform: translateX(-50%); display: flex; gap: 3.2cqw; padding: 1.6cqw 3.4cqw; border-radius: 999px; border: 1px solid rgba(255,255,255,.22); background: #050505;
+  font-family: 'Cinzel', serif !important; font-size: 1.7cqw; letter-spacing: .14em; white-space: nowrap; }
+.promo .ps-tabs b { color: #fff; text-shadow: 0 0 6px rgba(255,255,255,.8); font-weight: 700; } .promo .ps-tabs span { color: rgba(235,238,242,.6); }
+html.no-motion .promo .ps-501, html.no-motion .promo .ps-party { animation: none; }
+.promo .ap-hand .ap-t-h { margin-top: 0 !important; }
+@media (max-width: 600px) { .promo .ap-hand2 { width: 112vw; margin-left: -12vw; } }
