@@ -1,354 +1,341 @@
-/* Produkt-Startseite (Apple-Produktseiten-Ästhetik für DartVader):
-   Schwebendes iPad im dunklen Studio-Raum mit dem echten PLAY-Reiter, ruhige Statements,
-   schlanke Kamera-Sektion, Statistik-Statement + interaktive Bühne, schlichte Freunde-Sektion,
-   offizieller Website-Footer inkl. Instagram @dartvader.pro. */
-import { S, ui } from '../store.js';
-import { renderDart } from './dartart.js';
-import { metalBadge } from './svg.js';
-import { metal501 } from './metal501.js';
-import { realBoard } from './board.js';
+/* Produkt-Startseite (vor der Anmeldung), Klassen `.stage.promo.dv` / `.dv-*`.
+   Ruhig und präzise statt Template-Glanz: League Gothic für Zahlen und Titel, Cinzel für Spielernamen,
+   Bordeaux als einzige Akzentfarbe, Haarlinien statt Glas/Glow. Rechts im Hero ein bedienbares 501-Scoreboard
+   (rechnet mit der echten Checkout-Tabelle aus checkout.js). Alle Texte deutsch – `translate()` in main.js übersetzt. */
+import { S } from '../store.js';
+import { route, label, POSS, BOGEYS } from '../checkout.js';
+import { translate, tr as trText } from '../i18n.js';
 
-const STAR_PATH = 'M12 1C12.48 9.28 14.72 11.52 23 12C14.72 12.48 12.48 14.72 12 23C11.52 14.72 9.28 12.48 1 12C9.28 11.52 11.52 9.28 12 1Z';
-const starSvg = (size, cls = '') => `<svg class="${cls}" width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><path d="${STAR_PATH}" fill="currentColor"/></svg>`;
-const instaSvg = () => `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".9" fill="currentColor" stroke="none"/></svg>`;
+/* Logo: zwei Flügel + roter Keil (kein Stern) */
+export const dvMark = (size) => `<svg class="dv-mark" viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" aria-hidden="true">
+  <polygon points="2.5,3.5 8,3.5 11.2,15.5 11.2,21" fill="currentColor"/>
+  <polygon points="21.5,3.5 16,3.5 12.8,15.5 12.8,21" fill="currentColor"/>
+  <polygon points="10.4,3.5 13.6,3.5 12,11.5" fill="#b3243f"/>
+</svg>`;
+const instaSvg = () => `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>`;
+const INSTA = 'https://www.instagram.com/dartvader.pro';
 
-/* Mini-Doppel-Heatmap-SVG für die interaktive Bühne */
-function heatmapPreviewSvg() {
-  const hot = [0.92, 0.35, 0.28, 0.86, 0.45, 0.72, 0.22, 0.62, 0.3, 0.78, 0.4, 0.55, 0.25, 0.68, 0.32, 0.96, 0.48, 0.74, 0.38, 0.88];
-  const colorOf = (t) => (t > 0.9 ? '#f4f6f9' : t > 0.78 ? '#e24c6b' : t > 0.6 ? '#b3243f' : t > 0.4 ? '#6e1429' : '#2a0913');
-  let segs = '';
-  const r1 = 80, r2 = 94, rIn = 46, rOut = 54;
+/* Offizielle Reihenfolge im Uhrzeigersinn, oben die 20 */
+export const BOARD_ORDER = [20, 1, 18, 4, 13, 6, 10, 15, 2, 17, 3, 19, 7, 16, 8, 11, 14, 9, 12, 5];
+const pt = (r, deg) => { const a = ((deg - 90) * Math.PI) / 180; return [+(Math.cos(a) * r).toFixed(2), +(Math.sin(a) * r).toFixed(2)]; };
+
+/* Feines Drahtschema der Scheibe hinter dem Hero (1px, kaum sichtbar) */
+function heroWireSvg() {
+  const circles = [16, 40, 206, 224, 326, 344, 378].map((r) => `<circle r="${r}" fill="none" stroke="rgba(238,240,243,0.085)" stroke-width="1"/>`).join('');
+  let spokes = '';
   for (let i = 0; i < 20; i++) {
-    const a0 = ((i * 18 - 9) - 90) * Math.PI / 180;
-    const a1 = ((i * 18 + 9) - 90) * Math.PI / 180;
-    const x1 = (Math.cos(a0) * r2).toFixed(1), y1 = (Math.sin(a0) * r2).toFixed(1);
-    const x2 = (Math.cos(a1) * r2).toFixed(1), y2 = (Math.sin(a1) * r2).toFixed(1);
-    const x3 = (Math.cos(a1) * r1).toFixed(1), y3 = (Math.sin(a1) * r1).toFixed(1);
-    const x4 = (Math.cos(a0) * r1).toFixed(1), y4 = (Math.sin(a0) * r1).toFixed(1);
-    const tx1 = (Math.cos(a0) * rOut).toFixed(1), ty1 = (Math.sin(a0) * rOut).toFixed(1);
-    const tx2 = (Math.cos(a1) * rOut).toFixed(1), ty2 = (Math.sin(a1) * rOut).toFixed(1);
-    const tx3 = (Math.cos(a1) * rIn).toFixed(1), ty3 = (Math.sin(a1) * rIn).toFixed(1);
-    const tx4 = (Math.cos(a0) * rIn).toFixed(1), ty4 = (Math.sin(a0) * rIn).toFixed(1);
-    segs += `<path d="M${x1} ${y1}A${r2} ${r2} 0 0 1 ${x2} ${y2}L${x3} ${y3}A${r1} ${r1} 0 0 0 ${x4} ${y4}Z" fill="${colorOf(hot[i])}" stroke="#08080a" stroke-width="1.2"/>`;
-    segs += `<path d="M${tx1} ${ty1}A${rOut} ${rOut} 0 0 1 ${tx2} ${ty2}L${tx3} ${ty3}A${rIn} ${rIn} 0 0 0 ${tx4} ${ty4}Z" fill="rgba(255,255,255,.04)" stroke="#08080a" stroke-width="1"/>`;
+    const [x1, y1] = pt(40, i * 18 - 9), [x2, y2] = pt(344, i * 18 - 9);
+    spokes += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="rgba(238,240,243,0.075)" stroke-width="1"/>`;
   }
-  const stars = [[-54, -67], [-47, -71], [-51, -63], [-42, -74], [-58, -62]].map(([x, y]) =>
-    `<g transform="translate(${x} ${y}) scale(0.32) translate(-12 -12)"><path d="${STAR_PATH}" fill="#ffffff" stroke="#08080a" stroke-width="4" paint-order="stroke fill"/></g>`
-  ).join('');
-  return `<svg class="ap-hm-svg" viewBox="-114 -114 228 228" role="img" aria-label="Doppel-Heatmap">
-    <circle r="106" fill="#09090b" stroke="rgba(255,255,255,.12)" stroke-width="1.2"/>
-    <circle r="79" fill="#0d0d10" stroke="rgba(255,255,255,.06)" stroke-width="1"/>
-    ${segs}
-    <circle r="13" fill="#18181c" stroke="rgba(255,255,255,.1)" stroke-width="1"/>
-    <circle r="6" fill="#b3243f"/>
-    ${stars}
-  </svg>`;
+  return `<svg viewBox="-390 -390 780 780" width="100%" height="100%" aria-hidden="true">${circles}${spokes}</svg>`;
 }
 
-/* Average-Verlauf wie im Statistik-Reiter (Scoring › Average gesamt): rote Linie mit weißen Punkten, die über die Spiele ansteigt */
-function avgLinePreviewSvg() {
-  const vals = [48.2, 46.9, 50.4, 52.1, 51.6, 54.8, 56.2, 55.4, 58.9, 60.3, 59.1, 62.4, 63.8, 63.1, 65.7, 67.2, 66.4, 68.9, 70.6, 72.0];
-  const W = 420, H = 230, L = 14, R = 14, T = 22, B = 26, lo = 44, hi = 76, n = vals.length;
-  const x = (i) => L + (i / (n - 1)) * (W - L - R), y = (v) => T + (H - T - B) * (1 - (v - lo) / (hi - lo));
-  const grid = [50, 60, 70].map((v) => `<path d="M${L} ${y(v).toFixed(1)}H${W - R}" stroke="rgba(238,240,243,.16)" stroke-dasharray="3 5"/>`).join('');
-  const pts = vals.map((v, i) => `${x(i).toFixed(1)} ${y(v).toFixed(1)}`);
-  const area = `M${pts[0]}L${pts.slice(1).join('L')}L${x(n - 1).toFixed(1)} ${H - B}L${x(0).toFixed(1)} ${H - B}Z`;
-  const dots = vals.map((v, i) => `<rect x="${(x(i) - 3.2).toFixed(1)}" y="${(y(v) - 3.2).toFixed(1)}" width="6.4" height="6.4" fill="#f5f5f7" stroke="#08080a" stroke-width="1"/>`).join('');
-  return `<svg class="ap-line-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Average-Verlauf steigt">
-    <defs><linearGradient id="apAvgFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b3243f" stop-opacity=".35"/><stop offset="1" stop-color="#b3243f" stop-opacity="0"/></linearGradient>
-      <linearGradient id="apAvgLine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8f1c33"/><stop offset="1" stop-color="#ff5a7a"/></linearGradient></defs>
-    ${grid}<path d="M${L} ${H - B}H${W - R}" stroke="rgba(238,240,243,.35)"/>
-    <path d="${area}" fill="url(#apAvgFill)"/>
-    <path d="M${pts.join('L')}" fill="none" stroke="url(#apAvgLine)" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
-    ${dots}
-    <text x="${x(n - 1).toFixed(1)}" y="${(y(vals[n - 1]) - 12).toFixed(1)}" text-anchor="end" class="ap-line-v">72,0</text>
-  </svg>`;
+/* Doppelquote je Feld (Beispielwerte), stärkstes Feld D16 */
+const DBL_RATES = { 20: 0.37, 1: 0.14, 18: 0.24, 4: 0.21, 13: 0.16, 6: 0.19, 10: 0.34, 15: 0.11, 2: 0.22, 17: 0.13,
+  3: 0.12, 19: 0.18, 7: 0.10, 16: 0.44, 8: 0.38, 11: 0.14, 14: 0.17, 9: 0.15, 12: 0.28, 5: 0.13 };
+const rateColor = (r) => (r >= 0.4 ? '#eef0f3' : r >= 0.3 ? '#b3243f' : r >= 0.2 ? '#6e1429' : '#232329');
+function heatmapSvg() {
+  let paths = '', labels = '';
+  BOARD_ORDER.forEach((num, i) => {
+    const c = i * 18, rate = DBL_RATES[num];
+    const [ox0, oy0] = pt(96, c - 8.4), [ox1, oy1] = pt(96, c + 8.4), [ix1, iy1] = pt(74, c + 8.4), [ix0, iy0] = pt(74, c - 8.4);
+    paths += `<path d="M${ox0},${oy0} A96,96 0 0,1 ${ox1},${oy1} L${ix1},${iy1} A74,74 0 0,0 ${ix0},${iy0} Z" fill="${rateColor(rate)}"><title>D${num}: ${Math.round(rate * 100)} %</title></path>`;
+    const [tx0, ty0] = pt(56, c - 8.4), [tx1, ty1] = pt(56, c + 8.4), [bx1, by1] = pt(49, c + 8.4), [bx0, by0] = pt(49, c - 8.4);
+    paths += `<path d="M${tx0},${ty0} A56,56 0 0,1 ${tx1},${ty1} L${bx1},${by1} A49,49 0 0,0 ${bx0},${by0} Z" fill="#1b1b21"/>`;
+    const [lx, ly] = pt(111, c), hi = [16, 20, 8, 10].includes(num);
+    labels += `<text x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="central" font-size="${hi ? 9.5 : 8}" fill="${hi ? '#eef0f3' : '#656974'}">${num}</text>`;
+  });
+  return `<svg viewBox="-124 -124 248 248" role="img" aria-label="Doppelquote je Feld, stärkstes Feld D16 mit 44 Prozent">
+    <circle r="70" fill="none" stroke="#1f1f26" stroke-width="1"/><circle r="15" fill="#1e1e25" stroke="#2c2c35" stroke-width="1"/><circle r="7" fill="#6e1429"/>
+    ${paths}${labels}</svg>`;
 }
 
-/* Mini-Balkendiagramm für die interaktive Bühne („Checkout & Doppel gestellt“) */
-function coPreviewSvg() {
-  const data = [
-    ['2–40', 57, 91], ['41–60', 42, 84], ['61–80', 26, 72], ['81–100', 14, 58],
-    ['101–120', 11, 46], ['121–140', 5, 31], ['141–160', 3, 21], ['161–170', 0, 12],
-  ];
-  const W = 420, H = 196, base = 164, top = 26, maxH = base - top;
-  const bw = (W - 24) / data.length;
-  const bars = data.map(([lbl, co, set], i) => {
-    const x = 12 + i * bw + 6, w = bw - 12;
-    const hOut = (set / 100) * maxH, yOut = base - hOut;
-    const hIn = (co / 100) * maxH, yIn = base - hIn;
-    const cx = x + w / 2;
-    return `<rect x="${x.toFixed(1)}" y="${yOut.toFixed(1)}" width="${w.toFixed(1)}" height="${hOut.toFixed(1)}" rx="3" fill="none" stroke="rgba(238,240,243,.58)" stroke-width="1.4"/>
-      ${hIn > 0 ? `<rect x="${x.toFixed(1)}" y="${yIn.toFixed(1)}" width="${w.toFixed(1)}" height="${hIn.toFixed(1)}" rx="2.5" fill="#b3243f"/>` : ''}
-      <text x="${cx.toFixed(1)}" y="${H - 8}" class="ap-cb-x" text-anchor="middle">${lbl}</text>`;
-  }).join('');
-  return `<svg class="ap-co-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Checkout-Quote je Rest">
-    <line x1="12" y1="${base}" x2="${W - 12}" y2="${base}" stroke="rgba(255,255,255,.16)" stroke-width="1"/>
-    ${bars}
-  </svg>
-  <div class="ap-co-leg"><span><i class="f"></i>Gecheckt</span><span><i class="o"></i>Doppel gestellt</span></div>`;
+/* Average-Verlauf der letzten 20 Matches, flach */
+function avgChartSvg() {
+  const vals = [65.1, 63.8, 66.4, 67.2, 64.9, 68.5, 67.1, 69.8, 68.4, 70.6, 69.2, 71.5, 73.1, 70.4, 72.8, 74.2, 76.8, 73.5, 71.9, 72.04];
+  const W = 460, H = 220, L = 32, R = 12, T = 16, B = 18, lo = 58, hi = 80, n = vals.length;
+  const x = (i) => L + (i / (n - 1)) * (W - L - R), y = (v) => T + (1 - (v - lo) / (hi - lo)) * (H - T - B);
+  const grid = [60, 65, 70, 75, 80].map((g) => `<line x1="${L}" y1="${y(g).toFixed(1)}" x2="${W - R}" y2="${y(g).toFixed(1)}" stroke="#222229" stroke-width="1"/>
+    <text x="${L - 8}" y="${y(g).toFixed(1)}" text-anchor="end" dominant-baseline="central" font-size="10" fill="#686c77">${g}</text>`).join('');
+  const pts = vals.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`);
+  const area = `M${x(0).toFixed(1)},${H - B} L${pts.join(' L')} L${x(n - 1).toFixed(1)},${H - B} Z`;
+  const dots = vals.map((v, i) => (i === n - 1
+    ? `<circle cx="${x(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="4.2" fill="#eef0f3" stroke="#b3243f" stroke-width="2"/>`
+    : `<circle cx="${x(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="2.3" fill="#b3243f"/>`)).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Average-Verlauf über 20 Matches von 65,1 auf 72,04">
+    ${grid}<path d="${area}" fill="rgba(179,36,63,0.12)"/>
+    <polyline points="${pts.join(' ')}" fill="none" stroke="#b3243f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>${dots}</svg>`;
 }
 
-function statsStageBody(tab) {
-  if (tab === 'co') {
-    return `<div class="ap-stage-grid">
-      <div class="ap-stage-vis">${coPreviewSvg()}</div>
-      <div class="ap-stage-copy">
-        <span class="ap-kicker">CHECKOUT-ANALYSE</span>
-        <h3>Nicht nur wie oft du checkst – sondern wie oft du dich stellst.</h3>
-        <p>Checkout-Quote je Rest – auf einen Blick.</p>
-        <div class="ap-mini-metrics">
-          <div><b>57 %</b><small>Checkout 2–40</small></div>
-          <div><b>84 %</b><small>Gestellt 41–60</small></div>
-        </div>
-      </div>
-    </div>`;
+/* ---------- Hero-Scoreboard: 501 Double Out, zwei Spieler, Summen-Eingabe ---------- */
+const QUICK = [41, 45, 60, 81, 100, 141];
+const start = () => ({
+  turn: 0, input: '', note: '', bad: false,
+  players: [{ name: 'LASSE', score: 141, scored: 360, darts: 15, last: 100 }, { name: 'MARCO', score: 174, scored: 327, darts: 15, last: 60 }],
+});
+let sb = start();
+let sbTimer = 0;
+
+const fmtAvg = (p) => ((p.scored / Math.max(1, p.darts)) * 3).toFixed(1).replace('.', ',');
+const dartName = (d) => label(d).replace(/^S/, '');
+/** Checkout-Anzeige für einen Rest: Weg aus der echten Tabelle, sonst „Kein Finish“ */
+export function sbCheckout(rest) {
+  const r = rest >= 2 && rest <= 170 && !BOGEYS.includes(rest) ? route(rest, 3) : null;
+  return r ? r.map(dartName) : null;
+}
+/** Eine Aufnahme anwenden (reine Logik, ohne DOM). Gibt den neuen Zustand zurück; `done` = Leg gecheckt. */
+export function sbApply(state, value) {
+  const st = structuredClone(state), n = Number(value);
+  st.input = ''; st.bad = false; st.note = '';
+  if (!Number.isInteger(n) || n < 0 || n > 180 || !POSS.has(n)) { st.note = `${n} GEHT NICHT MIT 3 DARTS`; st.bad = true; return st; }
+  const p = st.players[st.turn], next = p.score - n;
+  p.darts += 3;
+  if (next === 0 && sbCheckout(p.score)) {
+    p.score = 0; p.scored += n; p.last = n; st.note = `GAME SHOT · ${p.name} CHECKT ${n}`; st.done = true;
+    return st;
   }
-  if (tab === 'coach') {
-    return `<div class="ap-stage-grid">
-      <div class="ap-stage-vis ap-coach-cards">
-        <div class="ap-cc">
-          <small>MATCHDART-NERVEN</small>
-          <b>28,2 %</b>
-          <p>bei Matchdarts · sonst 26,8 %. <span>Nerven wie Drahtseile.</span></p>
-        </div>
-        <div class="ap-cc">
-          <small>ENTSCHEIDUNGSLEG</small>
-          <b>+4,8 Ø</b>
-          <p>Ø 75,3 im letzten möglichen Leg. <span>Du lebst für den Showdown.</span></p>
-        </div>
-        <div class="ap-cc">
-          <small>ERSTER VERSUCH</small>
-          <b>31,4 %</b>
-          <p>beim ersten Dart aufs Doppel · Nachwerfen 24,1 %. <span>Der erste sitzt.</span></p>
-        </div>
-      </div>
-      <div class="ap-stage-copy">
-        <span class="ap-kicker">AUTOMATISCHES COACHING</span>
-        <h3>Erkenne deine Muster, wenn es wirklich zählt.</h3>
-        <p>Wie du unter Druck wirfst.</p>
-        <div class="ap-mini-metrics">
-          <div><b>81,45</b><small>First 9 Average</small></div>
-          <div><b>83,5 %</b><small>Break-Quote</small></div>
-        </div>
-      </div>
-    </div>`;
+  if (next < 2) { p.last = 0; st.note = `BUST · ${p.name} BLEIBT AUF ${p.score}`; st.bad = true; }
+  else { p.score = next; p.scored += n; p.last = n; }
+  st.turn = 1 - st.turn;
+  return st;
+}
+
+const tr = (s) => (S.prefs.lang === 'en' ? trText(s) : s);
+function coHtml(rest) {
+  const co = sbCheckout(rest);
+  return co ? co.map((d) => `<span>${d}</span>`).join('') : '<span>Kein Finish</span>';
+}
+function playerCard(p, i) {
+  const co = sbCheckout(p.score);
+  return `<div class="dv-sbp${sb.turn === i && !sb.done ? ' is-active' : ''}" data-i="${i}">
+    <div class="dv-sbp-top"><span class="dv-sbp-name">${p.name}</span><span class="dv-pips" aria-label="1 Leg gewonnen"><i class="is-won"></i><i></i><i></i></span></div>
+    <div class="dv-sbp-score">${p.score}</div>
+    <div class="dv-sbp-co${co ? '' : ' dv-sbp-co-empty'}">${coHtml(p.score)}</div>
+    <div class="dv-sbp-stats"><span>Ø <b>${fmtAvg(p)}</b></span><span>LETZTE <b>${p.last}</b></span><span>DOPPEL <b>${i ? '28 %' : '36 %'}</b></span></div>
+  </div>`;
+}
+const sbLabel = () => sb.note || `${sb.players[sb.turn].name} AM OCHE`;
+
+/* Nach einer Eingabe nur das Scoreboard neu malen (nicht die ganze App) */
+function paintBoard(root) {
+  const cards = root.querySelector('.dv-sb-players');
+  if (!cards) return;
+  cards.innerHTML = translate(sb.players.map(playerCard).join(''), S.prefs.lang === 'en' ? 'en' : 'de');
+  const who = root.querySelector('.dv-sb-entry-who');
+  who.textContent = tr(sbLabel());
+  who.classList.toggle('is-bust', sb.bad);
+  root.querySelector('.dv-sb-entry-val').textContent = sb.input || '0';
+}
+function submit(root, v) {
+  clearTimeout(sbTimer);
+  sb = sbApply(sb, v);
+  paintBoard(root);
+  if (sb.done) sbTimer = setTimeout(() => { sb = start(); const r = document.querySelector('.stage.promo.dv .dv-sb'); if (r) paintBoard(r); }, 1800);
+}
+function onBoardClick(e) {
+  const root = e.currentTarget, b = e.target.closest('button');
+  if (!b) return;
+  if (b.classList.contains('dv-sb-reset')) { clearTimeout(sbTimer); sb = start(); paintBoard(root); return; }
+  if (sb.done) return;
+  if (b.dataset.q) { submit(root, b.dataset.q); return; }
+  const k = b.dataset.k;
+  if (!k) return;
+  if (k === 'back') { sb.input = sb.input.slice(0, -1); sb.note = ''; sb.bad = false; }
+  else if (k === 'ok') { submit(root, sb.input || '0'); return; }
+  else if (sb.input.length < 3) {
+    const c = (sb.input + k).replace(/^0+(\d)/, '$1');
+    if (Number(c) <= 180) { sb.input = c; sb.note = ''; sb.bad = false; }
   }
-  return `<div class="ap-stage-grid">
-    <div class="ap-stage-vis ap-hm-wrap">
-      ${heatmapPreviewSvg()}
-      <div class="ap-hm-pill"><span>D16</span><b>38,4 %</b><small>Inside 64 % · Outside 36 %</small></div>
-    </div>
-    <div class="ap-stage-copy">
-      <span class="ap-kicker">PRÄZISION AUF DOPPEL</span>
-      <h3>Sieh auf den Millimeter, wo du im Doppel triffst.</h3>
-      <p>Wo du deine Doppel wirklich triffst.</p>
-      <div class="ap-mini-metrics">
-        <div><b>26,8 %</b><small>Doppelquote</small></div>
-        <div><b>3,7</b><small>Ø Darts pro Check</small></div>
-      </div>
-    </div>
+  paintBoard(root);
+}
+
+function scoreboard() {
+  return `<div class="dv-sb" role="region" aria-label="Interaktive 501-Scoreboard-Vorschau">
+    <div class="dv-sb-turn" aria-hidden="true"></div>
+    <div class="dv-sb-bar"><span class="dv-sb-mode">501 · DOUBLE OUT</span>
+      <span class="dv-sb-meta-right"><span>FIRST TO 3</span><button type="button" class="dv-sb-reset" title="Leg zurücksetzen" aria-label="Leg zurücksetzen">↺</button></span></div>
+    <div class="dv-sb-players">${sb.players.map(playerCard).join('')}</div>
+    <div class="dv-sb-entry"><span class="dv-sb-entry-who${sb.bad ? ' is-bust' : ''}">${sbLabel()}</span><span class="dv-sb-entry-val">${sb.input || '0'}</span></div>
+    <div class="dv-sb-quick" aria-label="Schnellwerte">${QUICK.map((q) => `<button type="button" data-q="${q}">${q}</button>`).join('')}</div>
+    <div class="dv-sb-keys" aria-label="Ziffernblock">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((k) => `<button type="button" data-k="${k}">${k}</button>`).join('')}<button type="button" class="dv-key-muted" data-k="back" aria-label="Löschen">⌫</button><button type="button" data-k="0">0</button><button type="button" class="dv-key-ok" data-k="ok">OK</button></div>
   </div>`;
 }
 
-
-/* Hero: ein Dartpfeil (wie ein echter: klare Flight, gerillter Silber-Barrel, lange Spitze) zeigt nach rechts,
-   dahinter klein und leicht unscharf viele Teile der App – damit man auf einen Blick alles sieht. */
-const HERO_DART = { v: 1, len: { flight: 0.25, shaft: 0.17, barrel: 0.3, tip: 0.28 }, profile: [0.78, 0.9, 0.96, 1, 1, 1, 1, 1, 1, 0.97, 0.9, 0.8], thick: 0.05,
-  rings: Array.from({ length: 16 }, (_, i) => +(0.12 + i * 0.05).toFixed(2)), metal: 'silver', tone: '#a9aeb6', shaft: '#d8dce2',
-  flight: { shape: 'standard', colors: ['#e9ecf0'], aspect: 1.15 } };
-function heroCollage() {
-  const tile = (id, name) => `<div class="hc-ptile">${metalBadge(id, 44)}<b>${name}</b></div>`;
-  const parts = [
-    ['c501', '<div class="hc-501"><b>501</b><small>DOUBLE OUT</small></div>'],
-    ['cparty', '<div class="hc-party">PARTYSPIELE</div>'],
-    ['cavg', '<div class="hc-stat"><small>AVERAGE</small><b>40,04</b></div>'],
-    ['cdbl', '<div class="hc-stat"><small>DOPPELQUOTE</small><b>33,2 %</b></div>'],
-    ['cheat', `<div class="hc-heat">${heatmapPreviewSvg()}</div>`],
-    ['cbars', `<div class="hc-bars">${coPreviewSvg()}</div>`],
-    ['cscore', '<div class="hc-score"><span>LASSE</span><b>81</b><i>T20 · T19 · D12</i></div>'],
-    ['ctiles', `<div class="hc-tiles">${tile('cricket', 'Cricket')}${tile('killer', 'Killer')}${tile('football', 'Fußball')}${tile('shanghai', 'Shanghai')}</div>`],
-    ['ctabs', '<div class="hc-tabs"><b>PLAY</b><span>STATS</span><span>MORE</span></div>'],
-    ['c180', '<div class="hc-180"><small>ANGESAGT</small><b>180</b></div>'],
-    ['chist', '<div class="hc-hist"><p><i class="w">W</i>gegen Krähe<em>07.12.</em></p><p><i class="l">L</i>gegen Graf Morast<em>06.12.</em></p><p><i class="w">W</i>gegen Baron Volt<em>05.12.</em></p></div>'],
-    ['cbot', '<div class="hc-stat"><small>BESTES LEG</small><b>15 Darts</b></div>'],
-  ];
-  return `<div class="hc" aria-hidden="true">${parts.map(([k, h]) => `<div class="hc-p ${k}">${h}</div>`).join('')}</div>`;
-}
-
-const BENTO = {
-  k501: '<div class="bk-501"><b>501</b><small>DOUBLE OUT</small></div>',
-  score: '<div class="bk-score"><span>REST</span><b>81</b><i>T20 · T19 · D12</i></div>',
-  k180: '<div class="bk-180"><small>ANGESAGT</small><b>180</b></div>',
-  avg: '<div class="bk-avg"><small>AVERAGE</small><b>72,04</b><em>Doppelquote 33 %</em></div>',
-  tiles: () => `<div class="bk-tiles">${[['cricket', 'Cricket'], ['killer', 'Killer'], ['football', 'Fußball'], ['shanghai', 'Shanghai']].map(([id, n]) => `<div class="bk-pt">${metalBadge(id, 54)}<b>${n}</b></div>`).join('')}</div>`,
-};
-
-/** Was der Statistik-Reiter alles zeigt (Beispielwerte) – läuft als zwei Bänder durchs Bild */
-const STAT_ROWS = [
-  [['72,04', 'Average'], ['81,45', 'First 9'], ['33 %', 'Doppelquote'], ['141', 'Höchstes Checkout'], ['15', 'Bestes Leg'], ['12', '180er'], ['48', '140+'], ['212', '100+'],
-   ['D16', 'Lieblingsdoppel'], ['3,2', 'Darts pro Checkout'], ['T19', 'Triple im Finish'], ['64 %', 'Inside / Outside']],
-  [['38 %', 'Break-Quote'], ['61 %', 'Zuerst im Finish'], ['27 %', 'Comeback'], ['28 %', 'Matchdart-Nerven'], ['+4,8', 'Entscheidungsleg'], ['31 %', 'Erster Versuch'],
-   ['57 %', 'Checkout 2–40'], ['84 %', 'Doppel gestellt'], ['22 %', 'High Finish 3 Darts'], ['↗', 'Average-Verlauf'], ['▮▮▮', 'Verteilung der Aufnahmen'], ['184', 'Spiele in der Historie']],
-];
+const LEDGER = [['Average', '72,04'], ['First 9', '81,45'], ['Doppelquote', '33 %'], ['Höchstes Checkout', '141'], ['Bestes Leg', '15 Darts'], ['Darts pro Checkout', '3,2'],
+  ['Erster Versuch', '31 %'], ['Checkout 2–40', '57 %'], ['Doppel gestellt', '84 %'], ['High Finish (3 Darts)', '22 %'], ['Break-Quote', '38 %'], ['Entscheidungsleg', '+4,8']];
 
 export function promoView() {
   const lang = S.prefs.lang === 'en' ? 'en' : 'de';
-  const tab = ['heatmap', 'co', 'coach'].includes(ui.promoTab) ? ui.promoTab : 'heatmap';
+  const nav = [['pr-cam', 'Kamera'], ['pr-stats', 'Statistiken'], ['pr-modes', 'Spielmodi'], ['pr-faq', 'FAQ']];
+  return `<div class="stage promo dv" id="pr-top">
+    <div class="dv-grain" aria-hidden="true"></div>
+    <header class="dv-nav"><div class="dv-wrap dv-nav-in">
+      <button type="button" class="dv-brand" data-act="promoJump" data-v="pr-top" aria-label="DartVader Startseite">${dvMark(20)}<span class="dv-wordmark">DARTVADER</span></button>
+      <nav class="dv-links" aria-label="Bereiche">${nav.map(([id, t]) => `<button type="button" data-act="promoJump" data-v="${id}">${t}</button>`).join('')}</nav>
+      <div class="dv-nav-act"><button type="button" class="dv-btn-ghost" data-act="simUser">Demo ansehen</button><button type="button" class="dv-btn-primary dv-btn-sm" data-act="promoLogin">Anmelden</button></div>
+    </div></header>
 
-  return `<div class="stage promo ap">
-    <header class="ap-nav">
-      <div class="ap-wrap ap-nav-in">
-        <button class="ap-brand" data-act="promoJump" data-v="pr-top">${starSvg(18, 'ap-brand-ic')}<span>DartVader</span></button>
-        <div class="ap-nav-act">
-          <button class="ap-nav-demo" data-act="simUser">Demo ansehen</button>
-          <button class="ap-nav-cta" data-act="promoLogin">Anmelden</button>
+    <main>
+      <section class="dv-hero">
+        <div class="dv-hero-wire" aria-hidden="true">${heroWireSvg()}</div>
+        <div class="dv-wrap dv-hero-grid">
+          <div class="dv-hero-copy">
+            <p class="dv-kicker">Browser-App · Ohne Download</p>
+            <h1 class="dv-h1">Darts auf<br><span class="dv-nowrap">Profi-Niveau</span></h1>
+            <p class="dv-lead">Scoren per Tipp, Stimme oder Handy-Kamera. Mit echten Checkout-Daten, realistischen Bots und über 30 Partyspielen – kostenlos und werbefrei.</p>
+            <div class="dv-hero-actions"><button type="button" class="dv-btn-primary" data-act="promoLogin">Kostenlos anmelden</button><button type="button" class="dv-btn-outline" data-act="simUser">Live-Demo starten</button></div>
+            <dl class="dv-hero-meta">
+              <div><dt>Preis</dt><dd>0 € · Kein Abo</dd></div>
+              <div><dt>Geräte</dt><dd>Handy, Tablet &amp; PC</dd></div>
+              <div><dt>Kamera</dt><dd>Optional, kein Spezialboard</dd></div>
+            </dl>
+          </div>
+          <div class="dv-hero-board-col">
+            ${scoreboard()}
+            <div class="dv-sb-foot"><span>Echte Bedienlogik – tipp eine Aufnahme ein</span><button type="button" class="dv-inline-link" data-act="simUser">Vollbild-Demo →</button></div>
+          </div>
         </div>
-      </div>
-    </header>
+      </section>
 
-    <!-- Wie die Apple-Startseite: übereinander gestapelte Kacheln, je Kachel EINE Aussage (Titel · eine Zeile · zwei Knöpfe · Bild),
-         darunter ein Raster kleinerer Kacheln. Wer nur scrollt, kennt nach wenigen Sekunden alles Wichtige. -->
-    <section id="pr-top" class="ap-tile ap-t-hero ap-dc ap-dc2">
-      <!-- Links groß der Satz, rechts frontal das iPhone mit der App -->
-      <div class="dc2-stage">
-        <div class="dc2-left">
-          <h1 class="dc2-h"><span>Throw</span><span>like</span><span class="dc2-s">a pro.</span></h1>
-          <button class="ap-pill" data-act="promoLogin">Kostenlos anmelden</button>
+      <section id="pr-cam" class="dv-sec"><div class="dv-wrap dv-cam-grid">
+        <div class="dv-cam-copy">
+          <p class="dv-index">01 / Kamera-Erkennung</p>
+          <h2 class="dv-h2">Handy ans Board,<br>Tablet zählt mit</h2>
+          <p class="dv-body">Ein Smartphone filmt dein normales Sisal-Board. DartVader erkennt jeden Treffer und schickt ihn direkt an dein Tablet oder deinen Laptop – ohne teures Spezialboard. Steckt ein Pfeil verdeckt, korrigierst du ihn mit einem Tipp.</p>
+          <dl class="dv-spec-list">
+            <div><dt>Setup</dt><dd>Jedes reguläre Sisal-Board + beliebiges Handy</dd></div>
+            <div><dt>Live-Sync</dt><dd>Automatische Übertragung auf Tablet, PC oder TV</dd></div>
+            <div><dt>Kontrolle</dt><dd>Jede Aufnahme jederzeit manuell korrigierbar</dd></div>
+          </dl>
         </div>
-        <div class="dc2-phone">
-      <div class="ap-iph">
-        <div class="ap-iph-btn l1"></div><div class="ap-iph-btn l2"></div><div class="ap-iph-btn r1"></div>
-        <div class="ap-hand2-scr" role="img" aria-label="DartVader auf dem iPhone: 501 Double Out und Partyspiele">
-          <div class="ps-status"><b>9:41</b><span></span></div>
-          <div class="ps-501">${metal501('Double Out')}</div>
-          <div class="ps-party">Partyspiele</div>
-          <div class="ps-tabs"><b>PLAY</b><span>STATS</span><span>MORE</span></div>
-          <i class="ps-island"></i>
-        </div>
-      </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="pr-cam" class="ap-tile ap-rev">
-      <h2 class="ap-t-h">Kamera-Erkennung.</h2>
-      <div class="ap-t-vis">
-        <!-- Handy filmt das echte Board (Foto) → Tablet zählt -->
-        <ol class="ap-steps">
-          <li class="ap-step">
-            <div class="ap-dev ap-dev-phone ap-dev-cam" aria-hidden="true">
-              <img src="assets/promo/board-cam.jpg" alt="" width="450" height="800" loading="lazy" decoding="async">
-              <i class="ap-dev-lens"></i><i class="ap-cam-frame"></i><i class="ap-cam-hit"></i><i class="ap-cam-rec">REC</i>
+        <div class="dv-cam-stage">
+          <figure class="dv-cam-feed">
+            <img src="assets/promo/board-cam.jpg" alt="Kamerabild eines Sisal-Dartboards während der Treffererkennung" width="450" height="800" loading="lazy" decoding="async">
+            <div class="dv-cam-reticle" aria-hidden="true"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
+            <div class="dv-cam-badge"><i class="dv-rec-dot" aria-hidden="true"></i><span>LIVE · KAMERA 1</span></div>
+            <figcaption>1 · Handy filmt das Board</figcaption>
+          </figure>
+          <div class="dv-cam-dock" aria-label="Live-Auswertung auf dem Tablet">
+            <div class="dv-cam-dock-head"><span>SYNC · TABLET</span><span class="dv-cam-status">VERBUNDEN</span></div>
+            <div class="dv-cam-rest"><small>REST</small><strong>81</strong><span class="dv-cam-hint">Vorschlag: T19 · D12</span></div>
+            <div class="dv-cam-darts">
+              <div class="dv-dart-slot is-hit"><small>DART 1</small><b>T20</b><span>60</span></div>
+              <div class="dv-dart-slot"><small>DART 2</small><b>–</b><span>bereit</span></div>
+              <div class="dv-dart-slot"><small>DART 3</small><b>–</b><span>bereit</span></div>
             </div>
-            <b>Handy filmt das Board</b>
+            <div class="dv-cam-dock-foot"><span>2 · Tablet zählt automatisch</span><span>Tipp zum Korrigieren</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <section id="pr-stats" class="dv-sec dv-sec-alt"><div class="dv-wrap">
+        <div class="dv-sec-head">
+          <div><p class="dv-index">02 / Statistiken</p><h2 class="dv-h2">Zahlen, die zeigen,<br>wo du Legs gewinnst</h2></div>
+          <p class="dv-sec-note">Automatisch aus jedem Match berechnet – von deiner Doppelquote auf jedem einzelnen Feld bis zu Entscheidungslegs unter Druck.</p>
+        </div>
+        <div class="dv-charts">
+          <article class="dv-panel">
+            <div class="dv-panel-head"><div><h3>Doppelquote pro Feld</h3><p>Letzte 184 gespeicherte Spiele</p></div><div class="dv-panel-kpi"><strong>D16</strong><span>44 % Quote</span></div></div>
+            <div class="dv-hm-box">${heatmapSvg()}</div>
+            <div class="dv-hm-legend" aria-label="Legende Trefferquote">
+              <span><i style="background:#232329"></i>&lt; 20 %</span><span><i style="background:#6e1429"></i>20–30 %</span><span><i style="background:#b3243f"></i>30–40 %</span><span><i style="background:#eef0f3"></i>40 %+</span>
+            </div>
+          </article>
+          <article class="dv-panel">
+            <div class="dv-panel-head"><div><h3>Average-Verlauf</h3><p>3-Dart-Schnitt der letzten 20 Matches</p></div><div class="dv-panel-kpi"><strong>72,04</strong><span class="is-pos">+4,8 Trend</span></div></div>
+            <div class="dv-line-box">${avgChartSvg()}</div>
+            <div class="dv-line-foot"><span>Match #165 · 65,1</span><span>Bestwert · 76,8</span><span>Aktuell · 72,04</span></div>
+          </article>
+        </div>
+        <dl class="dv-ledger" aria-label="Wichtigste Kennzahlen">${LEDGER.map(([k, v]) => `<div><dt>${k}</dt><dd${k === 'Entscheidungsleg' ? ' class="is-accent"' : ''}>${v}</dd></div>`).join('')}</dl>
+        <p class="dv-ledger-more">Außerdem enthalten: 180er, 140+, 100+, Triple im Finish, Inside/Outside-Quote, Aufnahmen-Verteilung, Zuerst im Finish, Comebacks, Matchdart-Nerven und deine komplette Match-Historie.</p>
+      </div></section>
+
+      <section id="pr-modes" class="dv-sec"><div class="dv-wrap">
+        <div class="dv-sec-head"><div><p class="dv-index">03 / Spielmodi &amp; Extras</p><h2 class="dv-h2">Alles drin für Solo,<br>Training und Abendrunde</h2></div></div>
+        <ol class="dv-feature-rows">
+          <li class="dv-frow">
+            <div class="dv-frow-title"><span>01</span><h3>Mikrofon &amp; Caller</h3></div>
+            <p class="dv-frow-desc">Punkte einfach laut ansagen – die Hände bleiben an den Pfeilen. Auf Wunsch nimmst du deine eigene Stimme als Caller auf.</p>
+            <div class="dv-specimen dv-spec-voice" aria-hidden="true">
+              <div class="dv-bars">${[28, 56, 92, 68, 44, 82, 36].map((h) => `<i style="height:${h}%"></i>`).join('')}</div>
+              <span class="dv-voice-quote">„Hundertachtzig“</span><strong class="dv-voice-num">180</strong>
+            </div>
           </li>
-          <li class="ap-step-link" aria-hidden="true"><span></span><span></span></li>
-          <li class="ap-step">
-            <div class="ap-dev ap-dev-tab" aria-hidden="true"><div class="ap-dev-scr"><small>Rest</small><strong>81</strong><span>T20 · 60</span></div></div>
-            <b>Tablet zählt automatisch</b>
+          <li class="dv-frow">
+            <div class="dv-frow-title"><span>02</span><h3>30+ Partyspiele</h3></div>
+            <p class="dv-frow-desc">Vom präzisen Doppel-Training bis zur vollen Runde am Wochenende – alle Regeln und Punkte direkt geführt.</p>
+            <div class="dv-specimen dv-spec-games">${['Cricket', 'Shanghai', 'Killer', 'Bob’s 27', 'Golf', 'Halve It', 'ATC'].map((g) => `<span>${g}</span>`).join('')}<span class="is-more">+24</span></div>
+          </li>
+          <li class="dv-frow">
+            <div class="dv-frow-title"><span>03</span><h3>Bots von Ø 30 bis 100</h3></div>
+            <p class="dv-frow-desc">Trainiere gegen abgestufte Gegner mit realistischen Aufnahmen und Finish-Versuchen – exakt auf deinem Niveau.</p>
+            <div class="dv-specimen dv-spec-bots"><div><b>Ø 35</b><span>Start</span></div><div><b>Ø 55</b><span>Liga</span></div><div><b>Ø 75</b><span>Verein</span></div><div class="is-top"><b>Ø 100</b><span>Obsidian</span></div></div>
+          </li>
+          <li class="dv-frow">
+            <div class="dv-frow-title"><span>04</span><h3>Online mit Freunden</h3></div>
+            <p class="dv-frow-desc">Live gegeneinander spielen, Legs synchron verfolgen und eure Statistiken über alle Duelle hinweg vergleichen.</p>
+            <div class="dv-specimen dv-spec-online" aria-hidden="true"><span class="dv-ol-name">DU</span><strong class="dv-ol-score">2 : 1</strong><span class="dv-ol-name">TIM</span><span class="dv-ol-tag"><i></i>LIVE</span></div>
           </li>
         </ol>
-      </div>
-    </section>
+      </div></section>
 
-    <section id="pr-stats" class="ap-tile ap-t-alt ap-rev">
-      <h2 class="ap-t-h">Statistiken, die coachen.</h2>
-      <div class="ap-t-vis ap-t-duo">
-        <div class="ap-hm-wrap">${heatmapPreviewSvg()}<p class="ap-vis-cap">Für jedes Doppel deine Quote.</p></div>
-        <div class="ap-t-co ap-avgline">${avgLinePreviewSvg()}<p class="ap-vis-cap">Dein Average – Spiel für Spiel nach oben.</p></div>
-      </div>
-      <!-- Die ganze Bandbreite: zwei Laufbänder mit allem, was der Statistik-Reiter misst -->
-      <h3 class="ap-wall-h">Und das ist erst der Anfang.</h3>
-      <div class="ap-wall" aria-label="Alle Statistiken">
-        ${STAT_ROWS.map((row, k) => `<div class="ap-wall-row ${k % 2 ? 'rev' : ''}"><div class="ap-wall-track">${[...row, ...row].map(([v, l]) => `<span class="ap-chip"><b>${v}</b>${l}</span>`).join('')}</div></div>`).join('')}
-      </div>
-    </section>
+      <section id="pr-faq" class="dv-sec dv-sec-alt"><div class="dv-wrap dv-faq-grid">
+        <div><p class="dv-index">04 / Fragen</p><h2 class="dv-h2">Kurz gefragt</h2><p class="dv-body dv-faq-sub">Noch etwas offen? Schreib einfach über Instagram oder direkt über den Kontakt im Impressum.</p></div>
+        <dl class="dv-faq-list">
+          <div><dt>Was kostet DartVader?</dt><dd>Nichts. Keine Werbung, kein Abo.</dd></div>
+          <div><dt>Brauche ich eine Kamera?</dt><dd>Nein. Tippen geht immer – die Kamera ist ein Extra mit deinem Handy.</dd></div>
+          <div><dt>Was passiert mit meinen Daten?</dt><dd>Sie gehören dir: gesichert in deinem Konto, nie weitergegeben.</dd></div>
+        </dl>
+      </div></section>
 
-    <section id="pr-modes" class="ap-grid ap-rev">
-      <div class="ap-tile sm"><h3 class="ap-t-h">Mikrofon &amp; Caller.</h3><p class="ap-t-sub">Punkte ansagen. Deine Stimme als Caller.</p><div class="ap-phone" aria-hidden="true"><i class="ap-ph-isl"></i><div class="ap-ph-scr"><small>ANGESAGT</small><b class="ap-ph-n">180</b><b class="ap-ph-refl">180</b><span class="ap-ph-foot">Hundertachtzig!</span></div></div></div>
-      <div class="ap-tile sm ap-t-alt"><h3 class="ap-t-h">30+ Partyspiele.</h3><p class="ap-t-sub">Cricket, Shanghai, Killer, Bob’s 27 …</p><div class="ap-phone" aria-hidden="true"><i class="ap-ph-isl"></i><div class="ap-ph-scr"><small>PARTYSPIELE</small><b class="ap-ph-n">30+</b><b class="ap-ph-refl">30+</b><span class="ap-ph-foot">Cricket · Killer · Golf</span></div></div></div>
-      <div class="ap-tile sm ap-t-alt"><h3 class="ap-t-h">Bots von Ø 30 bis 100.</h3><p class="ap-t-sub">Ein Gegner für jede Stärke.</p><div class="ap-phone" aria-hidden="true"><i class="ap-ph-isl"></i><div class="ap-ph-scr"><small>BOT</small><b class="ap-ph-n">Ø 100</b><b class="ap-ph-refl">Ø 100</b><span class="ap-ph-foot">Der Obsidian</span></div></div></div>
-      <div class="ap-tile sm"><h3 class="ap-t-h">Online mit Freunden.</h3><p class="ap-t-sub">Statistiken vergleichen, live gegeneinander spielen.</p><div class="ap-phone" aria-hidden="true"><i class="ap-ph-isl"></i><div class="ap-ph-scr"><small>ONLINE</small><b class="ap-ph-n">2 : 1</b><b class="ap-ph-refl">2 : 1</b><span class="ap-ph-foot">Legs · live</span></div></div></div>
-    </section>
+      <section class="dv-close"><div class="dv-wrap"><div class="dv-close-box">
+        <div><h2 class="dv-h2">Kostenlos. Werbefrei.</h2><p class="dv-body">Ein Konto, alle Geräte. In Sekunden spielbereit.</p></div>
+        <div class="dv-hero-actions"><button type="button" class="dv-btn-primary" data-act="promoLogin">Kostenlos anmelden</button><button type="button" class="dv-btn-outline" data-act="simUser">Demo ansehen</button></div>
+      </div></div></section>
+    </main>
 
-    <section class="ap-tile ap-t-alt ap-faq ap-rev">
-      <h2 class="ap-t-h">Kurz gefragt.</h2>
-      <dl class="ap-faq-l">
-        <div><dt>Was kostet DartVader?</dt><dd>Nichts. Keine Werbung, kein Abo.</dd></div>
-        <div><dt>Brauche ich eine Kamera?</dt><dd>Nein. Tippen geht immer – die Kamera ist ein Extra mit deinem Handy.</dd></div>
-        <div><dt>Was passiert mit meinen Daten?</dt><dd>Sie gehören dir: gesichert in deinem Konto, nie weitergegeben.</dd></div>
-      </dl>
-    </section>
-
-    <section class="ap-tile ap-t-close ap-rev">
-      <div class="ap-close-star" aria-hidden="true">${starSvg(44)}</div>
-      <h2 class="ap-t-h">Kostenlos. Werbefrei.</h2>
-      <p class="ap-t-sub">Ein Konto, alle Geräte.</p>
-      <div class="ap-t-links"><button class="ap-pill" data-act="promoLogin">Kostenlos anmelden</button></div><button class="ap-demo-link" data-act="simUser">Demo ansehen ›</button>
-    </section>
-
-    <div class="ap-sticky" aria-hidden="false"><button class="ap-pill" data-act="promoLogin">Kostenlos anmelden</button></div>
-
-    <footer class="ap-foot">
-      <div class="ap-wrap">
-        <div class="ap-foot-grid">
-          <div class="ap-foot-brand">
-            <span class="ap-foot-logo">${starSvg(14)} <b>DartVader</b></span>
-            <p class="ap-foot-desc">Darts-Scorer im Browser mit Kamera-Erkennung, Statistiken, Bots und über 30 Partyspielen. Kostenlos &amp; werbefrei.</p>
-            <a class="ap-insta" href="https://www.instagram.com/dartvader.pro" target="_blank" rel="noopener noreferrer">${instaSvg()}<span>@dartvader.pro</span></a>
-          </div>
-          <div class="ap-foot-col">
-            <h4>Produkt</h4>
-            <button data-act="simUser">Live-Demo starten</button>
-            <button data-act="promoLogin">Anmelden / Konto anlegen</button>
-            <button data-act="lang" data-v="${lang === 'en' ? 'de' : 'en'}">${lang === 'en' ? 'Sprache: Deutsch' : 'Language: English'}</button>
-          </div>
-          <div class="ap-foot-col">
-            <h4>Rechtliches</h4>
-            <button data-act="legal" data-v="imprint">Impressum</button>
-            <button data-act="legal" data-v="privacy">Datenschutz</button>
-            <button data-act="legal" data-v="terms">Nutzungsbedingungen</button>
-          </div>
-          <div class="ap-foot-col">
-            <h4>Community</h4>
-            <a href="https://www.instagram.com/dartvader.pro" target="_blank" rel="noopener noreferrer">Instagram (@dartvader.pro)</a>
-            <button data-act="legal" data-v="imprint">Kontakt</button>
-          </div>
+    <footer class="dv-foot">
+      <div class="dv-wrap dv-foot-grid">
+        <div class="dv-foot-brand">
+          <span class="dv-brand">${dvMark(16)}<b class="dv-wordmark">DARTVADER</b></span>
+          <p class="dv-foot-desc">Darts-Scorer im Browser mit Kamera-Erkennung, Statistiken, Bots und über 30 Partyspielen. Kostenlos &amp; werbefrei.</p>
+          <a class="dv-insta" href="${INSTA}" target="_blank" rel="noopener noreferrer">${instaSvg()}<span>@dartvader.pro</span></a>
         </div>
-        <div class="ap-foot-bot">
-          <span>© 2026 DartVader. Alle Rechte vorbehalten.</span>
-          <div class="ap-foot-mini">
-            <button data-act="legal" data-v="imprint">Impressum</button>
-            <button data-act="legal" data-v="privacy">Datenschutz</button>
-            <button data-act="legal" data-v="terms">Nutzungsbedingungen</button>
-            <a href="https://www.instagram.com/dartvader.pro" target="_blank" rel="noopener noreferrer">Instagram</a>
-          </div>
+        <div class="dv-foot-col"><h4>Produkt</h4>
+          <button type="button" data-act="simUser">Live-Demo starten</button>
+          <button type="button" data-act="promoLogin">Anmelden / Konto anlegen</button>
+          <button type="button" data-act="lang" data-v="${lang === 'en' ? 'de' : 'en'}">${lang === 'en' ? 'Sprache: Deutsch' : 'Language: English'}</button>
+        </div>
+        <div class="dv-foot-col"><h4>Rechtliches</h4>
+          <button type="button" data-act="legal" data-v="imprint">Impressum</button>
+          <button type="button" data-act="legal" data-v="privacy">Datenschutz</button>
+          <button type="button" data-act="legal" data-v="terms">Nutzungsbedingungen</button>
+        </div>
+        <div class="dv-foot-col"><h4>Community</h4>
+          <a href="${INSTA}" target="_blank" rel="noopener noreferrer">Instagram (@dartvader.pro)</a>
+          <button type="button" data-act="legal" data-v="imprint">Kontakt</button>
+        </div>
+      </div>
+      <div class="dv-wrap dv-foot-bot">
+        <span>© 2026 DartVader. Alle Rechte vorbehalten.</span>
+        <div class="dv-foot-mini">
+          <button type="button" data-act="legal" data-v="imprint">Impressum</button>
+          <button type="button" data-act="legal" data-v="privacy">Datenschutz</button>
+          <button type="button" data-act="legal" data-v="terms">Nutzungsbedingungen</button>
+          <a href="${INSTA}" target="_blank" rel="noopener noreferrer">Instagram</a>
         </div>
       </div>
     </footer>
   </div>`;
 }
 
-/* Ruhige Apple-Scroll-Choreografie: Sektionen gleiten beim Erreichen des Viewports weich ins Bild */
-let revObs = null;
-export function initPromoReveal(reduced = false) {
-  const els = document.querySelectorAll('.stage.promo .ap-rev');
-  if (!els.length) { revObs?.disconnect(); revObs = null; return; }
-  if (reduced || typeof IntersectionObserver === 'undefined') {
-    els.forEach((el) => el.classList.add('in'));
-    return;
-  }
-  if (!revObs) {
-    revObs = new IntersectionObserver((entries) => {
-      for (const e of entries) {
-        if (e.isIntersecting) { e.target.classList.add('in'); revObs?.unobserve(e.target); }
-      }
-    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-  }
-  const vh = window.innerHeight || 900;
-  els.forEach((el) => {
-    if (el.dataset.revNow || el.getBoundingClientRect().top < vh * 0.92) el.classList.add('in');
-    else if (!el.classList.contains('in')) revObs.observe(el);
-  });
+/* Nach jedem render(): Scoreboard-Listener genau einmal pro Element binden. morph() lässt das Element stehen
+   (dann bleibt der Listener); nach Demo ↔ Startseite ist es ein neues Element und wird neu gebunden. */
+const bound = new WeakSet();
+export function initPromoReveal() {
+  const board = document.querySelector('.stage.promo.dv .dv-sb');
+  if (!board || bound.has(board)) return;
+  bound.add(board);
+  board.addEventListener('click', onBoardClick);
 }

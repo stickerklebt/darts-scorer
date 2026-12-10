@@ -190,6 +190,7 @@ function render() {
   const root = document.documentElement, lang = S.prefs.lang === 'en' ? 'en' : 'de';
   if (root.lang !== lang) root.lang = lang;
   root.classList.toggle('no-motion', S.prefs.motion === false);
+  root.classList.toggle('is-demo', !!auth.user?.demo); // Demo: Platz für den Zurück-Knopf oben rechts
   // Einstellungen › Design: Bordeaux (Standard) oder eine andere Farbe (Farbdrehung) oder Weiß (heller Modus)
   const design = designOf(S.prefs), dz = DESIGNS.find(([k]) => k === design);
   root.classList.toggle('theme-light', design === 'weiss');
@@ -1793,7 +1794,8 @@ probeBotImages(() => render());
 const splash = document.createElement('div');
 splash.className = 'splash';
 splash.innerHTML = crestLine({ size: 220 });
-if (!introOn) {
+// Startseite (nicht angemeldet): kein Vollbild-Splash – der Hero ist sofort sichtbar
+if (!introOn && auth.user) {
   document.body.appendChild(splash);
   setTimeout(() => { splash.classList.add('out'); setTimeout(() => splash.remove(), 500); }, 900);
 }
