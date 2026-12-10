@@ -916,7 +916,7 @@ const actions = {
   tab(el) {
     if (el.dataset.v === 'stats' && S.tab !== 'stats') { S.statsPeriod = 'all'; S.statsSub = 'doubles'; } // Statistik startet immer mit „Gesamt“ und im Reiter Doppel
     S.tab = el.dataset.v; S.screen = 'home'; if (S.current && S.current.done) S.current = null;
-    ui.ovSeed = Math.random(); ui.kvPage = 0; // Überblick: andere kleine Karten leuchten rot, Karten-Box auf Seite 1
+    ui.kvPage = 0; // Überblick: Karten-Box auf Seite 1
     render(); window.scrollTo(0, 0);
     if (S.tab === 'friends') { loadFriends(); loadConfirms(); }
   },
@@ -979,7 +979,7 @@ const actions = {
     S.statsModes = on ? ['501'] : ['501', ...extra]; render();
   },
   statsFold(el) { ui.statsOpen ??= new Set(); const k = el.dataset.v; if (ui.statsOpen.has(k)) ui.statsOpen.delete(k); else ui.statsOpen.add(k); render(); },
-  statsSub(el) { S.statsSub = el.dataset.v; ui.heatSel = null; ui.ovSeed = Math.random(); ui.kvPage = 0; render(); window.scrollTo(0, 0); },
+  statsSub(el) { S.statsSub = el.dataset.v; ui.heatSel = null; ui.kvPage = 0; render(); window.scrollTo(0, 0); },
   heat(el) { ui.heatSel = ui.heatSel === el.dataset.v ? null : el.dataset.v; ui.dblCurve = null; render(); },
   openMatch(el) { ui.openMatch = ui.openMatch === el.dataset.v ? null : el.dataset.v; render(); },
   compare() { const [a, b] = comparePair(); S.cmpA = a; S.cmpB = b; S.screen = 'compare'; render(); window.scrollTo(0, 0); },

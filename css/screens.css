@@ -4268,16 +4268,37 @@ body .tabs ~ .page.stats { padding-bottom: calc(env(safe-area-inset-bottom, 0px)
 /* Doppel-Liste: unter 30 Versuchen ausgegraut (noch nicht bewertet) */
 .sbtable.dbl tr.few td { opacity: .42; }
 
-/* Überblick in Abschnitten (Scoring · Finishing · Mental) statt Wisch-Box; Karten bündig, gleich hoch, heller */
-.ov-sec { margin-top: 22px; }
-.ov-sec-h { margin: 0 0 10px; font-family: var(--f-num); font-weight: 400; font-size: 14px; letter-spacing: .24em; text-transform: uppercase; color: #c9ced5; }
-.ov-sec .kv { display: grid; grid-template-columns: repeat(3, 1fr) !important; gap: 10px; margin: 0; }
-.ov-sec .kv.four { grid-template-columns: repeat(2, 1fr) !important; }
-.ov-sec .kv-c { margin: 0; transform: none !important; translate: none; rotate: none; height: auto; min-height: 92px;
-  display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 12px 8px !important; position: relative; }
-.ov-sec .kv-c small { color: #c9ced5 !important; -webkit-text-fill-color: #c9ced5; display: block; width: 100%; text-align: center; margin: 0 !important; }
-.ov-sec .kv-c b { color: #ffffff !important; -webkit-text-fill-color: #ffffff; text-align: center; }
-.ov-sec .kv-c em { color: #a9aeb6; }
+/* Überblick › Scoring · Finishing · Mental als Tafeln (seit 10.12.2026, frontend-design): je Abschnitt EIN Rahmen, Felder durch
+   Haarlinien getrennt (wie ein Anschreibebrett), Beschriftung links, Zahl rechts – alle Zahlen einer Tafel enden in derselben Spalte.
+   Bewusst ruhig: kein Randlicht, kein Zufallsrot, keine Einblendung – laut ist nur der Average darüber. Handy: eine Zeile je Wert. */
+.ov-sec { margin-top: 26px; }
+.ov-sec-h { margin: 0 0 10px; font-family: var(--f-num); font-weight: 400; font-size: 15px; letter-spacing: .2em; text-transform: uppercase; color: #c9ced5; }
+.tally { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; margin: 0; overflow: hidden;
+  border: 1px solid rgba(222,226,231,.24); border-radius: var(--r-panel, 10px); background: rgba(222,226,231,.13); }
+.tally.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.tl-c { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 14px; min-width: 0; min-height: 76px;
+  margin: 0; padding: 12px 34px 12px 18px; background: #050505; text-align: left; border-radius: 0; color: inherit; }
+.tl-l { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.tl-k { font-family: var(--f-num); font-size: 17px; line-height: 1.1; letter-spacing: .09em; text-transform: uppercase; color: #b9bec5; }
+.tl-s { font-family: system-ui, -apple-system, 'Helvetica Neue', sans-serif; font-style: normal; font-size: 12.5px; line-height: 1.25; color: #8d939b; }
+.tl-v { flex: none; font-family: var(--f-num); font-weight: 400; font-size: 38px; line-height: 1; color: #f4f5f7;
+  font-variant-numeric: tabular-nums; transform: scaleX(var(--num-w, 1.16)); transform-origin: 100% 50%; white-space: nowrap; }
+.tl-v i { font-style: normal; font-size: .5em; margin-left: .18em; letter-spacing: .06em; color: #9da3ab; }
+.tl-go { position: absolute; right: 13px; top: 50%; transform: translateY(-50%); font-style: normal; font-family: var(--f-num); font-size: 22px; line-height: 1; color: #8d939b; pointer-events: none; }
+button.tl-c { cursor: pointer; width: 100%; transition: background .2s; }
+button.tl-c:active { background: #111111; }
+@media (hover: hover) { button.tl-c:hover { background: #0e0e0e; } button.tl-c:hover .tl-go { color: #eef0f3; } }
+.tl-c:focus-visible { outline: 2px solid rgba(238,240,243,.75); outline-offset: -3px; }
+.tl-c.has-rv { cursor: pointer; }
+/* Erst nach Antippen sichtbare Zeile („31/32 Legs geholt“) nimmt keinen Platz – Beschriftung bleibt mittig, Zeile erscheint darunter */
+.tl-c.has-rv .tl-s { position: absolute; left: 18px; right: 34px; bottom: 9px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 560px) {
+  .tally, .tally.two { grid-template-columns: minmax(0, 1fr); }
+  .tl-c { min-height: 64px; padding: 10px 32px 10px 16px; }
+  .tl-c.has-rv .tl-s { left: 16px; bottom: 6px; font-size: 12px; }
+  .tl-k { font-size: 16px; }
+  .tl-v { font-size: 32px; }
+}
 .co-range .a2.sm { font-size: 8.5px; fill: #8d939b; }
 
 /* Stats: Spielhistorie kompakt, nur so breit wie das Wort und mittig oben */
@@ -4293,14 +4314,6 @@ body .tabs ~ .page.stats { padding-bottom: calc(env(safe-area-inset-bottom, 0px)
 .demo-lock { margin: 18px 0 6px; padding: 22px 18px; border-radius: var(--r-panel, 10px); text-align: center; background: rgba(255,255,255,.04); border: 1px solid rgba(222,226,231,.18); }
 .demo-lock h2 { margin: 0 0 8px; font-family: 'Bodoni Moda', 'Bodoni 72', Didot, serif; font-weight: 500; font-size: 22px; color: #f2f4f7; }
 .demo-lock p { margin: 0 0 16px; font-size: 15px; line-height: 1.45; color: #c9ced5; }
-
-/* Überblick-Abschnitte: Zahl immer mittig – die erst nach Antippen sichtbare Zusatzzeile nimmt keinen Platz neben der Zahl ein */
-.ov-sec .kv-row { display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center; gap: 0 !important; overflow: visible; position: relative; width: 100%; }
-.ov-sec .kv-row b { margin: 0 !important; }
-.ov-sec .kv-row em { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 2px; font-size: 12px; white-space: nowrap; overflow: visible; }
-
-/* Überblick-Abschnitte: Zahlen werden mit scaleX verbreitert – Ursprung in der Mitte, sonst wandern sie nach rechts */
-.ov-sec .kv-c b { display: inline-block; width: auto; transform-origin: 50% 50% !important; margin-left: 0 !important; margin-right: 0 !important; padding: 0; }
 
 /* Generell: verbreiterte Zahlen (scaleX) in Karten wachsen von der Mitte aus – sonst sitzen sie rechts von der Mitte */
 .kv-c b, .record b, .hero-stat b, .md-side b { transform-origin: 50% 50% !important; }
@@ -4412,24 +4425,6 @@ body .subpop { box-shadow: 0 0 20px 14px rgba(10,10,12,.88), 0 14px 34px rgba(0,
 .sheet .seg.ap-tabs button.on { background: #eef0f3 !important; color: #08080a !important; box-shadow: 0 2px 10px rgba(0,0,0,.4); }
 .sheet .srow.ap-frow { min-height: 48px; padding: 12px 14px; }
 .sheet .srow.ap-frow .lbl { font-size: 19px; }
-
-/* Statistik Überblick › Scoring: Label links, Zahl rechts daneben statt übereinander */
-.ov-sec .kv.four .kv-c { flex-direction: row; justify-content: space-between; align-items: center; text-align: left;
-  min-height: 68px !important; padding: 14px 20px !important; gap: 10px; }
-.ov-sec .kv.four .kv-c small { margin: 0 !important; font-size: 13px !important; letter-spacing: .16em !important; text-align: left; flex: 0 1 auto; }
-.ov-sec .kv.four .kv-c b { margin: 0 !important; line-height: 1; flex: none; }
-/* Rechts immer Platz für den Pfeil (auch ohne) → alle Zahlen enden in derselben Spalte */
-.ov-sec .kv.four .kv-c { padding-right: 34px !important; }
-.ov-sec .kv.four .kv-c.tap .kv-go { top: 50%; transform: translateY(-50%); right: 12px; }
-/* Karte mit Zusatzzeile (Darts geworfen): Zahl rechts wie die anderen, nicht mittig; Zusatz rechtsbündig darunter */
-.ov-sec .kv.four .kv-c .kv-row { display: inline-flex !important; flex-direction: column !important; align-items: flex-end !important; width: auto; flex: none; }
-.ov-sec .kv.four .kv-c .kv-row b { margin-right: 0 !important; }
-.ov-sec .kv.four .kv-c .kv-row em { left: auto; right: 0; transform: none; }
-@media (max-width: 520px) {
-  .ov-sec .kv.four .kv-c { padding: 12px 26px 12px 12px !important; min-height: 60px !important; }
-  .ov-sec .kv.four .kv-c small { font-size: 11px !important; letter-spacing: .1em !important; }
-  .ov-sec .kv.four .kv-c b { font-size: 26px !important; }
-}
 
 /* Statistik › Scoring: alle Diagramm-Kästen (auch beim Hover & leer) einheitlich mit demselben Doppel-Rahmen wie unten */
 .sub-more .chart, .sub-more .chart-empty {

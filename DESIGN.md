@@ -60,6 +60,8 @@ Nur ein Schnitt je Schrift, `font-synthesis: none`. Ziffern kommen immer aus Lea
   und Sternen (`heroArt()`), keine Bildmotive.
 - Ecken: Knöpfe `--r-btn` 6 px, Flächen `--r-panel` 10 px, große Karten 14 px.
 
+- **Kennzahlen-Tafel** (Statistik › Überblick: Scoring · Finishing · Mental): kein Kartenraster, sondern eine Tafel je Abschnitt – ein Rahmen (Silber-Haarlinie, `--r-panel`), Felder durch 1-px-Linien getrennt, Grund reines Schwarz. Beschriftung links (League Gothic, Versalien, .09em), Zahl rechts (League Gothic, scaleX von rechts), Einheit halb so groß und grau. Antippbare Felder: › rechts, für alle Felder ist der Platz reserviert.
+
 ## Licht & Bewegung
 - `.glint`: Lichtpunkt wandert am Rand entlang (5 s je Runde), je Karte versetzt (`--gd`). Lichtlinie `fuse()` ebenfalls zügig.
 - **Average oben** (Spielerkarte, Overall-Average): kräftiges goldenes Glühen (pulsiert), Lichtstreif über die Ziffern (`.shimmer`,

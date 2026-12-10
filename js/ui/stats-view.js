@@ -34,10 +34,14 @@ const oppStr = (ids) => ids.map(nameOf).join(' · ');
 export const statsPid = () => S.mainId; // Statistik immer vom Hauptspieler
 
 const block = (title, body) => `<section class="sblock">${title ? `<h2 class="label">${title}</h2>` : ''}${body}</section>`;
-/** Karten: [Beschriftung, große Zahl, kleine Zusatzzeile] */
-const cards = (items, cls = '', pid = '') => `<div class="kv ${cls}">${items.map(([k, v, sub, ref], i) => {
-  const tap = ref && v !== '–';
-  return `<${tap ? 'button' : 'div'} class="kv-c glint ${hot(k)} ${tap ? 'tap' : ''} ${String(sub).includes('class="rv"') ? 'has-rv' : ''}" ${tap ? recAttrs(ref, pid) : ''} style="--gd:-${(i * 2.3 + 1.1) % 11}s;--i:${i}"><small>${k}</small>${tap ? '<i class="kv-go" aria-hidden="true">›</i>' : ''}${String(sub).includes('class="rv"') ? `<span class="kv-row"><b>${v}</b><em>${sub}</em></span>` : `<b>${v}</b>${sub ? `<em>${sub}</em>` : ''}`}</${tap ? 'button' : 'div'}>`;
+/** Tafel im Überblick (Scoring · Finishing · Mental): je Feld [Beschriftung, Zahl, kleine Zusatzzeile, Match-Bezug].
+    Einheit am Ende der Zahl („%“, „D“) steht klein daneben; mit Match-Bezug ist das Feld ein Knopf (öffnet das Match). */
+const UNIT = { '%': '%', D: 'Darts' };
+const tally = (items, cls, pid) => `<div class="tally ${cls}">${items.map(([k, v, sub, ref]) => {
+  const tap = ref && v !== '–', reveal = String(sub).includes('class="rv"');
+  const m = String(v).match(/^(.+?)\s(%|D)$/);
+  const val = m ? `${m[1]}<i>${UNIT[m[2]]}</i>` : v;
+  return `<${tap ? 'button' : 'div'} class="tl-c ${reveal ? 'has-rv' : ''}" ${tap ? recAttrs(ref, pid) : ''}><span class="tl-l"><small class="tl-k">${k}</small>${sub ? `<em class="tl-s">${sub}</em>` : ''}</span><b class="tl-v">${val}</b>${tap ? '<i class="tl-go" aria-hidden="true">›</i>' : ''}</${tap ? 'button' : 'div'}>`;
 }).join('')}</div>`;
 /** Rekord-Karte. hidden: Zusatz, der erst nach Antippen erscheint (z. B. wie das Checkout gespielt wurde) */
 const record = (title, value, sub, hidden = '') => `<div class="record ${hidden ? 'has-rv' : ''}">${fuse(4, 10)}<div><small>${title}</small><b class="pop shimmer" data-t="${value}">${value}</b>${sub ? `<em>${sub}</em>` : ''}${hidden ? `<em class="rec-how">${rv(hidden)}</em>` : ''}</div></div>`;
@@ -60,9 +64,6 @@ export function statsHeader(pid) {
   ${S.statsPeriod !== 'all' ? `<button class="period-chip" data-act="period" data-v="all">${icon('clock', 2, 15)}<span>${PERIOD_LONG[S.statsPeriod]}</span><b aria-label="Zurück auf Gesamt">×</b></button>` : ''}`;
 }
 
-/* Kleine Karten im Überblick: nur ein paar Zahlen bekommen den roten Druck/Schein (dafür kräftiger) – welche, wird bei jedem
-   Öffnen des Reiters neu gelost (ui.ovSeed, gesetzt in main.js › tab/statsSub) */
-const hot = (k) => { ui.ovSeed ??= Math.random(); let h = Math.floor(ui.ovSeed * 2147483647) ^ 0x9e3779b9; for (const c of String(k)) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return ((h >>> 0) % 100) < 28 ? 'hot' : ''; };
 /* ---------------- Unter-Reiter ---------------- */
 /** Die zwei wichtigsten Zahlen (Average, Doppelquote): Chrom-Ring mit wanderndem Licht, roter Schein hinter der Zahl, Lichtstrahlen */
 const HS_STAR = '<svg viewBox="0 0 24 24"><defs><linearGradient id="hsStarG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#c9ced5"/><stop offset=".55" stop-color="#ffffff"/><stop offset="1" stop-color="#8d939b"/></linearGradient></defs><path d="M12 0C12.8 7.6 16.4 11.2 24 12 16.4 12.8 12.8 16.4 12 24 11.2 16.4 7.6 12.8 0 12 7.6 11.2 11.2 7.6 12 0Z" fill="url(#hsStarG)"/></svg>';
@@ -76,13 +77,13 @@ function overviewTab(st, pid) {
   // Alle kleinen Karten in EINER Box zum Wischen (je 6 = 3 × 2), Punkte darunter: erst die Kennzahlen, dann die aus dem Checkout-Bereich
   const fx = finishFx(pid);
   // Gruppiert in Abschnitte (Scoring · Finishing · Mental); die Quoten je Rest-Bereich stehen als Balkendiagramm im Reiter Scoring
-  const sec = (title, list, cls = 'three') => `<section class="ov-sec"><h2 class="ov-sec-h">${title}</h2>${cards(list, cls, pid)}</section>`;
+  const sec = (title, list, cls = 'three') => `<section class="ov-sec"><h2 class="ov-sec-h">${title}</h2>${tally(list, cls, pid)}</section>`;
   return `<div class="hero-stat hs-epic has-rv">${HS_FX}${fuse(5, 12)}<small>Average</small><span class="glitter">${numRing()}<b class="shimmer" data-t="${fmt(st.avg, 2)}">${fmt(st.avg, 2)}</b>${sparkles(9, 7)}</span><em>${rv('Modus 501')}</em></div>
     <div class="ov-duo">
       ${record('Doppelquote', pct(st.doubles.rate), '', `${st.doubles.hits} / ${st.doubles.attempts} getroffen`)}
       ${record('Höchstes Checkout', st.highestCo ?? '–', '', checkoutHow(st.topCo[0]))}
     </div>
-    ${sec('Scoring', [['First 9', fmt(st.f9, 2)], ['180er', c.t180, '', st.t180Ref], ['Bestes Leg', st.bestLeg ? `${st.bestLeg} D` : '–', '', st.bestLegRef], ['Darts geworfen', st.darts, rv(`${st.points} Punkte`)]], 'four')}
+    ${sec('Scoring', [['First 9', fmt(st.f9, 2)], ['180er', c.t180, '', st.t180Ref], ['Bestes Leg', st.bestLeg ? `${st.bestLeg} D` : '–', '', st.bestLegRef], ['Darts geworfen', st.darts, rv(`${st.points} Punkte`)]], 'two')}
     ${sec('Finishing', [['Lieblingsdoppel', favDbl ? favDbl.k : '–', favDbl ? rv(`${pct(favDbl.rate)} · ${favDbl.hits} / ${favDbl.attempts}`) : `ab ${MIN_ATTEMPTS} Versuchen`],
       ['Ø Darts aufs Doppel', fmt(st.dartsPerCheckout), 'pro Checkout'], ['Triple im Finish', fx.triple ? fx.triple.k : '–', rv(fx.triple ? `${fx.triple.n}× getroffen` : 'noch keins')]])}
     ${sec('Mental', [['Break', pct(fx.brk.rate), rv(`${fx.brk.hits}/${fx.brk.tries} gebreakt`)], ['Zuerst im Finish', pct(fx.first.rate), rv(`${fx.first.hits}/${fx.first.tries} Legs geholt`)],
