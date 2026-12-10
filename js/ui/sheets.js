@@ -2,6 +2,7 @@
 import { renderDart } from './dartart.js';
 import { availableModes, statsModes, modeLabel } from '../stats.js';
 import { S, ui, nameOf } from '../store.js';
+import { classOf, roundName } from '../tourney.js';
 import { BOTS } from '../bots.js';
 import { avatar } from './avatar.js';
 import { icon, divider } from './svg.js';
@@ -214,6 +215,10 @@ export function sheetView() {
     const dm = [m, ...(S.parked || [])].find((x) => x && x.id === md.id) || m;
     inner = `<h3>Spiel löschen?</h3><p>${dm ? matchSummary(dm) : ''}${dm?.online ? ` · endet auch bei ${esc(dm.online.other || 'deinem Freund')}` : ''}</p>
       <div class="sbtns"><button class="btn line" data-act="closeModal">Abbrechen</button><button class="btn red" data-act="discardForce">Löschen</button></div>`;
+  } else if (md.type === 'tDel') {
+    const t = S.tourney;
+    inner = `<h3>Turnier löschen?</h3><p>${t ? `${esc(classOf(t.cls).name)} · ${roundName(t.cur, t.rounds.length)}` : ''}</p>
+      <div class="sbtns"><button class="btn line" data-act="closeModal">Abbrechen</button><button class="btn red" data-act="tDelForce">Löschen</button></div>`;
   } else if (md.type === 'tooMany') {
     inner = `<h3>Du hast noch 3 Spiele offen</h3><p>Spiel eins davon zu Ende oder lösche eins auf der Play-Seite (Mülleimer) – dann kannst du ein neues starten.</p>
       <div class="sbtns"><button class="btn red" data-act="home">Zu den offenen Spielen</button><button class="btn line" data-act="closeModal">Abbrechen</button></div>`;

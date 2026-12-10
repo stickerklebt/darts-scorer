@@ -218,7 +218,7 @@ export function promoView() {
         </div>
         <div class="dc2-float" role="img" aria-label="DartVader: 501, Partyspiele und Turniere">
           <div class="fl fl-party" style="--d:.45s"><div class="fl-bob"><div class="fl-in ps-party">Partyspiele</div></div></div>
-          <div class="fl fl-501" style="--d:.3s"><div class="fl-bob"><div class="fl-in ps-501">${metal501('Double Out')}</div></div></div>
+          <div class="fl fl-501" style="--d:.3s"><div class="fl-bob"><div class="fl-in ps-501">${metal501('Classic')}</div></div></div>
           <div class="fl fl-tour" style="--d:.6s"><div class="fl-bob"><div class="fl-in ps-party">Turniere</div></div></div>
         </div>
       </div>

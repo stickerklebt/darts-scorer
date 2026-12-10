@@ -28,9 +28,10 @@ function outcome(m, pid) {
   return w.length > 1 ? { k: 'd', txt: 'Unentschieden', s } : { k: 'w', txt: 'Sieg', s };
 }
 const modeLine = (m) => {
-  if (m.game !== 'x01') return GAMES[m.game]?.title || m.game;
+  const tPrefix = m.tourney ? `${typeof m.tourney === 'object' && m.tourney.name ? m.tourney.name : 'Turnier'} · ` : '';
+  if (m.game !== 'x01') return tPrefix + (GAMES[m.game]?.title || m.game);
   const o = m.opts;
-  return `${o.start} · ${X.dblIn(m) ? 'Double In · ' : ''}${o.out === 'double' ? 'Double Out' : 'Single Out'} · First to ${o.target} ${o.mode === 'sets' ? (o.target === 1 ? 'Set' : 'Sets') : (o.target === 1 ? 'Leg' : 'Legs')}`;
+  return `${tPrefix}${o.start} · ${X.dblIn(m) ? 'Double In · ' : ''}${o.out === 'double' ? 'Double Out' : 'Single Out'} · First to ${o.target} ${o.mode === 'sets' ? (o.target === 1 ? 'Set' : 'Sets') : (o.target === 1 ? 'Leg' : 'Legs')}`;
 };
 
 /** Kopf: Ausgang als Pille, Spielart und Zeit klein, darunter der Spielstand groß */

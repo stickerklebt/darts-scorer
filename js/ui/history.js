@@ -14,12 +14,15 @@ const time = (t) => new Date(t).toLocaleTimeString('de-DE', { hour: '2-digit', m
 
 /** Zeile: nur Sieg/Niederlage, gegen wen und rechts der Tag – alles Weitere steht in den Details */
 const day = (t) => new Date(t).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' });
+const TOURNEY_IC = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4.5a1.5 1.5 0 0 0 0 3H7"/><path d="M17 6h2.5a1.5 1.5 0 0 1 0 3H17"/><path d="M12 14v4"/><path d="M8.5 20h7"/></svg>';
 function row(r) {
   const [cls, mark] = OUT[r.outcome] || ['n', '·'];
+  const tLabel = typeof r.tourney === 'object' && r.tourney?.name ? r.tourney.name : 'Turnier';
   return `<div class="ml hist hist-min">
     <button class="ml-row" data-act="histOpen" data-v="${esc(r.id)}">
       <span class="ml-res ${cls}">${mark}</span>
       <span class="ml-mid"><b>${whoText(r)}</b></span>
+      ${r.tourney ? `<span class="hist-tour" title="${esc(tLabel)}" aria-label="Turnier">${TOURNEY_IC}</span>` : ''}
       <span class="hist-day">${day(r.date)}</span>
     </button>
   </div>`;

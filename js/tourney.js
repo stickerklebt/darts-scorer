@@ -58,9 +58,9 @@ export function roundName(r, rounds) {
  * Feld: bekannte Bots der Klasse (zufällig gezogen, falls mehr als Plätze) + Turnier-Bots bis zur Feldgröße.
  * Gesetzt wird nach Average (ohne eigenen Average zählt die Klassenmitte).
  */
-export function newTourney({ cls, size, me, seed = Date.now() }) {
+export function newTourney({ cls, size = 32, me, seed = Date.now() }) {
   const c = classOf(cls), rnd = rng(seed);
-  if (!SIZES.includes(size)) size = 16;
+  if (!SIZES.includes(size)) size = 32;
   const known = shuffle(BOTS.filter((b) => c.cap === null || b.avg < c.cap), rnd).slice(0, size - 1)
     .map((b) => ({ id: b.id, name: b.name, avg: b.avg, bot: true }));
   const used = new Set(known.map((p) => p.name));
