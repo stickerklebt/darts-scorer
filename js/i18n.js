@@ -414,10 +414,14 @@ export const DICT = {
   'Average-Verlauf': 'Average trend',
   'Spiele in der Historie': 'Games in history',
   'Dein Average – Spiel für Spiel nach oben.': 'Your average – climbing game by game.',
+  // Turniere
+  'Turniere': 'Tournaments', 'Turnier fortsetzen': 'Continue tournament', 'Teilnehmer': 'Players', 'Dein Ø': 'Your avg', 'Kneipen-Cup': 'Pub Cup', 'Vereins-Pokal': 'Club Cup', 'Bezirks-Open': 'District Open', 'Landes-Masters': 'State Masters', 'Alle Averages': 'All averages', 'Favorit': 'Favourite', 'Außenseiter': 'Underdog', 'Auf Augenhöhe': 'Even match', 'Laufendes Turnier ersetzen?': 'Replace running tournament?', 'K.-o.-System gegen Bots. Testversion: Die Matches werden noch ausgewürfelt, nicht gespielt, und zählen nicht in der Statistik.': 'Knockout against bots. Preview: matches are still simulated, not played, and do not count in your stats.', 'Achtelfinale': 'Last 16', 'Viertelfinale': 'Quarter-final', 'Halbfinale': 'Semi-final', 'Finale': 'Final', 'ohne Ø': 'no avg', 'Match spielen': 'Play match', 'Ausgeschieden': 'Knocked out', 'Das Turnier läuft ohne dich weiter.': 'The tournament continues without you.', 'Nächste Runde ansehen': 'Watch next round', 'Bis zum Sieger': 'Skip to the winner', 'Gewonnen': 'Won', 'Verloren': 'Lost', 'gegen': 'vs', 'Turnier aufgeben': 'Abandon tournament', 'Wirklich aufgeben? Nochmal tippen': 'Really abandon? Tap again', 'Turniersieg': 'Tournament win', 'Turniersieger': 'Tournament winner', 'Du bist ausgeschieden': 'You were knocked out', 'First to': 'First to', 'Legs': 'legs',
 };
 
 /** Texte mit Zahlen/Namen */
 const PATTERNS = [
+  [/^Ø unter (\d+)$/, (m, n) => `Avg under ${n}`],
+  [/^(\d+)\. Runde$/, (m, n) => `Round ${n}`],
   [/^Schritte auf die (\d+) \(Single 1 · Double 2 · Triple 3\)$/, (m, n) => `Steps on ${n} (single 1 · double 2 · treble 3)`],
   [/^(.+) (ist|sind) raus$/, (m, n, v) => `${n} ${v === 'ist' ? 'is' : 'are'} out`],
   [/^Nicht überboten – noch (\d+) Leben$/, (m, n) => `Not beaten – ${n} ${n === '1' ? 'life' : 'lives'} left`],

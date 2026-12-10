@@ -23,6 +23,8 @@ import { esc, designOf } from './ui/common.js';
 import { animPauseScan } from './ui/animpause.js';
 import { tabsBar, playView, tabIndex } from './ui/play.js';
 import { partyBrowseView, initPcar, pcarTap } from './ui/partybrowse.js';
+import { tourneyLobbyView, tourneyRunView, tourneyAfterRender } from './ui/tourney.js';
+import { newTourney, playRound, playToEnd, myMatch, myPath, SIZES as T_SIZES } from './tourney.js';
 import { addTile, removeTile, partyTiles } from './partygames.js';
 import { authView, landingView } from './ui/auth.js';
 import { initPromoReveal } from './ui/promo.js';
@@ -163,6 +165,9 @@ addEventListener('popstate', (e) => {
   } finally { navRestoring = false; }
 });
 
+/** Eigener 501-Average für Turniere (Setzliste, „Favorit/Außenseiter“), ohne Spiele null */
+const myAvg501 = () => (S.mainId ? overview(S.matches, S.mainId).avg ?? null : null);
+
 function render() {
   fuseReset();
   setFavDouble(S.prefs.favDbl);
@@ -177,6 +182,8 @@ function render() {
   else if (S.screen === 'result' && m && m.done) html = tabsBar() + resultView();
   else if (S.screen === 'setup' && GAMES[S.game]) html = setupView(); // alle Partyspiele sind über die Galerie spielbar
   else if (S.screen === 'partyBrowse') html = partyBrowseView();
+  else if (S.screen === 'tourney') html = tourneyLobbyView(myAvg501());
+  else if (S.screen === 'tourneyRun' && S.tourney) html = tourneyRunView();
   else if (S.screen === 'compare' && S.profiles.length) html = compareView();
   else if (S.screen === 'friend' && ui.friend) html = friendView();
   else if (S.screen === 'history') html = historyView();
@@ -212,6 +219,7 @@ function render() {
   initWheels((k, v) => { if (S.screen === 'setup' && S.opts[S.game]) { S.opts[S.game][k] = v; render(); } });
   fitChCars();
   initPcar((id) => { if (S.screen === 'partyBrowse' && ui.pcarId !== id) { ui.pcarId = id; render(); } });
+  if (S.screen === 'tourneyRun') tourneyAfterRender();
   const pad = app.querySelector('.game .pad');
   if (pad) {
     if (!pad.querySelector('.botpad')) { pad.style.minHeight = ''; pad.style.height = ''; ui.padH = pad.offsetHeight || ui.padH; }
@@ -1259,6 +1267,39 @@ const actions = {
     handle(throwOne(m, d.n, d.n === 0 ? 1 : d.m));
   },
   dartInput(el) { S.prefs.dartInput = el.dataset.v; render(); },
+  /* Turniere (Play › Turniere, js/tourney.js): Übersicht → Klasse antippen = auslosen → Turnier. Ergebnisse vorerst ausgewürfelt. */
+  tourney() { S.screen = 'tourney'; ui.tConfirm = null; ui.tQuit = false; render(); window.scrollTo(0, 0); },
+  tourneyRun() { if (!S.tourney) { actions.tourney(); return; } S.screen = 'tourneyRun'; ui.tQuit = false; render(); window.scrollTo(0, 0); },
+  tSize(el) { ui.tSize = Number(el.dataset.v); ui.tConfirm = null; render(); },
+  tStart(el) {
+    const cls = el.dataset.v;
+    // läuft schon ein Turnier: erst nachfragen (zweites Antippen ersetzt es)
+    if (S.tourney && !S.tourney.done && ui.tConfirm !== cls) { ui.tConfirm = cls; render(); return; }
+    ui.tConfirm = null; ui.tLast = null; ui.tQuit = false;
+    S.tourney = newTourney({ cls, size: T_SIZES.includes(ui.tSize) ? ui.tSize : 16, me: { id: S.mainId, name: nameOf(S.mainId), avg: myAvg501() } });
+    S.screen = 'tourneyRun'; render(); window.scrollTo(0, 0);
+  },
+  tPlay() {
+    const t = S.tourney;
+    if (!t || t.done) return;
+    const playing = !!myMatch(t);
+    playRound(t);
+    if (playing) { const p = myPath(t); ui.tLast = `${t.id}-${p[p.length - 1].r}`; }
+    ui.tQuit = false; render();
+    if (t.done) window.scrollTo(0, 0);
+  },
+  tSimAll() { if (!S.tourney) return; playToEnd(S.tourney); ui.tQuit = false; render(); window.scrollTo(0, 0); },
+  tQuit() {
+    if (!ui.tQuit) { ui.tQuit = true; render(); return; }
+    S.tourney = null; ui.tQuit = false; S.screen = 'tourney'; render(); window.scrollTo(0, 0);
+  },
+  tAgain() {
+    const t = S.tourney;
+    if (!t) return;
+    S.tourney = newTourney({ cls: t.cls, size: t.size, me: { id: S.mainId, name: nameOf(S.mainId), avg: myAvg501() } });
+    ui.tLast = null; ui.tQuit = false; render(); window.scrollTo(0, 0);
+  },
+  tClose() { S.tourney = null; S.screen = 'tourney'; render(); window.scrollTo(0, 0); },
   partyBrowse(el) { S.screen = 'partyBrowse'; ui.partyEdit = false; ui.pbHi = el?.dataset?.hi || null; render(); window.scrollTo(0, 0); }, // data-hi: diesen Modus hervorheben (z. B. X01 aus dem Setup)
   partyAdd(el) { addTile(S.prefs, el.dataset.v); toast('Auf deinem Play-Reiter'); render(); },
   partyDel(el) { removeTile(S.prefs, el.dataset.v); render(); },

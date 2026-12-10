@@ -90,5 +90,7 @@ export function playView() {
     <button class="party-big" data-act="partyBrowse" aria-label="Partyspiele"><span class="pg-ring" aria-hidden="true"></span>
       <svg viewBox="0 0 1000 170" aria-hidden="true"><defs><linearGradient id="pgChrome" gradientUnits="userSpaceOnUse" x1="0" y1="40" x2="40" y2="150">${METAL_STOPS}</linearGradient></defs>
         <text x="500" y="122" text-anchor="middle" textLength="880" lengthAdjust="spacing" fill="url(#pgChrome)" filter="url(#mtlF)">Partyspiele</text></svg></button>
+    <button class="party-big tour-big" data-act="tourney" aria-label="Turniere"><span class="pg-ring" aria-hidden="true"></span>
+      <svg viewBox="0 0 1000 170" aria-hidden="true"><text x="500" y="122" text-anchor="middle" textLength="640" lengthAdjust="spacing" fill="url(#pgChrome)" filter="url(#mtlF)">Turniere</text></svg></button>
   </main>`;
 }

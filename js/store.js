@@ -11,6 +11,7 @@ const DEF = () => ({
   matches: [],                  // abgeschlossene Matches
   current: null,                // laufendes Match
   parked: [],
+  tourney: null,                // laufendes/letztes Turnier gegen Bots (js/tourney.js), nur lokal, zählt nicht in der Statistik
   trash: [],                    // Papierkorb der Spielhistorie (gelöschte Spiele, 30 Tage, nur lokal)                   // weitere offene Matches (bis zu 2 – zusammen mit current höchstens 3), nur lokal
   lineup: [],                   // [{ id, team }]
   teamMode: false,

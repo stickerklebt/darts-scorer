@@ -1,0 +1,146 @@
+/* Turniere gegen Bots: K.-o.-Feld mit 8, 16 oder 32 Teilnehmern in fünf Klassen (Ø unter 40 … alle Averages).
+   Erste Ausbaustufe als Dummy: Matches werden ausgewürfelt (Leg für Leg nach Average-Abstand), noch kein echtes 501.
+   Reine Logik ohne DOM (Tests: tests/tourney.test.mjs). Der Zustand liegt in S.tourney (nur auf diesem Gerät, kein Sync,
+   zählt nicht in der Statistik). Teilnehmer werden über ihren Index in t.players angesprochen. */
+import { BOTS } from './bots.js';
+
+/** Klassen: cap = Average-Grenze (Bots darunter), lo = unterster Average der aufgefüllten Turnier-Bots */
+export const CLASSES = [
+  { id: 'u40', name: 'Kneipen-Cup', cap: 40, lo: 26 },
+  { id: 'u50', name: 'Vereins-Pokal', cap: 50, lo: 34 },
+  { id: 'u60', name: 'Bezirks-Open', cap: 60, lo: 42 },
+  { id: 'u70', name: 'Landes-Masters', cap: 70, lo: 50 },
+  { id: 'all', name: 'DartVader Open', cap: null, lo: 40 },
+];
+export const SIZES = [8, 16, 32];
+export const classOf = (id) => CLASSES.find((c) => c.id === id) || CLASSES[0];
+export const capLabel = (c) => (c.cap ? `Ø unter ${c.cap}` : 'Alle Averages');
+/** Durchschnitt der Klasse (für „Favorit / Außenseiter“) */
+export const classMid = (c) => (c.cap ? (c.lo + c.cap) / 2 : 62);
+
+/** Kleiner Zufallsgenerator mit Startwert (gleiche Auslosung bei gleichem seed) */
+export function rng(seed) {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+const shuffle = (arr, rnd) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const round1 = (x) => Math.round(x * 10) / 10;
+
+/* Turnier-Bots zum Auffüllen: erfundene Namen (keine Promis/Marken), Average passend zur Klasse */
+const FIRST = ['Henrik', 'Greta', 'Jupp', 'Mats', 'Ida', 'Bodo', 'Lene', 'Fiete', 'Wanda', 'Rune', 'Tilda', 'Hannes', 'Elke', 'Piet', 'Svea',
+  'Konrad', 'Malte', 'Frauke', 'Ole', 'Hedda', 'Kuno', 'Marit', 'Enno', 'Britt', 'Tjark', 'Alma', 'Gesche', 'Sönke', 'Wiebke', 'Arne', 'Ronja', 'Theo'];
+const LAST = ['Eisenhand', 'vom Hafen', 'Kreidefinger', 'Flinkhand', 'vom Deich', 'Dreifach', 'Steinwurf', 'Nordlicht', 'Grauwolf', 'Kupferkopf',
+  'Sturmauge', 'Ruhepuls', 'Langarm', 'Funkenflug', 'Bullauge', 'Krähenfeld', 'Mühlstein', 'Weitblick', 'Hammerschlag', 'Silberstreif'];
+
+/** Reihenfolge der Setzplätze im Baum (1 gegen n, die Besten treffen sich erst spät): 8 → 1 8 4 5 2 7 3 6 */
+export function seedOrder(n) {
+  let order = [1, 2];
+  while (order.length < n) order = order.flatMap((s) => [s, order.length * 2 + 1 - s]);
+  return order;
+}
+export const roundCount = (size) => Math.round(Math.log2(size));
+/** Legs je Runde steigend wie im Profi-Turnier: frühe Runden First to 2, Viertelfinale 3, Halbfinale 4, Finale 5 */
+export const legsFor = (r, rounds) => [5, 4, 3][rounds - 1 - r] ?? 2;
+export function roundName(r, rounds) {
+  const k = rounds - 1 - r;
+  return ['Finale', 'Halbfinale', 'Viertelfinale', 'Achtelfinale'][k] ?? `${r + 1}. Runde`;
+}
+
+/**
+ * Neues Turnier auslosen.
+ * me = { id, name, avg } (avg = eigener 501-Average oder null), seed = Startwert der Auslosung.
+ * Feld: bekannte Bots der Klasse (zufällig gezogen, falls mehr als Plätze) + Turnier-Bots bis zur Feldgröße.
+ * Gesetzt wird nach Average (ohne eigenen Average zählt die Klassenmitte).
+ */
+export function newTourney({ cls, size, me, seed = Date.now() }) {
+  const c = classOf(cls), rnd = rng(seed);
+  if (!SIZES.includes(size)) size = 16;
+  const known = shuffle(BOTS.filter((b) => c.cap === null || b.avg < c.cap), rnd).slice(0, size - 1)
+    .map((b) => ({ id: b.id, name: b.name, avg: b.avg, bot: true }));
+  const used = new Set(known.map((p) => p.name));
+  const fill = [];
+  const hi = c.cap === null ? 99 : c.cap - 0.6;
+  while (known.length + fill.length < size - 1) {
+    const name = `${FIRST[Math.floor(rnd() * FIRST.length)]} ${LAST[Math.floor(rnd() * LAST.length)]}`;
+    if (used.has(name)) continue;
+    used.add(name);
+    fill.push({ id: `tb-${fill.length}`, name, avg: round1(c.lo + rnd() * (hi - c.lo)), bot: true, extra: true });
+  }
+  const players = [{ id: me.id, name: me.name, avg: me.avg ?? null, me: true }, ...known, ...fill];
+  const rankAvg = (p) => p.avg ?? classMid(c);
+  const ranked = players.map((p, i) => i).sort((a, b) => rankAvg(players[b]) - rankAvg(players[a]) || a - b);
+  ranked.forEach((pi, k) => { players[pi].seed = k + 1; });
+  const bySeed = (s) => ranked[s - 1];
+  const order = seedOrder(size);
+  const R = roundCount(size);
+  const rounds = Array.from({ length: R }, (_, r) => Array.from({ length: size >> (r + 1) }, () => ({ a: null, b: null, w: null })));
+  rounds[0].forEach((m, i) => { m.a = bySeed(order[2 * i]); m.b = bySeed(order[2 * i + 1]); });
+  return { id: `t${seed}`, cls: c.id, size, seed, startedAt: Date.now(), players, rounds, cur: 0, done: false, champion: null };
+}
+
+/** Normalverteilter Zufall (Box-Muller) */
+const gauss = (rnd) => Math.sqrt(-2 * Math.log(1 - rnd())) * Math.cos(2 * Math.PI * rnd());
+
+/** Ein Match auswürfeln: jedes Leg gewinnt A mit p = logistisch(Average-Abstand / 8), bis einer ft Legs hat.
+    Match-Average = eigener Average ± Schwankung. */
+export function simMatch(pa, pb, ft, rnd = Math.random) {
+  const A = pa.avg ?? 50, B = pb.avg ?? 50;
+  const p = 1 / (1 + Math.exp(-(A - B) / 8));
+  let sa = 0, sb = 0;
+  while (sa < ft && sb < ft) { if (rnd() < p) sa++; else sb++; }
+  const ma = round1(Math.min(120, Math.max(15, A + gauss(rnd) * 4)));
+  const mb = round1(Math.min(120, Math.max(15, B + gauss(rnd) * 4)));
+  return { sa, sb, w: sa > sb ? 0 : 1, ma, mb };
+}
+
+/** Die laufende Runde komplett ausspielen (auch das eigene Match) und die Sieger in die nächste Runde setzen. */
+export function playRound(t, rnd = Math.random) {
+  if (t.done) return t;
+  const R = t.rounds.length, ft = legsFor(t.cur, R);
+  t.rounds[t.cur].forEach((m, i) => {
+    if (m.w === null) Object.assign(m, simMatch(t.players[m.a], t.players[m.b], ft, rnd));
+    const win = m.w === 0 ? m.a : m.b;
+    if (t.cur < R - 1) { const n = t.rounds[t.cur + 1][i >> 1]; if (i % 2 === 0) n.a = win; else n.b = win; }
+    else { t.champion = win; t.done = true; }
+  });
+  if (!t.done) t.cur++;
+  return t;
+}
+/** Bis zum Sieger durchspielen (wenn man selbst raus ist) */
+export function playToEnd(t, rnd = Math.random) { while (!t.done) playRound(t, rnd); return t; }
+
+export const meIndex = (t) => t.players.findIndex((p) => p.me);
+const winnerOf = (m) => (m.w === null ? null : m.w === 0 ? m.a : m.b);
+/** Eigenes Match der laufenden Runde (oder null, wenn ausgeschieden/fertig) */
+export function myMatch(t) {
+  const me = meIndex(t);
+  if (t.done) return null;
+  return t.rounds[t.cur].find((m) => (m.a === me || m.b === me) && m.w === null) || null;
+}
+/** Eigener Weg: alle gespielten Matches mit Gegner, Stand aus eigener Sicht und Ergebnis */
+export function myPath(t) {
+  const me = meIndex(t), R = t.rounds.length, out = [];
+  t.rounds.forEach((ms, r) => ms.forEach((m) => {
+    if (m.w === null || (m.a !== me && m.b !== me)) return;
+    const mine = m.a === me;
+    out.push({ r, round: roundName(r, R), opp: t.players[mine ? m.b : m.a], my: mine ? m.sa : m.sb, their: mine ? m.sb : m.sa, won: winnerOf(m) === me, avg: mine ? m.ma : m.mb });
+  }));
+  return out;
+}
+/** Stand aus eigener Sicht: 'alive' (noch dabei) · 'out' (ausgeschieden, Turnier läuft) · 'champion' · 'finished' (raus, Turnier vorbei) */
+export function myStatus(t) {
+  const me = meIndex(t);
+  if (t.done) return t.champion === me ? 'champion' : 'finished';
+  return myMatch(t) ? 'alive' : 'out';
+}
+/** Runde, in der man ausgeschieden ist (Name), sonst null */
+export function outRound(t) {
+  const lost = myPath(t).find((x) => !x.won);
+  return lost ? lost.round : null;
+}
