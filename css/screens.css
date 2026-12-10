@@ -5337,32 +5337,52 @@ body .stage.promo .dc2-h .dc2-s { background: linear-gradient(180deg, #ffffff 0%
   .promo .dc2-left { gap: 18px; }
   .promo .dc2-left .ap-pill { font-size: 15px !important; padding: 9px 16px; }
 }
-/* Startseite-Hero: Satz baut sich Zeile für Zeile auf (jede Zeile gleitet aus einer Maske hoch), danach schweben rechts die drei
-   Play-Kästen (501 · Partyspiele · Turniere) schräg im Raum – je Kasten eigene Neigung und eigenes, langsames Schweben. */
+/* Startseite-Hero, Auftakt nach dem Vorbild 100yearsmonet.com – nur kürzer und mit Darts-Bezug:
+   1. große Zahl zählt 501 → 0 (promo.js › heroCount, ~1 s) und steigt dann weg,
+   2. „Throw like a pro.“ steigt Buchstabe für Buchstabe aus einer Maske (Zeile für Zeile versetzt),
+   3. die drei Play-Kästen kommen in App-Reihenfolge (501 · Partyspiele · Turniere) aus Unschärfe und Dunkel und schweben dann.
+   Ruhig bei „Bewegung aus“/reduced motion (dann kein Zähler). */
+.promo .dc2-stage { position: relative; --t0: 1.15s; }
+.promo .dc2-count { position: absolute; inset: 0; z-index: 5; display: flex; align-items: center; justify-content: center; pointer-events: none;
+  font-family: 'League Gothic', 'Arial Narrow', sans-serif; font-weight: 400; font-size: clamp(140px, 30vw, 380px); line-height: 1; letter-spacing: .01em;
+  font-variant-numeric: tabular-nums; color: #f5f5f7; animation: dcCountOut .45s cubic-bezier(.7, 0, .84, 0) forwards; animation-delay: calc(var(--t0) - .2s); }
+@keyframes dcCountOut { to { opacity: 0; transform: translateY(-6%) scale(.96); filter: blur(6px); visibility: hidden; } }
 body .stage.promo .dc2-h .ln { display: block; overflow: hidden; padding: .06em 0 .04em; margin: -.06em 0 -.04em; }
-body .stage.promo .dc2-h .w { display: block; animation: dcLine .85s cubic-bezier(.19, 1, .22, 1) backwards; animation-delay: calc(var(--i) * 90ms + 80ms); }
-@keyframes dcLine { from { transform: translateY(108%) rotate(4deg); transform-origin: 0 100%; } }
-.promo .dc2-cta { animation: dcFade .6s ease .55s backwards; }
+body .stage.promo .dc2-h .w { display: block; white-space: nowrap; }
+/* die allgemeine Startseiten-Regel (.stage.promo * = Systemschrift) würde sonst Buchstaben und Zähler treffen */
+body .stage.promo .dc2-h .w i, body .stage.promo .dc2-count { font-family: 'League Gothic', 'Arial Narrow', sans-serif !important; }
+/* Bis die Schrift geladen ist (promo.js setzt html.dv-go), steht alles am Anfang still */
+html:not(.dv-go) .promo .dc2-stage :is(.dc2-count, .dc2-h .w i, .dc2-cta, .fl), html:not(.dv-go) .promo .dc2-float::before { animation-play-state: paused; }
+body .stage.promo .dc2-h .w i { display: inline-block; font-style: normal; animation: dcChar .8s cubic-bezier(.19, 1, .22, 1) backwards;
+  animation-delay: calc(var(--t0) + var(--i) * 110ms + var(--c) * 32ms); }
+body .stage.promo .dc2-h .dc2-s { background: none; color: inherit; }
+body .stage.promo .dc2-h .dc2-s i { background: linear-gradient(180deg, #ffffff 0%, #e4e7ec 40%, #9aa0a8 70%, #f2f4f7 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+@keyframes dcChar { from { transform: translateY(105%); } }
+.promo .dc2-cta { animation: dcFade .6s ease backwards; animation-delay: calc(var(--t0) + .7s); }
 @keyframes dcFade { from { opacity: 0; transform: translateY(10px); } }
 .promo .dc2-float { position: relative; min-width: 0; width: 100%; aspect-ratio: 1 / 1.08; perspective: 1400px; }
-.promo .dc2-float::before { content: ""; position: absolute; inset: 18% 8%; z-index: -1; background: radial-gradient(ellipse at center, rgba(179,36,63,.28), transparent 68%); filter: blur(34px); }
-.promo .fl { position: absolute; container-type: inline-size; transform-style: preserve-3d; animation: flIn 1.1s cubic-bezier(.16, 1, .3, 1) backwards; animation-delay: var(--d); }
-.promo .fl-501 { width: 72%; left: 10%; top: 25%; z-index: 3; transform: rotateZ(-10deg) rotateX(16deg) rotateY(-14deg); }
-.promo .fl-party { width: 68%; right: -10%; top: 2%; z-index: 2; transform: rotateZ(15deg) rotateX(-8deg) rotateY(20deg) translateZ(-60px); }
-.promo .fl-tour { width: 66%; left: -8%; bottom: 3%; z-index: 4; transform: rotateZ(-19deg) rotateX(12deg) rotateY(10deg) translateZ(30px); }
+.promo .dc2-float::before { content: ""; position: absolute; inset: 18% 8%; z-index: -1; background: radial-gradient(ellipse at center, rgba(179,36,63,.28), transparent 68%); filter: blur(34px);
+  animation: dcFade 1.2s ease backwards; animation-delay: calc(var(--t0) + .3s); }
+.promo .fl { position: absolute; container-type: inline-size; transform-style: preserve-3d; animation: flIn 1.2s cubic-bezier(.16, 1, .3, 1) backwards; animation-delay: calc(var(--t0) + .35s + var(--d)); }
+/* Ruhige Treppe in App-Reihenfolge: gleiche Neigung, leicht versetzt nach rechts/links, untere Kästen liegen vorn */
+.promo .fl-501 { width: 70%; left: 8%; top: 0; z-index: 2; transform: rotateZ(-8deg) rotateX(14deg) rotateY(-12deg); }
+.promo .fl-party { width: 66%; left: 28%; top: 55%; z-index: 3; transform: rotateZ(-7deg) rotateX(12deg) rotateY(-12deg) translateZ(20px); }
+.promo .fl-tour { width: 62%; left: 14%; top: 78%; z-index: 4; transform: rotateZ(-9deg) rotateX(12deg) rotateY(-10deg) translateZ(40px); }
 .promo .fl-bob { animation: flBob 7s ease-in-out infinite; }
-.promo .fl-party .fl-bob { animation-duration: 8.5s; animation-delay: -3s; }
-.promo .fl-tour .fl-bob { animation-duration: 6.4s; animation-delay: -1.5s; }
+.promo .fl-party .fl-bob { animation-duration: 8s; animation-delay: -2.5s; }
+.promo .fl-tour .fl-bob { animation-duration: 6.6s; animation-delay: -4.5s; }
 .promo .fl-in { box-shadow: 0 30px 60px rgba(0,0,0,.65), 0 8px 18px rgba(0,0,0,.5); }
 .promo .fl-in.ps-party { padding: 9cqw 0; border-radius: 6cqw; font-family: 'Bodoni Moda', 'Bodoni 72', Didot, serif !important; font-weight: 650; font-variation-settings: 'opsz' 14; font-size: 9.6cqw; letter-spacing: .1em; }
 .promo .fl-in.ps-501 { border-radius: 8cqw; }
-@keyframes flIn { from { opacity: 0; translate: 0 90px; scale: .86; } }
-@keyframes flBob { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-14px) rotate(1.2deg); } }
+@keyframes flIn { from { opacity: 0; translate: 0 70px; scale: .92; filter: blur(14px) brightness(.35); } }
+@keyframes flBob { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-12px) rotate(.8deg); } }
 @media (max-width: 600px) {
-  .promo .dc2-float { width: min(84%, 380px); aspect-ratio: 1 / .95; margin: 48px auto 0; }
+  .promo .dc2-float { width: min(84%, 380px); aspect-ratio: 1 / 1.02; margin: 48px auto 0; }
+  .promo .dc2-count { align-items: flex-start; padding-top: 18vh; }
 }
 @media (prefers-reduced-motion: reduce) {
-  body .stage.promo .dc2-h .w, .promo .dc2-cta, .promo .fl, .promo .fl-bob { animation: none !important; }
+  .promo .dc2-count { display: none; }
+  body .stage.promo .dc2-h .w i, .promo .dc2-cta, .promo .fl, .promo .fl-bob, .promo .dc2-float::before { animation: none !important; }
 }
 html.no-motion .promo .fl-bob { animation: none; }
 

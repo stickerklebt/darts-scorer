@@ -212,14 +212,15 @@ export function promoView() {
     <section id="pr-top" class="ap-tile ap-t-hero ap-dc ap-dc2">
       <!-- Links baut sich der Satz Zeile für Zeile auf, rechts schweben die drei Kästen aus Play (501 · Partyspiele · Turniere) schräg im Raum -->
       <div class="dc2-stage">
+        <b class="dc2-count" aria-hidden="true">501</b>
         <div class="dc2-left">
-          <h1 class="dc2-h"><span class="ln" style="--i:0"><span class="w">Throw</span></span><span class="ln" style="--i:1"><span class="w">like</span></span><span class="ln" style="--i:2"><span class="w dc2-s">a pro.</span></span></h1>
+          <h1 class="dc2-h" aria-label="Throw like a pro."><span class="ln" style="--i:0"><span class="w " aria-hidden="true"><i style="--c:0">T</i><i style="--c:1">h</i><i style="--c:2">r</i><i style="--c:3">o</i><i style="--c:4">w</i></span></span><span class="ln" style="--i:1"><span class="w " aria-hidden="true"><i style="--c:0">l</i><i style="--c:1">i</i><i style="--c:2">k</i><i style="--c:3">e</i></span></span><span class="ln" style="--i:2"><span class="w dc2-s" aria-hidden="true"><i style="--c:0">a</i><i style="--c:1">&nbsp;</i><i style="--c:2">p</i><i style="--c:3">r</i><i style="--c:4">o</i><i style="--c:5">.</i></span></span></h1>
           <button class="ap-pill dc2-cta" data-act="promoLogin">Kostenlos anmelden</button>
         </div>
         <div class="dc2-float" role="img" aria-label="DartVader: 501, Partyspiele und Turniere">
-          <div class="fl fl-party" style="--d:.45s"><div class="fl-bob"><div class="fl-in ps-party">Partyspiele</div></div></div>
-          <div class="fl fl-501" style="--d:.3s"><div class="fl-bob"><div class="fl-in ps-501">${metal501('Double Out')}</div></div></div>
-          <div class="fl fl-tour" style="--d:.6s"><div class="fl-bob"><div class="fl-in ps-party">Turniere</div></div></div>
+          <div class="fl fl-501" style="--d:0s"><div class="fl-bob"><div class="fl-in ps-501">${metal501('Double Out')}</div></div></div>
+          <div class="fl fl-party" style="--d:.15s"><div class="fl-bob"><div class="fl-in ps-party">Partyspiele</div></div></div>
+          <div class="fl fl-tour" style="--d:.3s"><div class="fl-bob"><div class="fl-in ps-party">Turniere</div></div></div>
         </div>
       </div>
     </section>
@@ -325,7 +326,29 @@ export function promoView() {
 
 /* Ruhige Apple-Scroll-Choreografie: Sektionen gleiten beim Erreichen des Viewports weich ins Bild */
 let revObs = null;
+/** Hero-Auftakt wie ein ausgespieltes Leg: große Zahl zählt 501 → 0 (ca. 1 s, bremst am Ende), danach steigt der Satz auf
+    und die Kästen kommen (Zeiten in CSS ab --t0). Läuft je Hero-Element genau einmal. */
+const counted = new WeakSet();
+function heroCount(reduced) {
+  const el = document.querySelector('.stage.promo .dc2-count');
+  if (!el || counted.has(el)) return;
+  counted.add(el);
+  if (reduced) { el.textContent = '0'; document.documentElement.classList.add('dv-go'); return; }
+  // erst loslegen, wenn League Gothic geladen ist (sonst läuft alles in der breiten Ersatzschrift); höchstens 0,8 s warten
+  const fontReady = document.fonts?.load ? document.fonts.load('400 100px "League Gothic"') : Promise.resolve();
+  Promise.race([fontReady, new Promise((r) => setTimeout(r, 800))]).catch(() => {}).then(() => { document.documentElement.classList.add('dv-go'); count(el); });
+}
+function count(el) {
+  const t0 = performance.now(), ms = 1000;
+  const step = (now) => {
+    const k = Math.min(1, (now - t0) / ms), e = 1 - (1 - k) ** 3;
+    el.textContent = String(Math.round(501 * (1 - e)));
+    if (k < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
 export function initPromoReveal(reduced = false) {
+  heroCount(reduced);
   const els = document.querySelectorAll('.stage.promo .ap-rev');
   if (!els.length) { revObs?.disconnect(); revObs = null; return; }
   if (reduced || typeof IntersectionObserver === 'undefined') {
