@@ -183,6 +183,9 @@ export async function bootAuth() {
   if (meta.uid && meta.user) { auth.user = meta.user; ensureMainProfile(); }
   try {
     const r = await api('GET', 'api/me');
+    // Demo gestartet, während die Anfrage lief („Demo ansehen“ gleich nach dem Öffnen): Antwort nicht mehr anwenden –
+    // sonst setzt das „nicht angemeldet“ (401) den Demo-Spieler zurück und man landet wieder auf der Startseite
+    if (auth.user?.demo) return;
     if (meta.uid && meta.uid !== r.user.id) { await login(r.user); return; }
     if (!meta.uid) { await login(r.user); return; }
     auth.user = meta.user = r.user; saveMeta(); ensureMainProfile();
@@ -191,6 +194,7 @@ export async function bootAuth() {
     syncNow();
   } catch (e) {
     auth.checked = true;
+    if (auth.user?.demo) return; // siehe oben: Demo läuft schon
     if (e instanceof ApiError && e.status === 401) { auth.user = null; onChange(); return; }
     auth.offline = true; sync.state = 'offline'; sync.msg = e.message;
     onChange();
