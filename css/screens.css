@@ -834,7 +834,7 @@
 .ahit.done.m3 { border-color: #c4452f; background: rgba(138,51,38,.4); }
 .ahit.done.m0 { border-color: var(--line2); color: var(--muted); }
 .aimbox { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 2px 0; }
-.aimboard { width: 100%; height: 100%; max-height: 62dvh; touch-action: none; -webkit-touch-callout: none; user-select: none; cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='-16 -16 32 32'%3E%3Ccircle r='9' fill='white' opacity='.18'/%3E%3Cpath d='M0 -13C1.3 -3 3 -1.3 13 0 3 1.3 1.3 3 0 13 -1.3 3 -3 1.3 -13 0 -3 -1.3 -1.3 -3 0 -13Z' fill='%23f4f6f9' stroke='%23111' stroke-width='.8'/%3E%3Ccircle r='1.4' fill='white'/%3E%3C/svg%3E") 16 16, crosshair !important; }
+.aimboard { width: 100%; height: 100%; max-height: 62dvh; touch-action: none; -webkit-touch-callout: none; user-select: none; cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='-16 -16 32 32'%3E%3Ccircle r='9' fill='white' opacity='.18'/%3E%3Cpath d='M0 -13C1.3 -3 3 -1.3 13 0 3 1.3 1.3 3 0 13 -1.3 3 -3 1.3 -13 0 -3 -1.3 -1.3 -3 0 -13Z' fill='%23f4f6f9' stroke='%23111' stroke-width='.8'/%3E%3Ccircle r='1.4' fill='white'/%3E%3C/svg%3E") 16 16, crosshair; }
 .aimboard .arim { fill: var(--coal); stroke: var(--gold); stroke-width: 1.4; }
 .aimboard .af { transition: fill-opacity .12s; }
 .aimboard .af.aim { fill: #f2f4f7; fill-opacity: .9; }
@@ -853,13 +853,13 @@
 .pad.board .boardrow .dk { height: 52px; }
 /* Im Scheiben-Modus bekommt die Scheibe den Platz, der Rest steht kompakt darüber */
 .pad.board { justify-content: flex-start; gap: 8px; }
-.pad.board .entry { flex: none !important; flex-direction: row !important; align-items: baseline !important; justify-content: space-between !important; }
+.pad.board .entry { flex: none; flex-direction: row; align-items: baseline; justify-content: space-between; }
 .pad.board .entry .val { font-size: 44px !important; }
-.pad.board .entry .val small { display: inline !important; margin-left: 6px !important; }
+.pad.board .entry .val small { display: inline; margin-left: 6px; }
 .loupe.aim .aimboard { max-height: none; cursor: default; }
 
 /* ================= Doppel-Reiter: Scheibe im App-Stil, Medaillen, Legende am Ende ================= */
-.heat-board, .cm-dbl .heat-board { background: none !important; background-image: none !important; padding: 0 !important; border-radius: 50%; max-width: 440px; filter: none !important;
+.heat-board, .cm-dbl .heat-board { background: none !important; background-image: none !important; padding: 0; border-radius: 50%; max-width: 440px; filter: none;
   box-shadow: 0 0 0 1px rgba(207,211,217,.25), 0 18px 50px rgba(0,0,0,.55), 0 0 60px rgba(207,211,217,.08); }
 .heat-board .heatboard { filter: none !important; }
 .heatboard { background: none; }
@@ -1263,11 +1263,11 @@
 @media (max-width: 480px) { .subtabs.three button { font-size: 13px; letter-spacing: .08em; white-space: nowrap; } .subtabs.three button.on { font-size: 16px; } }
 
 /* ================= Regel: Ränder immer ringsum oder gar nicht – nie nur eine Seite (siehe DESIGN.md) ================= */
-.sheet { border: 1px solid rgba(207,211,217,.7) !important; box-shadow: 0 0 0 4px rgba(9,9,9,.6), 0 -10px 40px rgba(0,0,0,.5) !important; }
+.sheet { border: 1px solid rgba(207,211,217,.7) !important; box-shadow: 0 0 0 4px rgba(9,9,9,.6), 0 -10px 40px rgba(0,0,0,.5); }
 .field, .stage.auth .field { border: 1px solid rgba(207,211,217,.55) !important; }
 .field:focus, .stage.auth .field:focus { border-color: var(--gold-l) !important; box-shadow: 0 0 0 3px rgba(207,211,217,.18); }
 .field.bad { border-color: var(--red) !important; }
-.seg button.on { box-shadow: inset 0 0 0 1px var(--gold) !important; }
+.seg button.on { box-shadow: inset 0 0 0 1px var(--gold); }
 .toast { border: 1px solid var(--red) !important; }
 .heat-sel { border: 1px solid rgba(207,211,217,.45) !important; }
 .ml-detail { border-top: 1px solid var(--line) !important; }
@@ -1968,7 +1968,7 @@ svg.ckm .ring2 { fill: none; stroke: #c8ccd0; stroke-width: .8; stroke-linecap: 
 
 /* KEIN knallweißer Hintergrund mehr: Rekord-Karten, Top-5-Listen, Leer-Karten, Regeln, Setup-Kopf dunkel
    wie „Doppelquote gesamt“ (schwarz, Goldrahmen mit Innenlinie, Creme-Schrift). */
-.record, .rlist, .empty-card, .rules, .su-head { background: var(--ink) !important; background-image: none !important; color: var(--cream) !important; border: 2px solid var(--gold); }
+.record, .rlist, .empty-card, .rules, .su-head { background: var(--ink) !important; background-image: none !important; color: var(--cream); border: 2px solid var(--gold); }
 .record > div, .empty-card > div, .rules-in, .su-head > div { background: transparent !important; background-image: none !important; border: 1px solid rgba(207,211,217,.6) !important; outline: 0 !important; }
 .rlist { outline-offset: -6px; }
 .record small, .rlist h3, .rules h2 { color: var(--gold-l); }
@@ -2007,7 +2007,7 @@ svg.ckm .ring2 { fill: none; stroke: #c8ccd0; stroke-width: .8; stroke-linecap: 
 .chart .ln.avg-under { animation-delay: .35s; }
 
 /* Rahmen-Rangfolge: „Höchstes Checkout“ (Rekord-Karten) am kräftigsten, Diagramme und Top-5-Listen leichter */
-.chart, .rlist { border: 1px solid rgba(207,211,217,.5) !important; box-shadow: inset 0 0 0 5px var(--ink), inset 0 0 0 6px rgba(207,211,217,.22); outline: 0 !important; }
+.chart, .rlist { border: 1px solid rgba(207,211,217,.5) !important; box-shadow: inset 0 0 0 5px var(--ink), inset 0 0 0 6px rgba(207,211,217,.22); outline: 0; }
 
 /* Doppel breit: rechte Spalte endet bündig mit der Scheibe – die Farb-Erklärung hängt unter der Scheibe und zählt nicht zur Höhe */
 @media (min-width: 900px) {
@@ -2115,7 +2115,7 @@ svg.ckm .ring2 { fill: none; stroke: #c8ccd0; stroke-width: .8; stroke-linecap: 
 .kv-row b { flex: none; margin-right: 0 !important; }
 
 /* Verteilung: Bereich (0+ · 20+ …) unter den Balken immer sichtbar */
-.has-tg .chart .ax.keep { opacity: 1 !important; }
+.has-tg .chart .ax.keep { opacity: 1; }
 
 /* Haupt-Reiter: Strich kürzer, der Schein läuft dafür weiter zu den Seiten aus */
 
@@ -2139,8 +2139,8 @@ svg.ckm .ring2 { fill: none; stroke: #c8ccd0; stroke-width: .8; stroke-linecap: 
 .dbl-scroll.scrolling::-webkit-scrollbar, .fl-scroll.scrolling::-webkit-scrollbar { width: 5px; }
 .dbl-scroll.scrolling::-webkit-scrollbar-thumb, .fl-scroll.scrolling::-webkit-scrollbar-thumb { background: rgba(207,211,217,.5); border-radius: 3px; }
 /* Spezifischer als die alten Regeln (scrollbar-width: thin an .sbtable-wrap.dbl-scroll / .flist.fl-scroll) – sonst blieb der Regler sichtbar */
-.sbtable-wrap.dbl-scroll:not(.scrolling), .flist.fl-scroll:not(.scrolling) { scrollbar-width: none !important; }
-.sbtable-wrap.dbl-scroll:not(.scrolling)::-webkit-scrollbar, .flist.fl-scroll:not(.scrolling)::-webkit-scrollbar { display: none; width: 0 !important; }
+.sbtable-wrap.dbl-scroll:not(.scrolling), .flist.fl-scroll:not(.scrolling) { scrollbar-width: none; }
+.sbtable-wrap.dbl-scroll:not(.scrolling)::-webkit-scrollbar, .flist.fl-scroll:not(.scrolling)::-webkit-scrollbar { display: none; width: 0; }
 
 /* Haupt-Reiter: Leuchtstrich sauber genau unter Symbol + Wort (am Wort verankert, reicht nach links bis unter das Symbol) */
 .tabs .tab.on::after, .tabs .tab.on::before { display: none; }
@@ -2281,7 +2281,7 @@ svg.ckm .ring2 { fill: none; stroke: #c8ccd0; stroke-width: .8; stroke-linecap: 
   font-family: var(--f-num); font-size: 30px; color: var(--cream); background: none; border: 0; transition: color .2s; will-change: transform, opacity; }
 .wheel-box { position: relative; }
 .wheel-box::after { content: ""; position: absolute; top: 8px; bottom: 8px; left: 50%; width: 54px; transform: translateX(-50%); pointer-events: none;
-  border-left: 1px solid rgba(242,244,247,.55); border-right: 1px solid rgba(242,244,247,.55); border-left-color: rgba(222,226,231,.6); border-right-color: rgba(222,226,231,.6); box-shadow: none !important; animation: whRedV2 5s ease-in-out infinite !important; }
+  border-left: 1px solid rgba(242,244,247,.55); border-right: 1px solid rgba(242,244,247,.55); border-left-color: rgba(222,226,231,.6); border-right-color: rgba(222,226,231,.6); box-shadow: none; animation: whRedV2 5s ease-in-out infinite !important; }
 .wheel.dragging { cursor: grabbing; }
 
 /* Ausgegraute Auswahl (z. B. Teams bei nur 1 Spieler) */
@@ -2314,7 +2314,7 @@ svg.ckm .ring2 { fill: none; stroke: #c8ccd0; stroke-width: .8; stroke-linecap: 
 /* Setup-Kopf im DartVader-Stil wie das große Wappen: Zahl/Name groß mit Stahl → Glut-Rot-Verlauf, feiner Kontur und tiefrotem Leuchten;
    Logo dunkel mit Verlaufsrand */
 .su-title { position: relative; gap: 18px; margin: 14px 0 12px; }
-.su-title::before { content: ""; position: absolute; left: 50%; top: 50%; width: min(420px, 90%); height: 120%; transform: translate(-50%, -50%); pointer-events: none; background: radial-gradient(ellipse at center, rgba(120,72,30,.45), rgba(70,36,14,.18) 50%, transparent 72%) !important; }
+.su-title::before { content: ""; position: absolute; left: 50%; top: 50%; width: min(420px, 90%); height: 120%; transform: translate(-50%, -50%); pointer-events: none; background: radial-gradient(ellipse at center, rgba(120,72,30,.45), rgba(70,36,14,.18) 50%, transparent 72%); }
 .su-title h1 { position: relative; font-family: var(--f-num); font-weight: 400; font-size: clamp(54px, 13vw, 84px); line-height: .95; letter-spacing: .04em;
   transform: scaleX(var(--num-w, 1.16)); transform-origin: center; margin: 0 .1em; background: none !important; -webkit-background-clip: border-box; background-clip: border-box; color: var(--cream) !important; -webkit-text-stroke: 0; text-shadow: 3px 2px 0 var(--red), 0 0 26px rgba(216,218,223,.35); filter: url(#ink); }
 
@@ -2322,14 +2322,14 @@ svg.ckm .ring2 { fill: none; stroke: #c8ccd0; stroke-width: .8; stroke-linecap: 
 
 /* Höchstes Checkout: Darts erscheinen nach Antippen unter der Zahl */
 .record.has-rv { cursor: pointer; }
-.record .rec-how { display: block; font-family: var(--f-num); font-style: normal; font-size: 18px; letter-spacing: .08em; color: var(--gold-l) !important; max-height: 0; margin-top: 0 !important; overflow: hidden; transition: max-height .35s ease, margin-top .35s ease; }
+.record .rec-how { display: block; font-family: var(--f-num); font-style: normal; font-size: 18px; letter-spacing: .08em; color: var(--gold-l) !important; max-height: 0; margin-top: 0; overflow: hidden; transition: max-height .35s ease, margin-top .35s ease; }
 
 /* VIP: Name antippen öffnet das Profil (Name, E-Mail, Passwort, Abmelden) */
 button.bs-name { display: block; width: 100%; background: none; border: 0; cursor: pointer; line-height: 1.15; }
 
 /* VIP: Name im Kasten (Stil der Reiter-Leiste) mit Stift rechts – antippen öffnet das Profil */
 .bs-namebox { position: relative; display: flex; align-items: center; justify-content: center; margin: 10px auto 6px; padding: 14px 64px;
-  border-radius: 999px; cursor: pointer; border: 0 !important; box-shadow: none !important; background: none !important; padding-top: 6px; padding-bottom: 6px; max-width: 100%; padding-left: 0; padding-right: 0; gap: 10px; width: fit-content; margin-left: auto; margin-right: auto; }
+  border-radius: 999px; cursor: pointer; border: 0; box-shadow: none; background: none; padding-top: 6px; padding-bottom: 6px; max-width: 100%; padding-left: 0; padding-right: 0; gap: 10px; width: fit-content; margin-left: auto; margin-right: auto; }
 .bs-namebox .bs-name { margin: 0; position: relative; padding-top: 4px; }
 .bs-namebox .bs-name::after { content: ""; position: absolute; left: 8%; right: 8%; bottom: -6px; height: 2px; border-radius: 2px;
   background: linear-gradient(90deg, rgba(179,36,63,0), #d2465f 50%, rgba(179,36,63,0)); box-shadow: 0 0 8px rgba(190,40,70,.5); }
@@ -2342,9 +2342,9 @@ button.bs-name { display: block; width: 100%; background: none; border: 0; curso
   height: 32px;
   flex: none;
   position: relative;
-  right: auto !important;
-  top: auto !important;
-  transform: none !important; }
+  right: auto;
+  top: auto;
+  transform: none; }
 .bs-namebox:active { transform: scale(.99); }
 
 /* Profil-Fenster (und Name/Passwort/Abmelden/Konto löschen) im Look der Reiter-Leiste: dunkel, Goldrand + Innenlinie, warmes Glühen */
@@ -2373,7 +2373,7 @@ button.bs-name { display: block; width: 100%; background: none; border: 0; curso
 .bs-pen svg { filter: drop-shadow(0 0 4px rgba(242,244,247,.55)); width: 16px; height: 16px; }
 
 /* VIP-Name: nur Gold – kein oranger Strich, kein oranger Schein, keine Kante */
-.bs-namebox .bs-name::before, .bs-namebox .bs-name::after, .bs-namebox::after { display: none !important; }
+.bs-namebox .bs-name::before, .bs-namebox .bs-name::after, .bs-namebox::after { display: none; }
 
 /* VIP: Stift direkt neben dem Namen (nicht mehr allein am rechten Rand), etwas kleiner, Tippfläche bleibt groß genug */
 .bs-pen::before { content: ""; position: absolute; inset: -8px; } /* unsichtbar größere Tippfläche */
@@ -2545,7 +2545,7 @@ body .subpop .subtabs.three button.on { border-radius: 999px; color: #fff !impor
   background: var(--gold-metal-h); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent !important;
   -webkit-text-fill-color: transparent; animation: goldText 8s ease-in-out infinite;
 }
-.label::after { -webkit-text-fill-color: initial; height: 1px !important; opacity: 1 !important; background: linear-gradient(90deg, rgba(196,42,75,.6), rgba(196,42,75,.15) 35%, rgba(200,204,210,.15) 65%, transparent) !important; }
+.label::after { -webkit-text-fill-color: initial; height: 1px; opacity: 1; background: linear-gradient(90deg, rgba(196,42,75,.6), rgba(196,42,75,.15) 35%, rgba(200,204,210,.15) 65%, transparent) !important; }
 @keyframes goldText { 0%, 100% { background-position: 0% 0; } 50% { background-position: 100% 0; } }
 
 /* Mehr Licht & Glas auf den Karten: Glanz oben, Lichtkante, Goldrand als Metall */
@@ -2575,7 +2575,7 @@ body .subpop .subtabs.three button.on { border-radius: 999px; color: #fff !impor
 /* VIP „Kristallglas“ (Vorlage: dicke Glasmappe): dickes, klares Glas mit doppelter Kante, sehr hellen weißen Lichtkanten,
    prismatischer Rand (Lichtbrechung: Weiß/Silber mit feinen warmen und kühlen Farbsäumen), heller Schein am unteren Rand. */
 .backstage .slist, .backstage .bs-tile, .backstage .empty-card, .backstage .field.search, .backstage .btn.line, .backstage .btn.dark, .friend .slist, .friend .kv-c {
-  border: 1px solid transparent !important;
+  border: 1px solid transparent;
 }
 .backstage .bs-tile::after, .backstage .slist::after, .page.backstage .bs-tile.glint::after {
   background: var(--prism) !important; padding: 1.5px !important; opacity: 1 !important;
@@ -2583,9 +2583,9 @@ body .subpop .subtabs.three button.on { border-radius: 999px; color: #fff !impor
 }
 /* Glanzlicht: helle Kante oben links, wie Licht auf der Glaskante */
 .backstage .slist::before, .backstage .bs-tile:not(.glint)::before, .page.backstage .bs-tile.glint::before {
-  content: ""; position: absolute; height: 2px; border-radius: 2px; pointer-events: none; opacity: 1 !important; padding: 0 !important; inset: 0 40% auto 8% !important;
+  content: ""; position: absolute; height: 2px; border-radius: 2px; pointer-events: none; opacity: 1 !important; padding: 0; inset: 0 40% auto 8% !important;
   background: linear-gradient(90deg, rgba(255,255,255,0), #fff 30%, rgba(255,255,255,.9) 70%, rgba(255,255,255,0)) !important;
-  box-shadow: 0 0 8px 1px rgba(255,255,255,.6); -webkit-mask: none !important; mask: none !important;
+  box-shadow: 0 0 8px 1px rgba(255,255,255,.6); -webkit-mask: none; mask: none;
 }
 
 /* ================= KRISTALL · SILBER · BORDEAUX (25.11.2026, gilt vor allen älteren Farb-/Stilangaben) =================
@@ -2593,8 +2593,8 @@ body .subpop .subtabs.three button.on { border-radius: 999px; color: #fff !impor
    keine Papier-/Handlinien. Glas und Rahmen in Chrom-Silber, Akzent Bordeaux. */
 .corner, .divider { display: none !important; }
 /* Bordeaux-Knöpfe wie getöntes Glas */
-.btn.red { background: linear-gradient(180deg, rgba(255,255,255,.22) 0%, rgba(255,255,255,.04) 45%, rgba(0,0,0,0) 55%), linear-gradient(180deg, #a3203d 0%, #7a1430 55%, #4f0b1e 100%) !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.45), inset 0 -2px 6px rgba(255,255,255,.12), 0 0 0 1px rgba(255,255,255,.18), 0 10px 24px rgba(122,20,48,.45) !important; }
+.btn.red { background: linear-gradient(180deg, rgba(255,255,255,.22) 0%, rgba(255,255,255,.04) 45%, rgba(0,0,0,0) 55%), linear-gradient(180deg, #a3203d 0%, #7a1430 55%, #4f0b1e 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.45), inset 0 -2px 6px rgba(255,255,255,.12), 0 0 0 1px rgba(255,255,255,.18), 0 10px 24px rgba(122,20,48,.45); }
 
 /* 501-Karte: Glas-Stern auf tiefem Schwarz, füllt die ganze Karte */
 .hero { border: 1px solid transparent !important; overflow: hidden; }
@@ -2626,7 +2626,7 @@ body .subpop .subtabs.three button.on { border-radius: 999px; color: #fff !impor
 .hero .hero-line, .hero .hl-txt { color: #f2f4f7 !important; text-shadow: 0 0 14px rgba(196,42,75,.6) !important; }
 .hero { box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 18px 50px rgba(0,0,0,.6), 0 0 60px rgba(122,20,48,.35) !important; }
 /* heller Lichtstreif, der ab und zu quer über Karten und Kacheln zieht */
-.hero::before, .mode::before { content: "" !important; display: block !important; position: absolute; inset: 0; z-index: 3; pointer-events: none; border: 0 !important; filter: none !important;
+.hero::before, .mode::before { content: ""; display: block !important; position: absolute; inset: 0; z-index: 3; pointer-events: none; border: 0; filter: none;
   background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.0) 42%, rgba(255,255,255,.28) 48%, rgba(255,255,255,.06) 52%, transparent 58%) !important;
   background-size: 260% 100% !important; background-position: 140% 0; animation: sweep 7s ease-in-out infinite; }
 .mode:nth-child(2)::before { animation-delay: -2.3s; } .mode:nth-child(3)::before { animation-delay: -4.6s; }
@@ -2658,7 +2658,7 @@ body .subpop .subtabs.three button.on { border-radius: 999px; color: #fff !impor
 @property --va { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
 @property --vg { syntax: '<number>'; inherits: false; initial-value: .4; }
 .page.backstage .slist::after, .page.backstage .bs-tile::after, .page.backstage .bs-tile.glint::after, .page.backstage .empty-card::after {
-  content: "" !important; position: absolute; inset: -1px; border-radius: inherit; padding: 1.5px !important; pointer-events: none; z-index: 3; display: block !important;
+  content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1.5px !important; pointer-events: none; z-index: 3; display: block;
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
   opacity: 1 !important;
   animation: vipSpin 14s ease-in-out infinite alternate, vipGlow 5.5s ease-in-out infinite !important;
@@ -2671,7 +2671,7 @@ body .subpop .subtabs.three button.on { border-radius: 999px; color: #fff !impor
 @keyframes vipGlow { 0%, 100% { --vg: .15; } 30% { --vg: .9; } 55% { --vg: .35; } 75% { --vg: .65; } }
 /* Lichtfleck im Hintergrund statt fester Glanzlinie */
 .page.backstage .slist::before, .page.backstage .bs-tile:not(.glint)::before, .page.backstage .bs-tile.glint::before {
-  content: "" !important; position: absolute !important; inset: 0 !important; border-radius: inherit; z-index: 0; pointer-events: none; height: auto !important; box-shadow: none !important;
+  content: ""; position: absolute; inset: 0 !important; border-radius: inherit; z-index: 0; pointer-events: none; height: auto; box-shadow: none;
   opacity: 1 !important; animation: vipSpot 16s ease-in-out infinite alternate !important;
 }
 @property --lx { syntax: '<percentage>'; inherits: false; initial-value: 30%; }
@@ -2771,7 +2771,7 @@ body .subpop::before { animation-duration: 12s, 4.8s !important; animation-delay
 @media (prefers-reduced-motion: reduce) { .hero .bb { animation: none !important; } }
 
 /* Reiter-Schrift heller und leuchtender: inaktive fast weiß mit leichtem Schein, aktive weiß mit kräftigem Leuchten */
-body .tabs .tab, body .tabs .tab > span { color: #dfe2e7 !important; opacity: 1 !important; }
+body .tabs .tab, body .tabs .tab > span { color: #dfe2e7 !important; opacity: 1; }
 body .tabs .tab .ic, body .tabs .tab svg { filter: drop-shadow(0 0 4px rgba(255,255,255,.3)); }
 body .tabs .tab.on, body .tabs .tab.on > span { color: #fff !important; }
 body .subpop .subtabs.three button { color: #e6e9ee !important; opacity: .4 !important; filter: none !important; background: none !important; transition: opacity .15s, filter .15s; }
@@ -2791,7 +2791,7 @@ html.no-motion .glint::before, html.no-motion .hero::before, html.no-motion .mod
    Bleibt: Blasen-Hintergrund, rotes Licht um die 501, seltener Silberschimmer, kurzes Rot im Logo der Kacheln. ===== */
 .hero.hero-go { border-radius: 16px !important; box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 20px 40px rgba(0,0,0,.45) !important; }
 .hero.hero-go::before { display: none !important; }
-.hero.hero-go::after { background: none !important; padding: 0 !important; -webkit-mask: none !important; mask: none !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.08); }
+.hero.hero-go::after { background: none; padding: 0; -webkit-mask: none; mask: none; box-shadow: inset 0 1px 0 rgba(255,255,255,.08); }
 .hero.hero-go .hero-num { animation: none !important; filter: none !important; text-shadow: 0 2px 0 rgba(0,0,0,.35), 0 8px 30px rgba(0,0,0,.55) !important; }
 .hero.hero-go .hero-line, .hero.hero-go .hl-txt { color: rgba(242,244,247,.72) !important; text-shadow: none !important; filter: none !important; }
 .hero.hero-go:hover .hero-num { transform: scaleX(var(--num-w, 1.16)) !important; }
@@ -2842,7 +2842,7 @@ body .tabs::before, body .subpop::before {
   filter: none !important;
 }
 .page.backstage .slist::after, .page.backstage .bs-tile::after, .page.backstage .bs-tile.glint::after, .page.backstage .empty-card::after {
-  filter: none !important; }
+  filter: none; }
 
 /* Noch weniger Weiß (2. Schritt): Reiter und VIP-Kästen fast ohne weiße Verläufe, Lichtstriche nur noch als leiser Hauch */
 body .tabs, body .subpop {
@@ -2854,7 +2854,7 @@ body .tabs::before, body .subpop::before {
     linear-gradient(rgba(220,224,230,.14), rgba(220,224,230,.14)) !important;
 }
 .backstage .slist, .backstage .bs-tile, .backstage .empty-card, .backstage .field.search, .backstage .btn.line, .backstage .btn.dark, .friend .slist, .friend .kv-c {
-  background: rgba(17,17,17,.65) !important;
+  background: rgba(17,17,17,.65);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 12px 28px rgba(0,0,0,.5) !important;
 }
 .page.backstage .slist::before, .page.backstage .bs-tile:not(.glint)::before, .page.backstage .bs-tile.glint::before { background: none !important; }
@@ -2896,7 +2896,7 @@ html.no-motion .silk-lines .sl-run { display: none; }
 .label { filter: drop-shadow(0 0 6px rgba(196,42,75,.15)); }
 
 /* VIP: fast kein Rot – Überschriften silbern, Linie silbern mit winzigem roten Anfang, Ø nur mit dünnem rotem Schatten */
-.page.backstage .label { -webkit-text-fill-color: #c9cdd3 !important; color: #c9cdd3 !important; filter: none !important; }
+.page.backstage .label { -webkit-text-fill-color: #c9cdd3; color: #c9cdd3 !important; filter: none; }
 .page.backstage .label::after { background: linear-gradient(90deg, rgba(196,42,75,.35), rgba(200,204,210,.18) 12%, transparent) !important; }
 .page.backstage .pop, .page.backstage .favg b { text-shadow: 1px 1px 0 #7a1430, 0 3px 8px rgba(0,0,0,.6) !important; }
 .silk-lines path { vector-effect: non-scaling-stroke; }
@@ -2940,8 +2940,8 @@ html.no-motion .brand .brand-glow { animation: none; }
 .resume-list .resume-go:hover, .resume-list .resume-go:active { color: #fff; }
 
 /* ---- Setup: oben die Titan-501 wie auf der Kachel, Check-Out darunter; dahinter glänzender Bordeaux-/Silber-Schein ---- */
-.su-title.su-501 { position: relative; display: flex; justify-content: center; margin: 8px 0 14px; padding: 10px 0 6px; margin-top: -6px !important; padding-top: 0 !important; }
-.su-title.su-501::before { display: none !important; }
+.su-title.su-501 { position: relative; display: flex; justify-content: center; margin: 8px 0 14px; padding: 10px 0 6px; margin-top: -6px; padding-top: 0; }
+.su-title.su-501::before { display: none; }
 .su-501 .su-sheen { position: absolute; left: 50%; top: 50%; width: min(460px, 96%); height: 125%; transform: translate(-50%, -50%); pointer-events: none; border-radius: 50%;
   background: radial-gradient(ellipse 50% 42% at 50% 46%, rgba(226,70,104,.55), rgba(150,22,52,.32) 45%, transparent 72%),
     radial-gradient(ellipse 30% 22% at 38% 34%, rgba(255,255,255,.22), transparent 70%),
@@ -2973,17 +2973,17 @@ html.no-motion .brand .brand-glow { animation: none; }
 .duo { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 .duo.solo { grid-template-columns: minmax(0, 1fr); }
 .game .sbp { border: 1px solid rgba(206,210,216,.55) !important; background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,0) 28%), #0f0f0f !important; background-image: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,0) 28%) !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 0 0 1px rgba(0,0,0,.6), 0 10px 24px rgba(0,0,0,.45) !important; filter: none !important; opacity: 1 !important; }
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 0 0 1px rgba(0,0,0,.6), 0 10px 24px rgba(0,0,0,.45) !important; filter: none !important; opacity: 1; }
 .game .sbp-head::before { display: none !important; }
 .game .sbp-head { gap: 8px; min-height: 52px; }
-.game .sbp-name, .game .sbp.on .sbp-name, .game.botturn .sbp.on .sbp-name { flex: 0 1 auto; font-family: var(--f-display) !important; font-weight: 700 !important;
-  letter-spacing: .06em !important; text-transform: uppercase; color: #eef0f3 !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: none !important; }
+.game .sbp-name, .game .sbp.on .sbp-name, .game.botturn .sbp.on .sbp-name { flex: 0 1 auto; font-family: var(--f-display); font-weight: 700;
+  letter-spacing: .06em !important; text-transform: uppercase; color: #eef0f3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: none; }
 .game .sbp-gap { flex: 1 1 0; min-width: 0; }
 .game .sbp-head .botbox { position: relative; flex: none; padding: 0; gap: 0; }
 .game .sbp-head .minib { display: block !important; width: 40px; height: 40px; }
 .game .sbp-head .speech { left: auto; right: -6px; top: 44px; width: min(64vw, 260px); }
-.game .sbp.on::after { inset: 4px; border: 1px solid rgba(255,255,255,.14) !important; filter: none !important; border-radius: 8px; }
-.game .sbp.off .sbp-rem { opacity: 1 !important; }
+.game .sbp.on::after { inset: 4px; border: 1px solid rgba(255,255,255,.14); filter: none; border-radius: 8px; }
+.game .sbp.off .sbp-rem { opacity: 1; }
 
 /* Aktive Karte (Mensch): edles Bordeaux mit weichem, verschwommenem Licht – steht still */
 .game:not(.botturn) .sbp.on {
@@ -3006,10 +3006,10 @@ html.no-motion .game .sbp::before { display: none; }
 .game .sbp.on .sbp-rem > span { color: transparent !important; -webkit-text-fill-color: transparent; background: linear-gradient(180deg, #ffffff 0%, #eef0f3 30%, #b9bec6 48%, #f7f8fa 56%, #d6dae0 78%, #ffffff 100%); -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 1px 0 rgba(255,255,255,.5)) drop-shadow(2px 3px 0 #4a0817) drop-shadow(0 0 12px rgba(255,255,255,.18)); }
 .game.botturn .sbp.on .sbp-rem > span { filter: drop-shadow(0 0 10px rgba(255,255,255,.12)); }
 .game .sbp-stats b, .game .sbp-stats small { color: rgba(238,240,243,.82); }
-.game .sbp-stats b { filter: none !important; text-shadow: none !important; }
+.game .sbp-stats b { filter: none; text-shadow: none; }
 
 /* Gewonnene Legs: größer und deutlicher (bei vielen Legs klein) */
-.game .pips i { opacity: 1 !important; width: 26px; height: 26px; }
+.game .pips i { opacity: 1; width: 26px; height: 26px; }
 .game .pips.many { gap: 3px; } .game .pips.many i { border-width: 1.2px !important; width: 16px; height: 16px; border-radius: 4px; }
 
 /* Tastatur: gleiche Silberkante wie die Karten, OK nur Bordeaux, Vorschläge leise */
@@ -3017,9 +3017,9 @@ html.no-motion .game .sbp::before { display: none; }
   box-shadow: inset 0 1px 0 rgba(255,255,255,.09), 0 2px 8px rgba(0,0,0,.35) !important; }
 .game .key:active, .game .dk:active { background: linear-gradient(180deg, #262626, #171717) !important; }
 .game .key.back { color: rgba(222,226,231,.7); }
-.game .key.ok { background: linear-gradient(180deg, #8e1832, #6b1226) !important; border-color: rgba(179,36,63,.9) !important; color: #fff !important;
+.game .key.ok { background: linear-gradient(180deg, #8e1832, #6b1226) !important; border-color: rgba(179,36,63,.9) !important; color: #fff;
   box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 2px 8px rgba(0,0,0,.35) !important; }
-.game .key.ok::after, .game .key.ok::before { display: none !important; }
+.game .key.ok::after, .game .key.ok::before { display: none; }
 .game .keys.locked .key:not(.back), .game .dgrid.locked .dk { opacity: .38; }
 .game .key:disabled, .game .dk:disabled { cursor: default; }
 
@@ -3037,14 +3037,14 @@ html.no-motion .game .sbp::before { display: none; }
 /* Handy hoch: Karten nur so hoch wie nötig (oben kleiner), Zahl beim Eintippen groß in der Mitte, Letzte klein in der Karte */
 @media (max-width: 600px) and (orientation: portrait) {
   .game .gleft { flex: none !important; }
-  .game .duo { flex: none !important; }
+  .game .duo { flex: none; }
   .game .sbp-head { padding: 4px 10px 0; }
   .game .sbp-head .minib { width: 28px; height: 28px; }
-  .game .sbp-rem { font-size: 66px !important; padding: 2px 0 4px; }
+  .game .sbp-rem { font-size: 66px; padding: 2px 0 4px; }
   .game .sbp-co { font-size: .9rem; margin-top: 2px; }
   .game .sbp-stats small { font-size: 9px !important; letter-spacing: .1em; }
   .game .pad:not(.board) { flex: 1 1 auto !important; min-height: 0; justify-content: flex-end; }
-  .game .pad .entry.cloth { flex: 1 1 auto; min-height: 84px; display: flex; align-items: center !important; justify-content: center !important; }
+  .game .pad .entry.cloth { flex: 1 1 auto; min-height: 84px; display: flex; align-items: center; justify-content: center; }
   .game .pad .entry .who { display: none; }
   .game .pad .entry.cloth .val { font-size: clamp(64px, 12dvh, 104px) !important; transform: scaleX(1.12); }
 }
@@ -3124,7 +3124,7 @@ html.no-motion .game .sbp::before { display: none; }
 /* Setup: kein roter Schein mehr hinter der 501 */
 .su-501 .su-sheen { display: none; }
 /* Drehrad: Zahlen silbern, an den senkrechten und waagerechten Linien blitzt ab und zu Rot hin und her (Linien bleiben silbern) */
-.wheel-i.on { color: #f2f4f7 !important; text-shadow: 0 0 10px rgba(255,255,255,.35); }
+.wheel-i.on { color: #f2f4f7; text-shadow: 0 0 10px rgba(255,255,255,.35); }
 .wheel { border-color: rgba(206,210,216,.4); } /* ohne !important – sonst greifen die roten Blitz-Animationen nicht */
 @keyframes whRedV { 0%, 62%, 100% { border-left-color: rgba(222,226,231,.6); border-right-color: rgba(222,226,231,.6); box-shadow: none; }
   68% { border-left-color: #e0516f; border-right-color: rgba(222,226,231,.6); box-shadow: -4px 0 10px -4px rgba(224,81,111,.8); }
@@ -3137,10 +3137,10 @@ html.no-motion .game .sbp::before { display: none; }
 /* Start-Knopf: wie die Kästen im Statistik-Reiter – Silberrand mit wanderndem Licht, Farbverläufe bewegen sich dahinter (kräftiger),
    „Start“ mittig; ab und zu blitzt Rot im Wort und am Rand auf, sonst alles silbern */
 @property --sgA { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
-.start-go { overflow: hidden; isolation: isolate; height: 62px; border-radius: 14px; border: 0 !important; justify-content: center;
-  background: #0e0e0e !important; box-shadow: 0 10px 26px rgba(0,0,0,.55) !important; }
+.start-go { overflow: hidden; isolation: isolate; height: 62px; border-radius: 14px; border: 0; justify-content: center;
+  background: #0e0e0e; box-shadow: 0 10px 26px rgba(0,0,0,.55) !important; }
 .start-go::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; z-index: 2; pointer-events: none;
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); filter: none !important; background: conic-gradient(from var(--sgA), rgba(206,210,216,.45) 0deg, var(--sgC) 40deg, rgba(206,210,216,.45) 80deg, rgba(206,210,216,.45) 180deg, var(--sgC) 220deg, rgba(206,210,216,.45) 260deg, rgba(206,210,216,.45) 360deg) !important; animation: sgRing 4.5s linear infinite, sgRingRed2 9s ease-in-out infinite !important; }
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); filter: none; background: conic-gradient(from var(--sgA), rgba(206,210,216,.45) 0deg, var(--sgC) 40deg, rgba(206,210,216,.45) 80deg, rgba(206,210,216,.45) 180deg, var(--sgC) 220deg, rgba(206,210,216,.45) 260deg, rgba(206,210,216,.45) 360deg); animation: sgRing 4.5s linear infinite, sgRingRed2 9s ease-in-out infinite !important; }
 @keyframes sgRing { to { --sgA: 360deg; } }
 @keyframes sgRingRed { 0%, 70%, 100% { filter: none; } 74% { filter: hue-rotate(0deg) sepia(1) saturate(6) hue-rotate(-30deg) brightness(.95); } 78% { filter: none; } 82% { filter: sepia(1) saturate(6) hue-rotate(-30deg) brightness(.95); } 86% { filter: none; } }
 .start-go .sg-bg { position: absolute; inset: -40%; z-index: 0; pointer-events: none;
@@ -3163,8 +3163,8 @@ html.no-motion .start-go::before, html.no-motion .start-go .sg-bg, html.no-motio
 /* Rest: silbern-edel – heller Titan-Verlauf wie die 501, aber nah am bisherigen Weiß */
 /* Zahl-Vorschläge wieder groß und gut antippbar (schnelles Eintippen) */
 .game .quick { gap: 6px; }
-.game .quick button { height: 48px !important; font-size: 22px !important; color: #eef0f3 !important; background: linear-gradient(180deg, #171717, #101010) !important;
-  border: 1px solid rgba(206,210,216,.32) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.07) !important; }
+.game .quick button { height: 48px !important; font-size: 22px !important; color: #eef0f3; background: linear-gradient(180deg, #171717, #101010);
+  border: 1px solid rgba(206,210,216,.32); box-shadow: inset 0 1px 0 rgba(255,255,255,.07); }
 @media (max-height: 760px) and (orientation: landscape) { .game .quick button { height: 40px !important; font-size: 19px !important; } }
 /* Legs/Sets oben rechts deutlich größer */
 .game .setpips { display: inline-flex; flex-direction: column; align-items: center; gap: 5px; flex: none; }
@@ -3209,7 +3209,7 @@ html.no-motion .start-go::before { animation: sgRing 0s !important; }
 .prow .pfade + .pfade { animation-delay: .05s; }
 @keyframes pFade { from { opacity: 0; transform: translateX(6px); } to { opacity: 1; transform: none; } }
 /* Setup-Kopf: Zurück ohne Kästchen, silbern, innerhalb der Inhaltsbreite (am Mac nicht ganz links) */
-.bar.su-bar { max-width: 760px; margin-left: auto; margin-right: auto; border-bottom: 0 !important; }
+.bar.su-bar { max-width: 760px; margin-left: auto; margin-right: auto; border-bottom: 0; }
 .bar.su-bar .su-back { background: none !important; border: 0 !important; box-shadow: none !important; width: 44px; color: #e4e7ec;
   filter: drop-shadow(0 0 6px rgba(255,255,255,.25)) drop-shadow(0 1px 0 rgba(0,0,0,.8)); }
 .bar.su-bar .su-back:hover, .bar.su-bar .su-back:active { color: #fff; filter: drop-shadow(0 0 10px rgba(255,255,255,.45)); }
@@ -3241,8 +3241,8 @@ html.no-motion .start-go::before { animation: sgRing 0s !important; }
 /* Statistik › Überblick: weniger Rot, kein Gold; Zahlen in den Kästen glänzen mit rotem Schatten */
 .stats .glint::before { animation: glint 5s linear infinite !important; animation-delay: var(--gd, 0s) !important; --gc: rgba(220,224,230,.75); }
 .stats .sub-overview .hero-stat, .stats .sub-overview .record { background-image: none !important; }
-.stats .sub-overview .hero-stat::after, .stats .sub-overview .record::after { opacity: .35 !important; }
-.stats .sub-overview .label { filter: none !important; }
+.stats .sub-overview .hero-stat::after, .stats .sub-overview .record::after { opacity: .35; }
+.stats .sub-overview .label { filter: none; }
 .stats .sub-overview .kv-c b { color: #fff !important; text-shadow: 0 1px 0 rgba(255,255,255,.35), 0 0 10px rgba(255,255,255,.18) !important; }
 
 /* Doppel-Reiter: beim Öffnen fallen die Doppel im Uhrzeigersinn ab der 20 kurz in die Scheibe, die Liste fällt daneben rein */
@@ -3252,7 +3252,7 @@ html.no-motion .start-go::before { animation: sgRing 0s !important; }
 @media (prefers-reduced-motion: reduce) { .sub-doubles .heatboard *, .sub-doubles .sbtable tr { animation: none !important; } }
 
 /* VIP: Name in Silber (wie Metall, aber ruhiger als die 501) */
-.bs-pen { color: #d6dae0 !important; }
+.bs-pen { color: #d6dae0; }
 
 /* Partyspiele entdecken: immer 2 pro Reihe, Erklärung erst nach Antippen */
 .pb-list { display: grid !important; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -3311,7 +3311,7 @@ html.no-motion .wheel, html.no-motion .wheel-box::after { animation: none !impor
 /* ================= UPDATE 26.11.2026 (5) ================= */
 /* Top 10 Checkouts: alle zehn sichtbar (kein Scrollen, keine Ausblendung) */
 /* Setup: die 501 sitzt höher */
-.bar.su-bar { padding-bottom: 0 !important; margin-bottom: 0 !important; }
+.bar.su-bar { padding-bottom: 0; margin-bottom: 0; }
 /* Doppel groß: kein wanderndes Glitzern mehr – nur ab und zu ein kurzer Glanz am Feld */
 .hb-spot .dspot .ds-rim { stroke-dasharray: none !important; animation: none !important; }
 .hb-spot .dspot { animation: dblBlink 5s ease-in-out infinite !important; filter: drop-shadow(0 0 2px rgba(255,255,255,.55)); }
@@ -3344,7 +3344,7 @@ html.no-motion .hb-spot .dspot { animation: none !important; }
   .co-right-in .hf-card { flex: none; margin: 0 !important; }
 }
 /* „Auffällig“ hat 4 Karten → 2 × 2 statt einer einzelnen Karte in der letzten Reihe */
-.kv.three.ins { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+.kv.three.ins { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
 /* ================= UPDATE 26.11.2026 (7) ================= */
 /* Haupt-Reiter: enger zusammen, Strich + Symbole weiß und leuchtend (kein Rot mehr) */
@@ -3364,15 +3364,15 @@ body .tabs .tab.on > span::before { background: radial-gradient(ellipse 50% 60% 
 .bar > .sq:first-child, .gbar > .sq[data-act="home"], .bar .sq[aria-label="Zurück"] {
   background: none !important; border: 0 !important; box-shadow: none !important; color: #e4e7ec;
   filter: drop-shadow(0 0 6px rgba(255,255,255,.25)) drop-shadow(0 1px 0 rgba(0,0,0,.8)); }
-.bar > .sq:first-child::before, .bar > .sq:first-child::after, .gbar > .sq[data-act="home"]::before, .gbar > .sq[data-act="home"]::after { display: none !important; }
+.bar > .sq:first-child::before, .bar > .sq:first-child::after, .gbar > .sq[data-act="home"]::before, .gbar > .sq[data-act="home"]::after { display: none; }
 .bar > .sq:first-child:hover, .gbar > .sq[data-act="home"]:hover { color: #fff; filter: drop-shadow(0 0 10px rgba(255,255,255,.45)); }
 .bar:not(.su-bar) { padding-left: max(calc(var(--sal) + 16px), calc((100% - 720px) / 2 + 16px));
   padding-right: max(calc(var(--sar) + 16px), calc((100% - 720px) / 2 + 16px)); }
 /* Drehrad: wieder Rot – ab und zu huscht ein roter Verlauf durch die waagerechten Linien (oben/unten), die senkrechten blitzen kurz */
-.wheel-box::before { display: block !important; inset: 0 !important; border-radius: var(--r-panel);
+.wheel-box::before { display: block; inset: 0; border-radius: var(--r-panel);
   background: linear-gradient(90deg, transparent, rgba(255,90,126,.95) 50%, transparent) 0 0 / 34% 1.5px no-repeat,
     linear-gradient(90deg, transparent, rgba(255,90,126,.95) 50%, transparent) 100% 100% / 34% 1.5px no-repeat !important;
-  filter: drop-shadow(0 0 4px rgba(255,90,126,.9)) !important; animation: whRedSweep 6s ease-in-out infinite !important; }
+  filter: drop-shadow(0 0 4px rgba(255,90,126,.9)); animation: whRedSweep 6s ease-in-out infinite !important; }
 @keyframes whRedSweep { 0%, 38% { opacity: 0; background-position: -40% 0, 140% 100%; } 44% { opacity: 1; }
   64% { opacity: 1; background-position: 140% 0, -40% 100%; } 70%, 100% { opacity: 0; background-position: 140% 0, -40% 100%; } }
 html.no-motion .wheel-box::before { animation: none !important; opacity: 0; }
@@ -3395,7 +3395,7 @@ html.no-motion .wheel-box::before { animation: none !important; opacity: 0; }
 .game:not(.botturn) .duo .sbp.on:nth-child(2) { --t1: rgba(255,255,255,.3); --t2: rgba(196,42,75,.14); --t3: rgba(220,224,230,.24);
   box-shadow: 0 0 0 1px rgba(0,0,0,.7), 0 12px 30px rgba(0,0,0,.5), 0 0 30px rgba(255,255,255,.12) !important; }
 .game .duo .sbp.on::before { display: block !important; content: ""; position: absolute; inset: 0; z-index: 3; border-radius: inherit; padding: 1.5px; pointer-events: none;
-  background: conic-gradient(from var(--pcA), rgba(206,210,216,.45) 0deg, #fff 40deg, rgba(206,210,216,.45) 80deg, rgba(206,210,216,.45) 180deg, #f2f4f7 220deg, rgba(206,210,216,.45) 260deg, rgba(206,210,216,.45) 360deg) !important;
+  background: conic-gradient(from var(--pcA), rgba(206,210,216,.45) 0deg, #fff 40deg, rgba(206,210,216,.45) 80deg, rgba(206,210,216,.45) 180deg, #f2f4f7 220deg, rgba(206,210,216,.45) 260deg, rgba(206,210,216,.45) 360deg);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
   animation: pcRing 5s linear infinite !important; }
 @keyframes pcRing { to { --pcA: 360deg; } }
@@ -3424,7 +3424,7 @@ html.no-motion .game .duo .sbp, html.no-motion .game .duo .sbp.on::before { anim
 .dbl-scale { --dsg: linear-gradient(90deg, rgb(58,6,20) 0%, rgb(122,20,48) 30%, rgb(179,36,63) 50%, rgb(214,110,134) 70%, rgb(238,210,218) 86%, #fff 100%);
   position: relative; border-radius: 3px; isolation: isolate; }
 .dbl-scale i { position: absolute; display: block; border-radius: inherit; pointer-events: none; }
-.dbl-scale .ds-line { background: var(--dsg); box-shadow: 0 0 1px rgba(255,255,255,.3); inset: auto 0 !important; top: 13.5px !important; height: 3px !important; }
+.dbl-scale .ds-line { background: var(--dsg); box-shadow: 0 0 1px rgba(255,255,255,.3); inset: auto 0 !important; top: 13.5px !important; height: 3px; }
 .dbl-scale .ds-glow { background: var(--dsg); opacity: .55; z-index: -1; animation: dsGlow 4.8s ease-in-out infinite; }
 @keyframes dsGlow { 0%, 100% { opacity: .35; transform: scaleY(.8); } 50% { opacity: .75; transform: scaleY(1.25); } }
 .dbl-scale .ds-run { left: 0; width: 18%; mix-blend-mode: screen;
@@ -3451,7 +3451,7 @@ html.no-motion .dbl-scale i { animation: none !important; }
 /* Statistik › Überblick: Average und Doppelquote – die zwei wichtigsten Zahlen – noch eindrucksvoller als das Höchste Checkout:
    größere Zahl mit tiefem Bordeaux-Druck, Chrom-Ring mit wanderndem Licht, roter Schein, langsam drehende Lichtstrahlen */
 @property --hsA { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
-.hero-stat.hs-epic { padding: 26px 12px 22px; border: 0 !important; }
+.hero-stat.hs-epic { padding: 26px 12px 22px; border: 0; }
 .hero-stat.hs-epic > .hs-ring, .hero-stat.hs-epic > .hs-aura, .hero-stat.hs-epic > .hs-rays { position: absolute; pointer-events: none; display: block; }
 .hero-stat.hs-epic > .hs-ring { inset: 0; z-index: 3; border-radius: inherit; padding: 1.6px;
   background: conic-gradient(from var(--hsA), rgba(206,210,216,.4) 0deg, #fff 30deg, rgba(255,120,150,.9) 48deg, rgba(206,210,216,.4) 85deg, rgba(206,210,216,.4) 180deg, #fff 210deg, rgba(206,210,216,.4) 260deg, rgba(206,210,216,.4) 360deg);
@@ -3467,11 +3467,11 @@ html.no-motion .dbl-scale i { animation: none !important; }
   -webkit-mask: radial-gradient(closest-side, #000 10%, transparent 70%); mask: radial-gradient(closest-side, #000 10%, transparent 70%);
   animation: hsRays 60s linear infinite; }
 @keyframes hsRays { to { transform: translate(-50%, -50%) rotate(360deg); } }
-.hero-stat.hs-epic b { font-size: clamp(84px, 26vw, 150px) !important; color: #fff !important;
+.hero-stat.hs-epic b { font-size: clamp(84px, 26vw, 150px) !important; color: #fff;
   text-shadow: 0 1px 0 rgba(255,255,255,.6), 2px 2px 0 #c42a4b, 4px 4px 0 #a3203d, 6px 6px 0 #7a1430, 8px 8px 0 #5e0f22, 10px 10px 0 #3c0815,
     12px 16px 22px rgba(0,0,0,.7), 0 0 40px rgba(224,49,90,.45) !important; }
 .hero-stat.hs-epic.dbl-hero b { font-size: clamp(76px, 22vw, 132px) !important; }
-.hero-stat.hs-epic > small { font-size: 15px !important; letter-spacing: .32em !important; color: #f2f4f7 !important; text-shadow: 0 0 12px rgba(255,255,255,.45) !important; }
+.hero-stat.hs-epic > small { font-size: 15px; letter-spacing: .32em; color: #f2f4f7 !important; text-shadow: 0 0 12px rgba(255,255,255,.45) !important; }
 html.no-motion .hero-stat.hs-epic > i { animation: none !important; }
 @media (prefers-reduced-motion: reduce) { .hero-stat.hs-epic > i { animation: none !important; } }
 
@@ -3486,19 +3486,19 @@ html.no-motion .hero-stat.hs-epic > i { animation: none !important; }
 /* Partyspiel-Logos aus hart glänzendem Chrom (metalBadge in svg.js) statt gezeichneter Abzeichen */
 .badge-mode.metal { background: none !important; border: 0 !important; border-radius: 50% !important; box-shadow: none !important; color: inherit; --r: 0deg; }
 .badge-mode.metal::before, .badge-mode.metal::after { display: none !important; }
-.badge-mode.metal svg { width: 100% !important; height: 100% !important; filter: none !important; overflow: visible; }
+.badge-mode.metal svg { width: 100%; height: 100%; filter: none; overflow: visible; }
 .mode .badge-mode.metal { transform: none !important; filter: drop-shadow(0 0 10px rgba(235,240,248,.28)) drop-shadow(0 5px 10px rgba(0,0,0,.7)) !important; }
 
 /* ================= UPDATE 26.11.2026 (8) ================= */
 /* Statistik › Überblick: keine Einblend-Animationen, keine Lichtstrahlen hinter Average/Doppelquote */
-.hero-stat.hs-epic > .hs-rays, .hero-stat.hs-epic > .hs-flash { display: none !important; }
+.hero-stat.hs-epic > .hs-rays, .hero-stat.hs-epic > .hs-flash { display: none; }
 /* Doppel-Farbskala: ohne die feinen Striche darin, Leuchten und Lichter bleiben; breit über Scheibe und Tabelle */
 @media (min-width: 900px) { }
 /* Statistik-Pille: kein Rot mehr (Strich, Schein, Zahlen, Glühen) – alles weiß */
 .subpop .subtabs.three button.on .sub-num { color: #fff !important; text-shadow: 0 0 10px rgba(255,255,255,.6) !important; }
-.subpop .subtabs.three button.on .ic, .subpop .subtabs.three button .ic { filter: drop-shadow(0 0 5px rgba(255,255,255,.55)) !important; }
+.subpop .subtabs.three button.on .ic, .subpop .subtabs.three button .ic { filter: drop-shadow(0 0 5px rgba(255,255,255,.55)); }
 .subpop .subtabs.three .sub-line::before { box-shadow: 0 0 5px #fff, 0 0 12px rgba(255,255,255,.75) !important; }
-.subpop .subtabs.three .sub-line::after { background: radial-gradient(ellipse at 50% 60%, rgba(255,255,255,.22), rgba(255,255,255,.06) 45%, transparent 72%) !important; }
+.subpop .subtabs.three .sub-line::after { background: radial-gradient(ellipse at 50% 60%, rgba(255,255,255,.22), rgba(255,255,255,.06) 45%, transparent 72%); }
 .subpop .dbl-fill { fill: #fff; filter: drop-shadow(0 0 3px rgba(255,255,255,.9)); }
 /* Play: kein Funkel-Stern mehr oben rechts in den Partyspiel-Kacheln */
 .mode .mode-art::after { content: none !important; display: none !important; }
@@ -3506,8 +3506,8 @@ html.no-motion .hero-stat.hs-epic > i { animation: none !important; }
 .mode .mode-art .badge-mode.metal { height: auto !important; aspect-ratio: 1; border-radius: 0 !important; }
 /* VIP: Name kräftiger Silber-Metall (harte Hell/Dunkel-Wechsel, Glanz gleitet langsam darüber) */
 .bs-name { background: linear-gradient(100deg, #8d939c 0%, #ffffff 14%, #c9ced5 26%, #5c6169 38%, #f4f6f9 50%, #ffffff 54%, #8a9098 66%, #e3e6ea 80%, #6f747c 92%, #d9dde2 100%) 0 0 / 220% 100% !important;
-  -webkit-background-clip: text !important; background-clip: text !important; -webkit-text-fill-color: transparent !important; color: transparent !important;
-  filter: drop-shadow(0 1px 0 rgba(0,0,0,.9)) drop-shadow(0 0 12px rgba(235,240,248,.28)) !important; animation: vipMetal 9s ease-in-out infinite alternate; }
+  -webkit-background-clip: text; background-clip: text !important; -webkit-text-fill-color: transparent; color: transparent;
+  filter: drop-shadow(0 1px 0 rgba(0,0,0,.9)) drop-shadow(0 0 12px rgba(235,240,248,.28)); animation: vipMetal 9s ease-in-out infinite alternate; }
 @keyframes vipMetal { from { background-position: 0 0; } to { background-position: 100% 0; } }
 html.no-motion .bs-name { animation: none; }
 /* Freundesliste: nur Name · Dart · Average-Zahl */
@@ -3518,8 +3518,8 @@ html.no-motion .bs-name { animation: none; }
 .auth-sim { width: 100%; margin-top: 12px; }
 .auth-sim-note { margin: 8px 0 0 !important; font-size: 13px !important; color: var(--dim) !important; text-align: center; }
 /* Statistik-Pille: unter 1 2 3 · Doppel · Kurve nur noch ein kurzer weißer Strich – kein dunkler Streifen links/rechts */
-.subpop .subtabs.three .sub-line { background: none !important; box-shadow: none !important; border: 0 !important; outline: 0 !important; }
-.subpop .subtabs.three .sub-line::before { left: 30% !important; right: 30% !important; width: auto !important; border: 0 !important;
+.subpop .subtabs.three .sub-line { background: none; box-shadow: none !important; border: 0; outline: 0; }
+.subpop .subtabs.three .sub-line::before { left: 30%; right: 30%; width: auto; border: 0;
   background: linear-gradient(90deg, rgba(255,255,255,0), #fff 30%, #fff 70%, rgba(255,255,255,0)) !important; }
 /* Haupt-Reiter: Verlauf-Definition unsichtbar, Symbole aus Chrom */
 .tabs .tab-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
@@ -3551,7 +3551,7 @@ html.no-motion .bs-name { animation: none; }
 
 /* ================= UPDATE 26.11.2026 (10) ================= */
 /* More: drei Kacheln (Spielhistorie · Kamera · Einstellungen) immer in einer Reihe, keine Lücke */
-.bs-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+.bs-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 /* Doppel-Fenster: Doppel + Quote mittig, kein ×; über dem Balken nur „Daneben“; Inside/Outside zur Mitte hin neben den Zahlen;
    Erklärung (← ins Board … daneben →, Fehlwürfe) erst nach Tippen auf den Balken, darunter */
 .dbl-info .di-head { justify-content: center !important; align-items: baseline; gap: 16px !important; }
@@ -3569,7 +3569,7 @@ html.no-motion .bs-name { animation: none; }
 /* Überblick: Average/Doppelquote auf schwarzem Grund (Zahlen-Schatten und Leuchten am Rand bleiben),
    oben links und rechts je ein hart silberner Stern, der kräftig leuchtet und unregelmäßig blinkt */
 .stats .hero-stat.hs-epic { background: #000 !important; background-image: none !important; }
-.hero-stat.hs-epic > .hs-aura { display: none !important; }
+.hero-stat.hs-epic > .hs-aura { display: none; }
 .hero-stat.hs-epic > .hs-star { position: absolute; top: 12px; z-index: 4; width: 22px; height: 22px; pointer-events: none; display: block;
   filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 9px rgba(255,255,255,.85)) drop-shadow(0 0 18px rgba(220,226,235,.5));
   animation: hsTwinkle 3.7s ease-in-out infinite; }
@@ -3584,21 +3584,21 @@ html.no-motion .hero-stat.hs-epic > .hs-star { animation: none; }
 /* Kleine Karten: Zahlen ohne Rot – nur die zufällig gelosten (.hot) mit kräftigem rotem Druck und Schein */
 .stats .sub-overview .kv-c.hot b { text-shadow: 0 1px 0 rgba(255,255,255,.4), 2px 2px 0 #a3203d, 4px 4px 0 #5e0f22, 0 0 18px rgba(224,49,90,.75), 0 0 34px rgba(196,42,75,.45) !important; }
 /* Spiel-Kopf: Zahnrad ohne Kasten; Mikrofon/Kamera sind jetzt im Einstellungsfenster (nur ein aktives Mikrofon bleibt oben sichtbar) */
-.game .gbar .gear-sq, .game .gbar-r .sq { background: none !important; border: 0 !important; box-shadow: none !important; color: #e4e7ec; opacity: 1 !important; pointer-events: auto !important;
+.game .gbar .gear-sq, .game .gbar-r .sq { background: none; border: 0; box-shadow: none; color: #e4e7ec; opacity: 1; pointer-events: auto;
   filter: drop-shadow(0 0 6px rgba(255,255,255,.22)); }
 .game .gtitle.gtap { cursor: default; }
 .set-link.on .val { color: #fff; text-shadow: 0 0 8px rgba(255,255,255,.6); }
 /* Legs-/Sets-Kästchen: kantige Chrom-Rauten statt weicher Quadrate; gewonnen = poliertes Silber mit leisem Bordeaux-Schein,
    füllt sich weich, sobald das Leg geholt ist */
-.game .pips i, .game .sp-legs i, .game .sp-sets i { border-radius: 1px !important; transform: rotate(45deg) scale(.8); border: 1.2px solid rgba(214,219,226,.75) !important;
-  background: linear-gradient(135deg, rgba(255,255,255,.06), rgba(0,0,0,.5)) !important; box-shadow: inset 0 0 0 2px rgba(0,0,0,.55), inset 0 0 0 3px rgba(255,255,255,.08) !important;
+.game .pips i, .game .sp-legs i, .game .sp-sets i { border-radius: 1px; transform: rotate(45deg) scale(.8); border: 1.2px solid rgba(214,219,226,.75);
+  background: linear-gradient(135deg, rgba(255,255,255,.06), rgba(0,0,0,.5)); box-shadow: inset 0 0 0 2px rgba(0,0,0,.55), inset 0 0 0 3px rgba(255,255,255,.08);
   transition: background .6s ease, box-shadow .6s ease, border-color .6s ease; }
 .game .pips i.w, .game .sp-legs i.w, .game .sp-sets i.w { border-color: #fff !important;
   box-shadow: 0 0 10px rgba(255,255,255,.55), 0 0 18px rgba(196,42,75,.45), inset 0 0 0 1px rgba(255,255,255,.6) !important; animation: pipFill .7s cubic-bezier(.2,1.4,.4,1); }
 @keyframes pipFill { from { transform: rotate(45deg) scale(.3); filter: brightness(2); } }
-.game .pips { gap: 9px !important; }
+.game .pips { gap: 9px; }
 /* Restzahl: wer selbst wirft, leuchtet kräftig hell; wer wartet, deutlich gedämpfter. Wirft der Bot, bleibt es ruhig wie bisher */
-.game .sbp.off .sbp-rem { color: rgba(222,226,231,.4) !important; }
+.game .sbp.off .sbp-rem { color: rgba(222,226,231,.4); }
 .game .sbp.off .sbp-rem > span { opacity: .55; filter: none !important; }
 .game:not(.botturn) .sbp.on .sbp-rem > span { filter: brightness(1.12) drop-shadow(0 1px 0 rgba(255,255,255,.6)) drop-shadow(2px 3px 0 #4a0817) drop-shadow(0 0 16px rgba(255,255,255,.55)) drop-shadow(0 0 34px rgba(255,255,255,.25)) !important; }
 .game.botturn .sbp.off .sbp-rem > span { opacity: .75; }
@@ -3620,12 +3620,12 @@ html.no-motion .hero-stat.hs-epic > .hs-star { animation: none; }
 /* ================= UPDATE 26.11.2026 (11) ================= */
 /* Kein Rot unten an Karten – nirgends (kein roter Strich, kein roter Schein um die kleinen Karten) */
 .kv-c, .stats .sub-overview .kv-c.hot { box-shadow: inset 0 1px 0 rgba(255,255,255,.16), inset 0 -1px 0 rgba(255,255,255,.06), 0 8px 22px rgba(0,0,0,.35) !important; }
-.kv-c::after { background: none !important; }
+.kv-c::after { background: none; }
 /* Doppel-Farbskala: Linie läuft an beiden Enden weich aus (kein harter Rand), Leuchten liegt im eigenen Kasten */
-.dbl-scale { height: 30px !important; clip-path: none !important; background: none !important;
+.dbl-scale { height: 30px; clip-path: none; background: none;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
-.dbl-scale .ds-glow { top: 9px !important; bottom: 9px !important; filter: blur(5px) !important; }
-.dbl-scale .ds-run { top: 11px !important; bottom: 11px !important; }
+.dbl-scale .ds-glow { top: 9px; bottom: 9px; filter: blur(5px); }
+.dbl-scale .ds-run { top: 11px; bottom: 11px; }
 /* Play: „Partyspiele“ ohne rote Striche links/rechts */
 .play-lbl.party-lbl::before, .play-lbl.party-lbl::after { background: none !important; }
 /* Kommende Partyspiele auf Play: genau wie Cricket/Fußball (gleiche Höhe, kein Namensstreifen), nur nicht antippbar */
@@ -3661,14 +3661,14 @@ html.no-motion .mode-ring { animation: none; opacity: 0; }
 .loupe.aim.top .lp-glass { box-shadow: 0 0 0 1.5px rgba(242,244,247,.8), 0 14px 40px rgba(0,0,0,.75) !important; }
 .loupe.aim.top .lp-t { top: auto; bottom: 14px; font-size: 24px; }
 /* Reiter-Leiste: Play und Stats ohne Symbol (Strich nur unter dem Wort) */
-body .tabs .tab.noic { --tic: 0px; --tgap: 0px; gap: 0 !important; --ls: .22em; }
+body .tabs .tab.noic { --tic: 0px; --tgap: 0px; gap: 0; --ls: .22em; }
 /* Play: „The Game“ steht jetzt in der 501-Kachel (statt Double Out), keine Zufallslinien mehr; 501 heller, silberner, mehr Glanz */
 .silk-hero .silk-lines { display: none !important; }
 .silk-hero .m501-digits, .silk-hero .m501-sub { filter: brightness(1.12) contrast(1.08) drop-shadow(0 0 14px rgba(240,244,250,.28)) drop-shadow(0 0 34px rgba(240,244,250,.14)); }
-.page > .silk-hero:first-child, .resume-list + .silk-hero { margin-top: 14px !important; }
+.page > .silk-hero:first-child, .resume-list + .silk-hero { margin-top: 14px; }
 /* Play: „Partyspiele“ als ein breiter Kasten, das Wort füllt ihn aus – antippen öffnet die Partyspiele */
-.party-big { all: unset; box-sizing: border-box; position: relative; display: block; width: 100%; margin: 16px 0 8px; padding: 18px 22px; cursor: pointer; border-radius: 14px; overflow: hidden; isolation: isolate; -webkit-tap-highlight-color: transparent; background: radial-gradient(90% 70% at 50% 0%, rgba(255,255,255,.05), transparent 60%), #050505 !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 0 16px rgba(196,42,75,.22), 0 10px 26px rgba(0,0,0,.55) !important; }
-.party-big::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); background: var(--bordeaux-metal) !important; padding: 1.6px !important; background: conic-gradient(from var(--bmA), #ffffff 0deg, #9aa0a8 40deg, #e9ecf0 80deg, #6b1226 130deg, #e05a78 165deg, #3d0714 195deg, #c42a4b 225deg, #f2f4f7 270deg, #7d838d 310deg, #dfe3e8 360deg) !important; animation: bmSpin 7s linear infinite; animation-delay: -3.5s; }
+.party-big { all: unset; box-sizing: border-box; position: relative; display: block; width: 100%; margin: 16px 0 8px; padding: 18px 22px; cursor: pointer; border-radius: 14px; overflow: hidden; isolation: isolate; -webkit-tap-highlight-color: transparent; background: radial-gradient(90% 70% at 50% 0%, rgba(255,255,255,.05), transparent 60%), #050505; box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 0 16px rgba(196,42,75,.22), 0 10px 26px rgba(0,0,0,.55) !important; }
+.party-big::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); background: var(--bordeaux-metal) !important; padding: 1.6px; background: conic-gradient(from var(--bmA), #ffffff 0deg, #9aa0a8 40deg, #e9ecf0 80deg, #6b1226 130deg, #e05a78 165deg, #3d0714 195deg, #c42a4b 225deg, #f2f4f7 270deg, #7d838d 310deg, #dfe3e8 360deg) !important; animation: bmSpin 7s linear infinite; animation-delay: -3.5s; }
 .party-big svg { display: block; width: 100%; height: auto; overflow: visible; filter: brightness(1.12) contrast(1.08) drop-shadow(0 6px 8px rgba(0,0,0,.55)) drop-shadow(0 0 14px rgba(240,244,250,.28)); }
 .party-big:active { transform: translateY(1px) scale(.995); }
 .party-big .pg-ring { position: absolute; inset: 0; z-index: 3; border-radius: inherit; padding: 1.5px; pointer-events: none; opacity: 0;
@@ -3683,14 +3683,14 @@ html.no-motion .party-big .pg-ring { animation: none; }
   box-shadow: 0 0 8px rgba(255,255,255,.35); }
 .bar .pb-pen { background: none !important; border: 0 !important; box-shadow: none !important; color: #e4e7ec; }
 /* „Partyspiele“ im selben Titan wie „The Game“: Bodoni Moda, Versalien, gebürstetes Silber (Filter #mtlF der 501) */
-.party-big text { font-family: 'Bodoni Moda', 'Bodoni 72', Didot, serif !important; font-weight: 500; font-size: 104px !important; font-variation-settings: 'opsz' 28; text-transform: uppercase;
-  filter: url(#mtlF) !important; } /* CSS-filter würde sonst das SVG-Attribut überschreiben */
+.party-big text { font-family: 'Bodoni Moda', 'Bodoni 72', Didot, serif; font-weight: 500; font-size: 104px; font-variation-settings: 'opsz' 28; text-transform: uppercase;
+  filter: url(#mtlF); } /* CSS-filter würde sonst das SVG-Attribut überschreiben */
 /* Partyspiele-Kasten: dunkler Grund wie die 501-Kachel (fast schwarz, nur ein Hauch Licht oben) */
 /* Setup-Spielerliste: Nummernfeld wie der Start-Knopf – dunkler Grund, dahinter treibt ein sehr kräftiger Farbverlauf:
    1. Spieler/Team A rot, 2./B weiß, 3./C gold (danach wieder von vorn) */
-.prow .pc.pglow { position: relative; overflow: hidden; isolation: isolate; background-color: #0e0e0e !important; color: #fff !important; text-shadow: 0 1px 2px rgba(0,0,0,.7), 0 0 10px rgba(0,0,0,.4);
-  background-image: radial-gradient(45% 55% at 30% 40%, var(--pg1), transparent 72%), radial-gradient(40% 50% at 72% 65%, var(--pg2), transparent 72%), radial-gradient(60% 60% at 50% 50%, var(--pg3), transparent 80%) !important;
-  background-size: 220% 220% !important; background-repeat: no-repeat !important; animation: pgDrift 6s ease-in-out infinite alternate; }
+.prow .pc.pglow { position: relative; overflow: hidden; isolation: isolate; background-color: #0e0e0e; color: #fff !important; text-shadow: 0 1px 2px rgba(0,0,0,.7), 0 0 10px rgba(0,0,0,.4);
+  background-image: radial-gradient(45% 55% at 30% 40%, var(--pg1), transparent 72%), radial-gradient(40% 50% at 72% 65%, var(--pg2), transparent 72%), radial-gradient(60% 60% at 50% 50%, var(--pg3), transparent 80%);
+  background-size: 220% 220%; background-repeat: no-repeat; animation: pgDrift 6s ease-in-out infinite alternate; }
 .prow .pc.pglow.c0 { --pg1: rgba(255,40,80,.95); --pg2: rgba(196,42,75,.9); --pg3: rgba(122,20,48,.75); }
 .prow .pc.pglow.c1 { --pg1: rgba(255,255,255,.95); --pg2: rgba(230,234,240,.8); --pg3: rgba(160,166,175,.55); color: #0c0c0c !important; text-shadow: 0 0 8px rgba(255,255,255,.8); }
 .prow .pc.pglow.c2 { --pg1: rgba(255,214,90,.95); --pg2: rgba(227,174,43,.9); --pg3: rgba(140,100,20,.7); }
@@ -3703,9 +3703,9 @@ html.no-motion .prow .pc.pglow { animation: none; }
    Average oben · darunter links Doppelquote, rechts Höchstes Checkout · alle kleinen Karten in EINER Box zum Wischen (je 3 × 2, Punkte darunter)
    · Top 10 Checkouts · Auffällig · High Finish ganz unten */
 .ov-duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; align-items: stretch; margin: 12px 0 14px; }
-.ov-duo > .hero-stat, .ov-duo > .record { margin: 0 !important; height: 100%; display: flex; flex-direction: column; justify-content: center; }
+.ov-duo > .hero-stat, .ov-duo > .record { margin: 0; height: 100%; display: flex; flex-direction: column; justify-content: center; }
 .ov-duo > .hero-stat.dbl-hero b { font-size: clamp(54px, 11vw, 112px) !important; }
-.ov-duo > .record b { font-size: clamp(54px, 11vw, 112px) !important; }
+.ov-duo > .record b { font-size: clamp(54px, 11vw, 112px); }
 @media (max-width: 600px) { .ov-duo { gap: 8px; } .ov-duo .hs-star { width: 14px !important; height: 14px !important; } }
 .kv-carousel { margin: 0 0 18px; }
 .kv-carousel .kv-pages { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; gap: 0; }
@@ -3728,11 +3728,11 @@ html.no-motion .prow .pc.pglow { animation: none; }
 .brand { overflow: visible; }
 /* Seiten-Punkte (Karten-Box, High Finish, Comeback): viel größere Tippfläche, der Punkt selbst bleibt klein */
 .hf-dots, .kv-carousel .kv-dots { gap: 2px !important; }
-.hf-dots button, .kv-carousel .kv-dots button { box-sizing: content-box !important; padding: 12px !important; background-clip: content-box !important; margin: -8px 0 !important; }
+.hf-dots button, .kv-carousel .kv-dots button { box-sizing: content-box; padding: 12px !important; background-clip: content-box !important; margin: -8px 0; }
 .hf-dots button.on, .kv-carousel .kv-dots button.on { box-shadow: none !important; filter: drop-shadow(0 0 4px #fff) drop-shadow(0 0 8px rgba(255,255,255,.6)); }
 /* Überblick: Top 10, Auffällig, High Finish erst nach „Mehr“ */
 .ov-more-btn { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 8px; cursor: pointer; font-family: var(--f-num); font-size: 18px; letter-spacing: .22em; text-transform: uppercase; color: #eef0f3;
-  text-shadow: 0 0 8px rgba(255,255,255,.35); -webkit-tap-highlight-color: transparent; width: auto !important; min-height: 40px !important; justify-content: flex-start !important; padding: 0 4px !important; border: 0 !important; background: none !important; border-radius: 0 !important; margin: 22px 0 12px !important; }
+  text-shadow: 0 0 8px rgba(255,255,255,.35); -webkit-tap-highlight-color: transparent; width: auto; min-height: 40px; justify-content: flex-start; padding: 0 4px; border: 0; background: none; border-radius: 0; margin: 22px 0 12px; }
 .ov-more-btn:not(.on) svg { transform: rotate(90deg); }
 .ov-more-btn:active { transform: translateY(1px); }
 .ov-more { animation: bFade .35s ease-out; }
@@ -3745,12 +3745,12 @@ html.no-motion .prow .pc.pglow { animation: none; }
 @media (max-width: 440px) { }
 /* Wortkasten symmetrisch machen (links so viel Luft wie der Abstand hinter dem letzten Buchstaben) → Wort exakt mittig im Reiter;
    der Strich sitzt genau unter den Buchstaben (ohne die Luft links/rechts) und ist damit ebenfalls mittig */
-body .tabs .tab.noic > span { margin: 0 !important; padding-left: var(--ls); }
-body .tabs .tab.noic.on > span::after { left: var(--ls) !important; right: var(--ls) !important; transform-origin: 50% 50% !important; }
-body .tabs .tab.noic.on > span::before { left: -14px !important; right: -14px !important; }
+body .tabs .tab.noic > span { margin: 0; padding-left: var(--ls); }
+body .tabs .tab.noic.on > span::after { left: var(--ls); right: var(--ls); transform-origin: 50% 50%; }
+body .tabs .tab.noic.on > span::before { left: -14px; right: -14px; }
 /* Haupt-Reiter noch näher zusammen: Leiste schmaler, Reiter nur so breit wie nötig */
-body .tabs { width: auto !important; min-width: 0; padding: 0 10px !important; border: 1px solid rgba(222,226,231,.28) !important; border-radius: 999px !important; box-shadow: 0 0 20px 14px rgba(10,10,12,.88), 0 14px 34px rgba(0,0,0,.6) !important; }
-body .tabs .tabs-in { display: flex !important; justify-content: center; gap: 4px; }
+body .tabs { width: auto; min-width: 0; padding: 0 10px; border: 1px solid rgba(222,226,231,.28) !important; border-radius: 999px; box-shadow: 0 0 20px 14px rgba(10,10,12,.88), 0 14px 34px rgba(0,0,0,.6) !important; }
+body .tabs .tabs-in { display: flex; justify-content: center; gap: 4px; }
 body .tabs .tab { flex: 0 0 auto; padding: 0 16px; }
 @media (max-width: 440px) { body .tabs .tab { padding: 0 13px; } }
 
@@ -3762,7 +3762,7 @@ html.theme-light .page, html.theme-light .game, html.theme-light .tabs, html.the
 html.theme-light .dock, html.theme-light .dspot-ask, html.theme-light .splash, html.theme-light .stage, html.theme-light .loupe, html.theme-light .kbd-buf {
   filter: invert(1) hue-rotate(180deg) contrast(.96); }
 html.theme-light img, html.theme-light video { filter: invert(1) hue-rotate(180deg); } /* Fotos innerhalb der umgekehrten Bereiche zurückdrehen */
-html.theme-light .scrim { background: rgba(255,255,255,.55) !important; }
+html.theme-light .scrim { background: rgba(255,255,255,.55); }
 /* Match-Details: Spielstand ganz oben (Legs bzw. Sets je Seite) */
 .mscore { position: relative; display: flex; align-items: center; justify-content: center; gap: 14px; margin: 4px 0 16px; padding: 16px 12px 22px; border-radius: 12px;
   background: #0c0c0c; border: 1px solid rgba(220,224,230,.45); }
@@ -3790,7 +3790,7 @@ html.theme-light .scrim { background: rgba(255,255,255,.55) !important; }
 }
 /* Doppel-Tabelle: Spaltenköpfe antippbar (sortieren), ganz kleiner, dezenter Pfeil an der sortierten Spalte */
 .sbtable.dbl th[data-act] { cursor: pointer; user-select: none; -webkit-user-select: none; }
-.sbtable.dbl th.sorted div { color: #fff !important; }
+.sbtable.dbl th.sorted div { color: #fff; }
 .sbtable.dbl .sort-ar { font-style: normal; font-size: 9px; margin-left: 4px; opacity: .6; vertical-align: 1px; }
 /* 501-Kachel blitzt beim Hover genauso schnell auf wie der Partyspiele-Kasten (eigene, langsamere Übergänge überschrieben) */
 @media (hover: hover) and (pointer: fine) {
@@ -3803,12 +3803,12 @@ html.theme-light .scrim { background: rgba(255,255,255,.55) !important; }
 /* Hover-Stärke getauscht: 501-Kachel hellt so stark auf wie bisher der Partyspiele-Kasten (sanfter), Partyspiele so kräftig wie bisher die 501 */
 @media (hover: hover) and (pointer: fine) {
   .silk-hero:hover { filter: brightness(1.22) !important; box-shadow: 0 0 0 1.5px rgba(255,255,255,.8), 0 0 14px 1px rgba(255,255,255,.5), 0 0 34px 4px rgba(255,255,255,.2) !important; }
-  .silk-hero:hover .hero-ring { filter: brightness(1.7) !important; }
+  .silk-hero:hover .hero-ring { filter: brightness(1.7); }
 }
 /* Partyspiele beim Hover genau wie die 501-Kachel (gleiche Randaufhellung, nicht stärker) */
 @media (hover: hover) and (pointer: fine) {
-  .party-big:hover { filter: brightness(1.22) !important; box-shadow: 0 0 0 1.5px rgba(255,255,255,.8), 0 0 14px 1px rgba(255,255,255,.5), 0 0 34px 4px rgba(255,255,255,.2) !important; }
-  .party-big:hover::before { filter: brightness(1.7) !important; }
+  .party-big:hover { filter: brightness(1.22); box-shadow: 0 0 0 1.5px rgba(255,255,255,.8), 0 0 14px 1px rgba(255,255,255,.5), 0 0 34px 4px rgba(255,255,255,.2) !important; }
+  .party-big:hover::before { filter: brightness(1.7); }
 }
 
 /* ================= Anmeldung minimal (29.11.2026) ================= */
@@ -3880,22 +3880,22 @@ html.theme-hue img, html.theme-hue video { filter: saturate(calc(1 / var(--ds, 1
 .x01-link.big .xl-t small { font-size: 13px; letter-spacing: .16em; color: rgba(222,226,231,.6); }
 .x01-link.big > svg { color: #fff; opacity: .85; flex: none; }
 /* Fenster-Knöpfe unten (z. B. „Spiel löschen“ · „Schließen“) immer auf einer Höhe und gleich hoch */
-.sheet .sbtns { display: flex !important; align-items: stretch !important; gap: 12px; }
-.sheet .sbtns > .btn { flex: 1 1 0; margin: 0 !important; min-height: 52px; height: auto; transform: none !important; align-self: stretch !important; display: inline-flex; align-items: center; justify-content: center; }
+.sheet .sbtns { display: flex; align-items: stretch; gap: 12px; }
+.sheet .sbtns > .btn { flex: 1 1 0; margin: 0; min-height: 52px; height: auto; transform: none; align-self: stretch; display: inline-flex; align-items: center; justify-content: center; }
 /* Setup-Spielerliste: Nummernfelder quadratisch wie das Plus-Feld (alle Zeilen gleich hoch) */
-.plist.plist-merged .prow { padding-top: 0 !important; padding-bottom: 0 !important; min-height: 46px !important; }
-.plist.plist-merged .prow > .pc { align-self: center !important; aspect-ratio: 1; border-radius: 0 !important; }
+.plist.plist-merged .prow { padding-top: 0; padding-bottom: 0; min-height: 46px; }
+.plist.plist-merged .prow > .pc { align-self: center; aspect-ratio: 1; border-radius: 0; }
 /* Nummern- und Plus-Felder kleiner und einheitlich (46 × 46) */
-.plist.plist-merged .prow > .pc, .plist.plist-merged .prow.padd .padd-ic { width: 46px !important; min-width: 46px !important; height: 46px !important; font-size: 17px !important; }
+.plist.plist-merged .prow > .pc, .plist.plist-merged .prow.padd .padd-ic { width: 46px; min-width: 46px; height: 46px; font-size: 17px; }
 .plist.plist-merged .prow .pname { font-size: 17px !important; }
 /* Setup: Legs · Sets direkt als Titel über dem Drehrad – das Gewählte deutlich heller */
 .ls-pick { display: inline-flex; gap: 16px; }
-.ls-pick button { all: unset; cursor: pointer; font: inherit; text-transform: inherit; color: rgba(222,226,231,.32); transition: color .15s, text-shadow .15s; font-size: 16px !important; letter-spacing: .16em !important; }
+.ls-pick button { all: unset; cursor: pointer; font: inherit; text-transform: inherit; color: rgba(222,226,231,.32); transition: color .15s, text-shadow .15s; font-size: 16px; letter-spacing: .16em; }
 .ls-pick button.on { color: #fff; text-shadow: 0 0 8px rgba(255,255,255,.55); }
 .ls-pick button:not(.on):hover { color: rgba(238,240,243,.7); }
 /* Drehrad: Einheit unter der gewählten Zahl; beim Umschalten Legs ↔ Sets blitzt das Rad auf und die Zahlen gleiten neu herein */
 .wheel-box .wheel-unit { position: absolute; left: 50%; bottom: 3px; transform: translateX(-50%); z-index: 3; pointer-events: none;
-  font-family: var(--f-num); font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: #fff; text-shadow: 0 0 8px rgba(255,255,255,.6); display: none !important; }
+  font-family: var(--f-num); font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: #fff; text-shadow: 0 0 8px rgba(255,255,255,.6); display: none; }
 .wheel-box.u-legs .wheel { animation: whSwitchA .55s ease-out, whRedH2 3.2s ease-in-out .55s infinite; }
 .wheel-box.u-sets .wheel { animation: whSwitchB .55s ease-out, whRedH2 3.2s ease-in-out .55s infinite; }
 .wheel-box.u-legs .wheel-track { animation: whSlideA .45s cubic-bezier(.2,.9,.3,1.1); }
@@ -3909,16 +3909,16 @@ html.theme-hue img, html.theme-hue video { filter: saturate(calc(1 / var(--ds, 1
 @media (hover: hover) and (pointer: fine) { }
 .plist .prow.padd:active { opacity: .8; } /* keine Einheit unter der Zahl */
 /* Setup-Kopf (alle Spiele außer 501): Chrom-Symbol oben, Titel in Titan-Schrift wie die 501 (Bodoni, Versalien, Silber-Verlauf), viel Luft darunter */
-.su-title.su-metal { display: flex !important; flex-direction: column; align-items: center; gap: 10px; margin: 18px 0 34px !important; background: none !important; filter: none !important; margin-bottom: 10px !important; }
-.su-title.su-metal::before, .su-title.su-metal::after { display: none !important; }
-.su-title.su-metal h1 { margin: 0 !important; font-family: 'Bodoni Moda', 'Bodoni 72', Didot, serif !important; font-weight: 500 !important; font-size: clamp(40px, 9vw, 64px) !important;
-  letter-spacing: .22em !important; padding-left: .22em; text-transform: uppercase;
-  background: linear-gradient(180deg, #ffffff 0%, #e6e9ee 30%, #8c929b 50%, #f4f6f9 62%, #b7bcc4 85%, #ffffff 100%) !important; -webkit-background-clip: text !important; background-clip: text !important;
-  color: transparent !important; -webkit-text-fill-color: transparent !important; text-shadow: none !important; filter: drop-shadow(0 4px 8px rgba(0,0,0,.6)) drop-shadow(0 0 14px rgba(240,244,250,.25)) !important; line-height: 1.2 !important; padding-top: .12em; overflow: visible !important; }
+.su-title.su-metal { display: flex; flex-direction: column; align-items: center; gap: 10px; margin: 18px 0 34px !important; background: none; filter: none; margin-bottom: 10px !important; }
+.su-title.su-metal::before, .su-title.su-metal::after { display: none; }
+.su-title.su-metal h1 { margin: 0; font-family: 'Bodoni Moda', 'Bodoni 72', Didot, serif; font-weight: 500; font-size: clamp(40px, 9vw, 64px);
+  letter-spacing: .22em; padding-left: .22em; text-transform: uppercase;
+  background: linear-gradient(180deg, #ffffff 0%, #e6e9ee 30%, #8c929b 50%, #f4f6f9 62%, #b7bcc4 85%, #ffffff 100%) !important; -webkit-background-clip: text; background-clip: text !important;
+  color: transparent !important; -webkit-text-fill-color: transparent; text-shadow: none; filter: drop-shadow(0 4px 8px rgba(0,0,0,.6)) drop-shadow(0 0 14px rgba(240,244,250,.25)); line-height: 1.2; padding-top: .12em; overflow: visible; }
 .su-title.su-metal small { font-family: 'Bodoni Moda', 'Bodoni 72', Didot, serif; font-size: 14px; letter-spacing: .32em; text-transform: uppercase; color: rgba(222,226,231,.7); padding-left: .32em; }
 /* Setup-Kopf: das Chrom-Symbol von der Kachel – ohne Kasten, etwas größer */
-.su-title.su-metal .badge-mode, .su-title.su-metal .badge-mode.metal { width: 72px !important; height: 72px !important; background: none !important; border: 0 !important; outline: 0 !important;
-  box-shadow: none !important; border-radius: 0 !important; filter: drop-shadow(0 0 12px rgba(235,240,248,.3)) drop-shadow(0 5px 10px rgba(0,0,0,.7)) !important; }
+.su-title.su-metal .badge-mode, .su-title.su-metal .badge-mode.metal { width: 72px !important; height: 72px !important; background: none !important; border: 0 !important; outline: 0;
+  box-shadow: none !important; border-radius: 0 !important; filter: drop-shadow(0 0 12px rgba(235,240,248,.3)) drop-shadow(0 5px 10px rgba(0,0,0,.7)); }
 .su-title.su-metal .badge-mode::before, .su-title.su-metal .badge-mode::after { display: none !important; }
 /* Farbfelder in den Einstellungen zeigen immer ihre echte Farbe (die Farbdrehung bzw. Umkehrung des Fensters wird zurückgerechnet) */
 html.theme-hue .design-pick button i { filter: saturate(calc(1 / var(--ds, 1))) hue-rotate(calc(-1 * var(--dh, 0deg))); }
@@ -3963,13 +3963,13 @@ html.no-motion .rs-pause { animation: none; }
 /* Farb-Designs: schwebende Leisten/Fenster verwischen den (schon umgefärbten) Inhalt dahinter – die eigene Farbdrehung färbt ihn ein
    zweites Mal (z. B. Blau → Grün). Darum dort kein Verwischen, sondern fast deckend neutral. */
 html.theme-hue .tabs, html.theme-hue .subpop, html.theme-hue .sheet, html.theme-hue .dock, html.theme-hue .bar, html.theme-hue .loupe {
-  -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  -webkit-backdrop-filter: none; backdrop-filter: none; }
 html.theme-hue .tabs, html.theme-hue .subpop { background: rgba(12,12,12,.97) !important; }
-html.theme-hue .dock.su-dock { background: linear-gradient(rgba(8,8,8,0), #080808 45%) !important; }
-html.theme-light .tabs, html.theme-light .subpop, html.theme-light .sheet, html.theme-light .dock, html.theme-light .bar, html.theme-light .loupe { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html.theme-hue .dock.su-dock { background: linear-gradient(rgba(8,8,8,0), #080808 45%); }
+html.theme-light .tabs, html.theme-light .subpop, html.theme-light .sheet, html.theme-light .dock, html.theme-light .bar, html.theme-light .loupe { -webkit-backdrop-filter: none; backdrop-filter: none; }
 html.theme-light .tabs, html.theme-light .subpop { background: rgba(12,12,12,.97) !important; }
 /* Statistik-Pille: Spitzchen unten deckend und über dem Rahmen – kein Strich mehr quer durch */
-body .subpop::after { z-index: 6 !important; width: 12px !important; height: 12px !important; margin-left: -6px !important; bottom: -4px !important; clip-path: polygon(100% 0, 100% 100%, 0 100%); background: #0e0e0e !important; border-right: 1px solid rgba(207,211,217,.45) !important; border-bottom: 1px solid rgba(207,211,217,.45) !important; border-top: 0 !important; border-left: 0 !important; display: none !important; content: none !important; }
+body .subpop::after { z-index: 6; width: 12px; height: 12px; margin-left: -6px; bottom: -4px; clip-path: polygon(100% 0, 100% 100%, 0 100%); background: #0e0e0e !important; border-right: 1px solid rgba(207,211,217,.45); border-bottom: 1px solid rgba(207,211,217,.45); border-top: 0; border-left: 0; display: none; content: none; }
 html.theme-hue .subpop::after, html.theme-light .subpop::after { background: #0c0c0c !important; }
 /* Spitzchen: nur noch die untere Hälfte (ein schlichtes V), es überdeckt den Rahmen genau an der Ansatzstelle */
 /* Überblick › Karten-Box: alle kleinen Karten gleich groß, auf jeder Seite (feste Höhe, Zusatzzeile passt hinein) */
@@ -3977,15 +3977,15 @@ html.theme-hue .subpop::after, html.theme-light .subpop::after { background: #0c
 .kv-carousel .kv-c { min-height: 0 !important; box-sizing: border-box; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-start; height: 94px !important; padding-top: 12px !important; padding-bottom: 10px !important; }
 @media (max-width: 600px) { }
 /* Doppelquote / Höchstes Checkout: kein Kasten im Kasten (innerer Rahmen und kleine Eck-Schnörkel weg) */
-.ov-duo > .record > div { border: 0 !important; outline: 0 !important; box-shadow: none !important; background: none !important; }
-.ov-duo > .record > div::before, .ov-duo > .record > div::after { display: none !important; content: none !important; }
+.ov-duo > .record > div { border: 0 !important; outline: 0 !important; box-shadow: none; background: none !important; }
+.ov-duo > .record > div::before, .ov-duo > .record > div::after { display: none; content: none; }
 .ov-duo > .record { box-shadow: 0 10px 26px rgba(0,0,0,.45) !important; }
 /* Haupt-Reiter: kein Strich mehr unter dem gewählten – er leuchtet einfach hell auf; Leiste weniger rund */
-body .tabs .tab.on > span::after, body .tabs .tab.on > span::before, body .tabs .tab.on::after, body .tabs .tab.on::before { display: none !important; content: none !important; }
+body .tabs .tab.on > span::after, body .tabs .tab.on > span::before, body .tabs .tab.on::after, body .tabs .tab.on::before { display: none; content: none; }
 body .tabs .tab > span { color: rgba(222,226,231,.45) !important; text-shadow: none !important; transition: color .15s, text-shadow .15s; }
 /* Haupt-Reiter im Look der Startseite: tiefschwarz, umlaufender Bordeaux-Silber-Rahmen (dreht sich wie bei 501/Partyspiele), Bodoni-Versalien */
 body .tabs { background: #050505 !important; }
-body .tabs::before { content: "" !important; position: absolute; inset: 0; border-radius: inherit; padding: 1.4px; pointer-events: none; filter: none !important; opacity: 1 !important;
+body .tabs::before { content: "" !important; position: absolute; inset: 0; border-radius: inherit; padding: 1.4px; pointer-events: none; filter: none !important; opacity: 1;
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); animation: none !important; background: none !important; display: none !important; }
 html.no-motion body .tabs::before { animation: none !important; }
 /* Leg-/Set-Rauten: gewonnen = glattes Silber (kein dunkler Streifen mehr), darin „+“ (eigener Anwurf) oder „−“ (Break) */
@@ -4019,24 +4019,24 @@ html.no-motion body .tabs::before { animation: none !important; }
 /* iPhone-Safari: auf kurzen Seiten (Play) rechnete Safari die feste Leiste vom kleinen Anzeigebereich aus → Reiter saßen höher als auf
    langen Seiten. Jede Seite ist mindestens so hoch wie der volle Bildschirm (große Viewport-Höhe) → Reiter überall an derselben Stelle. */
 /* Statistik-Pille: kein Strich unter dem gewählten Symbol – das gewählte leuchtet hell, die anderen sind gedämpft (wie die Haupt-Reiter) */
-.subpop .subtabs.three .sub-line, .subpop .subtabs.three .sub-line::before, .subpop .subtabs.three .sub-line::after { display: none !important; }
+.subpop .subtabs.three .sub-line, .subpop .subtabs.three .sub-line::before, .subpop .subtabs.three .sub-line::after { display: none; }
 /* Statistik-Pille: kein Spitzchen/Dreieck mehr nach unten */
 /* Überblick › Karten-Box: Karten flacher (alle weiter gleich hoch) */
 .kv-carousel .kv-c b { margin-top: 4px !important; }
 @media (max-width: 600px) { .kv-carousel .kv-c { height: 88px !important; } }
 /* Haupt-Reiter: Leiste wieder genauso rund wie die Statistik-Pille darüber */
-body .tabs .tab { border-radius: 999px !important; }
+body .tabs .tab { border-radius: 999px; }
 /* Wörter ohne Kasten dahinter: kein Verlauf/Hintergrund am Wort (Safari zeigte ihn als Kasten), gewählt = weiß mit Leuchten */
-body .tabs .tab > span, body .tabs .tab.on > span { background: none !important; -webkit-background-clip: border-box !important; background-clip: border-box !important; -webkit-text-fill-color: currentColor !important; }
-body .tabs .tab.on > span { filter: none !important; }
+body .tabs .tab > span, body .tabs .tab.on > span { background: none !important; -webkit-background-clip: border-box; background-clip: border-box !important; -webkit-text-fill-color: currentColor !important; }
+body .tabs .tab.on > span { filter: none; }
 body .tabs .tab, body .tabs .tab:hover, body .tabs .tab:focus, body .tabs .tab:active { background: none !important; box-shadow: none !important; }
 /* Hover-Leuchten nur bei Kästen, die beim Antippen etwas öffnen (z. B. 180er → das Match, Bestes Leg → das Leg).
    Karten, die nur eine Zusatzzahl einblenden, sowie die großen Zahlen-Karten leuchten beim Darüberfahren nicht auf. */
 @media (hover: hover) and (pointer: fine) {
-  .kv-c:not(.tap):hover { filter: none !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.16), inset 0 -1px 0 rgba(255,255,255,.06), 0 8px 22px rgba(0,0,0,.35) !important; }
+  .kv-c:not(.tap):hover { filter: none; box-shadow: inset 0 1px 0 rgba(255,255,255,.16), inset 0 -1px 0 rgba(255,255,255,.06), 0 8px 22px rgba(0,0,0,.35) !important; }
   .stats .sub-overview .kv-c.hot:not(.tap):hover { box-shadow: inset 0 1px 0 rgba(255,255,255,.16), inset 0 -1px 0 rgba(255,255,255,.06), 0 8px 22px rgba(0,0,0,.35) !important; }
-  .record:hover, .hero-stat:hover { filter: none !important; box-shadow: 0 10px 26px rgba(0,0,0,.45) !important; }
-  .kv-c.tap:hover { filter: brightness(1.3) !important; box-shadow: 0 0 0 1.5px rgba(255,255,255,.95), 0 0 14px 1px rgba(255,255,255,.65), 0 0 36px 4px rgba(255,255,255,.25) !important; cursor: pointer; }
+  .record:hover, .hero-stat:hover { filter: none; box-shadow: 0 10px 26px rgba(0,0,0,.45) !important; }
+  .kv-c.tap:hover { filter: brightness(1.3); box-shadow: 0 0 0 1.5px rgba(255,255,255,.95), 0 0 14px 1px rgba(255,255,255,.65), 0 0 36px 4px rgba(255,255,255,.25) !important; cursor: pointer; }
 }
 
 /* Partyspiele-Seite: kein Kasten mehr um Kachel + Name – nur die Kachel mit Logo, darunter der Name */
@@ -4053,10 +4053,10 @@ body .tabs .tab, body .tabs .tab:hover, body .tabs .tab:focus, body .tabs .tab:a
 .pcar.dragging { cursor: grabbing; }
 .pcar-track { display: flex; width: max-content; }
 .pcar-i { flex: none; scroll-snap-align: center; scroll-snap-stop: always; display: flex; flex-direction: column; align-items: center;
-  background: none !important; border: 0 !important; box-shadow: none !important; padding: 0; color: inherit; transform-origin: 50% 45%; will-change: transform, opacity; cursor: pointer; }
+  background: none; border: 0; box-shadow: none; padding: 0; color: inherit; transform-origin: 50% 45%; will-change: transform, opacity; cursor: pointer; }
 .pcar-tile { display: flex; align-items: center; justify-content: center;
   background: radial-gradient(120% 90% at 30% 15%, #26262a 0%, #121214 55%, #08080a 100%); transition: box-shadow .3s, border-color .3s; }
-.pcar-tile .badge-mode.metal { width: 60% !important; height: 60% !important; max-width: none !important; }
+.pcar-tile .badge-mode.metal { width: 60% !important; height: 60% !important; max-width: none; }
 .pcar-name { font-family: 'Bodoni Moda', 'Bodoni 72', Didot, serif; line-height: 1.15; text-align: center; }
 .pcar-i.on .pcar-tile { border-color: rgba(255,255,255,.75); }
 @media (hover: hover) and (pointer: fine) { .pcar-i.on:hover .pcar-tile { box-shadow: 0 0 0 1.5px rgba(255,255,255,.95), 0 0 18px 2px rgba(255,255,255,.55), 0 0 44px 6px rgba(255,255,255,.22) !important; } }
@@ -4069,7 +4069,7 @@ body .tabs .tab, body .tabs .tab:hover, body .tabs .tab:focus, body .tabs .tab:a
 @media (max-width: 600px) { }
 
 /* ================= Spielhistorie: Zeile nur Sieg/Niederlage · Gegner · Tag ================= */
-.history .hist-min .ml-row { display: flex !important; align-items: center; gap: 14px; min-height: 54px; padding: 0 !important; }
+.history .hist-min .ml-row { display: flex; align-items: center; gap: 14px; min-height: 54px; padding: 0; }
 .history .hist-min .ml-res { flex: none; display: flex; align-items: center; justify-content: center; }
 .history .hist-min .ml-mid { flex: 1; min-width: 0; }
 .history .hist-min .ml-mid b { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -4154,7 +4154,7 @@ body .tabs .tab, body .tabs .tab:hover, body .tabs .tab:focus, body .tabs .tab:a
 .md-rtab .md-rh { position: sticky; top: 0; background: #141416; border-top: 0; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: rgba(222,226,231,.6); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .md-rtab .md-rn { text-align: left; color: rgba(222,226,231,.45); font-size: 13px; }
 .md-more { display: block; margin: 18px auto 0; padding: 9px 16px; background: none; border: 1px solid rgba(222,226,231,.25); border-radius: 999px; color: rgba(238,240,243,.85); font-family: var(--f-num); font-size: 13px; letter-spacing: .16em; text-transform: uppercase; cursor: pointer; }
-.md-btns { flex-direction: column; align-items: stretch; gap: 10px; margin-top: 24px !important; }
+.md-btns { flex-direction: column; align-items: stretch; gap: 10px; margin-top: 24px; }
 .md-del { align-self: center; background: none; border: 0; padding: 6px 10px; color: rgba(222,226,231,.5); font-family: var(--f-num); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; cursor: pointer; }
 .md-del:hover { color: var(--red); }
 
@@ -4168,9 +4168,9 @@ body .tabs .tab, body .tabs .tab:hover, body .tabs .tab:focus, body .tabs .tab:a
 .sheet .md .md-l, .sheet .md .md-v b, .sheet .md .md-v small, .sheet .md .md-ln, .sheet .md .md-lw, .sheet .md .md-lx, .sheet .md .md-lx small, .sheet .md .md-ls, .sheet .md .md-vn,
 .sheet .md .md-vn small, .sheet .md .md-chips i, .sheet .md .md-tile small, .sheet .md .md-tile b, .sheet .md .md-tile em, .sheet .md .md-pos, .sheet .md .md-nm, .sheet .md .md-nm small,
 .sheet .md .md-li b, .sheet .md .md-li b small, .sheet .md .md-rtab span, .sheet .md .md-res, .sheet .md .md-more, .sheet .md .br-hist li, .sheet .md-del {
-  text-shadow: none !important; filter: none !important; -webkit-text-stroke: 0 !important; background-image: none !important;
-  -webkit-text-fill-color: currentColor !important; -webkit-background-clip: border-box !important; background-clip: border-box !important; }
-.sheet .md .md-dot, .sheet .md .md-bar, .sheet .md .md-bar i, .sheet .md .md-tile, .sheet .md .md-li, .sheet .md .md-leg, .sheet .md .md-legs, .sheet .md .md-list { box-shadow: none !important; filter: none !important; }
+  text-shadow: none; filter: none; -webkit-text-stroke: 0; background-image: none !important;
+  -webkit-text-fill-color: currentColor; -webkit-background-clip: border-box; background-clip: border-box !important; }
+.sheet .md .md-dot, .sheet .md .md-bar, .sheet .md .md-bar i, .sheet .md .md-tile, .sheet .md .md-li, .sheet .md .md-leg, .sheet .md .md-legs, .sheet .md .md-list { box-shadow: none; filter: none; }
 /* Ausgang: breites Band */
 .sheet .md .md-res { text-align: center; line-height: 1; }
 .sheet .md .md-res.w { border-color: rgba(63,220,138,.6); }
@@ -4195,9 +4195,9 @@ html.theme-light .sheet .md .truecol { filter: invert(1) hue-rotate(180deg) !imp
 .sheet .md .md-v b { font-size: 26px; color: #9ba1aa; }
 .sheet .md .md-v.best b { color: #ffffff; }
 .sheet .md .md-v small { color: #8d939b; font-size: 12px; }
-.sheet .md .md-bar { height: 5px; background: rgba(222,226,231,.1) !important; }
-.sheet .md .md-v.l .md-bar i { background: #d6455f !important; opacity: .5; }
-.sheet .md .md-v.r .md-bar i { background: #e6e9ee !important; opacity: .45; }
+.sheet .md .md-bar { height: 5px; background: rgba(222,226,231,.1); }
+.sheet .md .md-v.l .md-bar i { background: #d6455f; opacity: .5; }
+.sheet .md .md-v.r .md-bar i { background: #e6e9ee; opacity: .45; }
 .sheet .md .md-v.best .md-bar i { opacity: 1; }
 /* Verlauf */
 .sheet .md .md-leg.mine .md-dot { background: #d6455f; }
@@ -4220,7 +4220,7 @@ html.theme-light .sheet .md .truecol { filter: invert(1) hue-rotate(180deg) !imp
 @media (max-width: 600px) { .pcar-tile { width: 210px; height: 210px; border-radius: 32px; } .pcar-name { font-size: 25px; } }
 
 /* Haupt-Reiter: klare, breite Systemschrift statt schmaler League Gothic */
-body .tabs .tab, body .tabs .tab > span { font-stretch: normal !important; transform: none !important; }
+body .tabs .tab, body .tabs .tab > span { font-stretch: normal; transform: none; }
 
 /* Setup: „So geht’s“ unter dem Spielnamen – zu, antippen klappt die Erklärung auf (kontextuelle Hilfe, nichts sonst) */
 .su-how { display: flex; flex-direction: column; align-items: center; margin: 0 auto 26px; max-width: 520px; }
@@ -4237,7 +4237,7 @@ body .tabs .tab, body .tabs .tab > span { font-stretch: normal !important; trans
   text-align: center;
   padding: 16px 16px 18px; }
 .sheet .md .md-top { display: flex; align-items: center; }
-.sheet .md .md-res { display: inline-flex !important; align-items: center; gap: 8px; width: auto; margin: 0; background: none !important;
+.sheet .md .md-res { display: inline-flex; align-items: center; gap: 8px; width: auto; margin: 0; background: none !important;
   font-family: var(--f-num); letter-spacing: .18em; text-transform: uppercase; color: #eef0f3 !important; }
 .sheet .md .md-res i { width: 9px; height: 9px; border-radius: 50%; background: #9da3ab; display: none; }
 .sheet .md .md-res.w i { background: #3fdc8a; } .sheet .md .md-res.l i { background: #ff5a64; } .sheet .md .md-res.d i { background: #f2c24b; }
@@ -4252,16 +4252,16 @@ body .tabs .tab, body .tabs .tab > span { font-stretch: normal !important; trans
 .sheet .md .md-card.o-w { border-color: rgba(63,220,138,.6); } .sheet .md .md-card.o-l { border-color: rgba(255,90,100,.55); } .sheet .md .md-card.o-d { border-color: rgba(242,194,75,.55); }
 html.theme-hue .sheet .md .md-card.o-w, html.theme-hue .sheet .md .md-card.o-l, html.theme-hue .sheet .md .md-card.o-d { filter: saturate(calc(1 / var(--ds, 1))) hue-rotate(calc(-1 * var(--dh, 0deg))) !important; }
 .sheet .md .md-top { flex-direction: column; justify-content: center; gap: 8px; }
-.sheet .md .md-res { padding: 5px 12px 4px !important; border-radius: 6px; border: 1px solid currentColor !important; font-size: 14px; }
+.sheet .md .md-res { padding: 5px 12px 4px; border-radius: 6px; border: 1px solid currentColor !important; font-size: 14px; }
 .sheet .md .md-res.w { color: #3fdc8a !important; background: rgba(63,220,138,.1) !important; }
 .sheet .md .md-res.l { color: #ff5a64 !important; background: rgba(255,90,100,.1) !important; }
 .sheet .md .md-res.d { color: #f2c24b !important; background: rgba(242,194,75,.1) !important; }
 html.theme-hue .sheet .md .md-card .truecol { filter: none !important; }
 
 /* Spielhistorie: S/N/=/T als kleiner Kasten wie in den Match-Details (grün Sieg, rot Niederlage) statt Farbblock */
-.history .hist-min .ml-res { align-self: center !important; width: 30px !important; height: 30px; margin-left: 12px; border-radius: 6px; font-family: var(--f-num); line-height: 1; }
-.history .hist-min .ml-res.w { color: #3fdc8a !important; }
-.history .hist-min .ml-res.l { color: #ff5a64 !important; }
+.history .hist-min .ml-res { align-self: center; width: 30px; height: 30px; margin-left: 12px; border-radius: 6px; font-family: var(--f-num); line-height: 1; }
+.history .hist-min .ml-res.w { color: #3fdc8a; }
+.history .hist-min .ml-res.l { color: #ff5a64; }
 .history .hist-min .ml-res.d { color: #f2c24b !important; }
 .history .hist-min .ml-res.t, .history .hist-min .ml-res.n { color: #b9bec6 !important; }
 html.theme-hue .history .hist-min .ml-res { filter: saturate(calc(1 / var(--ds, 1))) hue-rotate(calc(-1 * var(--dh, 0deg))); }
@@ -4282,13 +4282,13 @@ body .tabs ~ .page.stats { padding-bottom: calc(env(safe-area-inset-bottom, 0px)
 /* Überblick in Abschnitten (Scoring · Finishing · Mental) statt Wisch-Box; Karten bündig, gleich hoch, heller */
 .ov-sec { margin-top: 22px; }
 .ov-sec-h { margin: 0 0 10px; font-family: var(--f-num); font-weight: 400; font-size: 14px; letter-spacing: .24em; text-transform: uppercase; color: #c9ced5; }
-.ov-sec .kv { display: grid !important; grid-template-columns: repeat(3, 1fr) !important; gap: 10px !important; margin: 0 !important; }
+.ov-sec .kv { display: grid; grid-template-columns: repeat(3, 1fr) !important; gap: 10px; margin: 0; }
 .ov-sec .kv.four { grid-template-columns: repeat(2, 1fr) !important; }
-.ov-sec .kv-c { margin: 0 !important; transform: none !important; translate: none !important; rotate: none !important; height: auto !important; min-height: 92px;
-  display: flex !important; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 12px 8px !important; position: relative; }
-.ov-sec .kv-c small { color: #c9ced5 !important; -webkit-text-fill-color: #c9ced5 !important; display: block; width: 100%; text-align: center; margin: 0 !important; }
-.ov-sec .kv-c b { color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; text-align: center; }
-.ov-sec .kv-c em { color: #a9aeb6 !important; }
+.ov-sec .kv-c { margin: 0; transform: none !important; translate: none; rotate: none; height: auto; min-height: 92px;
+  display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 12px 8px !important; position: relative; }
+.ov-sec .kv-c small { color: #c9ced5 !important; -webkit-text-fill-color: #c9ced5; display: block; width: 100%; text-align: center; margin: 0 !important; }
+.ov-sec .kv-c b { color: #ffffff !important; -webkit-text-fill-color: #ffffff; text-align: center; }
+.ov-sec .kv-c em { color: #a9aeb6; }
 .co-range .a2.sm { font-size: 8.5px; fill: #8d939b; }
 
 /* Stats: Spielhistorie kompakt, nur so breit wie das Wort und mittig oben */
@@ -4306,12 +4306,12 @@ body .tabs ~ .page.stats { padding-bottom: calc(env(safe-area-inset-bottom, 0px)
 .demo-lock p { margin: 0 0 16px; font-size: 15px; line-height: 1.45; color: #c9ced5; }
 
 /* Überblick-Abschnitte: Zahl immer mittig – die erst nach Antippen sichtbare Zusatzzeile nimmt keinen Platz neben der Zahl ein */
-.ov-sec .kv-row { display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center; gap: 0 !important; overflow: visible !important; position: relative; width: 100%; }
+.ov-sec .kv-row { display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center; gap: 0 !important; overflow: visible; position: relative; width: 100%; }
 .ov-sec .kv-row b { margin: 0 !important; }
-.ov-sec .kv-row em { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 2px !important; font-size: 12px !important; white-space: nowrap; overflow: visible !important; }
+.ov-sec .kv-row em { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 2px; font-size: 12px; white-space: nowrap; overflow: visible; }
 
 /* Überblick-Abschnitte: Zahlen werden mit scaleX verbreitert – Ursprung in der Mitte, sonst wandern sie nach rechts */
-.ov-sec .kv-c b { display: inline-block !important; width: auto !important; transform-origin: 50% 50% !important; margin-left: 0 !important; margin-right: 0 !important; padding: 0 !important; }
+.ov-sec .kv-c b { display: inline-block; width: auto; transform-origin: 50% 50% !important; margin-left: 0 !important; margin-right: 0 !important; padding: 0; }
 
 /* Generell: verbreiterte Zahlen (scaleX) in Karten wachsen von der Mitte aus – sonst sitzen sie rechts von der Mitte */
 .kv-c b, .record b, .hero-stat b, .md-side b { transform-origin: 50% 50% !important; }
@@ -4319,15 +4319,15 @@ body .tabs ~ .page.stats { padding-bottom: calc(env(safe-area-inset-bottom, 0px)
 .kv-row { justify-content: center; }
 
 /* Spielerkarte: Werte unten (Letzte, Ø, Doppel) ohne Balken, mittig, größer */
-body .game .sbp-stats { display: flex !important; justify-content: center !important; gap: 28px !important; border: 0 !important; background: none !important; box-shadow: none !important; padding: 6px 0 10px !important; }
+body .game .sbp-stats { display: flex; justify-content: center; gap: 28px !important; border: 0 !important; background: none !important; box-shadow: none; padding: 6px 0 10px !important; }
 body .game .duo .sbp .sbp-stats, body .game:not(.botturn) .duo .sbp.on .sbp-stats { background: none !important; border-top: 0 !important; }
-body .game .sbp-stats span { display: flex !important; flex-direction: column !important; align-items: center !important; gap: 2px !important; padding: 0 !important; border: 0 !important; background: none !important; flex: 0 0 auto !important; }
-body .game .sbp-stats small { font-size: 12px !important; letter-spacing: .16em !important; color: rgba(238,240,243,.7) !important; }
-body .game .sbp-stats b { font-size: 32px !important; line-height: 1 !important; color: #fff !important; }
+body .game .sbp-stats span { display: flex; flex-direction: column; align-items: center; gap: 2px !important; padding: 0 !important; border: 0; background: none; flex: 0 0 auto; }
+body .game .sbp-stats small { font-size: 12px !important; letter-spacing: .16em; color: rgba(238,240,243,.7); }
+body .game .sbp-stats b { font-size: 32px !important; line-height: 1; color: #fff; }
 @media (max-width: 600px) { body .game .sbp-stats { gap: 18px !important; padding: 4px 0 8px !important; } body .game .sbp-stats b { font-size: 24px !important; } body .game .sbp-stats small { font-size: 10px !important; } }
 
 /* Spielhistorie: W/L/D/T nur als farbiger Buchstabe, ohne Rahmen/Fläche */
-.history .hist-min .ml-res { border: 0 !important; background: none !important; box-shadow: none !important; font-size: 20px !important; }
+.history .hist-min .ml-res { border: 0; background: none !important; box-shadow: none; font-size: 20px; }
 .history .hist-min .ml-res.w, .history .hist-min .ml-res.l, .history .hist-min .ml-res.d, .history .hist-min .ml-res.t, .history .hist-min .ml-res.n { background: none !important; }
 
 /* Anmeldung: „Erst mal reinschauen“ zweitrangig – weiter unten, ohne Rahmen, gedämpft */
@@ -4339,7 +4339,7 @@ body .game .sbp-stats b { font-size: 32px !important; line-height: 1 !important;
 body:has(.tabs)::after { position: fixed; left: 0; right: 0; bottom: 0; height: calc(var(--sab, 0px) + 96px); z-index: 24; pointer-events: none;
   background: linear-gradient(to top, rgba(10,10,12,.92) 0%, rgba(10,10,12,.7) 55%, rgba(10,10,12,0) 100%);
   -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
-  -webkit-mask-image: linear-gradient(to top, #000 55%, transparent); mask-image: linear-gradient(to top, #000 55%, transparent); display: none !important; content: none !important; }
+  -webkit-mask-image: linear-gradient(to top, #000 55%, transparent); mask-image: linear-gradient(to top, #000 55%, transparent); display: none; content: none; }
 body:has(.subpop)::after { height: calc(var(--sab, 0px) + 150px); }
 html.theme-light body:has(.tabs)::after { background: linear-gradient(to top, rgba(245,245,247,.92) 0%, rgba(245,245,247,.7) 55%, rgba(245,245,247,0) 100%); }
 
@@ -4347,33 +4347,33 @@ html.theme-light body:has(.tabs)::after { background: linear-gradient(to top, rg
 .pcar-head { margin: 0 0 4px !important; display: none !important; }
 .pcar-head h1 { font-size: clamp(40px, 10vw, 64px) !important; }
 /* (ersetzt den großen Titel) Partyspiele: Titel oben in der Zurück-Leiste groß in Bodoni/Silber wie die Spielnamen */
-body .bar.pb-bar .bar-title { font-family: 'Bodoni Moda', 'Bodoni 72', Didot, serif !important; font-size: 26px !important;
-  text-transform: uppercase; color: #f2f4f7 !important; -webkit-text-fill-color: currentColor !important; background: none !important; text-shadow: 0 0 18px rgba(255,255,255,.18); letter-spacing: .12em !important; }
+body .bar.pb-bar .bar-title { font-family: 'Bodoni Moda', 'Bodoni 72', Didot, serif; font-size: 26px;
+  text-transform: uppercase; color: #f2f4f7; -webkit-text-fill-color: currentColor; background: none; text-shadow: 0 0 18px rgba(255,255,255,.18); letter-spacing: .12em !important; }
 
 /* (ersetzt den breiten Verwisch-Streifen) Nur direkt um Reiter-Leiste und Statistik-Pille: dunkler, weicher Hof – Inhalt dicht daneben/dahinter tritt zurück */
 body .subpop { box-shadow: 0 0 20px 14px rgba(10,10,12,.88), 0 14px 34px rgba(0,0,0,.55) !important; }
 
 /* Partyspiele: Bodoni besser lesbar – kräftiger Schnitt, geringerer Strichkontrast (kleine optische Größe), Nachbarn heller */
-.pcar-name, body .bar.pb-bar .bar-title { font-weight: 650 !important; font-variation-settings: 'opsz' 14 !important; letter-spacing: .02em; }
+.pcar-name, body .bar.pb-bar .bar-title { font-weight: 650; font-variation-settings: 'opsz' 14; letter-spacing: .02em; }
 .pcar-i:not(.on) .pcar-name { color: rgba(232,235,239,.82) !important; }
 
 /* ================= 501 im Hochformat (Handy) – echte Stapel-Struktur, nichts darf breiter als der Bildschirm werden =================
    Oben die Spielerkarten (Rest, Pips, Ø/Letzte/Doppel, Checkout), unten die Eingabe (Zahl, Schnellwahl, Tastatur 0–9, Undo, OK). */
 @media (orientation: portrait) and (max-width: 767px) {
   .game { width: 100%; max-width: 100vw; min-width: 0; overflow-x: hidden; }
-  .game .gmain { flex-direction: column !important; min-width: 0; width: 100%; gap: 8px !important; }
-  .game .gleft, .game .pad { min-width: 0 !important; width: 100% !important; max-width: 100% !important; flex-basis: auto !important; }
-  .game .duo { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; min-width: 0; }
+  .game .gmain { flex-direction: column; min-width: 0; width: 100%; gap: 8px; }
+  .game .gleft, .game .pad { min-width: 0; width: 100%; max-width: 100%; flex-basis: auto !important; }
+  .game .duo { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-width: 0; }
   .game .duo.solo { grid-template-columns: minmax(0, 1fr) !important; }
-  .game .sbp, .game .sbr { min-width: 0 !important; max-width: 100%; overflow: hidden; }
+  .game .sbp, .game .sbr { min-width: 0; max-width: 100%; overflow: hidden; }
   .game .sbp-head { min-width: 0; }
   .game .sbp-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .game .sbp-rem { min-width: 0; }
-  .game .sbp-rem > span { font-size: clamp(44px, 16vw, 80px) !important; max-width: 100%; }
+  .game .sbp-rem > span { font-size: clamp(44px, 16vw, 80px); max-width: 100%; }
   .game .sbp-co { max-width: 100%; overflow: hidden; flex-wrap: wrap; }
-  .game .keys { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  .game .keys { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .game .keys .key { min-height: 52px; }
-  .game .quick { display: grid !important; grid-template-columns: repeat(6, minmax(0, 1fr)) !important; }
+  .game .quick { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)) !important; }
   .game .quick button { min-height: 40px; font-size: 18px; }
   .game .entry .val { font-size: 58px !important; }
   .game .ahits, .game .aimbox, .game .boardrow, .game .slots, .game .dgrid { max-width: 100%; min-width: 0; }
@@ -4425,12 +4425,12 @@ body .subpop { box-shadow: 0 0 20px 14px rgba(10,10,12,.88), 0 14px 34px rgba(0,
 .sheet .srow.ap-frow .lbl { font-size: 19px; }
 
 /* Statistik Überblick › Scoring: Label links, Zahl rechts daneben statt übereinander */
-.ov-sec .kv.four .kv-c { flex-direction: row !important; justify-content: space-between !important; align-items: center !important; text-align: left !important;
+.ov-sec .kv.four .kv-c { flex-direction: row; justify-content: space-between; align-items: center; text-align: left;
   min-height: 68px !important; padding: 14px 20px !important; gap: 10px; }
-.ov-sec .kv.four .kv-c small { margin: 0 !important; font-size: 13px !important; letter-spacing: .16em !important; text-align: left !important; flex: 0 1 auto; }
-.ov-sec .kv.four .kv-c b { margin: 0 !important; line-height: 1 !important; flex: none; }
+.ov-sec .kv.four .kv-c small { margin: 0 !important; font-size: 13px !important; letter-spacing: .16em !important; text-align: left; flex: 0 1 auto; }
+.ov-sec .kv.four .kv-c b { margin: 0 !important; line-height: 1; flex: none; }
 .ov-sec .kv.four .kv-c.tap { padding-right: 34px !important; }
-.ov-sec .kv.four .kv-c.tap .kv-go { top: 50% !important; transform: translateY(-50%) !important; right: 12px !important; }
+.ov-sec .kv.four .kv-c.tap .kv-go { top: 50%; transform: translateY(-50%); right: 12px; }
 .ov-sec .kv.four .kv-c .kv-row { display: inline-flex; flex-direction: column; align-items: flex-end; gap: 2px; }
 .ov-sec .kv.four .kv-c .kv-row b { margin-right: 0 !important; }
 @media (max-width: 520px) {
@@ -4444,12 +4444,12 @@ body .subpop { box-shadow: 0 0 20px 14px rgba(10,10,12,.88), 0 14px 34px rgba(0,
 .sub-more .chart, .sub-more .chart-empty {
   background: var(--ink) !important;
   border: 1px solid rgba(207,211,217,.45) !important;
-  border-radius: var(--r-panel, 10px) !important;
+  border-radius: var(--r-panel, 10px);
   box-shadow: inset 0 0 0 5px var(--ink), inset 0 0 0 6px rgba(207,211,217,.22) !important;
 }
 @media (hover: hover) and (pointer: fine) {
   .sub-more .chart:hover {
-    filter: brightness(1.12) !important;
+    filter: brightness(1.12);
     border-color: rgba(238,240,243,.75) !important;
     box-shadow: inset 0 0 0 5px var(--ink), inset 0 0 0 6px rgba(238,240,243,.34), 0 0 18px rgba(255,255,255,.14) !important;
   }
@@ -4461,7 +4461,7 @@ body .subpop { box-shadow: 0 0 20px 14px rgba(10,10,12,.88), 0 14px 34px rgba(0,
 .ch-pages { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 0; }
 .ch-pages::-webkit-scrollbar { display: none; }
 .ch-slide { flex: 0 0 100%; width: 100%; min-width: 100%; scroll-snap-align: start; scroll-snap-stop: always; }
-.ch-slide .chartbox { margin-bottom: 0 !important; }
+.ch-slide .chartbox { margin-bottom: 0; }
 .ch-dots { display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 10px; }
 .ch-dots button { width: 7px; height: 7px; min-width: 0; min-height: 0; padding: 0; border: 0; border-radius: 999px;
   background: rgba(238,240,243,.28); cursor: pointer; transition: width .22s ease, background .22s ease, box-shadow .22s ease; }
@@ -4512,14 +4512,14 @@ body .subpop { box-shadow: 0 0 20px 14px rgba(10,10,12,.88), 0 14px 34px rgba(0,
 /* 501-Kachel: Rahmen-Animation 1:1 wie beim Partyspiele-Kasten über .hero-ring (inset: 0, nicht von overflow:hidden abgeschnitten) */
 .silk-hero { border: 0 !important; background: radial-gradient(90% 70% at 50% 0%, rgba(255,255,255,.05), transparent 60%), #050505 !important;
   box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 0 16px rgba(196,42,75,.22), 0 10px 26px rgba(0,0,0,.55) !important; animation: none !important; }
-.silk-hero .hero-ring { inset: 0 !important; padding: 1.6px !important; z-index: 4;
-  background: conic-gradient(from var(--bmA), #ffffff 0deg, #9aa0a8 40deg, #e9ecf0 80deg, #6b1226 130deg, #e05a78 165deg, #3d0714 195deg, #c42a4b 225deg, #f2f4f7 270deg, #7d838d 310deg, #dfe3e8 360deg) !important;
+.silk-hero .hero-ring { inset: 0; padding: 1.6px; z-index: 4;
+  background: conic-gradient(from var(--bmA), #ffffff 0deg, #9aa0a8 40deg, #e9ecf0 80deg, #6b1226 130deg, #e05a78 165deg, #3d0714 195deg, #c42a4b 225deg, #f2f4f7 270deg, #7d838d 310deg, #dfe3e8 360deg);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
   animation: bmSpin 7s linear infinite !important; }
 html.no-motion .silk-hero .hero-ring { animation: none !important; }
 
 /* Haupt-Reiter: Cinzel (fette, gleichmäßige Striche statt haarfeiner Bodoni-Linien) für knackscharfe Lesbarkeit */
-body .tabs .tab, body .tabs .tab > span { font-family: 'Cinzel', Georgia, serif !important; font-weight: 700 !important; font-size: 14.5px !important; letter-spacing: .16em !important; text-transform: uppercase !important; font-variation-settings: normal !important; }
+body .tabs .tab, body .tabs .tab > span { font-family: 'Cinzel', Georgia, serif; font-weight: 700; font-size: 14.5px; letter-spacing: .16em; text-transform: uppercase; font-variation-settings: normal; }
 body .tabs .tab:not(.on) > span { color: rgba(238,240,243,.74) !important; -webkit-text-fill-color: rgba(238,240,243,.74) !important; text-shadow: none !important; }
 
 /* ================= UPDATE 08.12.2026 ================= */
@@ -4540,10 +4540,10 @@ html.no-motion .su-how-b::before, html.no-motion .su-how-b .sh-bg { animation: n
 @media (hover: hover) and (pointer: fine) { .su-how-b { transition: filter .25s ease; } .su-how-b:hover { filter: brightness(1.25); } }
 
 /* 2) Checkout-Quote je Rest: höherer unausgemalter Outline-Balken („Doppel gestellt“) + Legende */
-.chart .bar.bar-out { fill: none !important; stroke: rgba(238,240,243,.62); stroke-width: 1.4; }
+.chart .bar.bar-out { fill: none; stroke: rgba(238,240,243,.62); stroke-width: 1.4; }
 .chart .bv.out { fill: rgba(222,226,231,.72); font-size: 9.5px; font-weight: 400; }
 .chart .bv.in { fill: #ffffff; font-size: 10.5px; text-shadow: 0 1px 2px rgba(0,0,0,.75); }
-.has-tg .chart-key.co-key { opacity: 1 !important; max-height: 36px !important; margin-top: 8px !important; align-items: center; }
+.has-tg .chart-key.co-key { opacity: 1; max-height: 36px; margin-top: 8px; align-items: center; }
 .co-key i.ck-fill { width: 10px; height: 10px; border-radius: 2px; background: #b3243f; vertical-align: -1px; }
 .co-key i.ck-out { width: 10px; height: 10px; border-radius: 2px; background: transparent; border: 1.4px solid rgba(238,240,243,.72); vertical-align: -1px; }
 
@@ -4588,18 +4588,18 @@ html.no-motion .su-how-b::before, html.no-motion .su-how-b .sh-bg { animation: n
 .ld-opp .ld-wrap { border: 0; border-top: 1px solid rgba(222,226,231,.1); border-radius: 0; margin: 0; }
 
 /* Spiel: Restzahl wie auf der Startseite – fette, klare Systemschrift in Weiß mit weicher, unscharfer Spiegelung darunter */
-body .game .sbp-rem > span { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif !important; font-weight: 800 !important;
-  letter-spacing: -.03em !important; transform: none !important; background: none !important; -webkit-background-clip: border-box !important; background-clip: border-box !important;
-  -webkit-text-fill-color: currentColor !important; color: #f5f5f7 !important; text-shadow: none !important; filter: none !important; position: relative; display: inline-block; line-height: 1; }
-body .game .entry .val { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif !important; font-weight: 800 !important; letter-spacing: -.03em; }
+body .game .sbp-rem > span { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif; font-weight: 800;
+  letter-spacing: -.03em; transform: none; background: none !important; -webkit-background-clip: border-box !important; background-clip: border-box !important;
+  -webkit-text-fill-color: currentColor !important; color: #f5f5f7 !important; text-shadow: none; filter: none !important; position: relative; display: inline-block; line-height: 1; }
+body .game .entry .val { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif; font-weight: 800; letter-spacing: -.03em; }
 /* Fix: Restzahl des Spielers am Zug war unsichtbar (ältere Regel mit höherer Spezifität setzte color: transparent) */
 body .game .sbp.on .sbp-rem > span, body .game:not(.botturn) .sbp.on .sbp-rem > span, body .game.botturn .sbp.on .sbp-rem > span {
-  color: #f5f5f7 !important; -webkit-text-fill-color: #f5f5f7 !important; background: none !important; filter: none !important; opacity: 1 !important; }
-body .game .sbp.off .sbp-rem > span, body .game.botturn .sbp.off .sbp-rem > span { color: rgba(245,245,247,.55) !important; -webkit-text-fill-color: rgba(245,245,247,.55) !important; opacity: 1 !important; filter: none !important; }
+  color: #f5f5f7 !important; -webkit-text-fill-color: #f5f5f7 !important; background: none !important; filter: none !important; opacity: 1; }
+body .game .sbp.off .sbp-rem > span, body .game.botturn .sbp.off .sbp-rem > span { color: rgba(245,245,247,.55) !important; -webkit-text-fill-color: rgba(245,245,247,.55) !important; opacity: 1; filter: none !important; }
 
 /* Eingabefeld (eingegebene Zahl): kein Stoff-/Schwung-Hintergrund mehr – schlicht dunkel wie die Karten */
 body .game .entry, body .game .entry.cloth { background: #0e0e10 !important; background-image: none !important; }
-body .game .entry::before, body .game .entry::after, body .game .entry.cloth::before, body .game .entry.cloth::after { display: none !important; content: none !important; }
+body .game .entry::before, body .game .entry::after, body .game .entry.cloth::before, body .game .entry.cloth::after { display: none; content: none; }
 
 /* Leg-/Set-Rauten: Plus/Minus (dunkler Querstreifen, Kerbe) dezenter – gleiche Größe, aber durchlässiger */
 .game .pips i.w, .game .sp-legs i.w, .game .sp-sets i.w {
@@ -4615,15 +4615,15 @@ body .game .entry::before, body .game .entry::after, body .game .entry.cloth::be
 
 /* Spiel: Spiegelung der Zahlen richtig – direkt unter der Zahl, nach unten gespiegelt, je weiter unten desto mehr ausgeblendet (wie auf der Startseite) */
 body .game .sbp-rem > span.rn::after, body .game .entry .val.rn::after { content: attr(data-n); position: absolute; left: 0; right: 0; top: 100%; margin-top: -.06em; text-align: center;
-  transform: scaleY(-1) !important; transform-origin: 50% 50% !important; opacity: .22; filter: blur(3px); pointer-events: none; color: inherit; -webkit-text-fill-color: currentColor;
-  -webkit-mask-image: linear-gradient(to top, #000 0%, rgba(0,0,0,.45) 35%, transparent 75%) !important; mask-image: linear-gradient(to top, #000 0%, rgba(0,0,0,.45) 35%, transparent 75%) !important; }
+  transform: scaleY(-1); transform-origin: 50% 50%; opacity: .22; filter: blur(3px); pointer-events: none; color: inherit; -webkit-text-fill-color: currentColor;
+  -webkit-mask-image: linear-gradient(to top, #000 0%, rgba(0,0,0,.45) 35%, transparent 75%); mask-image: linear-gradient(to top, #000 0%, rgba(0,0,0,.45) 35%, transparent 75%); }
 body .game .entry .val.rn { position: relative; display: inline-block; }
 body .game .entry .val.rn.is-empty::after { opacity: .1; }
 /* Eingabefeld (Zahl rechts oben): keine Spiegelung */
-body .game .entry .val.rn::after { display: none !important; content: none !important; }
+body .game .entry .val.rn::after { display: none; content: none; }
 
 /* Statistik: Titel über den Diagrammen größer und besser lesbar */
-body .stats .chartbox .ch-h, body .stats .ch-h { font-size: 21px !important; letter-spacing: .1em !important; color: #eef0f3 !important; -webkit-text-fill-color: #eef0f3 !important; margin-bottom: 12px !important; line-height: 1.2; }
+body .stats .chartbox .ch-h, body .stats .ch-h { font-size: 21px !important; letter-spacing: .1em; color: #eef0f3; -webkit-text-fill-color: #eef0f3; margin-bottom: 12px; line-height: 1.2; }
 @media (max-width: 600px) { body .stats .chartbox .ch-h, body .stats .ch-h { font-size: 18px !important; } }
 
 /* Diagramm-Karussell: Höhe folgt dem sichtbaren Diagramm (JS fitChCar) – Punkte immer im gleichen Abstand darunter */
@@ -4643,7 +4643,7 @@ html.no-motion .ch-pages { transition: none; }
 .tr-x:hover { color: var(--red); }
 /* Spielhistorie: Papierkorb als eigene Box rechts in der Filterzeile */
 .hist-filters { display: flex; align-items: stretch; gap: 10px; }
-.hist-filters > .seg { flex: 1; min-width: 0; margin: 0 !important; }
+.hist-filters > .seg { flex: 1; min-width: 0; margin: 0; }
 .hist-filters .hist-trash-btn { flex: none; width: 58px; display: flex; align-items: center; justify-content: center; border-radius: var(--r-panel, 10px); border: 1px solid rgba(222,226,231,.3); background: rgba(255,255,255,.03); }
 @media (hover: hover) and (pointer: fine) { .hist-filters .hist-trash-btn:hover { border-color: #fff; color: #fff; } }
 .hist-filters .hist-trash-btn .ht-n { top: -6px; right: -6px; }
@@ -4652,21 +4652,21 @@ html.no-motion .ch-pages { transition: none; }
    tiefschwarzer Grund mit leichtem Licht oben, drehender Rand aus Silber/Bordeaux-Metall, Namen in Silber-Metall */
 .pcar-tile, .pbg-i { border: 1.6px solid transparent !important;
   background: radial-gradient(90% 70% at 50% 0%, rgba(255,255,255,.05), transparent 60%) padding-box, linear-gradient(#050505, #050505) padding-box,
-    conic-gradient(from var(--bmA), #ffffff 0deg, #9aa0a8 40deg, #e9ecf0 80deg, #6b1226 130deg, #e05a78 165deg, #3d0714 195deg, #c42a4b 225deg, #f2f4f7 270deg, #7d838d 310deg, #dfe3e8 360deg) border-box !important;
+    conic-gradient(from var(--bmA), #ffffff 0deg, #9aa0a8 40deg, #e9ecf0 80deg, #6b1226 130deg, #e05a78 165deg, #3d0714 195deg, #c42a4b 225deg, #f2f4f7 270deg, #7d838d 310deg, #dfe3e8 360deg) border-box;
   box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 0 16px rgba(196,42,75,.18), 0 14px 34px rgba(0,0,0,.55) !important; animation: bmSpin 7s linear infinite; }
 .pcar-i.on .pcar-tile { box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 0 22px rgba(196,42,75,.28), 0 18px 40px rgba(0,0,0,.6) !important; }
 .pcar-i:nth-child(3n+1) .pcar-tile, .pbg-i:nth-child(3n+1) { animation-delay: -2.3s; }
 .pcar-i:nth-child(3n+2) .pcar-tile, .pbg-i:nth-child(3n+2) { animation-delay: -4.6s; }
 html.no-motion .pcar-tile, html.no-motion .pbg-i { animation: none !important; }
 .pcar-name, .pbg-i b { background: linear-gradient(180deg, #ffffff 0%, #e4e7ec 35%, #9aa0a8 55%, #f2f4f7 75%, #c9cdd3 100%); -webkit-background-clip: text; background-clip: text;
-  color: transparent !important; -webkit-text-fill-color: transparent !important; filter: drop-shadow(0 0 8px rgba(255,255,255,.18)); }
+  color: transparent !important; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 8px rgba(255,255,255,.18)); }
 .pcar-i:not(.on) .pcar-name { opacity: .75; }
 
 /* Haupt-Reiter: Leiste wie vorher; der gewählte Reiter sehr hell mit weißem Rauch dahinter (wie das gewählte Symbol in der Statistik-Pille) */
 body .tabs .tab.on { background: none !important; box-shadow: none !important; }
 body .tabs .tab { position: relative; isolation: isolate; }
 body .tabs .tabs-in .tab.on::before { content: "" !important; display: block !important; position: absolute; left: 50%; top: 50%; width: 130%; height: 150%; transform: translate(-50%, -50%);
-  z-index: -1; pointer-events: none; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(255,255,255,.32) 0%, rgba(255,255,255,.12) 40%, rgba(255,255,255,0) 70%) !important; filter: blur(6px); opacity: 1 !important; animation: none !important; }
+  z-index: -1; pointer-events: none; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(255,255,255,.32) 0%, rgba(255,255,255,.12) 40%, rgba(255,255,255,0) 70%); filter: blur(6px); opacity: 1; animation: none !important; }
 body .tabs .tab.on > span { color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; text-shadow: 0 0 8px rgba(255,255,255,.9), 0 0 22px rgba(255,255,255,.55) !important; }
 @keyframes hdFloat { 0%, 100% { transform: translate(-50%, -50%) rotate(-4deg); } 50% { transform: translate(-50%, calc(-50% - 8px)) rotate(-3.4deg); } }
 @keyframes apWall { from { transform: translateX(0); } to { transform: translateX(-50%); } }
@@ -4675,7 +4675,7 @@ body .tabs .tab.on > span { color: #ffffff !important; -webkit-text-fill-color: 
 
 /* Spiel-Scoreboard: sauber zentrierter Ziffern-Roller + Boden-Spiegelung (Pushr-Stil) */
 body .game .sbp-rem > span.od-wrap {
-  position: relative; display: inline-flex !important; flex-direction: column; align-items: center; justify-content: center;
+  position: relative; display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
   line-height: 1; font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1;
 }
 body .game .sbp-rem .od-main {
