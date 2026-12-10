@@ -37,6 +37,7 @@ export const TUNE = {
     sweepSpec: 2.6, pressSpec: 2.0, // Taschenlampe / Finger drauf
     sweepEvery: [6, 8],             // automatischer Sweep alle 6–8 s
     follow: 0.18,                   // wie weich das Licht dem Finger folgt (0–1 je Frame)
+    fps: 30,                        // Grundbahn höchstens so oft neu setzen (Akku/Wärme; 0 = jede Bildschirm-Aktualisierung)
   },
   tileDrift: { loop: 20, scale: 0.03, move: 1.2 },  // Stoff in der Kachel: Skalierung (3 %) und Versatz (%)
   vignette: { inner: 0.35, alpha: 0.72 },           // muss zu .silk-vig in screens.css passen

@@ -10,6 +10,13 @@ Hintergründe der Seiten bleiben schlicht schwarz – Details sitzen auf den Ele
 leicht wackelige Linien (`#rough`), gedruckte Kanten (`#ink`), kleine Schieflagen.
 
 ## Farben
+**Stand 10.12.2026 – Akzentfamilie (gilt vor den älteren Angaben unten):** Akzent = Bordeaux, als Variablen in `tokens.css`:
+`--accent` #b3243f (Knöpfe, Striche, Schatten) · `--accent-d` #6b1226 (Kanten, Tiefe) · `--accent-b` #c42a4b (hell leuchtend) ·
+`--accent-l` #d2465f (Text, Glühen). Alle als HSL mit `calc(<Farbton>deg + var(--acc-dh))`; weitere Bordeaux-Töne in `screens.css`/`fx.css`
+ebenso als `hsl(calc(…deg + var(--acc-dh)) S% L% / a)` – nie als Hex. `--red`/`--red-d`/`--p0` zeigen auf die Familie.
+**Farb-Designs:** `html[data-design=blaubeere|smaragd|amethyst|kupfer|tuerkis]` setzt nur `--acc-dh` (−118° · 164° · −75° · 33° · −167°) –
+kein Filter; Grau/Silber/Weiß, Dartscheiben und Sieg/Niederlage-Farben bleiben, Glas bleibt. Weiß = heller Modus (`html.theme-light`).
+
 | Rolle | Variable | Wert |
 |---|---|---|
 | Grund | `--ink` / `--coal` / `--panel` / `--panel2` | #0b0a08 / #12100d / #1a1713 / #231f19 |

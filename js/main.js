@@ -19,7 +19,8 @@ import * as G from './party.js';
 import * as C from './cricket.js';
 import * as F from './football.js';
 import { GAMES, MAX_PLAYERS } from './games.js';
-import { esc, DESIGNS, designOf } from './ui/common.js';
+import { esc, designOf } from './ui/common.js';
+import { animPauseScan } from './ui/animpause.js';
 import { tabsBar, playView, tabIndex } from './ui/play.js';
 import { partyBrowseView, initPcar, pcarTap } from './ui/partybrowse.js';
 import { addTile, removeTile, partyTiles } from './partygames.js';
@@ -191,14 +192,14 @@ function render() {
   if (root.lang !== lang) root.lang = lang;
   root.classList.toggle('no-motion', S.prefs.motion === false);
   root.classList.toggle('is-demo', !!auth.user?.demo); // Demo: Platz für den Zurück-Knopf oben rechts
-  // Einstellungen › Design: Bordeaux (Standard) oder eine andere Farbe (Farbdrehung) oder Weiß (heller Modus)
-  const design = designOf(S.prefs), dz = DESIGNS.find(([k]) => k === design);
+  // Einstellungen › Design: Bordeaux (Standard), eine andere Akzentfarbe (html[data-design] dreht --acc-dh, tokens.css) oder Weiß (heller Modus)
+  const design = designOf(S.prefs);
+  if (root.dataset.design !== design) root.dataset.design = design;
   root.classList.toggle('theme-light', design === 'weiss');
-  root.classList.toggle('theme-hue', !!dz && dz[3] !== 0);
-  root.style.setProperty('--dh', `${dz?.[3] || 0}deg`); root.style.setProperty('--ds', String(dz?.[4] || 1));
   html = translate(html, lang);
   const app = $('#app');
   morph(app, html);
+  animPauseScan(); // Daueranimationen nur im Bild und im Vordergrund
   metalLight(S.prefs.motion === false || matchMedia('(prefers-reduced-motion: reduce)').matches); // Licht auf der Titan-501 (pausiert, wenn unsichtbar)
   initPromoReveal(S.prefs.motion === false || matchMedia('(prefers-reduced-motion: reduce)').matches);
   syncHistory();

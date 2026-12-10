@@ -91,7 +91,9 @@ function frame(now) {
   const f = state.sweep ? 1 : state.follow ? 0.35 : L.follow;
   const c = state.cur;
   c.x += (tx - c.x) * f; c.y += (ty - c.y) * f; c.s += (ts - c.s) * 0.2;
-  setLight(c.x, c.y, c.s);
+  // Leistung: die ruhige Grundbahn nur mit L.fps neu setzen (jedes Setzen rastert den SVG-Filter der Ziffern neu – auf dem
+  // iPhone in Software); Finger und Sweep laufen mit voller Bildrate
+  if (state.follow || state.sweep || !L.fps || now - (state.lastSet || 0) >= 1000 / L.fps - 2) { state.lastSet = now; setLight(c.x, c.y, c.s); }
   state.raf = requestAnimationFrame(frame);
 }
 const schedule = (now = performance.now()) => { const [a, b] = L.sweepEvery; state.nextSweep = now + (a + Math.random() * (b - a)) * 1000; };

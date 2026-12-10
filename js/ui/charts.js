@@ -29,8 +29,10 @@ const niceMax = (v) => { if (v <= 0) return 1; const p = 10 ** Math.floor(Math.l
  * fmt: Beschriftung der y-Achse, maxHint: feste Obergrenze (z. B. 1 für Quoten)
  */
 let gid = 0;
-const AVG_INK = [[0, '#9c1c37'], [.18, '#c42a4b'], [.33, '#d9405f'], [.5, '#b3243f'], [.64, '#d2465f'], [.8, '#a3203d'], [1, '#c42a4b']]
-  .map(([o, c]) => `<stop offset="${o}" stop-color="${c}"/>`).join('');
+/* Gleitender Schnitt: Akzentfarbe leicht ungleich (handgemacht). Als style, damit die Farb-Designs (--acc-dh) greifen. */
+const acc = (h, s, l) => `hsl(calc(${h}deg + var(--acc-dh)) ${s}% ${l}%)`;
+const AVG_INK = [[0, acc(347.344, 69.565, 36.078)], [.18, 'var(--accent-b)'], [.33, acc(347.843, 66.812, 55.098)], [.5, 'var(--accent)'], [.64, 'var(--accent-l)'], [.8, acc(346.718, 67.179, 38.235)], [1, 'var(--accent-b)']]
+  .map(([o, c]) => `<stop offset="${o}" style="stop-color:${c}"/>`).join('');
 export function lineChart(values, avg, { fmt = (v) => Math.round(v), maxHint = null, labelL = '', labelR = '', taps = null, key = null } = {}) {
   const pts = values.map((v, i) => ({ v, a: avg[i], i })).filter((p) => p.v !== null);
   if (!pts.length) return '<p class="chart-empty">Noch keine Daten in diesem Zeitraum.</p>';
@@ -63,7 +65,7 @@ export function lineChart(values, avg, { fmt = (v) => Math.round(v), maxHint = n
     ${dots}
     <text x="${PAD.l}" y="${H - 6}" class="ax">${labelL}</text><text x="${W - PAD.r}" y="${H - 6}" class="ax" text-anchor="end">${labelR}</text>
   </svg>
-  <div class="chart-key">${key !== null ? key : `<span><i style="background:${COLORS.cream}"></i>pro Match</span><span><i style="background:${COLORS.red}"></i>gleitender Schnitt (5)</span>${taps ? '<span class="ck-tap">Punkt antippen = Match</span>' : ''}`}</div>`;
+  <div class="chart-key">${key !== null ? key : `<span><i style="background:${COLORS.cream}"></i>pro Match</span><span><i style="background:var(--accent)"></i>gleitender Schnitt (5)</span>${taps ? '<span class="ck-tap">Punkt antippen = Match</span>' : ''}`}</div>`;
 }
 
 /** Balken: items [[label, count]] – der letzte (180) wird rot hervorgehoben. */

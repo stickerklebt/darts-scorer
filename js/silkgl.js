@@ -8,7 +8,7 @@ const VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
 const FS = `precision highp float;
 uniform sampler2D uTex;uniform vec2 uRes;uniform vec2 uImg;uniform float uTime;
 uniform vec4 uRect;uniform float uRad;uniform float uDist;uniform float uBlur;uniform float uLayers;
-uniform vec2 uOff0;uniform vec2 uOff1;uniform vec2 uOff2;uniform vec2 uOff3;uniform float uVig;uniform float uAlpha;uniform float uFlash;
+uniform vec2 uOff0;uniform vec2 uOff1;uniform vec2 uOff2;uniform vec2 uOff3;uniform float uVig;uniform float uAlpha;uniform float uFlash;uniform float uHue;
 vec3 mod289(vec3 x){return x-floor(x*(1./289.))*289.;}vec2 mod289(vec2 x){return x-floor(x*(1./289.))*289.;}
 vec3 permute(vec3 x){return mod289(((x*34.)+1.)*x);}
 float snoise(vec2 v){const vec4 C=vec4(.211324865405187,.366025403784439,-.577350269189626,.024390243902439);
@@ -36,6 +36,8 @@ void main(){
   vec3 l3=lay(vec2(uv.x,1.-uv.y)*.85+uOff3,11.3);
   col=mix(col,scr(scr(col,l1*.85),scr(l2*.7,l3*.6)),uLayers);
  }
+ if(uHue!=0.){float c=cos(uHue),s=sin(uHue);
+  col=clamp(mat3(.213+c*.787-s*.213,.213-c*.213+s*.143,.213-c*.213-s*.787, .715-c*.715-s*.715,.715+c*.285+s*.140,.715-c*.715+s*.715, .072-c*.072+s*.928,.072-c*.072-s*.283,.072+c*.928+s*.072)*col,0.,1.);}
  vec2 l=(p-uRect.xy)/uRect.zw;float dd=length((l-.5)*2.)/1.41421356;
  col*=1.-uVig*${TUNE.vignette.alpha.toFixed(3)}*clamp((dd-${TUNE.vignette.inner.toFixed(3)})/(1.-${TUNE.vignette.inner.toFixed(3)}),0.,1.);
  col+=uFlash;
@@ -72,7 +74,7 @@ export function createSilkGL(img) {
   gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
   for (const [k, v] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
-  const U = {}; for (const n of ['uTex', 'uRes', 'uImg', 'uTime', 'uRect', 'uRad', 'uDist', 'uBlur', 'uLayers', 'uOff0', 'uOff1', 'uOff2', 'uOff3', 'uVig', 'uAlpha', 'uFlash']) U[n] = gl.getUniformLocation(prog, n);
+  const U = {}; for (const n of ['uTex', 'uRes', 'uImg', 'uTime', 'uRect', 'uRad', 'uDist', 'uBlur', 'uLayers', 'uOff0', 'uOff1', 'uOff2', 'uOff3', 'uVig', 'uAlpha', 'uFlash', 'uHue']) U[n] = gl.getUniformLocation(prog, n);
   gl.uniform1i(U.uTex, 0); gl.uniform2f(U.uImg, img.naturalWidth, img.naturalHeight);
   let dpr = 1, W = 0, H = 0;
   const size = () => {
@@ -92,6 +94,8 @@ export function createSilkGL(img) {
       gl.uniform1f(U.uDist, s.dist || 0); gl.uniform1f(U.uBlur, s.blur || 0); gl.uniform1f(U.uLayers, s.layers || 0);
       const o = s.off || [];
       ['uOff0', 'uOff1', 'uOff2', 'uOff3'].forEach((n, i) => gl.uniform2f(U[n], o[i]?.[0] || 0, o[i]?.[1] || 0));
+      // Farb-Design: Farbton wie die Akzentfarbe drehen (--acc-dh, tokens.css); Bordeaux = 0 → Bild unverändert
+      gl.uniform1f(U.uHue, (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--acc-dh')) || 0) * Math.PI / 180);
       gl.uniform1f(U.uVig, s.vig ?? 1); gl.uniform1f(U.uAlpha, s.alpha ?? 1); gl.uniform1f(U.uFlash, s.flash || 0);
       gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, 3);
     },

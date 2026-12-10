@@ -5,7 +5,8 @@ import { PLAYER_COLORS, PLAYER_INK } from './svg.js';
 
 export const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const fmt = (x, d = 1) => (x === null || x === undefined ? '–' : x.toFixed(d).replace('.', ','));
-export const pcVars = (i) => `--pc:${PLAYER_COLORS[i % 6]};--pi:${PLAYER_INK[i % 6]}`;
+/** Spielerfarbe als CSS-Variablen; Spieler 1 = Akzentfarbe (folgt dem Farb-Design, Bordeaux = #b3243f) */
+export const pcVars = (i) => `--pc:${i % 6 === 0 ? 'var(--accent)' : PLAYER_COLORS[i % 6]};--pi:${PLAYER_INK[i % 6]}`;
 
 export function seg(act, key, opts, cur, cls = 'seg') {
   return `<div class="${cls}">${opts.map(([v, l, c = '']) => `<button data-act="${act}" data-k="${key}" data-v="${v}" class="${c} ${String(cur) === String(v) ? 'on' : ''}">${l}</button>`).join('')}</div>`;
@@ -19,10 +20,11 @@ export function matchSummary(m) {
   return `${name} · ${m.sides.map((s) => esc(sideName(s))).join(' vs. ')}`;
 }
 
-/** Farb-Designs (Einstellungen › Design): id, Name, Farbe fürs Farbfeld, Farbdrehung ab Bordeaux, Sättigung. 'weiss' = heller Modus. */
+/** Farb-Designs (Einstellungen › Design): id, Name, Farbe fürs Farbfeld. Die Akzentfarbe selbst setzt CSS (html[data-design=…] dreht
+    --acc-dh in tokens.css); 'weiss' = heller Modus (html.theme-light). */
 export const DESIGNS = [
-  ['bordeaux', 'Bordeaux', '#b3243f', 0, 1], ['blaubeere', 'Blaubeere', '#3d52c4', -117, 0.9], ['smaragd', 'Smaragd', '#1f9a63', 165, 0.85],
-  ['amethyst', 'Amethyst', '#8a3fc4', -70, 0.95], ['kupfer', 'Kupfer', '#c8662b', 40, 0.95], ['tuerkis', 'Türkis', '#1fa3a8', -160, 0.85], ['weiss', 'Weiß', '#f2f4f7', 0, 1],
+  ['bordeaux', 'Bordeaux', '#b3243f'], ['blaubeere', 'Blaubeere', '#3d52c4'], ['smaragd', 'Smaragd', '#1f9a63'],
+  ['amethyst', 'Amethyst', '#8a3fc4'], ['kupfer', 'Kupfer', '#c8662b'], ['tuerkis', 'Türkis', '#1fa3a8'], ['weiss', 'Weiß', '#f2f4f7'],
 ];
 /** gespeicherte Wahl → id (alte Werte: '1' Bordeaux, '2' Blaubeere, '3' Weiß, prefs.neon) */
 export function designOf(prefs) {

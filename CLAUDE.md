@@ -39,6 +39,25 @@ GitHub Pages reicht nicht mehr (kein Server → keine Anmeldung). Betrieb/Backup
 - **Rendering ohne Flackern:** `render()` setzt nicht mehr `innerHTML`, sondern gleicht den Bildschirm per `morph()` an
   (nur geänderte Texte/Attribute/Kinder). Elemente bleiben stehen, Einblend-Animationen starten nicht bei jedem Neuzeichnen neu.
 - Bei jeder Dateiänderung: `CACHE` in `sw.js` hochzählen, neue Dateien in `ASSETS` aufnehmen.
+- **Aussehen prüfen mit Screenshots** (nur Entwickler, nutzt ein vorhandenes Playwright; die App bleibt ohne Abhängigkeiten):
+  `node tools/screens.mjs --out shots/vorher` startet den Server mit leerem Datenordner, meldet sich per Demo-Spieler an und
+  fotografiert ~22 Bildschirme in iPhone (390×844) und MacBook (1440×900), Bordeaux komplett, Blaubeere/Weiß einen Teil – reproduzierbar
+  (Playwright-Uhr, Math.random mit Seed, alle Animationen auf 2,6 s angehalten). Optionen: `--only play,x01-keys`, `--sizes iphone`,
+  `--designs bordeaux`, `--scale 2`, `--perf` (CDP-Metriken, laufende Animationen, 4-s-Trace → `perf.json`), `--css-ref alte.css`
+  (vergleicht in jedem Zustand die berechneten Stile ALLER Elemente mit einer alten `screens.css` im selben DOM → `styles.json`; der
+  genaue Test für „Aussehen unverändert“), `--hook modul.mjs`. Vergleich: `node tools/screens-diff.mjs shots/vorher shots/nachher`
+  (Prozent geänderter Pixel streng/grob + Diff-Bilder). Rauschen ohne Änderung: Titan-501-Licht/Glanzpunkte und Drehrad im Setup.
+  Ordner `shots/` ist nicht eingecheckt. Vor größeren CSS-Änderungen: VORHER aufnehmen, danach `--css-ref` + Diff.
+- **CSS-Aufbau** (`css/`): `tokens.css` (Farben inkl. Akzentfamilie + Farb-Designs, Schriften, Muster) → `base.css` → `screens.css` → `fx.css`.
+  `screens.css` ist historisch gewachsen: Grundregeln je Bildschirm oben, darunter Stil-Blöcke (Queen-Look, Kristall/Bordeaux, Seide & Titan,
+  UPDATE 26.11. …, Farb-Designs), die ältere Regeln gezielt überschreiben – **die Reihenfolge ist Teil der Kaskade, Blöcke nicht verschieben**.
+  Am 10.12.2026 automatisch bereinigt (tote Selektoren, überschriebene Deklarationen, gleiche Regeln zusammengeführt, unnötige `!important`;
+  6560 → 6068 Zeilen, `!important` 1566 → 1006, in allen erfassten Zuständen stilgleich). Neue Regeln beim Bildschirm-Block ergänzen statt
+  einen neuen Override-Block anzuhängen; `!important` nur gegen Inline-Stile/Animationen oder ältere `!important`.
+- **Leistung:** `js/ui/animpause.js` hält Daueranimationen (CSS unendlich, SVG-`<animate>`) an, solange ihr Element nicht im Bild oder die Seite
+  im Hintergrund ist (IntersectionObserver, pause/play an der Animation selbst, nach jedem `render()`). Licht der Titan-501: Grundbahn höchstens
+  `TUNE.light.fps` (30) mal pro Sekunde neu (jedes Setzen rastert den SVG-Filter neu, auf dem iPhone in Software); Finger/Sweep voll flüssig.
+  Teuer bleiben: SVG-Filter `#mtlF` der Titan-501, Rahmen mit drehendem conic-gradient über `@property` (Hauptthread), `pcDrift`.
 - Logik-Tests: `node tests/run.mjs` (ohne Abhängigkeiten). Vor jedem Commit grün. Neue Logik bekommt eigene Tests. `syntax.test.mjs` parst jede App-Datei (`node --check`) – ein Syntaxfehler in einem Modul macht sonst die ganze App schwarz (25.11.2026 passiert). Das Intro hat ein Sicherheitsnetz: nach spätestens 8 s oder bei Fehler wird die App freigegeben.
 - App-Icon (Tab, Home-Bildschirm, Favicon) = Start-Logo: symmetrischer Chrom-Stern auf fast Schwarz mit leichtem Schein. Erzeugt ohne Grafikprogramm mit `node tools/mkstar-icon.mjs` → `dartvader-180.png`, `dartvader-512.png`, `dartvader.svg`, `favicon.ico` (danach Version in sw.js hochzählen). Das alte `tools/mkicon.mjs` (Zielscheibe) wird nicht mehr benutzt.
 - Service Worker nur unter HTTPS (nicht auf localhost), damit lokale Tests frische Dateien sehen. `/api/` wird nie gecacht.
@@ -104,9 +123,9 @@ js/
   ui/ svg.js · board.js (Eingabe-, Heatmap- und Echt-Scheibe) · charts.js · play.js · setup.js · game.js ·
       bulloff-view.js · moments.js (Leg-Info) · result.js · stats-view.js (Unter-Reiter) · stats-extra.js ·
       compare.js · sheets.js · auth.js (Anmeldung) · friends.js (Reiter Freunde, Freundesprofil) · history.js (Spielhistorie) · aimboard.js (Eingabe-Scheibe mit Lupe) · caller.js (Screen Eigener Caller) · avatar.js (Bot-Bilder/Platzhalter) · common.js ·
-      fx.js · fx-core.js (Ebene, Partikel, Wackeln) · fx-anims.js (17 Animationen) · fx-art.js (Comic-SVGs)
+      animpause.js (Daueranimationen nur im Bild) · fx.js · fx-core.js (Ebene, Partikel, Wackeln) · fx-anims.js (17 Animationen) · fx-art.js (Comic-SVGs)
 sw.js, manifest.webmanifest, dartvader-180.png, dartvader-512.png, dartvader.svg, favicon.ico, Darts starten.command (lokaler Start per Doppelklick)
-tools/  mkicon.mjs (Icon), calibrate-bots.mjs (sigma + dsigma per Simulation)
+tools/  mkicon.mjs (Icon), mkstar-icon.mjs, calibrate-bots.mjs (sigma + dsigma per Simulation), screens.mjs + screens-diff.mjs (Screenshots, Stil-Vergleich, Leistung – nur Entwickler)
 tests/  run.mjs + situations · football · insights · dartscan · dblspot · board-geometry · detect · bruch · checkout · x01 · party · stats · bulloff · fx · bots · demo · cricket · server · history · aimboard · caller
 ```
 
@@ -555,10 +574,10 @@ Offen: E-Mail-Bestätigung.
 - Setup: Legs · Sets steht als Titel direkt über dem Drehrad (`.ls-pick`, Gewähltes hell); der Schalter „Gespielt wird in“ unter Mehr Optionen ist entfallen.
 - Setup: Umschalten Legs → Drehrad springt auf 3, Sets → auf 1 (`opt` in main.js); keine Einheit unter der Zahl.
 - Setup-Kopf (außer 501): `.su-metal` – Chrom-Symbol, Titel in Bodoni/Silber wie die 501, bei X01 darunter „Double In · Single Out“, viel Luft.
-- **Farb-Designs** (Einstellungen › Design, Farbfelder; `DESIGNS`/`designOf` in ui/common.js, `prefs.design`): Bordeaux (Standard) · Blaubeere · Smaragd · Amethyst · Kupfer · Türkis = Bordeaux-Design per `hue-rotate(var(--dh))` auf .page/.game/.tabs/.sheet … (`html.theme-hue`), Scheiben/Fotos zurückgedreht; **Weiß** = heller Modus (`html.theme-light`, invert + hue-rotate 180°). Kein SVG-url()-Filter: Safari wendet ihn nicht auf animierte Kinder an. Alte Werte '1'/'2'/'3' werden umgedeutet.
-- Dunkle Grautöne sind exakt neutral (R=G=B) – ein leichter Blau-/Warmstich wurde in den Farb-Designs (hue-rotate) sichtbar grün/lila. Neue dunkle Flächen immer neutral anlegen.
+- **Farb-Designs** (Einstellungen › Design, Farbfelder; `DESIGNS`/`designOf` in ui/common.js, `prefs.design`): Bordeaux (Standard) · Blaubeere · Smaragd · Amethyst · Kupfer · Türkis · Weiß. **Seit 10.12.2026 ohne Filter:** `render()` setzt `html[data-design=…]`, `tokens.css` dreht dort nur `--acc-dh` (Farbton-Versatz ab Bordeaux). Alle Akzentfarben sind HSL mit `calc(<Bordeaux-Farbton>deg + var(--acc-dh))` (Familie `--accent`, `--accent-d`, `--accent-b`, `--accent-l`; `--red`/`--red-d`/`--p0` zeigen darauf) – Bordeaux ergibt exakt die alten Hex-Werte. Grau/Silber/Weiß, Dartscheiben (Rot/Grün) und Sieg/Niederlage-Farben bleiben; Heatmap-Verlauf (`ratioColor`) bleibt bewusst Bordeaux (Datenskala). WebGL-Stoff im Intro mit Shader-Uniform `uHue`. **Weiß** = heller Modus, weiterhin per `invert + hue-rotate(180deg)` (`html.theme-light`). Alte Werte '1'/'2'/'3' werden umgedeutet. **Neue Akzentfarben nie als Hex** – `var(--accent…)` oder `hsl(calc(Hdeg + var(--acc-dh)) S% L% / a)`; in JS-SVG als `style="stop-color:…"`/`style="fill:…"` (Präsentations-Attribute können kein `var()`).
+- Dunkle Grautöne sind exakt neutral (R=G=B). Neue dunkle Flächen immer neutral anlegen.
 - Setup › Teams: zwei Spalten Team A (links) / Team B (rechts) `.tcols`; beim 3. Spieler automatisch Teams (1–2 links, 3 rechts), Pfeil je Spieler wechselt das Team (`teamSwap`), „Hinzufügen“ unter jeder Spalte setzt den Neuen dort hinein (`ui.addTeam`); nur noch zwei Teams. Spielerzeilen ohne Unterzeile (kein „Bot · Ø“, „Freund …“, „Gast …“).
-- Farb-Designs/Weiß: schwebende Leisten (.tabs, .subpop, .sheet, .dock, .bar) ohne backdrop-filter – sonst wird der schon umgefärbte Inhalt dahinter ein zweites Mal gedreht (Blau → Grün).
+- Weiß (heller Modus): schwebende Leisten (.tabs, .subpop, .sheet, .dock, .bar) ohne backdrop-filter – sonst wird der schon umgekehrte Inhalt dahinter ein zweites Mal umgefärbt. Die bunten Designs behalten ihr Glas (kein Filter mehr).
 - Bot-Sprüche standardmäßig aus (`prefs.botTalk`, Einstellungen › Bot-Sprüche; `speak`/`say1` in main.js prüfen das).
 - Überblick › Karten-Box: alle Karten fest gleich hoch (122 px, Handy 108 px).
 - Haupt-Reiter: kein Strich mehr – der gewählte leuchtet hell, die anderen gedämpft; Leiste mit 16 px Ecken statt Pille.
