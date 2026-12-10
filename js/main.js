@@ -1802,13 +1802,14 @@ if (!introOn && auth.user) {
 }
 if (S.screen === 'game') requestWakeLock();
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
-  // Neue Version übernommen → einmal neu laden, damit nicht der alte Stand weiterläuft. Nie mitten im Spiel:
-  // dann erst, sobald man das Spiel verlässt (Prüfung jede Sekunde).
+  // Neue Version übernommen → einmal neu laden, damit nicht der alte Stand weiterläuft. Nie mitten im Spiel und nie in der Demo
+  // (die lebt nur bis zum Neuladen – sonst landet, wer nach einem Update gleich „Demo ansehen“ drückt, wieder auf der Startseite):
+  // dann erst, sobald man Spiel bzw. Demo verlässt (Prüfung jede Sekunde).
   const hadController = !!navigator.serviceWorker.controller;
   let reloading = false;
   const reloadWhenIdle = () => {
     if (reloading) return;
-    if (S.screen === 'game' && S.current && !S.current.done) { setTimeout(reloadWhenIdle, 1000); return; }
+    if ((S.screen === 'game' && S.current && !S.current.done) || auth.user?.demo) { setTimeout(reloadWhenIdle, 1000); return; }
     reloading = true; save(); flushSave(); location.reload();
   };
   navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadController) reloadWhenIdle(); });
