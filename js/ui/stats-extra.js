@@ -33,13 +33,14 @@ function legsDetail(m) {
 
 const ends = (st) => (st.series.length ? { labelL: dateStr(st.series[0].date), labelR: dateStr(st.series[st.series.length - 1].date) } : {});
 
-/** Instagram-artiges Wisch-Karussell für Diagramme: horizontal wischen (oder Desktop-Pfeile) + Punkte unten */
+/** Diagramm-Umschalter: es steht immer nur EIN Diagramm da; gewechselt wird über die Punkte darunter (bzw. Pfeile am Desktop) –
+    bewusst kein Wischen (am Handy schaltete man beim Scrollen aus Versehen um) und keine Höhenanpassung (sprang beim Scrollen). */
 export function chartCarousel(key, slides) {
   const pg = Math.max(0, Math.min(slides.length - 1, Number(ui[key]) || 0));
   return `<div class="ch-car">
     <div class="ch-car-stage">
       <button class="ch-nav l" data-act="chStep" data-k="${key}" data-v="-1" aria-label="Vorheriges Diagramm">‹</button>
-      <div class="hf-pages ch-pages" data-k="${key}">${slides.map((sl) => `<div class="ch-slide">${sl.html}</div>`).join('')}</div>
+      <div class="ch-one" data-k="${key}">${slides[pg].html}</div>
       <button class="ch-nav r" data-act="chStep" data-k="${key}" data-v="1" aria-label="Nächstes Diagramm">›</button>
     </div>
     <div class="ch-dots hf-dots">${slides.map((sl, i) => `<button class="${pg === i ? 'on' : ''}" data-act="hfPage" data-k="${key}" data-v="${i}" aria-label="${esc(sl.title)}"></button>`).join('')}</div>

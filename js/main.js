@@ -49,6 +49,7 @@ import { dartEngine, TWO_SIDES, MIN_TWO } from './engines.js';
 import { x01BotDart, partyBotDart, partyValue, partyTurnDone, throwBull, throwAt, sigmaFor } from './botsim.js';
 import { probeBotImages } from './ui/avatar.js';
 import { seedDemo, removeDemo, generateSimUser } from './demo.js';
+import { demoFriends, demoFriend } from './demofriends.js';
 import { sheetView } from './ui/sheets.js';
 import { crestLine, fuseReset } from './ui/svg.js';
 import { translate } from './i18n.js';
@@ -105,7 +106,12 @@ function fitDblList() {
   const top = (head ? head.getBoundingClientRect().height + 10 : 0);
   list.style.maxHeight = `${Math.max(160, Math.round(board.getBoundingClientRect().height - top))}px`;
 }
-addEventListener('resize', () => { fitDblList(); fitCoRight(); });
+// iPhone/iPad: beim Scrollen blendet Safari die Adressleiste ein/aus → „resize“ mit neuer Höhe. Nur auf echte Breitenänderung reagieren,
+// sonst wird beim Scrollen ständig neu eingepasst und der Inhalt springt.
+let lastW = innerWidth;
+const onWidth = (fn) => addEventListener('resize', () => { if (innerWidth === lastW) return; fn(); });
+addEventListener('resize', () => { setTimeout(() => { lastW = innerWidth; }, 0); });
+onWidth(() => { fitDblList(); fitCoRight(); });
 /** Statistik › Überblick breit: rechte Spalte (Top 10 + High Finish) endet genau auf Höhe der letzten Karte links
     (offsetTop statt getBoundingClientRect – die Einblend-Animation verschiebt die Karten kurz) */
 function fitCoRight() {
@@ -134,7 +140,7 @@ function fitChCar(p, pg = Math.round(p.scrollLeft / Math.max(1, p.clientWidth)))
   if (sl) p.style.height = `${sl.offsetHeight}px`;
 }
 const fitChCars = () => document.querySelectorAll('.ch-car .ch-pages').forEach((p) => fitChCar(p));
-window.addEventListener('resize', () => fitChCars());
+onWidth(() => fitChCars());
 /* Browser-Verlauf: Zurück/Vor im Browser bleibt in der App. Ganz unten liegt die Startseite (Anmeldung bzw. Logo + „Weiter“),
    darüber ein Eintrag je Wechsel von Bildschirm/Reiter (Spielen, Statistik, More, Setup, Spiel, Historie …). Unter-Reiter/Fenster nicht. */
 let navRestoring = false;
@@ -635,6 +641,7 @@ const errMsg = (e) => e?.message || 'Unbekannter Fehler';
 async function loadFriends() {
   if (!auth.user) return;
   ui.friends ??= {};
+  if (auth.user.demo) { ui.friends.data = demoFriends(); ui.friends.error = null; render(); return; } // Demo: erfundene Freunde, kein Server
   try { ui.friends.data = await api('GET', 'api/friends'); ui.friends.error = null; }
   catch (e) { ui.friends.error = errMsg(e); }
   render();
@@ -684,6 +691,7 @@ async function openFriend(id) {
   const f = ui.friends?.data?.friends?.find((x) => x.id === id);
   ui.friend = { id, name: f?.username, data: null };
   S.screen = 'friend'; render(); window.scrollTo(0, 0);
+  if (auth.user?.demo) { ui.friend.data = demoFriend(id); if (!ui.friend.data) ui.friend.error = 'Freund nicht gefunden'; render(); return; }
   try { const d = await api('GET', `api/friends/${encodeURIComponent(id)}`); if (ui.friend?.id === id) ui.friend.data = d; }
   catch (e) { if (ui.friend?.id === id) ui.friend.error = errMsg(e); }
   render();
@@ -782,6 +790,7 @@ const actions = {
   /** Anmeldung / Startseite › Demo starten: episches Apple-Intro (Stern + DARTVADER Metallschrift), dahinter lädt sofort die Demo */
   simUser() {
     if (!startDemo('Demo-Spieler', (pid) => generateSimUser({ mainId: pid }))) { toast('Erst mit deinem Konto anmelden'); return; }
+    ui.friends = null; loadFriends(); // Demo: erfundene Freunde gleich bereit
     ui.auth = null; S.screen = 'home'; S.tab = 'play';
     const reduced = S.prefs.motion === false || matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!reduced) {
@@ -1347,9 +1356,11 @@ const actions = {
   boDone() { finishBulloff(); },
   boTie() { clearTimeout(boTimer); ui.boResult = null; render(); },
   dblCurve(el) { ui.dblCurve = ui.dblCurve === el.dataset.v ? null : el.dataset.v; render(); },
-  hfPage(el) { const k = Number(el.dataset.v); ui[el.dataset.k || 'hfPage'] = k; const p = el.closest('.hf-card, .fc-card, .kv-carousel, .ch-car')?.querySelector('.hf-pages'); p?.scrollTo({ left: k * p.clientWidth, behavior: 'smooth' }); const d = el.closest('.hf-card, .fc-card, .kv-carousel, .ch-car')?.querySelectorAll('.hf-dots button'); d?.forEach((x, i) => x.classList.toggle('on', i === k)); },
+  hfPage(el) { const k = Number(el.dataset.v); ui[el.dataset.k || 'hfPage'] = k; if (el.closest('.ch-car')) { render(); return; } const p = el.closest('.hf-card, .fc-card, .kv-carousel, .ch-car')?.querySelector('.hf-pages'); p?.scrollTo({ left: k * p.clientWidth, behavior: 'smooth' }); const d = el.closest('.hf-card, .fc-card, .kv-carousel, .ch-car')?.querySelectorAll('.hf-dots button'); d?.forEach((x, i) => x.classList.toggle('on', i === k)); },
   chStep(el) {
-    const box = el.closest('.ch-car'), p = box?.querySelector('.hf-pages');
+    const box = el.closest('.ch-car'), n0 = box?.querySelectorAll('.ch-dots button').length || 0;
+    if (box && !box.querySelector('.hf-pages')) { const key = el.dataset.k || 'avgPage'; ui[key] = Math.max(0, Math.min(n0 - 1, (Number(ui[key]) || 0) + Number(el.dataset.v))); render(); return; }
+    const p = box?.querySelector('.hf-pages');
     if (!p) return;
     const n = p.children.length, cur = Math.round(p.scrollLeft / Math.max(1, p.clientWidth));
     const next = Math.max(0, Math.min(n - 1, cur + Number(el.dataset.v)));
@@ -1427,22 +1438,7 @@ document.addEventListener('click', (e) => {
 }, true);
 document.addEventListener('contextmenu', (e) => { if (e.target.closest('.ch-pick')) e.preventDefault(); });
 
-/* Statistik: zwischen Überblick · Doppel · Scoring wischen (waagerecht, deutlich mehr als senkrecht) */
-let swipe0 = null;
-document.addEventListener('touchstart', (e) => {
-  swipe0 = S.screen === 'home' && S.tab === 'stats' && e.touches.length === 1 && !e.target.closest('.dbl-scroll, .heat-board, .chart, input, .hf-pages, .rl-scroll')
-    ? { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now() } : null;
-}, { passive: true });
-document.addEventListener('touchend', (e) => {
-  if (!swipe0) return;
-  const t = e.changedTouches[0], dx = t.clientX - swipe0.x, dy = t.clientY - swipe0.y;
-  const ok = Math.abs(dx) > 70 && Math.abs(dy) < Math.abs(dx) * 0.5 && Date.now() - swipe0.t < 700;
-  swipe0 = null;
-  if (!ok || !document.querySelector('.subpop .subtabs')) return;
-  const keys = SUBTABS.map(([k]) => k), i = keys.indexOf(document.querySelector('.subpop .subtabs .on')?.dataset.v);
-  const next = keys[i + (dx < 0 ? 1 : -1)];
-  if (i >= 0 && next) actions.statsSub({ dataset: { v: next } });
-}, { passive: true });
+/* Statistik: Unter-Reiter wechseln nur per Antippen der Pille – kein Wischen mehr (am Handy schaltete man beim Scrollen aus Versehen um). */
 /* Eigener Dart: Foto gewählt → erkennen, nachzeichnen, im Profil (prefs, wird synchronisiert) speichern */
 document.addEventListener('change', async (e) => {
   if (e.target.id !== 'dartFile' || !e.target.files?.[0]) return;

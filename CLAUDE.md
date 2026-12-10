@@ -107,7 +107,7 @@ js/
                         kein MediaRecorder – Safari „Decoding failed“) → WAV (mono 22 kHz, getrimmt, normalisiert), Server + IndexedDB
   sync.js               Konto (auth), Login/Logout, Delta-Sync mit dem Server (Meta in `darts.sync`)
   match.js              Match-Objekt, Werfer-Reihenfolge
-  checkout.js           Feste Checkout-Tabelle (170–41 = Dartcoach-Checkout-Tabelle, D25 heißt in der App „Bull“, S25 „25“; mit 2 Darts 110/107/104/101 übers Bull) (1/2/3 Darts), Setup-Würfe, Doppelversuch, Summen-Eingabe fertig?
+  checkout.js           Feste Checkout-Tabelle (170–41 = Standard-Tabelle wie William Hill, D25 heißt in der App „Bull“, S25 „25“; mit 2 Darts 110/107/104/101 übers Bull) (1/2/3 Darts), Setup-Würfe, Doppelversuch, Summen-Eingabe fertig?
   x01.js                X01-Engine (Legs/Sets, Summe/Einzeldart, Undo, Matchstatistik)
   party.js              Highscore, Shanghai, Halbieren, Around the Clock
   cricket.js            Cricket: 20–15 + Bull, Treffer/Punkte, Sieg, Rundenlimit, Undo pro Dart, Bot-Ziel
@@ -673,3 +673,10 @@ Offen: E-Mail-Bestätigung.
   Feld = bekannte Bots der Klasse + erfundene Turnier-Bots mit passendem Average; Setzliste nach Average (`seedOrder`). Legs steigend: First to 2, Viertelfinale 3, Halbfinale 4, Finale 5.
   **Noch Dummy:** „Match spielen“ würfelt die ganze Runde aus (`simMatch`: Leg für Leg logistisch nach Average-Abstand), kein echtes 501. Ausgeschieden → „Nächste Runde ansehen“/„Bis zum Sieger“.
   Ende: schlichter Sieger-Screen (kein Pokal) mit eigenem Weg, „Nochmal“/„Fertig“. Laufendes Turnier → „Turnier fortsetzen“ in der Übersicht; neue Klasse antippen fragt erst nach.
+- **Handy ruhig (10.12.2026)**: Diagramm-Kästen zeigen immer nur EIN Diagramm (`chartCarousel` → `.ch-one`), Wechsel nur über die Punkte darunter (kein Wischen,
+  keine Höhenanpassung); Statistik-Unter-Reiter wechseln nur per Antippen (Wisch-Geste entfernt). Ein Rahmen je Diagramm (keine Innenlinie), Liniendiagramme
+  ab 30 Punkten ohne Kästchen/Antipp-Ringe, keine kräftige Grundlinie. Keine Scrollbox in der Seite am Handy (Doppel-Tabelle, Freundesliste laufen voll mit).
+  `resize` nur bei geänderter Breite auswerten (`onWidth` in main.js) – Safari löst beim Scrollen durch die Adressleiste ständig resize aus.
+- Spiel: Restzahl höchstens 40 % der Kartenbreite (`.game .sbp` ist Container, `min(1em, 40cqw)`) – auf dem iPad quer ragte sie heraus. Screenshot-Werkzeug kennt `--sizes ipad,ipadq`.
+- **Demo-Spieler hat Freunde** (`js/demofriends.js`): vier erfundene Freunde mit berechneter Statistik (simulierte 501-Spiele, `generateSimUser` mit `sigma0`), ersetzen im Demo-Modus api/friends und api/friends/:id; keine Suche/Anfragen, kein „Freund entfernen“.
+- **Checkout-Tabelle 170–41** jetzt nach der Standard-Tabelle von William Hill (news.williamhill.com/darts/checkout-table; eine offizielle PDC-Tabelle gibt es nicht): z. B. 135 Bull T15 D20, 132 Bull Bull D16, 124/123/121/119 über Single + Bull, 65 = 25 D20, 61 = 25 D18, 41–60 über D20. 40–2 unverändert.

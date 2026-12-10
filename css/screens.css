@@ -5513,3 +5513,22 @@ html[data-design]:not([data-design="bordeaux"]):not([data-design="weiss"]) :is(.
 /* Demo: der feste Knopf „‹ Startseite“ oben rechts darf den Turniertitel nicht verdecken */
 @media (max-width: 799px) { html.is-demo .bar.t-bar { padding-right: 150px; } html.is-demo .bar.t-bar .bar-title { font-size: 20px; } }
 @media (prefers-reduced-motion: reduce) { .t-cls, .t-play { transition: none; } }
+
+/* ================= Statistik am Handy ruhig und eindeutig (10.12.2026) =================
+   Ein Diagramm = EIN Rahmen (keine zweite Innenlinie), immer nur ein Diagramm je Kasten (ch-one, Wechsel über die Punkte),
+   keine Scrollbox in der Seite (Doppel-Tabelle läuft am Handy voll mit), nichts passt beim Scrollen seine Höhe an. */
+html body svg.chart, html body .stats svg.chart, html body .page svg.chart { box-shadow: none !important; }
+.ch-one .chartbox { margin-bottom: 0; }
+.ch-dots { gap: 4px; margin-top: 8px; }
+.ch-dots button { box-sizing: content-box; width: 8px !important; height: 8px !important; padding: 10px !important; border-radius: 50% !important;
+  background: rgba(255,255,255,.28) !important; background-clip: content-box !important; transform: none !important; box-shadow: none !important; }
+.ch-dots button.on { background: #f4f5f7 !important; background-clip: content-box !important; filter: none !important; }
+@media (max-width: 899px) {
+  .sbtable-wrap.dbl-scroll { max-height: none !important; overflow: visible !important; -webkit-mask-image: none !important; mask-image: none !important; }
+  .sbtable-wrap.dbl-scroll th { position: static; }
+  .flist.fl-scroll { max-height: none !important; overflow: visible !important; -webkit-mask-image: none !important; mask-image: none !important; }
+}
+/* Spiel: Restzahl nie breiter als die Spielerkarte (iPad quer: die 501 ragte mit der breiten SF-Schrift heraus) – Größe höchstens
+   40 % der Kartenbreite, Spiegelung darunter bleibt (erbt die Größe). */
+.game .sbp { container-type: inline-size; }
+.game .sbp-rem > span { font-size: min(1em, 40cqw); }

@@ -6,7 +6,7 @@ const show = (r) => (r ? r.map(label).join(' ') : null);
 test('Pflicht-Testfälle (3 Darts übrig)', () => {
   const cases = {
     170: 'T20 T20 Bull', 167: 'T20 T19 Bull', 164: 'T20 T18 Bull', 161: 'T20 T17 Bull',
-    160: 'T20 T20 D20', 141: 'T20 T19 D12', 137: 'T20 T15 D16', 135: '25 T20 Bull', 110: 'T20 S10 D20', 82: 'Bull D16', 100: 'T20 D20',
+    160: 'T20 T20 D20', 141: 'T20 T19 D12', 137: 'T20 T19 D10', 135: 'Bull T15 D20', 121: 'T20 S11 Bull', 110: 'T20 S10 D20', 65: '25 D20', 82: 'Bull D16', 100: 'T20 D20',
     64: 'T16 D8', 40: 'D20', 32: 'D16',
   };
   for (const [n, exp] of Object.entries(cases)) assert.equal(show(route(Number(n), 3)), exp, `Rest ${n}`);

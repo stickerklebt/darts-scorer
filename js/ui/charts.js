@@ -44,13 +44,14 @@ export function lineChart(values, avg, { fmt = (v) => Math.round(v), maxHint = n
   let g = '';
   for (let k = 0; k <= 4; k++) {
     const v = min + ((max - min) * k) / 4, yy = y(v);
-    g += `<path d="M${PAD.l} ${yy}H${W - PAD.r}" stroke="${k ? COLORS.gold : COLORS.cream2}" stroke-opacity="${k ? 0.22 : 0.6}" stroke-width="1" ${k ? 'stroke-dasharray="2 3"' : ''}/>`;
+    g += `<path d="M${PAD.l} ${yy}H${W - PAD.r}" stroke="${COLORS.gold}" stroke-opacity=".22" stroke-width="1" stroke-dasharray="2 3"/>`; // alle Linien gleich leise (kein kräftiger Strich unten)
     g += `<text x="${PAD.l - 6}" y="${yy}" class="ax" text-anchor="end" dominant-baseline="central">${fmt(v)}</text>`;
   }
   const raw = pts.map((p, k) => `${k ? 'L' : 'M'}${x(p.i)} ${y(p.v)}`).join('');
   const mv = values.map((_, i) => avg[i]).map((a, i) => (a === null ? null : `${x(i)} ${y(a)}`)).filter(Boolean);
   // taps[i]: data-Attribute zum Antippen des Punkts (z. B. Match öffnen) – unsichtbare, größere Trefferfläche
-  const dots = pts.map((p, k) => {
+  const dense = pts.length > 30; // viele Spiele: Kästchen/Antipp-Ringe würden sich überlappen → nur die Linie
+  const dots = dense ? '' : pts.map((p, k) => {
     const d = `<rect class="dt" style="--k:${k}" x="${r1(x(p.i) - 2)}" y="${r1(y(p.v) - 2)}" width="4" height="4" fill="${COLORS.cream}" stroke="${COLORS.ink}" stroke-width=".8"/>`;
     return taps?.[p.i] ? `<g class="dt-tap" ${taps[p.i]}><circle cx="${x(p.i)}" cy="${y(p.v)}" r="${Math.min(10, Math.max(5, iw / n / 2))}" fill="transparent"/><circle class="dt-ring" cx="${x(p.i)}" cy="${y(p.v)}" r="5" fill="none" stroke="${COLORS.gold}" stroke-width="1.4"/>${d}</g>` : d;
   }).join('');

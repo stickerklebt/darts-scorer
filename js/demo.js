@@ -121,13 +121,13 @@ export function removeDemo(S) {
  */
 const SIM_OPP = ['sensei-wu', 'super-mario', 'shrek', 'jensn-huang', 'michael-jackson', 'phil-taylor', 'dreimac'];
 const SIM_OPP_SIGMA = { 'sensei-wu': 20, 'super-mario': 22.72, shrek: 19.09, 'jensn-huang': 18.14, 'michael-jackson': 21.16, 'phil-taylor': 6.7, dreimac: 24.31 };
-export function generateSimUser({ mainId, now = Date.now(), seed = 7070, count = 180 } = {}) {
+export function generateSimUser({ mainId, now = Date.now(), seed = 7070, count = 180, sigma0 = 12.6, drop = 2.2 } = {}) {
   const r = rng(seed), matches = [];
   for (let i = 0; i < count; i++) {
     const t = i / (count - 1), daysAgo = 365 - t * 364 + r() * 0.5;
     const start = Math.round(now - daysAgo * DAY);
     const opp = SIM_OPP[Math.floor(r() * SIM_OPP.length)];
-    const cfg = { [mainId]: { sigma: 12.6 - t * 2.2, dsigma: (12.6 - t * 2.2) * 0.75, fav: [16, 20, 8][Math.floor(r() * 3)] }, [opp]: { sigma: SIM_OPP_SIGMA[opp], fav: 16 } };
+    const cfg = { [mainId]: { sigma: sigma0 - t * drop, dsigma: (sigma0 - t * drop) * 0.75, fav: [16, 20, 8][Math.floor(r() * 3)] }, [opp]: { sigma: SIM_OPP_SIGMA[opp], fav: 16 } };
     const m = playX01([[mainId], [opp]], cfg, start, r() < 0.6 ? 3 : r() < 0.7 ? 2 : 4, r);
     m.endedAt = start + (20 + Math.round(r() * 25)) * 6e4;
     matches.push(m);

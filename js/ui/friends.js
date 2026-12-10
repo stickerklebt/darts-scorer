@@ -85,10 +85,6 @@ const plainDart = () => `<svg viewBox="0 0 600 70" aria-label="Dart (Platzhalter
 </svg>`;
 
 
-/** Demo-Modus: kein Fehler, sondern ein gesperrter Bereich mit klarem nächsten Schritt */
-const demoLock = () => `<section class="demo-lock"><h2>Freunde gibt es mit Konto</h2>
-  <p>Mit einem eigenen Konto siehst du die Statistik deiner Freunde und spielst online gegen sie.</p>
-  <button class="btn red big" data-act="logout">Konto erstellen</button></section>`;
 export function friendsView() {
   const me = auth.user, f = ui.friends?.data, err = ui.friends?.error;
   const friends = f?.friends || [], inc = f?.incoming || [], out = f?.outgoing || [];
@@ -103,9 +99,9 @@ export function friendsView() {
           <p>Such oben nach dem Namen deiner Freunde und schick eine Anfrage. Sobald sie annehmen, siehst du ihre Statistik.</p></div></div>`;
   // Backstage: oben das eigene Banner, in der Mitte die Freunde, unten die Kacheln (Spielhistorie, eigener Caller, Einstellungen, Kamera)
   const tiles = [['camAsDevice', 'cam', 'Kamera', 'Dieses Handy filmt das Board'], ['settings', 'gear', 'Einstellungen', 'Konto · Ansage · Eingabe']];
-  const friendsBlock = () => `    <h2 class="label">Freund hinzufügen</h2>
+  const friendsBlock = () => `${me?.demo ? '' : `    <h2 class="label">Freund hinzufügen</h2>
     <input id="friendSearch" class="field search" value="${esc(ui.fsearch?.q || '')}" placeholder="Namen suchen …" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search">
-    ${searchRows()}
+    ${searchRows()}`}
     ${inc.length ? `<h2 class="label">Anfragen <span class="badge-n">${inc.length}</span></h2>
       <div class="slist">${inc.map((x) => `<div class="srow">${chip(x.username)}<span class="lbl">${esc(x.username)}<small>möchte dein Freund sein</small></span>
         <button class="btn line sm-btn" data-act="friendDecline" data-v="${esc(x.id)}">Ablehnen</button><button class="btn red sm-btn" data-act="friendAccept" data-v="${esc(x.id)}">Annehmen</button></div>`).join('')}</div>` : ''}
@@ -120,7 +116,7 @@ export function friendsView() {
     ${(ui.invites || []).length ? `<h2 class="label">Einladungen zum Spiel</h2><div class="slist">${ui.invites.map((v) => `<div class="srow">${chip(v.host)}
       <span class="lbl">${esc(v.host)} möchte gegen dich spielen<small>${v.game === 'x01' ? `${v.opts?.start} · First to ${v.opts?.target}` : esc(GAMES[v.game]?.title || '')}</small></span>
       <button class="btn line sm-btn" data-act="inviteNo" data-v="${esc(v.id)}">Ablehnen</button><button class="btn red sm-btn" data-act="inviteYes" data-v="${esc(v.id)}">Spielen</button></div>`).join('')}</div>` : ''}
-    ${me?.demo ? demoLock() : friendsBlock()}
+    ${friendsBlock()}
     ${confirmBlock()}
     <h2 class="label">Mehr</h2>
     ${camBlock()}
@@ -167,6 +163,6 @@ export function friendView() {
     <div class="minirow games" style="grid-template-columns:repeat(${Math.max(1, Math.min(3, games.length))},1fr)">${games.length ? games.slice(0, 3).map(([g, n]) => `<span><small>${esc(GAMES[g]?.title || g)}</small><b>${n}</b></span>`).join('') : '<span><small>Spiele</small><b>0</b></span>'}</div>
     <p class="foot">${st.total} ${st.total === 1 ? 'Spiel' : 'Spiele'} insgesamt${st.lastPlayed ? ` · zuletzt ${ago(st.lastPlayed)}` : ''}.</p>
     <p class="foot">Gegen ${esc(name)} spielen: Spielen › Modus wählen › Plus › Freunde.</p>
-    <button class="btn line remove-friend" data-act="friendRemove">Freund entfernen</button>
+    ${auth.user?.demo ? '' : '<button class="btn line remove-friend" data-act="friendRemove">Freund entfernen</button>'}
   </main>`;
 }
