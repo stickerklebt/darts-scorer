@@ -669,7 +669,7 @@ Offen: E-Mail-Bestätigung.
 - Startseite: Kamera direkt nach dem Hero, danach Statistiken (nur Titel, keine Unterzeile, Schritte ohne Nummern); linkes Handy zeigt das echte Board-Foto `assets/promo/board-cam.jpg` mit grünem Erkennungsrahmen, Treffer-Kreis und REC.
 - **Turniere (10.12.2026, erste Ausbaustufe als Dummy)**: dritter Kasten auf Play unter „Partyspiele“ (`.party-big.tour-big`, Aktion `tourney`). Logik `js/tourney.js`
   (Tests `tourney.test.mjs`), Oberfläche `js/ui/tourney.js`, Screens `tourney` (Übersicht) und `tourneyRun` (Turnier), Zustand `S.tourney` (nur lokal, kein Sync, nicht in der Statistik).
-  K.-o. gegen Bots, Feld 8 · 16 · 32 (`ui.tSize`), Klassen frei wählbar: Kneipen-Cup (Ø unter 40) · Vereins-Pokal (50) · Bezirks-Open (60) · Landes-Masters (70) · Dartvader Open (alle).
+  K.-o. gegen Bots, immer 32 Teilnehmer (seit Antigravity-Update 11.12.2026; Logik kann weiter 8/16/32), Kästen mit Pokal-Symbol, Löschknopf mit Nachfrage (`tDel`), Klassen frei wählbar: Kneipen-Cup (Ø unter 40) · Vereins-Pokal (50) · Bezirks-Open (60) · Landes-Masters (70) · Dartvader Open (alle).
   Feld = bekannte Bots der Klasse + erfundene Turnier-Bots mit passendem Average; Setzliste nach Average (`seedOrder`). Legs steigend: First to 2, Viertelfinale 3, Halbfinale 4, Finale 5.
   **Noch Dummy:** „Match spielen“ würfelt die ganze Runde aus (`simMatch`: Leg für Leg logistisch nach Average-Abstand), kein echtes 501. Ausgeschieden → „Nächste Runde ansehen“/„Bis zum Sieger“.
   Ende: schlichter Sieger-Screen (kein Pokal) mit eigenem Weg, „Nochmal“/„Fertig“. Laufendes Turnier → „Turnier fortsetzen“ in der Übersicht; neue Klasse antippen fragt erst nach.

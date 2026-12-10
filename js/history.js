@@ -76,6 +76,7 @@ export function historyRows(matches, pid, filter = 'all') {
     if (m.game === 'x01' && s >= 0) { try { avg = X.matchStats(m, { pid }).avg; } catch (e) { avg = null; } }
     return {
       id: m.id, game: m.game, start: m.opts?.start ?? null, date: when(m), side: s, outcome, avg, demo: !!m.demo,
+      tourney: m.tourney || null,
       opp: m.sides.filter((_, i) => i !== s).flat(), winners: w.map((i) => m.sides[i]), result: resultText(m),
     };
   });

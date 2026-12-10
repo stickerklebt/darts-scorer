@@ -33,7 +33,7 @@ const FILTER = `<filter id="mtlF" x="-8%" y="-8%" width="116%" height="116%" col
 const digit = (ch, i) => `<svg class="m501-d" viewBox="${i * W} 0 ${W} ${H}" aria-hidden="true"><text x="${i * W + W / 2}" y="${H - 34}" text-anchor="middle" fill="url(#mtlG)" filter="url(#mtlF)">${ch}</text></svg>`;
 
 /** Markup der Titan-501 (501-Kachel; im Setup kleiner mit dem gewählten Check-Out als Untertitel) */
-export function metal501(sub = 'Double Out', cls = '') {
+export function metal501(sub = 'Classic', cls = '') {
   return `<div class="m501 ${cls}" role="img" aria-label="501 ${sub}">
     <svg class="m501-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>${grad('mtlG', 20, H - 20)}${grad('mtlS', SUB_Y, SUB_Y + SUB_H)}${FILTER}</defs></svg>
     <div class="m501-digits">${['5', '0', '1'].map(digit).join('')}</div>

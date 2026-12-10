@@ -3,9 +3,10 @@
 import { S, ui } from '../store.js';
 import { icon } from './svg.js';
 import { esc, fmt } from './common.js';
-import { CLASSES, SIZES, classOf, capLabel, roundName, legsFor, myMatch, myPath, myStatus, outRound, meIndex } from '../tourney.js';
+import { CLASSES, classOf, capLabel, roundName, legsFor, myMatch, myPath, myStatus, outRound, meIndex } from '../tourney.js';
 
 const bar = (back, title) => `<header class="bar pb-bar t-bar"><button class="sq" data-act="${back}" aria-label="Zurück">${icon('chevL', 2.6)}</button><span class="bar-title">${title}</span><span class="sq t-ph" aria-hidden="true"></span></header>`;
+const CUP_IC = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4.5a1.5 1.5 0 0 0 0 3H7"/><path d="M17 6h2.5a1.5 1.5 0 0 1 0 3H17"/><path d="M12 14v4"/><path d="M8.5 20h7"/></svg>';
 
 /** Wie steht man in der Klasse da? (nur mit eigenem 501-Average) */
 function standing(c, avg) {
@@ -15,26 +16,31 @@ function standing(c, avg) {
   return avg >= top ? 'Favorit' : avg >= even ? 'Auf Augenhöhe' : 'Außenseiter';
 }
 
-/** Übersicht: oben ggf. „Turnier fortsetzen“, Feldgröße, dann die fünf Klassen (antippen = auslosen und los) */
+/** Übersicht: oben ggf. „Turnier fortsetzen“ mit Löschknopf, darunter die fünf Turnier-Kästen (immer 32 Teilnehmer) */
 export function tourneyLobbyView(myAvg) {
-  const t = S.tourney, size = SIZES.includes(ui.tSize) ? ui.tSize : 16;
-  const resume = t && !t.done ? `<button class="t-resume" data-act="tourneyRun"><span class="ct"><b>Turnier fortsetzen</b><small><span>${esc(classOf(t.cls).name)}</span> · <span>${roundName(t.cur, t.rounds.length)}</span></small></span>${icon('chevR', 2.4, 22)}</button>` : '';
-  const rows = CLASSES.map((c) => {
-    const st = standing(c, myAvg), ask = ui.tConfirm === c.id;
-    return `<button class="t-cls ${ask ? 'ask' : ''}" data-act="tStart" data-v="${c.id}">
-      <span class="t-cls-l"><b class="t-cls-n">${c.name}</b><small class="t-cls-c">${capLabel(c)}</small></span>
-      ${ask ? '<em class="t-cls-ask">Laufendes Turnier ersetzen?</em>' : st ? `<em class="t-cls-s ${st === 'Favorit' ? 'fav' : ''}">${st}</em>` : ''}
-      <i class="t-go" aria-hidden="true">›</i></button>`;
+  const t = S.tourney;
+  const resume = t && !t.done ? `<div class="t-resume-wrap">
+    <button class="t-resume" data-act="tourneyRun"><span class="t-resume-ic" aria-hidden="true">${CUP_IC}</span><span class="ct"><b>Turnier fortsetzen</b><small><span>${esc(classOf(t.cls).name)}</span> · <span>${roundName(t.cur, t.rounds.length)}</span></small></span></button>
+    <button class="t-resume-del" data-act="tDel" aria-label="Turnier löschen" title="Turnier löschen">${icon('trash', 1.8, 20)}</button>
+    <button class="t-resume-go" data-act="tourneyRun" aria-label="Turnier fortsetzen">${icon('chevR', 2.4, 22)}</button>
+  </div>` : '';
+  const cards = CLASSES.map((c, idx) => {
+    const st = standing(c, myAvg), ask = ui.tConfirm === c.id, isOpen = c.cap === null;
+    return `<button class="t-card ${isOpen ? 'is-open' : ''} ${ask ? 'ask' : ''}" style="--ti:${idx}" data-act="tStart" data-v="${c.id}">
+      <span class="t-card-ic" aria-hidden="true">${CUP_IC}</span>
+      <span class="t-card-body">
+        <b class="t-card-n">${c.name}</b>
+        <span class="t-card-avg">${capLabel(c)}</span>
+      </span>
+      <span class="t-card-r">
+        ${ask ? '<em class="t-cls-ask">Laufendes Turnier ersetzen?</em>' : st ? `<em class="t-cls-s ${st === 'Favorit' ? 'fav' : ''}">${st}</em>` : ''}
+        <i class="t-go" aria-hidden="true">›</i>
+      </span>
+    </button>`;
   }).join('');
   return `${bar('home', 'Turniere')}<main class="page t-page">
     ${resume}
-    <div class="t-opts">
-      <div class="t-size" role="radiogroup" aria-label="Teilnehmer"><span class="t-size-l">Teilnehmer</span>
-        ${SIZES.map((n) => `<button class="${n === size ? 'on' : ''}" role="radio" aria-checked="${n === size}" data-act="tSize" data-v="${n}">${n}</button>`).join('')}</div>
-      ${myAvg !== null && myAvg !== undefined ? `<span class="t-myavg"><span>Dein Ø</span> <b>${fmt(myAvg)}</b></span>` : ''}
-    </div>
-    <div class="t-list">${rows}</div>
-    <p class="t-note">K.-o.-System gegen Bots. Testversion: Die Matches werden noch ausgewürfelt, nicht gespielt, und zählen nicht in der Statistik.</p>
+    <div class="t-cards">${cards}</div>
   </main>`;
 }
 

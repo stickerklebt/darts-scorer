@@ -24,7 +24,7 @@ import { animPauseScan } from './ui/animpause.js';
 import { tabsBar, playView, tabIndex } from './ui/play.js';
 import { partyBrowseView, initPcar, pcarTap } from './ui/partybrowse.js';
 import { tourneyLobbyView, tourneyRunView, tourneyAfterRender } from './ui/tourney.js';
-import { newTourney, playRound, playToEnd, myMatch, myPath, SIZES as T_SIZES } from './tourney.js';
+import { newTourney, playRound, playToEnd, myMatch, myPath } from './tourney.js';
 import { addTile, removeTile, partyTiles } from './partygames.js';
 import { authView, landingView } from './ui/auth.js';
 import { initPromoReveal } from './ui/promo.js';
@@ -1276,16 +1276,17 @@ const actions = {
     handle(throwOne(m, d.n, d.n === 0 ? 1 : d.m));
   },
   dartInput(el) { S.prefs.dartInput = el.dataset.v; render(); },
-  /* Turniere (Play › Turniere, js/tourney.js): Übersicht → Klasse antippen = auslosen → Turnier. Ergebnisse vorerst ausgewürfelt. */
+  /* Turniere (Play › Turniere, js/tourney.js): Übersicht → Klasse antippen = auslosen (immer 32 Teilnehmer) → Turnier. */
   tourney() { S.screen = 'tourney'; ui.tConfirm = null; ui.tQuit = false; render(); window.scrollTo(0, 0); },
   tourneyRun() { if (!S.tourney) { actions.tourney(); return; } S.screen = 'tourneyRun'; ui.tQuit = false; render(); window.scrollTo(0, 0); },
-  tSize(el) { ui.tSize = Number(el.dataset.v); ui.tConfirm = null; render(); },
+  tDel() { if (!S.tourney) return; ui.modal = { type: 'tDel' }; render(); },
+  tDelForce() { S.tourney = null; ui.modal = null; ui.tConfirm = null; ui.tQuit = false; render(); toast('Turnier gelöscht'); },
   tStart(el) {
     const cls = el.dataset.v;
     // läuft schon ein Turnier: erst nachfragen (zweites Antippen ersetzt es)
     if (S.tourney && !S.tourney.done && ui.tConfirm !== cls) { ui.tConfirm = cls; render(); return; }
     ui.tConfirm = null; ui.tLast = null; ui.tQuit = false;
-    S.tourney = newTourney({ cls, size: T_SIZES.includes(ui.tSize) ? ui.tSize : 16, me: { id: S.mainId, name: nameOf(S.mainId), avg: myAvg501() } });
+    S.tourney = newTourney({ cls, size: 32, me: { id: S.mainId, name: nameOf(S.mainId), avg: myAvg501() } });
     S.screen = 'tourneyRun'; render(); window.scrollTo(0, 0);
   },
   tPlay() {
@@ -1305,7 +1306,7 @@ const actions = {
   tAgain() {
     const t = S.tourney;
     if (!t) return;
-    S.tourney = newTourney({ cls: t.cls, size: t.size, me: { id: S.mainId, name: nameOf(S.mainId), avg: myAvg501() } });
+    S.tourney = newTourney({ cls: t.cls, size: 32, me: { id: S.mainId, name: nameOf(S.mainId), avg: myAvg501() } });
     ui.tLast = null; ui.tQuit = false; render(); window.scrollTo(0, 0);
   },
   tClose() { S.tourney = null; S.screen = 'tourney'; render(); window.scrollTo(0, 0); },
