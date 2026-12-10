@@ -61,7 +61,7 @@ GitHub Pages reicht nicht mehr (kein Server → keine Anmeldung). Betrieb/Backup
 - Logik-Tests: `node tests/run.mjs` (ohne Abhängigkeiten). Vor jedem Commit grün. Neue Logik bekommt eigene Tests. `syntax.test.mjs` parst jede App-Datei (`node --check`) – ein Syntaxfehler in einem Modul macht sonst die ganze App schwarz (25.11.2026 passiert). Das Intro hat ein Sicherheitsnetz: nach spätestens 8 s oder bei Fehler wird die App freigegeben.
 - App-Icon (Tab, Home-Bildschirm, Favicon) = Start-Logo: symmetrischer Chrom-Stern auf fast Schwarz mit leichtem Schein. Erzeugt ohne Grafikprogramm mit `node tools/mkstar-icon.mjs` → `dartvader-180.png`, `dartvader-512.png`, `dartvader.svg`, `favicon.ico` (danach Version in sw.js hochzählen). Das alte `tools/mkicon.mjs` (Zielscheibe) wird nicht mehr benutzt.
 - Service Worker nur unter HTTPS (nicht auf localhost), damit lokale Tests frische Dateien sehen. `/api/` wird nie gecacht.
-  Neue Version (`controllerchange`) → App lädt sich einmal selbst neu, aber nie mitten im laufenden Spiel; beim Zurückholen
+  Neue Version (`controllerchange`) → App lädt sich einmal selbst neu, aber nie mitten im laufenden Spiel und nie in der Demo (die lebt nur bis zum Neuladen); beim Zurückholen
   der App (`visibilitychange`) wird nach Updates gesucht.
 - **Server-Regeln:** keine npm-Pakete. Neue Endpunkte in `server/src/routes/`, Eingaben in `validate.js` prüfen, Fehler als
   `HttpError` mit deutscher Meldung. Schema-Änderungen nur als neuer Eintrag am Ende von `MIGRATIONS` in `db.js`.
