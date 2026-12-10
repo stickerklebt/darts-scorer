@@ -210,23 +210,16 @@ export function promoView() {
     <!-- Wie die Apple-Startseite: übereinander gestapelte Kacheln, je Kachel EINE Aussage (Titel · eine Zeile · zwei Knöpfe · Bild),
          darunter ein Raster kleinerer Kacheln. Wer nur scrollt, kennt nach wenigen Sekunden alles Wichtige. -->
     <section id="pr-top" class="ap-tile ap-t-hero ap-dc ap-dc2">
-      <!-- Links groß der Satz, rechts frontal das iPhone mit der App -->
+      <!-- Links baut sich der Satz Zeile für Zeile auf, rechts schweben die drei Kästen aus Play (501 · Partyspiele · Turniere) schräg im Raum -->
       <div class="dc2-stage">
         <div class="dc2-left">
-          <h1 class="dc2-h"><span>Throw</span><span>like</span><span class="dc2-s">a pro.</span></h1>
-          <button class="ap-pill" data-act="promoLogin">Kostenlos anmelden</button>
+          <h1 class="dc2-h"><span class="ln" style="--i:0"><span class="w">Throw</span></span><span class="ln" style="--i:1"><span class="w">like</span></span><span class="ln" style="--i:2"><span class="w dc2-s">a pro.</span></span></h1>
+          <button class="ap-pill dc2-cta" data-act="promoLogin">Kostenlos anmelden</button>
         </div>
-        <div class="dc2-phone">
-      <div class="ap-iph">
-        <div class="ap-iph-btn l1"></div><div class="ap-iph-btn l2"></div><div class="ap-iph-btn r1"></div>
-        <div class="ap-hand2-scr" role="img" aria-label="DartVader auf dem iPhone: 501 Double Out und Partyspiele">
-          <div class="ps-status"><b>9:41</b><span></span></div>
-          <div class="ps-501">${metal501('Double Out')}</div>
-          <div class="ps-party">Partyspiele</div>
-          <div class="ps-tabs"><b>PLAY</b><span>STATS</span><span>MORE</span></div>
-          <i class="ps-island"></i>
-        </div>
-      </div>
+        <div class="dc2-float" role="img" aria-label="DartVader: 501, Partyspiele und Turniere">
+          <div class="fl fl-party" style="--d:.45s"><div class="fl-bob"><div class="fl-in ps-party">Partyspiele</div></div></div>
+          <div class="fl fl-501" style="--d:.3s"><div class="fl-bob"><div class="fl-in ps-501">${metal501('Double Out')}</div></div></div>
+          <div class="fl fl-tour" style="--d:.6s"><div class="fl-bob"><div class="fl-in ps-party">Turniere</div></div></div>
         </div>
       </div>
     </section>
