@@ -26,14 +26,14 @@ function box(r0, r1, a0, a1, m) {
   return `${f1(x0 - m)} ${f1(y0 - m)} ${f1(x1 - x0 + 2 * m)} ${f1(y1 - y0 + 2 * m)}`;
 }
 
-/** DartVader-App-Logo (4-Zacken-Stern wie in .brand) als Treffer-Markierung auf (x, y) mit Radius r */
+/** Dartvader-App-Logo (4-Zacken-Stern wie in .brand) als Treffer-Markierung auf (x, y) mit Radius r */
 function starMark(x, y, r, cls) {
   const k = r * 0.04, m = r * 0.19;
   const d = `M${f1(x)} ${f1(y - r)}C${f1(x + k)} ${f1(y - m)} ${f1(x + m)} ${f1(y - k)} ${f1(x + r)} ${f1(y)}C${f1(x + m)} ${f1(y + k)} ${f1(x + k)} ${f1(y + m)} ${f1(x)} ${f1(y + r)}C${f1(x - k)} ${f1(y + m)} ${f1(x - m)} ${f1(y + k)} ${f1(x - r)} ${f1(y)}C${f1(x - m)} ${f1(y - k)} ${f1(x - k)} ${f1(y - m)} ${f1(x)} ${f1(y - r)}Z`;
   return `<path class="${cls}" d="${d}"/>`;
 }
 
-/** Bull groß: nur das Bullseye (Kreis), Treffer als DartVader-Stern. Im Spiel rot, in der Statistik in der Farbe der eigenen Quote. */
+/** Bull groß: nur das Bullseye (Kreis), Treffer als Dartvader-Stern. Im Spiel rot, in der Statistik in der Farbe der eigenen Quote. */
 function bullSVG(spots, { tap, last, color }) {
   const m = RB * 0.5, vb = `${f1(-RB - m)} ${f1(-RB - m)} ${f1(2 * (RB + m))} ${f1(2 * (RB + m))}`;
   const fill = tap ? '#9c1d3d' : color || '#8d939b', starR = RB * 0.085;
@@ -63,7 +63,7 @@ export function spotSVG(n, spots = [], { tap = false, last = null, color = null 
     if (last) { const [x, y] = spotXY(last, th); s += starMark(x, y, 12, 'ds-dot last'); }
     return `<svg class="dspot tap" viewBox="${box(R1, R2, th - HALF, th + HALF, 30)}" data-dspot="1" data-rot="${th}" role="img" aria-label="Doppel ${n}">${s}</svg>`;
   }
-  // Statistik: nur das Doppel selbst, jeder Treffer das DartVader-Logo (4-Zacken-Stern) an seiner Stelle
+  // Statistik: nur das Doppel selbst, jeder Treffer das Dartvader-Logo (4-Zacken-Stern) an seiner Stelle
   s += `<path d="${fld}" transform="translate(3 4)" fill="#090909" opacity=".8"/><path d="${fld}" fill="${color || '#8d939b'}"/>`;
   // Leuchten + Glitzern: Glanzverlauf, ein Lichtstreif zieht langsam übers Feld, Goldrand mit Schein (Funkeln als HTML drumherum)
   s += `<defs><linearGradient id="dsSh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>

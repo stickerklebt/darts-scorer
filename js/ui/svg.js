@@ -165,7 +165,7 @@ let lineN = 0;
 export function crestLine(opts = {}) {
   const w = opts.size || 200, g = `ti${++starN}`;
   const d = chromeStarPath(100, 58, 46, 46, 46, 46); // symmetrischer Stern: alle vier Arme gleich lang
-  return `<svg class="brand" viewBox="0 0 200 150" width="${w}" aria-label="DartVader"><defs>
+  return `<svg class="brand" viewBox="0 0 200 150" width="${w}" aria-label="Dartvader"><defs>
     <linearGradient id="${g}a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".2" stop-color="#e4e7ec"/><stop offset=".36" stop-color="#a9aeb6"/><stop offset=".47" stop-color="#7c818a"/><stop offset=".56" stop-color="#d3d7dd"/><stop offset=".68" stop-color="#ffffff"/><stop offset=".84" stop-color="#c3c7ce"/><stop offset="1" stop-color="#8d929a"/></linearGradient>
     <radialGradient id="${g}c"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".35" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
     <linearGradient id="${g}t" gradientUnits="userSpaceOnUse" x1="40" y1="120" x2="70" y2="140"><stop offset="0" stop-color="#ffffff"/><stop offset=".22" stop-color="#e4e7ec"/><stop offset=".42" stop-color="#8a9099"/><stop offset=".5" stop-color="#4e535b"/><stop offset=".58" stop-color="#f4f6f9"/><stop offset=".78" stop-color="#b3b8c0"/><stop offset="1" stop-color="#ffffff"/><animateTransform attributeName="gradientTransform" type="translate" values="-60 0;60 0;-60 0" dur="9s" repeatCount="indefinite"/></linearGradient>
@@ -428,7 +428,7 @@ export const fuse = (inset = 6, secs = 24, rx = 3) => {
 /* ---------- Hero-Kulisse: feiner Strahlenkranz, Lorbeer, Sterne, Bogen-Inschrift (Kupferstich-Linien) ---------- */
 /** Hintergrund der Hero-Karte: goldener Strahlenkranz, Punktkreis, Lorbeer und Sterne (ruhig, ohne Bildmotiv). */
 /** Lang gezogener 4-Zack-Stern aus Chrom/Glas (konkave Flanken, spitze Enden) */
-/** Logo (DartVader, nach Skizze): gebogenes Feld wie ein Triple-Feld – Oberkante und Unterkante als Kreisbögen (gleicher Mittelpunkt tief darunter),
+/** Logo (Dartvader, nach Skizze): gebogenes Feld wie ein Triple-Feld – Oberkante und Unterkante als Kreisbögen (gleicher Mittelpunkt tief darunter),
     die Seiten nach innen geschwungen, alle vier Ecken spitz: oben weit nach außen, unten als „Füße“ weiter innen.
     Ein Umriss als Punktliste (Einheiten: halbe Breite ≈ 74); dieselbe Form nutzt tools/mkstar-icon.mjs. */
 export function logoPoints() {

@@ -1,4 +1,4 @@
-/* Produkt-Startseite (Apple-Produktseiten-Ästhetik für DartVader):
+/* Produkt-Startseite (Apple-Produktseiten-Ästhetik für Dartvader):
    Schwebendes iPad im dunklen Studio-Raum mit dem echten PLAY-Reiter, ruhige Statements,
    schlanke Kamera-Sektion, Statistik-Statement + interaktive Bühne, schlichte Freunde-Sektion,
    offizieller Website-Footer inkl. Instagram @dartvader.pro. */
@@ -192,6 +192,17 @@ const STAT_ROWS = [
    ['57 %', 'Checkout 2–40'], ['84 %', 'Doppel gestellt'], ['22 %', 'High Finish 3 Darts'], ['↗', 'Average-Verlauf'], ['▮▮▮', 'Verteilung der Aufnahmen'], ['184', 'Spiele in der Historie']],
 ];
 
+/** Dartboard aus gebürstetem Metall (Draufsicht): Ringe + 20 Segmentdrähte, leuchtendes Bull – per CSS flach in den Raum gekippt */
+function metalBoard() {
+  const spokes = Array.from({ length: 20 }, (_, i) => { const a = ((i * 18 + 9) * Math.PI) / 180; return `<path d="M${(100 + 16 * Math.sin(a)).toFixed(1)} ${(100 - 16 * Math.cos(a)).toFixed(1)}L${(100 + 92 * Math.sin(a)).toFixed(1)} ${(100 - 92 * Math.cos(a)).toFixed(1)}"/>`; }).join('');
+  return `<svg viewBox="0 0 200 200"><defs>
+    <radialGradient id="mbMetal" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f4f6f9"/><stop offset=".35" stop-color="#9aa0a8"/><stop offset=".55" stop-color="#e9ecf0"/><stop offset=".78" stop-color="#6b7076"/><stop offset=".9" stop-color="#d9dde2"/><stop offset="1" stop-color="#4b5056"/></radialGradient>
+    <radialGradient id="mbBull" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#ffe9ee"/><stop offset="1" stop-color="#b3243f" stop-opacity="0"/></radialGradient></defs>
+    <circle cx="100" cy="100" r="99" fill="url(#mbMetal)"/>
+    <circle cx="100" cy="100" r="92" fill="#0c0c0e"/>
+    <g fill="none" stroke="#c9ced5" stroke-width=".9"><circle cx="100" cy="100" r="92"/><circle cx="100" cy="100" r="84"/><circle cx="100" cy="100" r="56"/><circle cx="100" cy="100" r="49"/><circle cx="100" cy="100" r="16"/><circle cx="100" cy="100" r="7"/>${spokes}</g>
+    <circle cx="100" cy="100" r="22" fill="url(#mbBull)"/></svg>`;
+}
 export function promoView() {
   const lang = S.prefs.lang === 'en' ? 'en' : 'de';
   const tab = ['heatmap', 'co', 'coach'].includes(ui.promoTab) ? ui.promoTab : 'heatmap';
@@ -199,7 +210,7 @@ export function promoView() {
   return `<div class="stage promo ap">
     <header class="ap-nav">
       <div class="ap-wrap ap-nav-in">
-        <button class="ap-brand" data-act="promoJump" data-v="pr-top">${starSvg(18, 'ap-brand-ic')}<span>DartVader</span></button>
+        <button class="ap-brand" data-act="promoJump" data-v="pr-top">${starSvg(18, 'ap-brand-ic')}<span>Dartvader</span></button>
         <div class="ap-nav-act">
           <button class="ap-nav-demo" data-act="simUser">Demo ansehen</button>
           <button class="ap-nav-cta" data-act="promoLogin">Anmelden</button>
@@ -209,19 +220,24 @@ export function promoView() {
 
     <!-- Wie die Apple-Startseite: übereinander gestapelte Kacheln, je Kachel EINE Aussage (Titel · eine Zeile · zwei Knöpfe · Bild),
          darunter ein Raster kleinerer Kacheln. Wer nur scrollt, kennt nach wenigen Sekunden alles Wichtige. -->
-    <section id="pr-top" class="ap-tile ap-t-hero ap-dc ap-dc2">
-      <!-- Links baut sich der Satz Zeile für Zeile auf, rechts schweben die drei Kästen aus Play (501 · Partyspiele · Turniere) schräg im Raum -->
-      <div class="dc2-stage">
-        <b class="dc2-count" aria-hidden="true">501</b>
-        <div class="dc2-left">
-          <h1 class="dc2-h" aria-label="Throw like a pro."><span class="ln" style="--i:0"><span class="w " aria-hidden="true"><i style="--c:0">T</i><i style="--c:1">h</i><i style="--c:2">r</i><i style="--c:3">o</i><i style="--c:4">w</i></span></span><span class="ln" style="--i:1"><span class="w " aria-hidden="true"><i style="--c:0">l</i><i style="--c:1">i</i><i style="--c:2">k</i><i style="--c:3">e</i></span></span><span class="ln" style="--i:2"><span class="w dc2-s" aria-hidden="true"><i style="--c:0">a</i><i style="--c:1">&nbsp;</i><i style="--c:2">p</i><i style="--c:3">r</i><i style="--c:4">o</i><i style="--c:5">.</i></span></span></h1>
-          <button class="ap-pill dc2-cta" data-act="promoLogin">Kostenlos anmelden</button>
-        </div>
-        <div class="dc2-float" role="img" aria-label="DartVader: 501, Partyspiele und Turniere">
-          <div class="fl fl-501" style="--d:0s"><div class="fl-bob"><div class="fl-in ps-501">${metal501('Double Out')}</div></div></div>
-          <div class="fl fl-party" style="--d:.15s"><div class="fl-bob"><div class="fl-in ps-party">Partyspiele</div></div></div>
-          <div class="fl fl-tour" style="--d:.3s"><div class="fl-bob"><div class="fl-in ps-party">Turniere</div></div></div>
-        </div>
+    <!-- Hero wie ein Plakat: riesig „THROW LIKE A PRO.“, davor schwebt das App-Icon (echtes dartvader-512.png) und hüpft leicht -->
+    <section id="pr-top" class="dvh">
+      <div class="dvh-mid">
+      <h1 class="dvh-word" aria-label="Throw like a pro."><span class="dvh-ln" style="--i:0" aria-hidden="true"><span>Throw like</span></span><span class="dvh-ln" style="--i:1" aria-hidden="true"><span>a pro.</span></span></h1>
+      <div class="dvh-icon" aria-hidden="true"><div class="dvh-bob"><div class="dvh-tilt"><img src="dartvader-512.png" alt="" width="512" height="512" decoding="async"><i class="dvh-gloss"></i></div></div><i class="dvh-shadow"></i></div>
+      </div>
+      <div class="dvh-foot"><button class="ap-pill dvh-cta" data-act="promoLogin">Kostenlos anmelden</button></div>
+      <i class="dvh-scroll" aria-hidden="true"></i>
+    </section>
+
+    <!-- Drei Spielarten wie Karten über einem Sockel: links Partyspiele, Mitte 501, rechts Turniere; darunter ein Dartboard aus Metall, aus dem Licht steigt -->
+    <section id="pr-modes" class="dvm ap-rev">
+      <h2 class="dvm-h">Wähl dein Spiel.</h2>
+      <div class="dvm-stage">
+        <button class="dvm-p dvm-l" data-act="simUser" aria-label="Partyspiele in der Demo ansehen"><span class="dvm-tab">Partyspiele</span><span class="dvm-card"><b class="dvm-name">Party<br>spiele</b><small class="dvm-meta">30+ Modi · Cricket · Killer</small></span></button>
+        <button class="dvm-p dvm-c" data-act="simUser" aria-label="501 in der Demo ansehen"><span class="dvm-tab">501 Classic</span><span class="dvm-card dvm-501">${metal501('Double Out')}</span></button>
+        <button class="dvm-p dvm-r" data-act="simUser" aria-label="Turniere in der Demo ansehen"><span class="dvm-tab">Turniere</span><span class="dvm-card"><b class="dvm-name">Tur<br>niere</b><small class="dvm-meta">K.-o. gegen Bots</small></span></button>
+        <div class="dvm-base" aria-hidden="true">${metalBoard()}</div>
       </div>
     </section>
 
@@ -269,7 +285,7 @@ export function promoView() {
     <section class="ap-tile ap-t-alt ap-faq ap-rev">
       <h2 class="ap-t-h">Kurz gefragt.</h2>
       <dl class="ap-faq-l">
-        <div><dt>Was kostet DartVader?</dt><dd>Nichts. Keine Werbung, kein Abo.</dd></div>
+        <div><dt>Was kostet Dartvader?</dt><dd>Nichts. Keine Werbung, kein Abo.</dd></div>
         <div><dt>Brauche ich eine Kamera?</dt><dd>Nein. Tippen geht immer – die Kamera ist ein Extra mit deinem Handy.</dd></div>
         <div><dt>Was passiert mit meinen Daten?</dt><dd>Sie gehören dir: gesichert in deinem Konto, nie weitergegeben.</dd></div>
       </dl>
@@ -288,7 +304,7 @@ export function promoView() {
       <div class="ap-wrap">
         <div class="ap-foot-grid">
           <div class="ap-foot-brand">
-            <span class="ap-foot-logo">${starSvg(14)} <b>DartVader</b></span>
+            <span class="ap-foot-logo">${starSvg(14)} <b>Dartvader</b></span>
             <p class="ap-foot-desc">Darts-Scorer im Browser mit Kamera-Erkennung, Statistiken, Bots und über 30 Partyspielen. Kostenlos &amp; werbefrei.</p>
             <a class="ap-insta" href="https://www.instagram.com/dartvader.pro" target="_blank" rel="noopener noreferrer">${instaSvg()}<span>@dartvader.pro</span></a>
           </div>
@@ -311,7 +327,7 @@ export function promoView() {
           </div>
         </div>
         <div class="ap-foot-bot">
-          <span>© 2026 DartVader. Alle Rechte vorbehalten.</span>
+          <span>© 2026 Dartvader. Alle Rechte vorbehalten.</span>
           <div class="ap-foot-mini">
             <button data-act="legal" data-v="imprint">Impressum</button>
             <button data-act="legal" data-v="privacy">Datenschutz</button>
@@ -326,29 +342,7 @@ export function promoView() {
 
 /* Ruhige Apple-Scroll-Choreografie: Sektionen gleiten beim Erreichen des Viewports weich ins Bild */
 let revObs = null;
-/** Hero-Auftakt wie ein ausgespieltes Leg: große Zahl zählt 501 → 0 (ca. 1 s, bremst am Ende), danach steigt der Satz auf
-    und die Kästen kommen (Zeiten in CSS ab --t0). Läuft je Hero-Element genau einmal. */
-const counted = new WeakSet();
-function heroCount(reduced) {
-  const el = document.querySelector('.stage.promo .dc2-count');
-  if (!el || counted.has(el)) return;
-  counted.add(el);
-  if (reduced) { el.textContent = '0'; document.documentElement.classList.add('dv-go'); return; }
-  // erst loslegen, wenn League Gothic geladen ist (sonst läuft alles in der breiten Ersatzschrift); höchstens 0,8 s warten
-  const fontReady = document.fonts?.load ? document.fonts.load('400 100px "League Gothic"') : Promise.resolve();
-  Promise.race([fontReady, new Promise((r) => setTimeout(r, 800))]).catch(() => {}).then(() => { document.documentElement.classList.add('dv-go'); count(el); });
-}
-function count(el) {
-  const t0 = performance.now(), ms = 1000;
-  const step = (now) => {
-    const k = Math.min(1, (now - t0) / ms), e = 1 - (1 - k) ** 3;
-    el.textContent = String(Math.round(501 * (1 - e)));
-    if (k < 1) requestAnimationFrame(step);
-  };
-  requestAnimationFrame(step);
-}
 export function initPromoReveal(reduced = false) {
-  heroCount(reduced);
   const els = document.querySelectorAll('.stage.promo .ap-rev');
   if (!els.length) { revObs?.disconnect(); revObs = null; return; }
   if (reduced || typeof IntersectionObserver === 'undefined') {

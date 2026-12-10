@@ -393,7 +393,7 @@ Offen: E-Mail-Bestätigung.
 - „First to … Legs/Sets“ im Setup ist ein **Drehrad** (`js/ui/wheel.js`, `wheelHTML`/`initWheels`): einrastende Walze, Mitte gilt, Legs 1–20, Sets 1–10; antippen dreht hin, mit der Maus ziehen (mit Schwung); am Handy ein Haptik-Tick je Zahl (Android `vibrate`, iPhone über verstecktes `<input switch>`).
 - Setup-Spielerliste: kein „Du“-Schild; Hoch/Entfernen erscheinen erst nach Antippen des Spielers (`ui.prowSel`).
 - Setup-Startknopf (`.start-pill`): dunkle Pille im Stil der Reiter-Leiste (Goldrand, Innenlinie, warmer Schein, Leuchtstrich unter dem Wort), Dock ohne Goldlinie.
-- **App-Name: DartVader** (Titel, Manifest, Home-Bildschirm, Wappen-Band „DARTVADER“). Wappen (`crestLine`) in Stahl → Glut-Rot mit tiefrotem Leuchten.
+- **App-Name: Dartvader** – immer mit kleinem v, nie „DartVader“ (Wunsch 10.12.2026; Versalien „DARTVADER“ nur im Logo-Schriftzug) (Titel, Manifest, Home-Bildschirm, Wappen-Band „DARTVADER“). Wappen (`crestLine`) in Stahl → Glut-Rot mit tiefrotem Leuchten.
   Rechtlich: **keine** Star-Wars-Motive verwenden (kein Helm/Maske, kein Laserschwert, kein Imperiums-/Sith-Zeichen, kein Todesstern, keine
   Film-Schrift, keine Atem-Geräusche, keine Zitate). Nur eigene Darts-Heraldik + dunkle Farben. Der Name ist ein Wortspiel nah an einer
   geschützten Marke – vor kommerzieller Veröffentlichung juristisch prüfen lassen.
@@ -535,13 +535,13 @@ Offen: E-Mail-Bestätigung.
   Erklärung erst nach Tipp auf den Balken. Top 10 ohne mask-image (Safari schnitt ab), stehende Blende unten. Überblick: Average/Doppelquote auf Schwarz, blinkende Silbersterne
   oben links/rechts; kleine Karten nur zufällig (`hot`, `ui.ovSeed` je Öffnen) mit Rot. Spiel: Zahnrad ohne Kasten, Mikrofon + Kamera im Einstellungsfenster,
   Legs-Kästchen als Chrom-Rauten, **keine Leg-Info mit „Weiter“ mehr** (Kästchen füllt sich), Restzahl aktiv heller/inaktiv dunkler.
-  Eingabe-Scheibe: DartVader-Stern als Markierung/Mauszeiger, Bordeaux + Flaschengrün. Doppel-Abfrage ohne Strahlen/Kasten, Feld wie auf der Scheibe (Punkte + Körnung).
+  Eingabe-Scheibe: Dartvader-Stern als Markierung/Mauszeiger, Bordeaux + Flaschengrün. Doppel-Abfrage ohne Strahlen/Kasten, Feld wie auf der Scheibe (Punkte + Körnung).
   Alle kommenden Partyspiele haben eigene Chrom-Symbole (`SYMBOLS` in svg.js, `hasSymbol`).
 - **Update 26.11.2026 (11)**: Nirgends Rot unten an Karten. Doppel-Farbskala läuft an den Enden weich aus (mask). Umschalt-Titel (Average/First 9, Verteilung/Aufnahmen im Leg):
   einmal antippen öffnet das Menü. Lange auf „Stats“: nur noch der Schalter **Partyspiele mitzählen** (`statsParty`: X01-Varianten an/aus, Zeitraum-Auswahl entfällt).
   „Partyspiele“ ohne rote Striche. Kommende Partyspiele auf Play genau wie Cricket/Fußball (ohne Namensstreifen). Partyspiel-Kacheln: ab und zu huscht ein rotes Licht um den Rand (`modeRed`).
 - **Update 28.11.2026**: App-Icons heißen jetzt `dartvader-180.png`, `dartvader-512.png`, `dartvader.svg` (+ `favicon.ico`) – neue Namen, damit Safari das alte Tab-Symbol nicht weiter aus dem Cache nimmt.
-  Doppel-Abfrage: Feld 40 % kleiner, gedrückt halten → DartVader-Stern folgt dem Finger (`dsStar`), loslassen wählt. Eingabe-Scheibe am Handy: `touch-action: none`,
+  Doppel-Abfrage: Feld 40 % kleiner, gedrückt halten → Dartvader-Stern folgt dem Finger (`dsStar`), loslassen wählt. Eingabe-Scheibe am Handy: `touch-action: none`,
   Checkout-Zeile in der Karte immer reserviert (kein Springen); Lupe erscheint groß oben über den Karten (`.loupe.aim.top`). Reiter Play/Stats ohne Symbol.
 - **Play neu (28.11.2026)**: kein Label „The Game“ mehr – die 501-Kachel trägt „The Game“ als Untertitel (statt Double Out, `metal501('The Game')`), keine Zufallslinien, Titan heller.
   Darunter EIN breiter Kasten `.party-big` mit dem Wort „Partyspiele“ (füllt den Kasten, SVG `textLength`) → öffnet `partyBrowse`. Dort oben die eigenen Spiele (antippen = spielen,
@@ -669,7 +669,7 @@ Offen: E-Mail-Bestätigung.
 - Startseite: Kamera direkt nach dem Hero, danach Statistiken (nur Titel, keine Unterzeile, Schritte ohne Nummern); linkes Handy zeigt das echte Board-Foto `assets/promo/board-cam.jpg` mit grünem Erkennungsrahmen, Treffer-Kreis und REC.
 - **Turniere (10.12.2026, erste Ausbaustufe als Dummy)**: dritter Kasten auf Play unter „Partyspiele“ (`.party-big.tour-big`, Aktion `tourney`). Logik `js/tourney.js`
   (Tests `tourney.test.mjs`), Oberfläche `js/ui/tourney.js`, Screens `tourney` (Übersicht) und `tourneyRun` (Turnier), Zustand `S.tourney` (nur lokal, kein Sync, nicht in der Statistik).
-  K.-o. gegen Bots, Feld 8 · 16 · 32 (`ui.tSize`), Klassen frei wählbar: Kneipen-Cup (Ø unter 40) · Vereins-Pokal (50) · Bezirks-Open (60) · Landes-Masters (70) · DartVader Open (alle).
+  K.-o. gegen Bots, Feld 8 · 16 · 32 (`ui.tSize`), Klassen frei wählbar: Kneipen-Cup (Ø unter 40) · Vereins-Pokal (50) · Bezirks-Open (60) · Landes-Masters (70) · Dartvader Open (alle).
   Feld = bekannte Bots der Klasse + erfundene Turnier-Bots mit passendem Average; Setzliste nach Average (`seedOrder`). Legs steigend: First to 2, Viertelfinale 3, Halbfinale 4, Finale 5.
   **Noch Dummy:** „Match spielen“ würfelt die ganze Runde aus (`simMatch`: Leg für Leg logistisch nach Average-Abstand), kein echtes 501. Ausgeschieden → „Nächste Runde ansehen“/„Bis zum Sieger“.
   Ende: schlichter Sieger-Screen (kein Pokal) mit eigenem Weg, „Nochmal“/„Fertig“. Laufendes Turnier → „Turnier fortsetzen“ in der Übersicht; neue Klasse antippen fragt erst nach.
@@ -680,3 +680,6 @@ Offen: E-Mail-Bestätigung.
 - Spiel: Restzahl höchstens 40 % der Kartenbreite (`.game .sbp` ist Container, `min(1em, 40cqw)`) – auf dem iPad quer ragte sie heraus. Screenshot-Werkzeug kennt `--sizes ipad,ipadq`.
 - **Demo-Spieler hat Freunde** (`js/demofriends.js`): vier erfundene Freunde mit berechneter Statistik (simulierte 501-Spiele, `generateSimUser` mit `sigma0`), ersetzen im Demo-Modus api/friends und api/friends/:id; keine Suche/Anfragen, kein „Freund entfernen“.
 - **Checkout-Tabelle 170–41** jetzt nach der Standard-Tabelle von William Hill (news.williamhill.com/darts/checkout-table; eine offizielle PDC-Tabelle gibt es nicht): z. B. 135 Bull T15 D20, 132 Bull Bull D16, 124/123/121/119 über Single + Bull, 65 = 25 D20, 61 = 25 D18, 41–60 über D20. 40–2 unverändert.
+- **Startseite neu (10.12.2026, ersetzt den Hero mit den schwebenden Kästen)**: `.dvh` nach dem Vorbild kvartobrenovac.rs – riesig „THROW LIKE A PRO.“ (zwei Zeilen, League Gothic, Silberverlauf), dazwischen schwebt das echte App-Icon `dartvader-512.png` (hüpft `dvhBob`, kippt `dvhTilt`, Glanz, atmender Schatten), unten nur „Kostenlos anmelden“ (am Handy weg, dort gibt es den festen Knopf).
+  Danach `.dvm` nach dem Vorbild continuance.ai: „Wähl dein Spiel.“, drei quadratische Karten mit Reiter (links Partyspiele, Mitte 501 Classic, rechts Turniere; seitliche schräg zur Mitte), schweben je eigener Takt, fliegen beim Hineinscrollen ein (`.ap-rev.in`), darunter ein Dartboard aus Metall (`metalBoard()` in promo.js, per CSS flach gekippt), aus dem Bull steigt Licht. Antippen startet die Demo. Rest der Seite unverändert.
+  Startseiten-Regel `body .stage.promo *` setzt die Systemschrift – eigene Schriften dort immer mit `body .stage.promo …` + `!important`.

@@ -341,7 +341,7 @@ function spotNeeded(m, t, res) {
 let spotNext = null;
 function askSpot(sp, next) { spotNext = next; ui.dblSpot = { n: sp.n, dart: sp.dart, picked: null }; render(); }
 function spotDone() { const next = spotNext; spotNext = null; ui.dblSpot = null; render(); next?.(); }
-/* Gedrückt halten: der DartVader-Stern folgt dem Finger/der Maus, loslassen wählt die Stelle */
+/* Gedrückt halten: der Dartvader-Stern folgt dem Finger/der Maus, loslassen wählt die Stelle */
 const DS_STAR = 'M0 -1C.1 -.23 .23 -.1 1 0 .23 .1 .1 .23 0 1 -.1 .23 -.23 .1 -1 0 -.23 -.1 -.1 -.23 0 -1Z';
 function dsStar(svg, e) {
   const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY;
@@ -798,7 +798,7 @@ const actions = {
       const sp = document.createElement('div');
       sp.className = 'demo-splash';
       sp.setAttribute('role', 'status');
-      sp.setAttribute('aria-label', 'DartVader Demo startet');
+      sp.setAttribute('aria-label', 'Dartvader Demo startet');
       sp.innerHTML = `<div class="ds-spot" aria-hidden="true"></div>
         <div class="ds-core">
           <svg class="ds-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1C12.48 9.28 14.72 11.52 23 12C14.72 12.48 12.48 14.72 12 23C11.52 14.72 9.28 12.48 1 12C9.28 11.52 11.52 9.28 12 1Z" fill="currentColor"/></svg>

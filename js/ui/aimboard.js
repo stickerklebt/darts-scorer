@@ -51,7 +51,7 @@ const r2 = (v) => Math.round(v * 100) / 100;
 /** Kleiner Dartpfeil, Spitze bei (0,0), Flights schräg nach oben rechts – für Treffer und Lupe */
 /** Dart-Nummern in der ganzen App römisch */
 export const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI'];
-/** Markierung = DartVader-Logo: symmetrischer Chrom-Stern (vier gleich lange Arme), Mitte = Treffpunkt */
+/** Markierung = Dartvader-Logo: symmetrischer Chrom-Stern (vier gleich lange Arme), Mitte = Treffpunkt */
 const STAR = 'M0 -7C.7 -1.6 1.6 -.7 7 0 1.6 .7 .7 1.6 0 7 -.7 1.6 -1.6 .7 -7 0 -1.6 -.7 -.7 -1.6 0 -7Z';
 export const dartGlyph = (k = 1) => `<g class="adart astar" transform="scale(${k})">
   <circle r="5.5" fill="#fff" opacity=".18"/>

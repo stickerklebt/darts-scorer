@@ -1,6 +1,6 @@
 {
-  "name": "DartVader",
-  "short_name": "DartVader",
+  "name": "Dartvader",
+  "short_name": "Dartvader",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

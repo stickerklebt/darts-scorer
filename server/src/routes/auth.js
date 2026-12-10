@@ -113,8 +113,8 @@ export function authRoutes(r, { db, sessions, config, limits }) {
       q.resetIns.run(sha(token), u.id, now, now + config.resetMinutes * 60e3);
       const link = `${config.publicUrl}/?reset=${token}`;
       try {
-        await sendMail({ to: u.email, subject: 'DartVader: Passwort zurücksetzen',
-          text: `Hallo ${u.username},\n\nüber diesen Link legst du ein neues Passwort fest (gilt ${config.resetMinutes} Minuten, nur einmal):\n\n${link}\n\nDu hast das nicht angefordert? Dann ignoriere diese Mail einfach – dein Passwort bleibt, wie es ist.\n\nDartVader` });
+        await sendMail({ to: u.email, subject: 'Dartvader: Passwort zurücksetzen',
+          text: `Hallo ${u.username},\n\nüber diesen Link legst du ein neues Passwort fest (gilt ${config.resetMinutes} Minuten, nur einmal):\n\n${link}\n\nDu hast das nicht angefordert? Dann ignoriere diese Mail einfach – dein Passwort bleibt, wie es ist.\n\nDartvader` });
         c.log.info('password_reset_mail', { target: u.id });
       } catch (e) {
         c.log.error('password_reset_mail_failed', { target: u.id, err: e.message });

@@ -25,7 +25,7 @@ export function loadConfig(env = process.env, over = {}) {
     /** Passwort vergessen: Link in der Mail zeigt immer hierhin (nie aus dem Host-Header – sonst Link-Fälschung möglich) */
     publicUrl: 'https://darts.j-mahler.de',
     /** Mailversand über das lokale sendmail (Postfix). Zustellung/Relay regelt Postfix, nicht die App. */
-    mail: { from: 'DartVader <noreply@j-mahler.de>', sendmail: '/usr/sbin/sendmail' },
+    mail: { from: 'Dartvader <noreply@j-mahler.de>', sendmail: '/usr/sbin/sendmail' },
     resetMinutes: 60,
     ...over,
   };

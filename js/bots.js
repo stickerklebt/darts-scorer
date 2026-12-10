@@ -10,7 +10,7 @@
             start = Spielbeginn · good = eigener starker Wurf (100+ oder Finish ab 60) ·
             oppBust = Gegner überwirft · oppGood = Gegner wirft 140+ · win/lose = Spielende. */
 
-/* Eigene DartVader-Charaktere (keine Fremdmarken/Promis), streng sortiert von Ø 30 bis Ø 100 in 3er-Schritten (+ 100).
+/* Eigene Dartvader-Charaktere (keine Fremdmarken/Promis), streng sortiert von Ø 30 bis Ø 100 in 3er-Schritten (+ 100).
    Die bisherigen ids bleiben erhalten, damit alte Spiele ihre Gegner behalten. */
 export const BOTS = [
   {

@@ -1,4 +1,4 @@
-/* Statistiken teilen: die wichtigsten Kennzahlen als Bild (1080 × 1350, Hochformat für Instagram/WhatsApp) im DartVader-Look.
+/* Statistiken teilen: die wichtigsten Kennzahlen als Bild (1080 × 1350, Hochformat für Instagram/WhatsApp) im Dartvader-Look.
    Teilen über das System-Teilen-Menü (Datei), sonst Download des PNG. Reine Darstellung auf <canvas>, keine Fremdbibliothek. */
 const STAR = 'M12 1C12.48 9.28 14.72 11.52 23 12C14.72 12.48 12.48 14.72 12 23C11.52 14.72 9.28 12.48 1 12C9.28 11.52 11.52 9.28 12 1Z';
 const fmt = (v, d = 1) => (v === null || v === undefined || !Number.isFinite(v) ? '–' : v.toFixed(d).replace('.', ','));
@@ -54,7 +54,7 @@ export async function shareStats(st, name, en = false) {
   if (!blob) throw new Error('Bild konnte nicht erzeugt werden');
   const file = new File([blob], 'dartvader-statistik.png', { type: 'image/png' });
   if (navigator.canShare?.({ files: [file] })) {
-    try { await navigator.share({ files: [file], title: 'DartVader', text: en ? 'My darts stats · dartvader.pro' : 'Meine Darts-Statistik · dartvader.pro' }); return 'shared'; }
+    try { await navigator.share({ files: [file], title: 'Dartvader', text: en ? 'My darts stats · dartvader.pro' : 'Meine Darts-Statistik · dartvader.pro' }); return 'shared'; }
     catch (e) { if (e?.name === 'AbortError') return 'cancel'; }
   }
   const url = URL.createObjectURL(blob), a = document.createElement('a');

@@ -10,7 +10,7 @@ export const CLASSES = [
   { id: 'u50', name: 'Vereins-Pokal', cap: 50, lo: 34 },
   { id: 'u60', name: 'Bezirks-Open', cap: 60, lo: 42 },
   { id: 'u70', name: 'Landes-Masters', cap: 70, lo: 50 },
-  { id: 'all', name: 'DartVader Open', cap: null, lo: 40 },
+  { id: 'all', name: 'Dartvader Open', cap: null, lo: 40 },
 ];
 export const SIZES = [8, 16, 32];
 export const classOf = (id) => CLASSES.find((c) => c.id === id) || CLASSES[0];

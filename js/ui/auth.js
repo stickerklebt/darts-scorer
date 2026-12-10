@@ -73,7 +73,7 @@ export function authView() {
   return `<div class="stage auth auth-min">
     <div class="auth-crest">${crestLine({ size: 150 })}</div>
     <section class="auth-card">${body}</section>
-    ${a.step === 'email' && !storedAccount() ? '<button class="auth-back-promo" data-act="promoBack">← Was ist DartVader?</button>' : ''}
+    ${a.step === 'email' && !storedAccount() ? '<button class="auth-back-promo" data-act="promoBack">← Was ist Dartvader?</button>' : ''}
     ${legalFoot()}
   </div>`;
 }
