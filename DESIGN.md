@@ -159,8 +159,3 @@ Abzeichen nur Gold/Schwarz/Orange/Bronze, je Modus anders kombiniert (`MODE_STYL
   Weiße Verläufe stark gedämpft (Reiter-Leiste, VIP-Kästen): Glas dunkel ohne weißen Glanz, Lichtstriche nur als leiser Hauch (max. ~28 %), kein Lichtfleck im VIP.
   Linien aus der Linienzeichnung: nur ZWEI metallische Striche in der 501-Kachel zwischen Seide und Zahl, nur durch zwei zufällige Ecken (nie durch die Zahl), bei jedem Neuladen etwas anders (`silkLines`/`cornerCurve` in play.js; reagieren stark aufs selbe Licht wie die 501 – breiter heller Glanz unter Finger/Maus bzw. der Lichtbahn über die ganze Kachel, `#slL` aus metal501.js; kein wandernder Lichtpunkt: Titan-Verlauf, Glanzkante, weicher Schatten, ein Lichtpunkt gleitet entlang) – nicht mehr im App-Hintergrund. Farbe des Hintergrunds trägt `html`, `body` ist transparent. Lade-Bildschirm ohne roten Schein.
   Rot-Menge (Stand 25.11.2026 abends): Statistik nur halb so viel Rot wie zuvor (Nebel, Innenlinie, Zahlenschatten 2 Stufen, Titel fast weiß-rosé); VIP fast ohne Rot (Überschriften silbern, nur winziger roter Linienanfang, Ø mit dünnem rotem Schatten).
-
-## Startseite (vor der Anmeldung)
-- Eigene, ruhige Sprache unter `.stage.promo.dv` (siehe CLAUDE.md): League Gothic für Titel und Zahlen, Cinzel nur für Spielernamen im Scoreboard,
-  Systemschrift für Fließtext, Bordeaux `--red` als einziger Akzent, 1-px-Haarlinien (#232329), Ecken 6 px (Knöpfe) / 10 px (Panels).
-  Keine Sterne, kein Metall, kein Glow, keine Spiegelungen, keine Pill-Badges über Überschriften, kein Punkt hinter Headlines. Logo `dvMark()`.

@@ -646,19 +646,24 @@ Offen: E-Mail-Bestätigung.
 - **Server**: `static.js` prüft Lesbarkeit (sonst 404 statt abgebrochener Antwort/502); `deploy/update.sh` macht alle App-Dateien lesbar (silk.webp hatte 600).
   `metal501.js`: Null-Checks, Listener per AbortController, Lichtschleife endet, wenn die Kachel weg ist.
 - 501-Kachel ohne Seide-Hintergrund (Obsidian-Verlauf) und ohne Stoff-Animation: Intro blendet nur weich ein (`NO_SILK` in intro.js), Antippen geht direkt ins Setup (kein `heroLeave`).
-- **Startseite `.stage.promo.dv` (10.12.2026, ersetzt alle früheren `.ap-*`-Startseiten-Regeln)** (`js/ui/promo.js`, Block am Ende von screens.css):
-  ruhig und präzise statt Template-Glanz – League Gothic (`--f-num`) für Titel/Zahlen, Cinzel für Spielernamen, Apple-Systemschrift für Text, Bordeaux (`--red`) als
-  einziger Akzent, Haarlinien statt Glas/Glow, Ecken 6/10 px. **Verboten:** 4-Zacken-Stern, Bodoni/Playfair, Metall-Verläufe in Schrift, Glow-Blobs, Pill-Badges über
-  Überschriften, Punkt hinter Headlines, Spiegelungen, Laufbänder, Fake-iPhones. Logo = `dvMark()` (zwei Flügel + roter Keil). Aufbau: Leiste (DARTVADER, Anker per
-  `promoJump`, Demo, Anmelden) · Hero „Darts auf / Profi-Niveau“ mit bedienbarem 501-Scoreboard (rechnet mit `route`/`POSS` aus checkout.js; Logik `sbApply`/`sbCheckout`,
-  Tests `tests/promo.test.mjs`; Listener genau einmal je Element über ein WeakSet in `initPromoReveal`) · 01 Kamera (`assets/promo/board-cam.jpg`) · 02 Statistiken
-  (Doppel-Heatmap in Board-Reihenfolge, Average-Verlauf, 4×3-Kennzahlen-Raster) · 03 Spielmodi (4 Zeilen mit kleinem UI-Detail) · 04 FAQ · Schluss-Box · Fußzeile.
-  Alles unter `.stage.promo.dv` gekapselt, Button-Reset nur `:where(.stage.promo.dv button)`. Texte deutsch, Englisch in `i18n.js` (Block „Startseite .dv“).
-  Kein Vollbild-Splash, solange niemand angemeldet ist (Hero sofort sichtbar). Demo: `html.is-demo` gibt `header.gbar` rechts Platz für „‹ Startseite“.
+- Startseite (promo.js): Metall-Schrift (`.ap-metal`) nur noch bei der Hero-Headline; Überschriften sonst schlicht im Apple-Stil (Hervorhebung weiß, Rest grau), Kennzahlen in League Gothic weiß.
+- Startseite in **Playfair Display** (`fonts/playfair.woff2`, OFL, wie die Sticker-Seite): Überschriften und Texte normal gewichtet, ohne Sperrung, Knöpfe ohne Versalien.
+- Startseite: deutlich weniger Text (je Abschnitt ein kurzer Satz, Statistik-Zitat und Zusatzzeilen raus); Schrift-Mischung: Überschriften Playfair Display, Texte/Knöpfe Apple-Systemschrift.
+- Startseite wie apple.com: gestapelte Kacheln (`.ap-tile`: Titel · eine Zeile · zwei Knöpfe · Bild) – Hero mit iPad, Kamera, Statistiken (Heatmap + Checkout-Balken), Raster 2×2 (Partyspiele, Freunde, Bots, Mikrofon/Caller), Schluss-Kachel. Keine Tabs/Erklärtexte mehr.
+- Startseite-Raster: 4 Kacheln (Mikrofon & Caller · 30+ Partyspiele · Bots · Online; Checkout-Hilfe und Jedes Leg auf Wunsch raus), große Zahl jeweils in einem Handy-Rahmen (`.ap-phone`, fette Systemschrift, unscharfe Spiegelung darunter, kleine Pille), Handy unten angeschnitten.
+- Startseite: ein Hauptknopf „Kostenlos anmelden“/„Anmelden“, die Demo nur als leiser Link darunter („Oder erst die Demo ansehen ›“); Funktions-Kacheln ohne Knöpfe; Instagram @dartvader.pro NUR ganz unten in der Fußzeile (nicht oben in der Leiste).
+- Startseite strategisch: Hero-Versprechen = Unterschied zuerst („Kamera-Wurferkennung mit deinem Handy. Kostenlos.“), Vertrauenszeile am Knopf, Kachel „Kurz gefragt.“ (Kosten · Kamera nötig? · Daten) vor dem Schluss, am Handy klebt „Kostenlos anmelden“ unten.
 - Spiel: Restzahl (`.sbp-rem > span`) in fetter Systemschrift (SF, 800) weiß mit unscharfer Spiegelung (`::after` mit `data-n`), eingegebene Zahl ebenfalls in SF 800 – wie die Zahlen auf der Startseite.
+- Startseite-Hero: nur iPad · „Darts auf Profi-Niveau.“ (schlicht weiß, keine Metall-Schrift mehr) · „Kostenlos. Mit Kamera-Erkennung.“ · Knopf „Kostenlos anmelden“ · Link „Demo ansehen ›“ – keine Vertrauenszeile.
 - Statistik › Überblick ganz unten „Statistiken teilen“ (`js/ui/sharecard.js`): Bild 1080×1350 (Average groß, ohne Spiegelung, Raster Doppelquote · Höchstes Checkout · First 9 · 180 · Bestes Leg · Spiele, dartvader.pro), Teilen-Menü mit Datei, sonst Download.
 - Statistik › Scoring: Checkout-Quote je Rest wischt jetzt im dritten Block zusammen mit „Doppelquote gesamt“ (`ui.dblPage`); mittlerer Block nur Verteilung · Aufnahmen im Leg.
 - Spielhistorie › Papierkorb (Symbol oben rechts, Zahl = Anzahl): gelöschte Spiele landen in `S.trash` (nur auf diesem Gerät, 30 Tage, max. 100); „Zurückholen“ legt sie wieder in `S.matches` (Sync lädt sie erneut hoch, Server setzt deleted = 0), ✕ = endgültig (`restoreMatch`/`purgeMatch`/`pruneTrash` in history.js).
 - Partyspiele-Kacheln (Walze + Raster) im Stil der Play-Kästen: schwarzer Grund, drehender Silber/Bordeaux-Metallrand (bmSpin, versetzt), Namen in Silber-Metall.
+- Startseite: nie IM Fell – Grundschrift überall Apple-System (`body .stage.promo *`), Überschriften Playfair, große Zahlen League Gothic bzw. SF.
 - Haupt-Reiter: Leiste wie vorher; gewählter Reiter sehr hell (weißer Schein) mit weißem Rauch dahinter (radial, unscharf) – keine Pille, kein roter Ring.
+- Startseite › Kamera: zwei Geräte-Skizzen (Handy filmt Board · Tablet zählt automatisch, Rest 81 / T20 · 60) mit nummerierten Schritten und Code-Pille dazwischen, am Handy untereinander.
 - Demo-Spieler: eigene Streuung aufs Doppel (`dsigma` = 0,75 × sigma → Doppelquote ≈ 33 % statt 27 %) und an jedem Checkout-Doppel eine Trefferstelle (`addSpots` in demo.js; Bull als x/y). Treffer-Sterne im Doppel/Bull kleiner (6 bzw. RB × 0,085).
+- Startseite-Hero (`.ap-dc2`): links groß „THROW LIKE A PRO.“ (League Gothic, letzte Zeile Silber) mit „Kostenlos anmelden“ darunter, rechts frontal (nicht gekippt) das gezeichnete iPhone mit dem Play-Reiter, roter Schein dahinter.
+- **Startseite (10.12.2026): auf Wunsch zurück auf „Throw like a pro.“** (Stand d7fe0ed); die ruhige `.stage.promo.dv`-Version (d08cb69) ist verworfen. Davon geblieben: kein Vollbild-Splash, solange niemand angemeldet ist; `html.is-demo` gibt `header.gbar` rechts Platz für „‹ Startseite“.
+- Startseite › Statistiken: unter Heatmap/Balken „Und das ist erst der Anfang.“ + zwei gegenläufige Laufbänder mit 24 Kennzahlen-Chips (`STAT_ROWS` in promo.js), stehen still bei „Bewegung aus“.
+- Startseite: Kamera direkt nach dem Hero, danach Statistiken (nur Titel, keine Unterzeile, Schritte ohne Nummern); linkes Handy zeigt das echte Board-Foto `assets/promo/board-cam.jpg` mit grünem Erkennungsrahmen, Treffer-Kreis und REC.
