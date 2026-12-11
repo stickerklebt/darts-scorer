@@ -421,7 +421,11 @@ export const DICT = {
   'Wähl dein Spiel.': 'Pick your game.', '30+ Modi · Cricket · Killer': '30+ modes · Cricket · Killer', 'K.-o. gegen Bots': 'Knockout vs bots', 'spiele': 'games', 'Tur': 'Tourna', 'niere': 'ments', 'Partyspiele in der Demo ansehen': 'See party games in the demo', '501 in der Demo ansehen': 'See 501 in the demo', 'Turniere in der Demo ansehen': 'See tournaments in the demo',
   'Hier wählst du deinen Spielmodus.': 'Pick your game mode here.', 'Hier siehst du deine Statistiken.': 'Your stats live here.', 'Hier findest du Freunde und Einstellungen.': 'Friends and settings are here.', 'Tippen zum Weiter': 'Tap to continue', 'Kurze Einführung': 'Quick tour',
   'Tippe zum Weiterfahren': 'Tap to continue',
-  'Deine Quote': 'Your rate', 'für jedes': 'on every', 'Doppel.': 'double.', 'Und viele mehr.': 'And much more.',
+  'Deine Quote': 'Your rate', 'für': 'for', 'jedes': 'every', 'Doppel.': 'double.', 'Und viele mehr.': 'And much more.',
+  'Sei dein eigener Caller.': 'Be your own caller.', 'Nimm deine 180 auf – deine eigene Stimme ruft jeden Wurf an.': 'Record your 180 – your own voice calls every throw.',
+  'Spiel gegen Freunde.': 'Play against friends.', 'Online gegeneinander spielen, Statistiken vergleichen und live mitfiebern.': 'Play live online, compare stats and cheer along.',
+  'Cricket, Shanghai, Killer, Fußball, Bob’s 27 und mehr – alles direkt spielbar.': 'Cricket, Shanghai, Killer, Football, Bob’s 27 and more – ready to play.',
+  'Cricket in der Demo ansehen': 'See Cricket in the demo',
   'Freund hinzufügen …': 'Add friend …', 'In der Demo nicht verfügbar – melde dich an, um Freunde zu suchen.': 'Not available in the demo – sign in to search for friends.',
 };
 

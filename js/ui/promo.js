@@ -257,9 +257,8 @@ export function promoView() {
 
     <!-- Wie die Apple-Startseite: übereinander gestapelte Kacheln, je Kachel EINE Aussage (Titel · eine Zeile · zwei Knöpfe · Bild),
          darunter ein Raster kleinerer Kacheln. Wer nur scrollt, kennt nach wenigen Sekunden alles Wichtige. -->
-    <!-- Hero wie ein Plakat: riesig „THROW LIKE A PRO.“ in Chrom, dazwischen ein 3D-Chromstern, dahinter feine Dartboard-Ringe aus Silber -->
+    <!-- Hero wie ein Plakat: riesig „THROW LIKE A PRO.“ in Chrom, dazwischen der 3D-Chromstern (ohne Ringe drumherum) -->
     <section id="pr-top" class="dvh">
-      <div class="dvh-rings" aria-hidden="true">${heroRings()}</div>
       <div class="dvh-mid">
       <h1 class="dvh-word" aria-label="Throw like a pro."><span class="dvh-ln" style="--i:0" aria-hidden="true"><span>Throw like</span></span><span class="dvh-ln" style="--i:1" aria-hidden="true"><span>a pro.</span></span></h1>
       <div class="dvh-icon" aria-hidden="true"><div class="dvh-bob">${star3d()}</div><i class="dvh-shadow"></i></div>
@@ -268,41 +267,59 @@ export function promoView() {
       <i class="dvh-scroll" aria-hidden="true"></i>
     </section>
 
-    <!-- Drei Spielarten als schwebende Karten im Raum (links Partyspiele, Mitte 501, rechts Turniere), neigen sich langsam und folgen der Maus -->
+    <!-- Drei Spielarten als schwebende Karten im Raum (links Cricket, Mitte 501, rechts Turnierbaum – ohne Text darunter) -->
     <section id="pr-modes" class="dvm ap-rev">
       <h2 class="dvm-h">Wähl dein Spiel.</h2>
       <div class="dvm-stage">
-        <button class="dvm-p dvm-l" data-act="simUser" aria-label="Partyspiele in der Demo ansehen"><span class="dvm-float"><span class="dvm-slab" aria-hidden="true">${SLAB}</span><span class="dvm-card"><span class="dvm-art">${partyArt()}</span><b class="dvm-name">Partyspiele</b></span></span></button>
-        <button class="dvm-p dvm-c" data-act="simUser" aria-label="501 in der Demo ansehen"><span class="dvm-float"><span class="dvm-slab" aria-hidden="true">${SLAB}</span><span class="dvm-card dvm-501">${metal501('Klassisch')}</span></span></button>
-        <button class="dvm-p dvm-r" data-act="simUser" aria-label="Turniere in der Demo ansehen"><span class="dvm-float"><span class="dvm-slab" aria-hidden="true">${SLAB}</span><span class="dvm-card"><span class="dvm-art">${bracketArt()}</span><b class="dvm-name">Turniere</b></span></span></button>
+        <button class="dvm-p dvm-l" data-act="simUser" aria-label="Cricket in der Demo ansehen"><span class="dvm-float"><span class="dvm-slab" aria-hidden="true">${SLAB}</span><span class="dvm-card"><span class="dvm-art dvm-cricket">${metalBadge('cricket', 120)}</span></span></span></button>
+        <button class="dvm-p dvm-c" data-act="simUser" aria-label="501 in der Demo ansehen"><span class="dvm-float"><span class="dvm-slab" aria-hidden="true">${SLAB}</span><span class="dvm-card dvm-501">${metal501('')}</span></span></button>
+        <button class="dvm-p dvm-r" data-act="simUser" aria-label="Turniere in der Demo ansehen"><span class="dvm-float"><span class="dvm-slab" aria-hidden="true">${SLAB}</span><span class="dvm-card"><span class="dvm-art">${bracketArt()}</span></span></span></button>
       </div>
-      <i class="dvm-scroll" aria-hidden="true"></i>
     </section>
 
-    <!-- Statistik: links die Doppel-Heatmap der App (Beispiel eines erfahrenen Spielers) als 3D-Scheibe, leicht zum Betrachter gedreht; rechts groß der Satz -->
+    <!-- Statistik: links die Doppel-Heatmap frontal leicht nach rechts gedreht; rechts groß „Deine Quote für jedes Doppel.“ -->
     <section id="pr-stats" class="dvs ap-rev">
       <div class="dvs-stage">
         <div class="dvs-board" aria-hidden="true"><div class="dvs-float"><span class="dvs-slab">${DISC}</span><span class="dvs-face">${heatBoard(DEMO_FIELDS, null, DEMO_RATING)}</span></div><i class="dvs-shadow"></i></div>
-        <h2 class="dvs-h"><span>Deine Quote</span><span>für jedes</span><span>Doppel.</span></h2>
+        <h2 class="dvs-h"><span>Deine Quote</span><span>für <em class="dvs-em">jedes</em></span><span>Doppel.</span></h2>
       </div>
       <p class="dvs-more">Und viele mehr.</p>
-      <i class="dvm-scroll" aria-hidden="true"></i>
     </section>
 
-    <section id="pr-modes" class="ap-grid ap-rev">
-      <div class="ap-tile sm"><h3 class="ap-t-h">Mikrofon &amp; Caller.</h3><p class="ap-t-sub">Punkte ansagen. Deine Stimme als Caller.</p><div class="ap-phone" aria-hidden="true"><i class="ap-ph-isl"></i><div class="ap-ph-scr"><small>ANGESAGT</small><b class="ap-ph-n">180</b><b class="ap-ph-refl">180</b><span class="ap-ph-foot">Hundertachtzig!</span></div></div></div>
-      <div class="ap-tile sm ap-t-alt"><h3 class="ap-t-h">30+ Partyspiele.</h3><p class="ap-t-sub">Cricket, Shanghai, Killer, Bob’s 27 …</p><div class="ap-phone" aria-hidden="true"><i class="ap-ph-isl"></i><div class="ap-ph-scr"><small>PARTYSPIELE</small><b class="ap-ph-n">30+</b><b class="ap-ph-refl">30+</b><span class="ap-ph-foot">Cricket · Killer · Golf</span></div></div></div>
-      <div class="ap-tile sm ap-t-alt"><h3 class="ap-t-h">Bots von Ø 30 bis 100.</h3><p class="ap-t-sub">Ein Gegner für jede Stärke.</p><div class="ap-phone" aria-hidden="true"><i class="ap-ph-isl"></i><div class="ap-ph-scr"><small>BOT</small><b class="ap-ph-n">Ø 100</b><b class="ap-ph-refl">Ø 100</b><span class="ap-ph-foot">Der Obsidian</span></div></div></div>
-      <div class="ap-tile sm"><h3 class="ap-t-h">Online mit Freunden.</h3><p class="ap-t-sub">Statistiken vergleichen, live gegeneinander spielen.</p><div class="ap-phone" aria-hidden="true"><i class="ap-ph-isl"></i><div class="ap-ph-scr"><small>ONLINE</small><b class="ap-ph-n">2 : 1</b><b class="ap-ph-refl">2 : 1</b><span class="ap-ph-foot">Legs · live</span></div></div></div>
-    </section>
+    <!-- Fließender Feature-Bereich im gleichen Obsidian-/Chrom-Stil: 30+ Partyspiele · Eigener Caller · Spiel gegen Freunde -->
+    <section id="pr-features" class="dvf ap-rev">
+      <div class="dvf-row">
+        <div class="dvf-copy">
+          <h3 class="dvf-h">30+ Partyspiele.</h3>
+          <p class="dvf-p">Cricket, Shanghai, Killer, Fußball, Bob’s 27 und mehr – alles direkt spielbar.</p>
+        </div>
+        <div class="dvf-vis dvf-party" aria-hidden="true">
+          ${[['cricket', 'Cricket'], ['shanghai', 'Shanghai'], ['killer', 'Killer'], ['football', 'Fußball'], ['bobs27', 'Bob’s 27'], ['atc', 'Around the Clock']].map(([id, name]) => `<div class="dvf-pt">${metalBadge(id, 46)}<span>${name}</span></div>`).join('')}
+        </div>
+      </div>
 
-    <section class="ap-tile ap-t-alt ap-faq ap-rev">
-      <h2 class="ap-t-h">Kurz gefragt.</h2>
-      <dl class="ap-faq-l">
-        <div><dt>Was kostet Dartvader?</dt><dd>Nichts. Keine Werbung, kein Abo.</dd></div>
-        <div><dt>Brauche ich eine Kamera?</dt><dd>Nein. Tippen geht immer – die Kamera ist ein Extra mit deinem Handy.</dd></div>
-        <div><dt>Was passiert mit meinen Daten?</dt><dd>Sie gehören dir: gesichert in deinem Konto, nie weitergegeben.</dd></div>
-      </dl>
+      <div class="dvf-row rev">
+        <div class="dvf-copy">
+          <h3 class="dvf-h">Sei dein eigener Caller.</h3>
+          <p class="dvf-p">Nimm deine 180 auf – deine eigene Stimme ruft jeden Wurf an.</p>
+        </div>
+        <div class="dvf-vis dvf-caller" aria-hidden="true">
+          <div class="dvf-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <b class="dvf-big">180</b>
+          <span class="dvf-sub">Hundertachtzig!</span>
+        </div>
+      </div>
+
+      <div class="dvf-row">
+        <div class="dvf-copy">
+          <h3 class="dvf-h">Spiel gegen Freunde.</h3>
+          <p class="dvf-p">Online gegeneinander spielen, Statistiken vergleichen und live mitfiebern.</p>
+        </div>
+        <div class="dvf-vis dvf-friends" aria-hidden="true">
+          <div class="dvf-vs"><span>DU</span><b class="dvf-sc">2 : 1</b><span>MAX</span></div>
+          <span class="dvf-sub">501 · First to 3 Legs · live</span>
+        </div>
+      </div>
     </section>
 
     <section class="ap-tile ap-t-close ap-rev">
