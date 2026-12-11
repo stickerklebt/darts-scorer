@@ -14,6 +14,7 @@ import { icon, fuse, stars, sparkles, goldSmoke, numRing, COLORS } from './svg.j
 import { lineChart } from './charts.js';
 import { pct, dateStr } from './stats-view.js';
 import { renderDart } from './dartart.js';
+import { titanDefs } from './titanart.js';
 import { DEFAULT_SPEC } from '../../shared/dartspec.js';
 
 /** Keine Profilbilder bei Freunden: statt Initialen-Kreis steht nur der Name (chip bleibt als leerer Platzhalter) */
@@ -65,10 +66,13 @@ function confirmBlock() {
     })}</div>`);
 }
 
-/** VIP oben: Name mit Stift direkt daneben */
+/** VIP oben: Name im 3D-Titan-Look wie „Classic“/„Klassisch“ unter der 501, mit Stift direkt daneben */
 function myBanner(name) {
+  const n = String(name || '');
+  const w = Math.max(180, Math.round(n.length * 38 + 44));
+  const svg = `<svg class="bs-name-svg" viewBox="0 0 ${w} 64" aria-hidden="true"><defs>${titanDefs('vipTi', { k: 0.55, y0: 12, y1: 54, lx: w / 2, ly: -28, lz: 90 })}</defs><text x="${w / 2}" y="46" text-anchor="middle" fill="url(#vipTiG)" filter="url(#vipTiF)" translate="no">${esc(n)}</text></svg>`;
   return String(html`<div class="vip-head">
-    <button class="bs-namebox" data-act="profileOpen" aria-label="Profil bearbeiten"><span class="bs-name">${noTr(name)}</span><span class="bs-pen">${raw(icon('pen', 1.8, 20))}</span></button>
+    <button class="bs-namebox" data-act="profileOpen" aria-label="Profil bearbeiten: ${n}">${raw(svg)}<span class="bs-pen">${raw(icon('pen', 1.8, 20))}</span></button>
   </div>`);
 }
 /** Schlichter Dart (Flight links, Spitze rechts) – bewusst etwas leer, bis man seinen eigenen fotografiert */
@@ -128,43 +132,65 @@ export function friendsView() {
 }
 
 /* ---------------- Profil eines Freundes ---------------- */
-const cards = (items) => `<div class="kv">${items.map(([k, v, sub], i) => `<div class="kv-c glint ${String(sub).includes('class="rv"') ? 'has-rv' : ''}" style="--gd:-${(i * 2.3 + 1.1) % 11}s;--i:${i}"><small>${k}</small>${String(sub).includes('class="rv"') ? `<span class="kv-row"><b>${v}</b><em>${sub}</em></span>` : `<b>${v}</b>${sub ? `<em>${sub}</em>` : ''}`}</div>`).join('')}</div>`;
+const FR_UNIT = { '%': '%', D: 'Darts' };
+const frTally = (items, cls = 'two') => `<div class="tally ${cls} fr-tally">${items.map(([k, v, sub]) => {
+  const m = String(v).match(/^(.+?)\s(%|D)$/);
+  const val = m ? `${m[1]}<i>${FR_UNIT[m[2]]}</i>` : v;
+  return `<div class="tl-c"><span class="tl-l"><small class="tl-k">${k}</small>${sub ? `<em class="tl-s">${sub}</em>` : ''}</span><b class="tl-v">${val}</b></div>`;
+}).join('')}</div>`;
+const frSec = (title, body) => `<section class="ov-sec fr-sec"><h2 class="ov-sec-h">${title}</h2>${body}</section>`;
 
 export function friendView() {
   const fr = ui.friend, d = fr?.data, name = d?.user?.username || fr?.name || '';
   const head = `<header class="bar"><button class="sq" data-act="backFriends" aria-label="Zurück">${icon('chevL', 2.6)}</button><span class="bar-title">Freund</span><span class="sq ghost"></span></header>`;
-  // Kein Banner mehr: Name groß, darunter sein Dart (eingescannt oder Standard)
-  const top = String(html`<div class="fr-head"><h1 class="fr-name">${noTr(name)}</h1>
-    ${d ? html`<div class="fr-dart ${d.user?.dart || d.user?.dartSpec ? 'mine' : 'plain'}">${raw(friendDart(d.user))}</div>` : ''}</div>
-    ${d?.user?.friendsSince ? html`<p class="foot pb-since">Freunde seit ${dateStr(d.user.friendsSince)}</p>` : ''}`);
-  if (!d) return `${head}<main class="page">${top}<p class="foot">${fr?.error ? esc(fr.error) : 'Lade Statistik …'}</p></main>`;
+  const nw = Math.max(180, Math.round(String(name).length * 38 + 44));
+  const nameSvg = `<svg class="bs-name-svg fr-name-svg" viewBox="0 0 ${nw} 64" aria-hidden="true"><defs>${titanDefs('frTi', { k: 0.55, y0: 12, y1: 54, lx: nw / 2, ly: -28, lz: 90 })}</defs><text x="${nw / 2}" y="46" text-anchor="middle" fill="url(#frTiG)" filter="url(#frTiF)" translate="no">${esc(name)}</text></svg>`;
+  const top = String(html`<div class="fr-head">
+    <h1 class="fr-name-wrap" aria-label="${name}">${raw(nameSvg)}</h1>
+    ${d?.user?.friendsSince ? html`<p class="fr-since">Freunde seit ${dateStr(d.user.friendsSince)}</p>` : ''}
+    ${d ? html`<div class="fr-dart ${d.user?.dart || d.user?.dartSpec ? 'mine' : 'plain'}">${raw(friendDart(d.user))}</div>` : ''}
+  </div>`);
+  if (!d) return `${head}<main class="page friend">${top}<p class="foot">${fr?.error ? esc(fr.error) : 'Lade Statistik …'}</p></main>`;
   const st = d.stats || { total: 0, games: {} }, x = st.x501;
   const games = Object.entries(st.games || {}).sort((a, b) => b[1] - a[1]);
   let body;
   if (x) {
     const avgs = x.form.map((s) => s.avg);
-    body = `<div class="hero-stat">${goldSmoke('gsF')}${fuse(5, 12)}<small>Overall-Average · 501</small><span class="glitter">${numRing()}<b class="shimmer" data-t="${fmt(x.avg, 2)}">${fmt(x.avg, 2)}</b>${sparkles(9, 5)}</span><em>${x.matches} ${x.matches === 1 ? 'Match' : 'Matches'} · ${x.legsWon}/${x.legsTotal} Legs</em></div>
-      ${cards([
-        ['Bester Average', fmt(x.bestMatchAvg, 2)], ['First 9', fmt(x.f9, 2)],
-        ['Höchste Aufnahme', x.highestTurn ?? '–'], ['Höchstes Checkout', x.highestCo ?? '–'],
-        ['Doppelquote', pct(x.doubles.rate), rv(`${x.doubles.hits} / ${x.doubles.attempts}`)], ['Siegquote', pct(x.winRate), `${x.wins} Siege`],
-        ['180er', x.counts.t180, `140+: ${x.counts.t140} · 100+: ${x.counts.t100}`], ['Bestes Leg', x.bestLeg ? `${x.bestLeg} D` : '–', x.avgLegDarts ? `Ø ${fmt(x.avgLegDarts)} Darts` : ''],
-      ])}
-      <div class="minirow"><span><small>Matches</small><b>${x.matches}</b></span><span><small>Längste Serie</small><b>${x.bestStreak}</b></span><span><small>Lieblingsdoppel</small><b>${x.favourite ? esc(x.favourite.field) : '–'}</b></span></div>
-      <h2 class="label">Form · letzte ${x.form.length} Matches</h2>
-      <div class="has-tg">${lineChart(avgs, movingAvg(avgs), { labelL: x.form[0] ? dateStr(x.form[0].date) : '', labelR: x.form.length ? dateStr(x.form[x.form.length - 1].date) : '' })}</div>
-      <div class="form-row">${x.form.map((s) => `<span class="${s.solo ? 't' : s.won ? 'w' : 'l'}" title="${dateStr(s.date)}">${s.solo ? 'T' : s.won ? 'S' : 'N'}</span>`).join('')}</div>`;
+    body = `<section class="fr-hero">
+        <small class="fr-hero-k">Average · 501</small>
+        <b class="fr-hero-v">${fmt(x.avg, 2)}</b>
+        <em class="fr-hero-s">${x.matches} ${x.matches === 1 ? 'Match' : 'Matches'} · ${x.legsWon}/${x.legsTotal} Legs</em>
+      </section>
+      <div class="fr-duo">
+        <div class="fr-duo-c"><small>Doppelquote</small><b>${pct(x.doubles.rate)}</b><em>${x.doubles.hits} / ${x.doubles.attempts} getroffen</em></div>
+        <div class="fr-duo-c"><small>Höchstes Checkout</small><b>${x.highestCo ?? '–'}</b><em>${x.favourite ? `Lieblingsdoppel ${esc(x.favourite.field)}` : 'Noch kein Lieblingsdoppel'}</em></div>
+      </div>
+      ${frSec('Scoring', frTally([
+        ['Bester Average', fmt(x.bestMatchAvg, 2)],
+        ['First 9', fmt(x.f9, 2)],
+        ['Höchste Aufnahme', x.highestTurn ?? '–'],
+        ['180er', x.counts.t180, `140+: ${x.counts.t140} · 100+: ${x.counts.t100}`],
+      ], 'two'))}
+      ${frSec('Bilanz', frTally([
+        ['Siegquote', pct(x.winRate), `${x.wins} ${x.wins === 1 ? 'Sieg' : 'Siege'}`],
+        ['Bestes Leg', x.bestLeg ? `${x.bestLeg} D` : '–', x.avgLegDarts ? `Ø ${fmt(x.avgLegDarts)} Darts` : ''],
+        ['Längste Serie', x.bestStreak, `${x.matches} ${x.matches === 1 ? 'Match' : 'Matches'}`],
+      ], 'three'))}
+      ${frSec(`Form · letzte ${x.form.length} Matches`, `<div class="fr-panel">
+        <div class="has-tg">${lineChart(avgs, movingAvg(avgs), { labelL: x.form[0] ? dateStr(x.form[0].date) : '', labelR: x.form.length ? dateStr(x.form[x.form.length - 1].date) : '' })}</div>
+        <div class="form-row fr-badges">${x.form.map((s) => `<span class="${s.solo ? 't' : s.won ? 'w' : 'l'}" title="${dateStr(s.date)}">${s.solo ? 'T' : s.won ? 'S' : 'N'}</span>`).join('')}</div>
+      </div>`)}`;
   } else {
-    body = `<div class="empty-card"><div>${stars(3, '#08080a', 14)}<h2 class="display">Noch kein 501</h2>
-      <p>${esc(name)} hat noch kein 501-Match gespielt. Sobald das passiert, stehen hier Average, Doppelquote und Rekorde.</p></div></div>`;
+    body = `<div class="fr-panel fr-empty"><h2>Noch kein 501</h2>
+      <p>${esc(name)} hat noch kein 501-Match gespielt. Sobald das passiert, stehen hier Average, Doppelquote und Rekorde.</p></div>`;
   }
+  const playedItems = games.length ? games.slice(0, 3).map(([g, n]) => [esc(GAMES[g]?.title || g), n]) : [['Spiele', 0]];
   return `${head}<main class="page friend">
     ${top}
     ${body}
-    <h2 class="label">Gespielt</h2>
-    <div class="minirow games" style="grid-template-columns:repeat(${Math.max(1, Math.min(3, games.length))},1fr)">${games.length ? games.slice(0, 3).map(([g, n]) => `<span><small>${esc(GAMES[g]?.title || g)}</small><b>${n}</b></span>`).join('') : '<span><small>Spiele</small><b>0</b></span>'}</div>
-    <p class="foot">${st.total} ${st.total === 1 ? 'Spiel' : 'Spiele'} insgesamt${st.lastPlayed ? ` · zuletzt ${ago(st.lastPlayed)}` : ''}.</p>
-    <p class="foot">Gegen ${esc(name)} spielen: Spielen › Modus wählen › Plus › Freunde.</p>
-    ${auth.user?.demo ? '' : '<button class="btn line remove-friend" data-act="friendRemove">Freund entfernen</button>'}
+    ${frSec('Gespielt', frTally(playedItems, playedItems.length === 1 ? 'one' : playedItems.length === 2 ? 'two' : 'three'))}
+    <p class="foot fr-foot">${st.total} ${st.total === 1 ? 'Spiel' : 'Spiele'} insgesamt${st.lastPlayed ? ` · zuletzt ${ago(st.lastPlayed)}` : ''}.</p>
+    <p class="foot fr-foot">Gegen ${esc(name)} spielen: Spielen › Modus wählen › Plus › Freunde.</p>
+    ${auth.user?.demo ? '' : '<button class="fr-remove" data-act="friendRemove">Freund entfernen</button>'}
   </main>`;
 }

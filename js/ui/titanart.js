@@ -106,17 +106,20 @@ export function metalBoard(svg) {
     <linearGradient id="hbR" gradientUnits="userSpaceOnUse" x1="-${E}" y1="-${E}" x2="${E}" y2="${E}"><stop offset="0" stop-color="#3a3d43"/><stop offset=".18" stop-color="#121316"/><stop offset=".34" stop-color="#2c2f35"/><stop offset=".5" stop-color="#0b0c0e"/><stop offset=".66" stop-color="#26292e"/><stop offset=".82" stop-color="#0e0f11"/><stop offset="1" stop-color="#303339"/></linearGradient>
     <linearGradient id="hbN" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#e3e6ea"/><stop offset=".55" stop-color="#9aa0a8"/><stop offset="1" stop-color="#dfe2e6"/></linearGradient>
     <linearGradient id="hbW" gradientUnits="userSpaceOnUse" x1="-${D}" y1="-${D}" x2="${D}" y2="${D}"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#8d939b"/><stop offset=".7" stop-color="#e9ecf0"/><stop offset="1" stop-color="#5c6068"/></linearGradient>
-    <linearGradient id="hbM" gradientUnits="userSpaceOnUse" x1="-${D}" y1="-${D}" x2="${D}" y2="${D}"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".16" stop-color="#000" stop-opacity=".7"/><stop offset=".3" stop-color="#fff" stop-opacity=".55"/><stop offset=".44" stop-color="#000" stop-opacity=".8"/><stop offset=".55" stop-color="#fff" stop-opacity=".35"/><stop offset=".7" stop-color="#000" stop-opacity=".75"/><stop offset=".84" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#000" stop-opacity=".8"/></linearGradient>
-    <radialGradient id="hbMb" cx=".36" cy=".3" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset=".45" stop-color="#fff" stop-opacity=".1"/><stop offset=".7" stop-color="#000" stop-opacity=".5"/><stop offset="1" stop-color="#000" stop-opacity=".8"/></radialGradient></defs>`;
+    <linearGradient id="hbM" gradientUnits="userSpaceOnUse" x1="-${D}" y1="-${D}" x2="${D}" y2="${D}"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".16" stop-color="#000" stop-opacity=".7"/><stop offset=".3" stop-color="#fff" stop-opacity=".55"/><stop offset=".44" stop-color="#000" stop-opacity=".8"/><stop offset=".55" stop-color="#fff" stop-opacity=".35"/><stop offset=".7" stop-color="#000" stop-opacity=".75"/><stop offset=".84" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#000" stop-opacity=".8"/></linearGradient></defs>`;
   // Doppel + Bull wie eloxiertes Metall: Licht/Schatten-Bänder und feine Drehrillen, per overlay über die Farbe gelegt
-  const ringR = (D + 98) / 2, grooves = [];
+  const ringR = (D + 98) / 2, grooves = [], bullGrooves = [];
   for (let r = 98.8, k = 0; r < D; r += 1.1, k++) grooves.push(`<circle r="${r.toFixed(1)}" stroke="${k % 2 ? '#000' : '#fff'}" stroke-opacity="${k % 2 ? '.35' : '.22'}" stroke-width=".5"/>`);
+  for (let r = 1.6, k = 0; r < 11.4; r += 1.1, k++) bullGrooves.push(`<circle r="${r.toFixed(1)}" stroke="${k % 2 ? '#000' : '#fff'}" stroke-opacity="${k % 2 ? '.35' : '.22'}" stroke-width=".5"/>`);
   const metal = `<g class="hmetal" pointer-events="none">
     <circle r="${ringR}" fill="none" stroke-width="${D - 98}" stroke="url(#hbM)" style="mix-blend-mode:soft-light"/>
     <circle r="${ringR}" fill="none" stroke-width="${D - 98}" stroke="url(#hbM)" style="mix-blend-mode:overlay" opacity=".7"/>
     <g fill="none" style="mix-blend-mode:overlay">${grooves.join('')}</g>
     <circle r="98.6" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width=".6"/><circle r="${D - .6}" fill="none" stroke="#000" stroke-opacity=".55" stroke-width=".8"/>
-    <circle r="12" fill="url(#hbMb)" style="mix-blend-mode:overlay"/><circle r="11.6" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width=".5"/></g>`;
+    <circle r="12" fill="url(#hbM)" style="mix-blend-mode:soft-light"/>
+    <circle r="12" fill="url(#hbM)" style="mix-blend-mode:overlay" opacity=".7"/>
+    <g fill="none" style="mix-blend-mode:overlay">${bullGrooves.join('')}</g>
+    <circle r="11.6" fill="none" stroke="#000" stroke-opacity=".55" stroke-width=".7"/></g>`;
   const bezel = `<circle r="${E - 2.5}" fill="none" stroke-width="5" stroke="url(#hbTG)" filter="url(#hbTF)"/>
     <circle r="${D + .4}" fill="none" stroke-width=".8" stroke="url(#hbW)" stroke-opacity=".7"/>`; // äußerer Draht wie die anderen – kein zweiter Rahmen
   // Zahlenring: dasselbe Schwarz wie die Scheibe (ein Stück wie bei einer echten Scheibe), nur feine Drehrillen

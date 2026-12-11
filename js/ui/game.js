@@ -10,7 +10,7 @@ import * as SC from '../scram.js';
 import * as SB from '../shutbox.js';
 import { route, setupFor, label } from '../../shared/checkout.js';
 import { GAMES } from '../games.js';
-import { esc, fmt, pcVars, seg, quickOn } from './common.js';
+import { esc, fmt, pcVars, seg, quickOn, lastOn } from './common.js';
 import { throwerOf } from '../match.js';
 import { quickScores } from '../../shared/stats.js';
 import { icon } from './svg.js';
@@ -25,8 +25,8 @@ import { PLAYER_COLORS } from './svg.js';
 const whoText = (m, s, thrower) => (isBot(thrower) ? `${nameOf(thrower)} wirft` : isTeam(m.sides[s]) ? `${possessive(nameOf(thrower))} Wurf` : `${nameOf(thrower)} ist dran`);
 const chipCls = (d) => (d.n === 25 && d.m === 2 ? 'b' : d.m === 2 ? 'd' : '');
 
-/** Ø und Doppelquote (dieses Spiels) sind in den Einstellungen abschaltbar */
-const statsShown = (stats) => stats.filter(([k]) => !(k === 'Ø' && S.prefs.showAvg === false) && !(k === 'Doppel' && S.prefs.showDbl === false));
+/** Ø, Doppelquote und Letzte (dieses Spiels) sind in den Einstellungen abschaltbar (Letzte am Handy standardmäßig aus) */
+const statsShown = (stats) => stats.filter(([k]) => !(k === 'Ø' && S.prefs.showAvg === false) && !(k === 'Doppel' && S.prefs.showDbl === false) && !(k === 'Letzte' && !lastOn(S.prefs)));
 /** Menschen im Spiel – bei 1 gegen 1 oder nur einem echten Spieler braucht es keine „… ist dran“-Zeile */
 const humans = (m) => m.playerIds.filter((id) => !isBot(id)).length;
 export const showWho = (m) => m.sides.length > 2 && humans(m) > 1;
@@ -70,7 +70,7 @@ function scoreboard(items, cur, swap) {
       <div class="sbp-head"><span class="sbp-name">${esc(it.name)}</span>${it.extra || ''}<span class="sbp-gap"></span>${it.right}</div>
       ${it.team ? `<div class="sbp-team">${it.team}</div>` : ''}
       <div class="sbp-rem">${odoScore(it.big, `${mid}:${s}`)}<div class="sbp-co ${it.co ? '' : 'empty'}">${it.co || '&nbsp;'}</div></div>
-      <div class="sbp-stats">${it.stats.map(([k, v]) => `<span><small>${k}</small><b>${v}</b></span>`).join('')}</div>
+      ${it.stats.length ? `<div class="sbp-stats">${it.stats.map(([k, v]) => `<span><small>${k}</small><b>${v}</b></span>`).join('')}</div>` : ''}
     </div>`).join('')}</div>`;
   }
   return `<div class="rows">${items.map((it, s) => `<div class="sbr ${s === cur ? 'on' : 'off'} ${anim(s)}" style="${pcVars(s)}">
@@ -357,7 +357,7 @@ export function gameView() {
     ${m.game === 'x01' && voiceOn() ? `<div class="mic-heard ${voiceState() === 'paused' ? 'paused' : ''}">${voiceState() === 'paused' ? 'Pausiert – Mikrofon antippen' : esc(ui.micHeard || 'Ich höre zu …')}</div>` : ''}
     <header class="gbar">
       <button class="sq" data-act="home" aria-label="Übersicht">${icon('chevL', 2.6)}</button>
-      <div class="gtitle one gtap"><b>${title}</b></div>
+      <div class="gtitle one gtap">${m.game === 'x01' ? '' : `<b>${title}</b>`}</div>
       <div class="gbar-r">${m.game === 'x01' ? micBtn() : ''}<button class="sq gear-sq" data-act="gear" aria-label="Einstellungen">${icon('gear', 1.8)}</button></div>
     </header>
     <div class="gmain"><div class="gleft">${board}${ui.camPadOn ? `<div class="cam-under">${camThumb()}</div>` : ''}${hint}</div><div class="pad ${isBoard ? 'board' : ''}">${ui.camPadOn ? '' : camBar(m, thrower)}${pad}</div></div>
@@ -419,22 +419,17 @@ function dartPad(m, thrower, locked = false) {
     </div>`;
 }
 
-/** Eingabe per Scheibe: Finger halten → Lupe, loslassen setzt den Dart. Getroffene Felder leuchten. */
-function boardPad(m, thrower) {
+/** Eingabe per Scheibe: clean ohne doppelte Restzeile/gestrichelte Kästen – Scheibe so groß wie möglich, Miss & Zurück kompakt daneben */
+function boardPad(m) {
   const hits = m.pending.map((d, i) => {
     const p = ui.aimPos?.[i];
     return p ? { ...d, x: p.x, y: p.y, z: fieldAt(p.x, p.y).z } : { ...d, z: 'o' };
   });
-  const chip = (i) => {
-    const d = hits[i], now = i === hits.length;
-    if (!d) return `<div class="ahit ${now ? 'now' : ''} ${now && ui.kbDart ? 'kb' : ''}"><i>${ROMAN[i]}</i><b>${now ? (ui.kbDart || 'Jetzt') : '–'}</b></div>`;
-    return `<div class="ahit done m${d.n === 0 ? 0 : d.m}"><i>${ROMAN[i]}</i><b>${fieldName(d)}</b>${m.game === 'cricket' || d.n === 0 ? '' : `<small>${d.n * d.m}</small>`}</div>`;
-  };
-  return `${restEntry(m, thrower)}
-    <div class="ahits">${[0, 1, 2].map(chip).join('')}</div>
-    <div class="aimbox" id="dartBoard">${aimBoard(hits)}</div>
-    <div class="boardrow"><button class="dk miss" data-act="dart" data-v="0">Daneben</button>
-      <button class="dk" style="color:var(--muted);display:flex;align-items:center;justify-content:center;gap:8px" data-act="back" aria-label="Rückgängig">${icon('undo', 2.4, 24)}</button></div>
+  return `<div class="board-stage">
+      <div class="aimbox" id="dartBoard">${aimBoard(hits)}</div>
+      <button class="dk miss board-act board-miss" data-act="dart" data-v="0">Miss</button>
+      <button class="dk board-act board-undo" data-act="back" aria-label="Rückgängig">${icon('undo', 2.4, 20)}</button>
+    </div>
     ${m.game === 'x01' ? '<p class="kbd-hint">Tastatur: T20 · D16 · S5 · B = Bull · 0 = daneben</p>' : ''}`;
 }
 

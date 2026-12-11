@@ -197,7 +197,7 @@ function moreTab(st, pid) {
   const lc = legCurve(matchesOf(S.matches, pid, S.statsPeriod), pid);
   const all = [
     historyCharts(st, pid),
-    `<div class="ch-stack">${doubleChart(st, pid)}${coRangeChart(st, 'Checkout-Quote je Rest')}${distChart(st, 'Verteilung der Aufnahmen')}${chartBox('Aufnahmen im Leg', `Ø Punkte je Aufnahme von 501 bis 170${lc.avgTurns ? ` · im Schnitt ${fmt(lc.avgTurns, 1)} Aufnahmen` : ''}`, legCurveChart(lc.points))}</div>`,
+    `<div class="ch-stack">${doubleChart(st, pid)}${distChart(st, 'Verteilung der Aufnahmen')}${chartBox('Aufnahmen im Leg', `Ø Punkte je Aufnahme von 501 bis 170${lc.avgTurns ? ` · im Schnitt ${fmt(lc.avgTurns, 1)} Aufnahmen` : ''}`, legCurveChart(lc.points))}${coRangeChart(st, 'Checkout-Quote je Rest')}</div>`,
   ].join('');
   return block('', all);
 }
