@@ -182,6 +182,7 @@ export const T = {
   },
   'ck.decline': { de: 'Ablehnen', en: 'Decline', nl: 'Weigeren' },
   'ck.allow': { de: 'Erlauben', en: 'Allow', nl: 'Toestaan' },
+  'ck.close': { de: 'Schließen', en: 'Close', nl: 'Sluiten' },
 };
 
 const LANG_NAME = { de: 'Deutsch', en: 'English', nl: 'Nederlands' };

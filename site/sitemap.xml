@@ -2,30 +2,29 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://dartvader.pro/de/</loc>
+    <lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://dartvader.pro/de/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dartvader.pro/en/"/>
     <xhtml:link rel="alternate" hreflang="nl" href="https://dartvader.pro/nl/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://dartvader.pro/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dartvader.pro/en/"/>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://dartvader.pro/en/</loc>
+    <lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://dartvader.pro/de/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dartvader.pro/en/"/>
     <xhtml:link rel="alternate" hreflang="nl" href="https://dartvader.pro/nl/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://dartvader.pro/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dartvader.pro/en/"/>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://dartvader.pro/nl/</loc>
+    <lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://dartvader.pro/de/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dartvader.pro/en/"/>
     <xhtml:link rel="alternate" hreflang="nl" href="https://dartvader.pro/nl/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://dartvader.pro/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dartvader.pro/en/"/>
     <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://dartvader.pro/play/</loc>
-    <priority>0.6</priority>
   </url>
 </urlset>

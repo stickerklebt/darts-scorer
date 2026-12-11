@@ -193,25 +193,54 @@ function stopTracking() {
   clearCookie('dv_aid');
 }
 
-function initConsent(root) {
+function initConsent(root, reduced) {
   const box = document.getElementById('dv-cookie');
-  if (!box) return { open: () => {} };
+  if (!box) return { open: () => {}, close: () => {}, apply: () => {} };
   const btns = [...box.querySelectorAll('[data-act="consent"]')];
+  let closeTimer = 0;
 
   const syncPressed = () => {
     const cur = getCookie('dv_consent');
+    box.dataset.decided = cur ? '1' : '0';
     btns.forEach((b) => b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === cur)));
   };
 
+  const syncHeight = () => {
+    if (box.hidden) return;
+    const h = Math.ceil(box.getBoundingClientRect().height);
+    if (h > 0) document.documentElement.style.setProperty('--ck-h', `${h}px`);
+  };
+
   const open = (focus) => {
+    clearTimeout(closeTimer);
+    box.classList.remove('is-closing');
     syncPressed();
     box.hidden = false;
+    syncHeight();
+    document.documentElement.classList.add('ck-open');
+    requestAnimationFrame(syncHeight);
     if (focus) btns[0]?.focus();
+  };
+
+  const close = () => {
+    if (box.hidden || box.classList.contains('is-closing')) return;
+    document.documentElement.classList.remove('ck-open');
+    document.documentElement.style.removeProperty('--ck-h');
+    if (reduced) {
+      box.hidden = true;
+      return;
+    }
+    box.classList.add('is-closing');
+    closeTimer = setTimeout(() => {
+      box.hidden = true;
+      box.classList.remove('is-closing');
+    }, 220);
   };
 
   const apply = (val) => {
     setCookie('dv_consent', val, CONSENT_TTL);
-    box.hidden = true;
+    syncPressed();
+    close();
     if (val === 'stats') {
       if (!getCookie('dv_aid')) setCookie('dv_aid', makeVisitorId(), CONSENT_TTL);
       startTracking(root);
@@ -224,7 +253,7 @@ function initConsent(root) {
   if (cur === 'stats') startTracking(root);
   else if (cur !== 'essential') setTimeout(() => { if (!getCookie('dv_consent')) open(false); }, 450);
 
-  return { open, apply, box };
+  return { open, close, apply, syncHeight, box };
 }
 
 
@@ -379,7 +408,7 @@ function boot() {
   const reduced = Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
 
   hydrateSlots(root);
-  const consent = initConsent(root);
+  const consent = initConsent(root, reduced);
   fitHero(root);
   initCtaGuard(root);
   // Ab und zu Bordeaux im Text: letztes Wort der markierten Überschriften („Caller“, „Freunde“), Satzzeichen bleibt Titan
@@ -398,8 +427,14 @@ function boot() {
 
   // Hero bei Breitenwechsel neu einpassen (Safari meldet beim Scrollen durch die Adressleiste ständig resize – nur Breite zählt)
   let lastW = window.innerWidth;
-  window.addEventListener('resize', () => { if (window.innerWidth !== lastW) { lastW = window.innerWidth; fitHero(root); } });
-  document.fonts?.ready?.then(() => fitHero(root));
+  window.addEventListener('resize', () => {
+    if (window.innerWidth !== lastW) {
+      lastW = window.innerWidth;
+      fitHero(root);
+      consent.syncHeight?.();
+    }
+  });
+  document.fonts?.ready?.then(() => { fitHero(root); consent.syncHeight?.(); });
 
   // Zentrale Klick-Delegation
   document.addEventListener('click', (e) => {
@@ -413,7 +448,12 @@ function boot() {
     }
 
     const btn = target.closest('[data-act]');
-    if (!btn) return;
+    if (!btn) {
+      if (consent.box && !consent.box.hidden && getCookie('dv_consent') && !target.closest('#dv-cookie')) {
+        consent.close();
+      }
+      return;
+    }
     const act = btn.getAttribute('data-act');
 
     if (act === 'lang') {
@@ -431,12 +471,14 @@ function boot() {
       consent.apply(choice);
     } else if (act === 'cookieSettings') {
       consent.open(true);
+    } else if (act === 'cookieClose') {
+      consent.close();
     }
   });
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && consent.box && !consent.box.hidden && getCookie('dv_consent')) {
-      consent.box.hidden = true;
+      consent.close();
     }
   });
 }

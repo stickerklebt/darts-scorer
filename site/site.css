@@ -563,13 +563,15 @@ a { color: inherit; text-decoration: none; touch-action: manipulation; }
   .promo .dvh-mid.gone { opacity: 0; transform: translateY(-24px) scale(.97); }
   .promo .dvh-foot { position: fixed; bottom: calc(env(safe-area-inset-bottom, 0px) + 28px); pointer-events: none; flex-wrap: nowrap; gap: 10px; padding-inline: 14px; }
   .promo .dvh-cta {
-    pointer-events: auto; min-height: 54px; padding-inline: 28px; font-size: 16px; font-weight: 600;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 0 0 1px var(--ap-bx-ring), 0 14px 34px rgba(0, 0, 0, .7), 0 0 0 6px rgba(0, 0, 0, .28);
+    pointer-events: auto; min-height: 50px; padding-inline: 26px; font-size: 16px; font-weight: 600;
+    border: 0;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, .65);
   }
   .promo .dvh-demo {
-    pointer-events: auto; min-height: 54px; padding-inline: 22px; font-size: 16px; font-weight: 600;
-    background: rgba(14, 15, 19, .86); border-color: rgba(255, 255, 255, .28);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 14px 34px rgba(0, 0, 0, .7), 0 0 0 6px rgba(0, 0, 0, .24);
+    pointer-events: auto; min-height: 50px; padding-inline: 22px; font-size: 16px; font-weight: 600;
+    background: #202026; border: 0;
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, .65);
   }
   .promo .dvh-demo-lg { display: none; }
   .promo .dvh-demo-sm { display: inline; }
@@ -808,58 +810,115 @@ html.no-motion .promo .mic-body, html.no-motion .promo .mic-sh { animation: none
   .dv-legal-tabs { gap: 18px; width: 100%; overflow-x: auto; }
 }
 
-/* ---------- Dezentes Cookie-Banner unten rechts (.dv-ck) ---------- */
+/* ---------- Dezentes Cookie-Banner: Desktop unten rechts, Handy als natives Bottom-Sheet (.dv-ck) ---------- */
 .dv-ck {
-  position: fixed; right: 24px; bottom: 24px; z-index: 55;
-  width: min(440px, calc(100vw - 36px)); padding: 24px 24px 22px;
-  border-radius: 20px;
-  background: rgba(14, 15, 19, .93);
-  -webkit-backdrop-filter: blur(22px) saturate(1.25);
-  backdrop-filter: blur(22px) saturate(1.25);
-  border: 1px solid rgba(255, 255, 255, .15);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1), 0 24px 56px rgba(0, 0, 0, .78);
+  position: fixed;
+  right: max(24px, env(safe-area-inset-right, 0px));
+  bottom: max(24px, env(safe-area-inset-bottom, 0px));
+  z-index: 55;
+  width: min(420px, calc(100vw - 36px)); padding: 20px 20px 18px;
+  border-radius: 18px; border: 0;
+  background: rgba(22, 22, 26, .94);
+  -webkit-backdrop-filter: blur(24px) saturate(1.35);
+  backdrop-filter: blur(24px) saturate(1.35);
+  box-shadow: 0 20px 56px rgba(0, 0, 0, .78);
   color: #f5f5f7;
   font-family: var(--ap-disp);
+  overscroll-behavior: contain;
   animation: dvCkIn .24s cubic-bezier(.16, 1, .3, 1);
+  transition: opacity .2s ease, transform .22s cubic-bezier(.4, 0, 1, 1);
 }
 .dv-ck[hidden] { display: none; }
+.dv-ck.is-closing { opacity: 0; transform: translateY(12px); pointer-events: none; }
+.dv-ck-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
 .dv-ck-h {
-  margin: 0 0 8px; font-family: var(--ap-hd); font-size: 17px; font-weight: 600;
+  margin: 0; font-family: var(--ap-hd); font-size: 16px; font-weight: 600;
   letter-spacing: -.01em; color: #f5f5f7;
 }
+.dv-ck-meta { display: inline-flex; align-items: center; gap: 10px; flex: none; }
+.dv-ck-link {
+  padding: 4px 2px; font-size: 13px; color: rgba(245, 245, 247, .56);
+  text-decoration: none; white-space: nowrap; transition: color .18s;
+}
+.dv-ck-link:hover { color: #f5f5f7; }
+.dv-ck-x {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 28px; height: 28px; margin: -4px -4px -4px 0; border-radius: 999px; border: 0;
+  color: rgba(245, 245, 247, .64); background: rgba(255, 255, 255, .09);
+  transition: background .18s, color .18s;
+}
+.dv-ck:not([data-decided="1"]) .dv-ck-x { display: none; }
 .dv-ck-p {
-  margin: 0; font-size: 14.5px; line-height: 1.55; color: rgba(245, 245, 247, .74);
+  margin: 0; font-size: 14px; line-height: 1.5; color: rgba(245, 245, 247, .64);
 }
-.dv-ck-p a {
-  color: #f5f5f7; text-decoration: underline; text-underline-offset: 3px;
-  text-decoration-color: rgba(245, 245, 247, .42); white-space: nowrap;
-}
-.dv-ck-p a:hover { color: #ffffff; text-decoration-color: #ffffff; }
-.dv-ck-act { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+.dv-ck-act { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
 .dv-ck-btn {
-  height: 44px; padding: 0 18px; border-radius: 999px;
-  font-family: var(--ap-disp); font-size: 14.5px; font-weight: 600; letter-spacing: .01em;
-  color: #f5f5f7; background: rgba(255, 255, 255, .07);
-  border: 1px solid rgba(255, 255, 255, .18);
-  transition: background .18s, border-color .18s, color .18s;
+  height: 44px; padding: 0 16px; border-radius: 12px; border: 0;
+  font-family: var(--ap-disp); font-size: 14.5px; font-weight: 600; letter-spacing: .005em;
+  color: rgba(245, 245, 247, .92); background: rgba(255, 255, 255, .1);
+  white-space: nowrap;
+  transition: background .18s, color .18s, transform .1s, opacity .1s;
 }
 .dv-ck-btn.is-allow {
-  background: rgba(255, 255, 255, .15); border-color: rgba(255, 255, 255, .32); color: #ffffff;
+  background: rgba(255, 255, 255, .19); color: #ffffff;
 }
 .dv-ck-btn[aria-pressed="true"] {
-  border-color: rgba(226, 88, 116, .75); background: rgba(179, 36, 63, .22);
+  background: linear-gradient(180deg, hsl(calc(348deg + var(--acc-dh)) 56% 37%) 0%, hsl(calc(346deg + var(--acc-dh)) 66% 25%) 100%);
+  color: #ffffff;
 }
+.dv-ck-btn:active { transform: scale(.97); opacity: .88; }
 @media (hover: hover) {
-  .dv-ck-btn:hover { background: rgba(255, 255, 255, .22); border-color: rgba(255, 255, 255, .44); color: #ffffff; }
+  .dv-ck-btn:hover { background: rgba(255, 255, 255, .16); color: #ffffff; }
+  .dv-ck-btn.is-allow:hover { background: rgba(255, 255, 255, .26); }
+  .dv-ck-btn[aria-pressed="true"]:hover { filter: brightness(1.12); }
+  .dv-ck-x:hover { background: rgba(255, 255, 255, .16); color: #ffffff; }
 }
+.dv-ck :is(a, button):focus:not(:focus-visible) { outline: none; }
 .dv-ck :is(a, button):focus-visible {
-  outline: 2px solid rgba(245, 245, 247, .8); outline-offset: 2px;
+  outline: 2px solid rgba(245, 245, 247, .65); outline-offset: 2px;
 }
 @keyframes dvCkIn { from { opacity: 0; transform: translateY(10px); } }
+@keyframes dvCkSheetIn { from { opacity: 0; transform: translateY(100%); } to { opacity: 1; transform: translateY(0); } }
 @media (max-width: 600px) {
+  /* „Jetzt spielen“ & „Demo“ bleiben IMMER bedienbar: solange das kompakte Cookie-Sheet offen ist, rücken sie genau darüber */
+  .promo .dvh-foot { transition: bottom .3s cubic-bezier(.16, 1, .3, 1); }
+  html.ck-open .promo .dvh-foot { bottom: calc(var(--ck-h, 134px) + 12px); }
   .dv-ck {
-    left: 14px; right: 14px; width: auto; padding: 20px 18px 18px; border-radius: 18px;
-    bottom: calc(env(safe-area-inset-bottom, 0px) + 96px);
+    left: 0; right: 0; bottom: 0; width: auto; border: 0;
+    padding: 14px max(16px, calc(env(safe-area-inset-right, 0px) + 14px)) calc(env(safe-area-inset-bottom, 0px) + 12px) max(16px, calc(env(safe-area-inset-left, 0px) + 14px));
+    border-radius: 20px 20px 0 0;
+    background: #16161a;
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+    box-shadow: 0 -10px 32px rgba(0, 0, 0, .65);
+    animation: dvCkSheetIn .3s cubic-bezier(.16, 1, .3, 1);
   }
+  .dv-ck.is-closing {
+    opacity: 0; transform: translateY(100%);
+    transition: transform .22s cubic-bezier(.4, 0, 1, 1), opacity .18s ease;
+  }
+  .dv-ck-top { margin-bottom: 4px; gap: 8px; }
+  .dv-ck-h { font-size: 14px; line-height: 1.25; }
+  .dv-ck-link { font-size: 12.5px; }
+  .dv-ck-x { width: 28px; height: 28px; }
+  .dv-ck-p { font-size: 12.5px; line-height: 1.42; }
+  .dv-ck-act { gap: 8px; margin-top: 12px; }
+  .dv-ck-btn { height: 42px; padding: 0 12px; font-size: 14px; border-radius: 12px; }
 }
-@media (prefers-reduced-motion: reduce) { .dv-ck { animation: none; } }
+@media (max-height: 500px) and (pointer: coarse) {
+  .dv-ck {
+    left: 0; right: 0; bottom: 0; width: auto; border: 0;
+    padding: 10px max(16px, calc(env(safe-area-inset-right, 0px) + 14px)) calc(env(safe-area-inset-bottom, 0px) + 10px) max(16px, calc(env(safe-area-inset-left, 0px) + 14px));
+    border-radius: 16px 16px 0 0;
+    animation: dvCkSheetIn .26s cubic-bezier(.16, 1, .3, 1);
+  }
+  .dv-ck.is-closing { transform: translateY(100%); }
+  .dv-ck-top { margin-bottom: 3px; }
+  .dv-ck-h { font-size: 13.5px; }
+  .dv-ck-link { font-size: 12px; }
+  .dv-ck-p { font-size: 12px; line-height: 1.35; }
+  .dv-ck-act { margin-top: 8px; }
+  .dv-ck-btn { height: 38px; font-size: 13.5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dv-ck, .promo .dvh-foot { animation: none; transition: none; }
+}

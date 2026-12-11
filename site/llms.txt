@@ -1,0 +1,38 @@
+# Dartvader
+
+> Dartvader is a free, ad-free browser-based darts scorer and statistics web app (PWA) for 501/X01, Cricket, 32-player tournaments, AI bots, online matches against friends, and 30+ party and training games.
+
+## Key Facts
+- **Website:** https://dartvader.pro
+- **Web App:** https://dartvader.pro/play/
+- **Instant Live Demo (no account required):** https://dartvader.pro/play/?demo=1
+- **Price:** Free (EUR 0), no ads, no paywall, no subscription
+- **Platforms:** Runs in any modern browser on iOS (iPhone, iPad), Android, macOS, Windows, and Linux; installable as a Home Screen PWA with offline support
+- **Languages:** English (`/en/`), German (`/de/`), Dutch (`/nl/`)
+- **Score Input:** Visit total via keypad, per-dart input on an interactive dartboard, or hands-free voice input
+
+## Core Features
+- **501 & X01 Scorer:** Configurable starting score, Double Out / Straight Out, First-to Legs/Sets, and dynamic checkout suggestions tailored to your preferred double (D16, D18, D20).
+- **Pro-Level Statistics:** Interactive double hit-rate heatmap across every double (D1–D20 and Bull), 3-dart average, first-9 average, checkout percentage, 180 / 140+ / 100+ counts, best leg, form trends, and full match history.
+- **Tournaments (up to 32 Players):** Knockout tournament brackets for clubs and home nights, including average-matched bot opponents.
+- **AI Bots:** Practice against computer opponents across realistic average classes.
+- **Online Matches Against Friends:** Add friends, compare statistics, and play live head-to-head matches from separate boards.
+- **Custom Voice Caller:** Record your own score announcements (up to 180) and hear your own voice call out visits during matches.
+- **Account Sync & Demo:** One free account syncs match history and stats across all devices; visitors can try the full app with one year of sample matches via the no-account demo.
+
+## Included Game Modes (30+)
+- **Classic:** 501 / X01
+- **Cricket Variants:** Cricket, Tactics (20–10), Cut-Throat Cricket, Mickey Mouse, Scram, English Cricket
+- **Training Modes:** Bob's 27, 121 Checkout Training, Around the Clock, Bermuda Triangle (Halve It), Century, Dragon Hunt, Challenge
+- **Party & Group Games:** Killer, Shanghai, Football, Baseball, Golf, Gotcha (301), Nine Lives, Tic Tac Toe, Hare & Hound, Fives, Knockout, Overbid / Beat the Previous, Horse Race, Shut the Box
+
+## Official Pages
+- [Dartvader (English)](https://dartvader.pro/en/): Main overview in English
+- [Dartvader (Deutsch)](https://dartvader.pro/de/): Hauptseite auf Deutsch
+- [Dartvader (Nederlands)](https://dartvader.pro/nl/): Hoofdpagina in het Nederlands
+- [Launch Web App](https://dartvader.pro/play/): Sign in, register, or try the interactive demo
+- [Interactive Demo](https://dartvader.pro/play/?demo=1): Explore Dartvader immediately with sample stats and matches
+
+## Links & Contact
+- **Instagram:** https://www.instagram.com/dartvader.pro
+- **Contact:** kontakt@dartvader.pro

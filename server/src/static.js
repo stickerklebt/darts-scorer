@@ -10,15 +10,16 @@ import { LEGAL_ROUTES } from '../../shared/legal-data.js';
 /** Explizit gemappte Einzelrouten (Website unter /, PWA-App unter /play/, SEO-Dateien und Service Worker) */
 const EXACT = new Map([
   ['robots.txt', { file: 'site/robots.txt', type: 'text/plain; charset=utf-8', cache: 'public, max-age=86400' }],
+  ['llms.txt', { file: 'site/llms.txt', type: 'text/plain; charset=utf-8', cache: 'public, max-age=86400' }],
   ['sitemap.xml', { file: 'site/sitemap.xml', type: 'application/xml; charset=utf-8', cache: 'public, max-age=86400' }],
-  ['play/', { file: 'play/index.html', type: 'text/html; charset=utf-8', cache: 'no-cache' }],
-  ['play/index.html', { file: 'play/index.html', type: 'text/html; charset=utf-8', cache: 'no-cache' }],
+  ['play/', { file: 'play/index.html', type: 'text/html; charset=utf-8', cache: 'no-cache', robots: 'noindex, follow' }],
+  ['play/index.html', { file: 'play/index.html', type: 'text/html; charset=utf-8', cache: 'no-cache', robots: 'noindex, follow' }],
   ['play/manifest.webmanifest', { file: 'play/manifest.webmanifest', type: 'application/manifest+json; charset=utf-8', cache: 'no-cache' }],
   ['play/sw.js', { file: 'play/sw.js', type: 'text/javascript; charset=utf-8', cache: 'no-cache', swScope: '/play/' }],
   ['sw.js', { file: 'sw.js', type: 'text/javascript; charset=utf-8', cache: 'no-cache', swScope: '/' }],
 ]);
 
-const ROOT_FILES = new Set(['dartvader-180.png', 'dartvader-512.png', 'dartvader.svg', 'favicon.ico']);
+const ROOT_FILES = new Set(['dartvader-180.png', 'dartvader-512.png', 'dartvader-og.png', 'dartvader.svg', 'favicon.ico']);
 const DIRS = new Set(['site', 'play', 'css', 'js', 'shared', 'fonts', 'bots', 'assets']);
 const MIME = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8',
@@ -79,10 +80,10 @@ export function createStatic(appDir, { onSiteView } = {}) {
     }
     if (rel === 'site/index.html') return false; // nur die Vorlage mit {{…}} – nie roh ausliefern
 
-    let target, type, cache, swScope;
+    let target, type, cache, swScope, robots;
     const exact = EXACT.get(rel);
     if (exact) {
-      ({ file: target, type, cache, swScope } = exact);
+      ({ file: target, type, cache, swScope, robots } = exact);
     } else {
       const top = rel.split('/')[0];
       if (!(ROOT_FILES.has(rel) || (DIRS.has(top) && rel.includes('/')))) return false;
@@ -104,6 +105,7 @@ export function createStatic(appDir, { onSiteView } = {}) {
     const etag = `W/"${st.size.toString(16)}-${Math.floor(st.mtimeMs).toString(16)}"`;
     const headers = { 'Content-Type': type, 'Cache-Control': cache, ETag: etag, 'Last-Modified': st.mtime.toUTCString() };
     if (swScope) headers['Service-Worker-Allowed'] = swScope;
+    if (robots) headers['X-Robots-Tag'] = robots;
     if (req.headers['if-none-match'] === etag) { res.writeHead(304, headers); res.end(); return true; }
     res.writeHead(200, { ...headers, 'Content-Length': st.size });
     if (req.method === 'HEAD') { res.end(); return true; }
