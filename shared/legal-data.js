@@ -7,10 +7,10 @@
    Die eigenständigen Rechtstext-Seiten senden noindex, nofollow, damit Name & Adresse nicht bei Google landen. */
 
 export const OP = {
-  name: '',    // z. B. 'Max Mustermann'
-  street: '',  // z. B. 'c/o Impressumsservice, Musterstraße 1'
-  city: '',    // z. B. '12345 Musterstadt'
-  mail: '',    // z. B. 'kontakt@dartvader.pro'
+  name: 'Lasse Zippan & Jannick Mahler',
+  street: '',
+  city: '',
+  mail: 'kontakt@dartvader.pro',
 };
 
 export const LEGAL_UPDATED = { de: 'Dezember 2026', en: 'December 2026' };
@@ -95,6 +95,7 @@ function operatorLineEn() {
 
 function buildDe() {
   const name = clean(OP.name);
+  const hasAddr = Boolean(clean(OP.street) || clean(OP.city));
   const contactLines = hasOperatorMail()
     ? `<p>E-Mail: ${mailHtml('de')}<br>Instagram: <a href="${INSTAGRAM_URL}" target="_blank" rel="noopener noreferrer">@dartvader.pro</a></p>`
     : `<p>Direktnachricht über Instagram: <a href="${INSTAGRAM_URL}" target="_blank" rel="noopener noreferrer">@dartvader.pro</a></p>`;
@@ -111,7 +112,7 @@ function buildDe() {
         ${operatorAddressDe()}
         <h4>Kontakt</h4>
         ${contactLines}
-        ${name ? `<h4>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h4><p>${esc(name)}, Anschrift wie oben</p>` : ''}
+        ${name ? `<h4>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h4><p>${esc(name)}${hasAddr ? ', Anschrift wie oben' : ''}</p>` : ''}
         <h4>Haftung für Inhalte und externe Links</h4>
         <p>Die Inhalte dieser Web-App werden mit Sorgfalt erstellt und gepflegt. Für Richtigkeit, Vollständigkeit und Aktualität übernehmen wir dennoch keine Gewähr. Für Inhalte verlinkter externer Seiten (z. B. Instagram) sind ausschließlich deren jeweilige Betreiber verantwortlich.</p>
         <h4>Urheberrecht</h4>
@@ -169,6 +170,7 @@ function buildDe() {
 
 function buildEn() {
   const name = clean(OP.name);
+  const hasAddr = Boolean(clean(OP.street) || clean(OP.city));
   const contactLines = hasOperatorMail()
     ? `<p>Email: ${mailHtml('en')}<br>Instagram: <a href="${INSTAGRAM_URL}" target="_blank" rel="noopener noreferrer">@dartvader.pro</a></p>`
     : `<p>Direct message via Instagram: <a href="${INSTAGRAM_URL}" target="_blank" rel="noopener noreferrer">@dartvader.pro</a></p>`;
@@ -185,7 +187,7 @@ function buildEn() {
         ${operatorAddressEn()}
         <h4>Contact</h4>
         ${contactLines}
-        ${name ? `<h4>Responsible for content (§ 18 (2) MStV)</h4><p>${esc(name)}, address as above</p>` : ''}
+        ${name ? `<h4>Responsible for content (§ 18 (2) MStV)</h4><p>${esc(name)}${hasAddr ? ', address as above' : ''}</p>` : ''}
         <h4>Liability for content and external links</h4>
         <p>The content of this web app is created and maintained with care, but we cannot guarantee its accuracy, completeness or timeliness. Operators of linked external websites (such as Instagram) are solely responsible for their content.</p>
         <h4>Copyright</h4>
