@@ -740,6 +740,7 @@ function searchFriends(q) {
   ui.fsearch = { ...(ui.fsearch || {}), q, busy: true, error: null };
   clearTimeout(searchTimer);
   if (q.length < 2) { ui.fsearch.users = null; render(); return; }
+  if (auth.user?.demo) { ui.fsearch = { q, busy: false, error: 'In der Demo nicht verfügbar – melde dich an, um Freunde zu suchen.' }; render(); return; }
   searchTimer = setTimeout(async () => {
     try { const r = await api('GET', `api/users/search?q=${encodeURIComponent(q)}`); if (ui.fsearch?.q === q) ui.fsearch = { q, users: r.users }; }
     catch (e) { if (ui.fsearch?.q === q) ui.fsearch = { q, error: errMsg(e) }; }

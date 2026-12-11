@@ -422,6 +422,7 @@ export const DICT = {
   'Hier wählst du deinen Spielmodus.': 'Pick your game mode here.', 'Hier siehst du deine Statistiken.': 'Your stats live here.', 'Hier findest du Freunde und Einstellungen.': 'Friends and settings are here.', 'Tippen zum Weiter': 'Tap to continue', 'Kurze Einführung': 'Quick tour',
   'Tippe zum Weiterfahren': 'Tap to continue',
   'Deine Quote': 'Your rate', 'für jedes': 'on every', 'Doppel.': 'double.', 'Und viele mehr.': 'And much more.',
+  'Freund hinzufügen …': 'Add friend …', 'In der Demo nicht verfügbar – melde dich an, um Freunde zu suchen.': 'Not available in the demo – sign in to search for friends.',
 };
 
 /** Texte mit Zahlen/Namen */
