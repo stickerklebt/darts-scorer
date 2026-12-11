@@ -720,3 +720,7 @@ Offen: E-Mail-Bestätigung.
 - **Antigravity-Stand übernommen (11.12.2026, 8 Commits, gilt für Startseite/More/Turniere vor älteren Notizen)**: Startseite in Antigravitys Fassung (Rauchglas-Karten Cricket/501/Turnierbaum + Satz,
   Heatmap mit „Deine Quote für jedes Doppel“, Feature-Bereich 30+ Partyspiele · Eigener Caller · Spiel gegen Freunde, kein FAQ), Fußzeile gedämpft; More mit „Freund hinzufügen“ unter den Freunden
   und zwei Bordeaux-Kästen Eigener Caller · Einstellungen; Turniere mit 3D-Zahlenrad (Average-Klassen) und Rauchglas-Modus-Walze; Spielende GEWONNEN/VERLOREN; Handy-Feinschliff.
+- Startseite (11.12.2026, spät): Schrift wieder **League Gothic** für „THROW LIKE A PRO.“ bzw. Hero, „Deine Quote …“ und Funktions-Überschriften (Antigravitys Bodoni-Wechsel aus `1e8bb6e` zurückgenommen;
+  Bodoni hat kein „+“), „Wähle dein Spiel.“/„Und viele mehr“ wieder Systemschrift. „Sei dein eigener Caller“: links großes Chrom-Mikrofon (`micArt`, Specular wie `metalBadge`).
+  „Spiel gegen Freunde“: Restzahlen wie im Spiel (SF 800, weiß, Spiegelung `.dvf-pr.rn::after`). More: „Eigener Caller“ und „Einstellungen“ nebeneinander mit Chrom-Symbol (`metalIcon` in friends.js).
+  Beim Zurückdrehen einzelner Regeln aus einem Commit nie ganze Diff-Blöcke ersetzen – darin stecken oft neue Regeln (hier ging kurz das Layout des Freunde-Kastens verloren).

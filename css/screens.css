@@ -5590,8 +5590,8 @@ html body svg.chart, html body .stats svg.chart, html body .page svg.chart { box
 .promo .dvh-mid { position: relative; width: 100%; }
 body .stage.promo .dvh-word { margin: 0 !important; display: flex; flex-direction: column; align-items: center; gap: clamp(60px, 9vw, 150px); text-align: center !important; width: 100%; }
 body .stage.promo .dvh-ln { display: block; overflow: hidden; padding: .04em 0 0; }
-body .stage.promo .dvh-ln > span { display: block; font-family: 'Bodoni Moda', 'Bodoni 72', Didot, serif !important; font-weight: 500 !important; font-variation-settings: 'opsz' 96; text-transform: uppercase;
-  font-size: clamp(54px, 11.5vw, 180px) !important; line-height: .96 !important; letter-spacing: .04em !important; white-space: nowrap;
+body .stage.promo .dvh-ln > span { display: block; font-family: 'League Gothic', 'Arial Narrow', sans-serif !important; font-weight: 400 !important; text-transform: uppercase;
+  font-size: clamp(110px, 21.5vw, 360px) !important; line-height: .84 !important; letter-spacing: .005em !important; white-space: nowrap;
   background: linear-gradient(100deg, transparent 40%, rgba(255,255,255,.9) 50%, transparent 60%) 220% 0 / 250% 100% no-repeat,
     repeating-linear-gradient(0deg, rgba(255,255,255,.04) 0 1px, rgba(0,0,0,.035) 1px 2px, transparent 2px 3px),
     linear-gradient(180deg, #ffffff 0%, #f2f3f5 16%, #d6d9de 36%, #aab0b7 50%, #c6cad0 62%, #8b9097 80%, #5d6269 91%, #d4d7dc 100%);
@@ -5620,8 +5620,8 @@ body .stage.promo .dvh-ln > span { display: block; font-family: 'Bodoni Moda', '
 
 
 .promo .dvm { position: relative; display: flex; flex-direction: column; justify-content: center; padding: clamp(44px, 6vw, 80px) 0 clamp(48px, 6vw, 84px); overflow: hidden; }
-body .stage.promo .dvm-h { margin: 0 0 clamp(32px, 5vw, 60px) !important; text-align: center !important; font-family: 'Bodoni Moda', 'Bodoni 72', Didot, serif !important;
-  font-weight: 500 !important; font-variation-settings: 'opsz' 72; text-transform: uppercase; font-size: clamp(28px, 4.6vw, 64px) !important; line-height: 1.05 !important; letter-spacing: .12em !important;
+body .stage.promo .dvm-h { margin: 0 0 clamp(32px, 5vw, 60px) !important; text-align: center !important; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif !important;
+  font-weight: 300 !important; text-transform: uppercase; font-size: clamp(30px, 5vw, 70px) !important; line-height: 1 !important; letter-spacing: .14em !important;
   background: linear-gradient(100deg, transparent 40%, rgba(255,255,255,.9) 50%, transparent 60%) 220% 0 / 250% 100% no-repeat,
     repeating-linear-gradient(0deg, rgba(255,255,255,.04) 0 1px, rgba(0,0,0,.035) 1px 2px, transparent 2px 3px),
     linear-gradient(180deg, #ffffff 0%, #f2f3f5 16%, #d6d9de 36%, #aab0b7 50%, #c6cad0 62%, #8b9097 80%, #5d6269 91%, #d4d7dc 100%);
@@ -5679,8 +5679,8 @@ body .stage.promo .dvm-name { position: absolute; left: 0; right: 0; bottom: 9cq
 @media (hover: hover) { .promo .dvm-p:hover .dvm-card { box-shadow: 0 40px 80px rgba(0,0,0,.7), 0 0 50px rgba(255,255,255,.14); } }
 @media (max-width: 600px) {
   .promo .dvh { min-height: calc(100svh - 52px); }
-  body .stage.promo .dvh-ln > span { font-size: 13vw !important; }
-  body .stage.promo .dvh-word { gap: 26vw; }
+  body .stage.promo .dvh-ln > span { font-size: 27vw !important; }
+  body .stage.promo .dvh-word { gap: 22vw; }
   .promo .dvh-icon { width: 40vw; }
   .promo .dvh-foot { display: none; }
   .promo .dvm-stage { gap: 6px; padding: 0 8px; }
@@ -5782,9 +5782,9 @@ html.tour #app main.page.tour-back { animation: tourBack .32s cubic-bezier(.33, 
 body .stage.promo .dvs-face .hn { font-family: 'League Gothic', 'Arial Narrow', sans-serif !important; }
 .promo .dvs-shadow { position: absolute; left: 18%; right: 18%; bottom: -10%; height: 7%; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.9), transparent); animation: dvhShadow 8s ease-in-out infinite; }
 body .stage.promo .dvs-h { display: flex; flex-direction: column; margin: 0 !important; text-align: left !important; }
-body .stage.promo .dvs-h span { display: block; font-family: 'Bodoni Moda', 'Bodoni 72', Didot, serif !important; font-weight: 500 !important; font-variation-settings: 'opsz' 96; text-transform: uppercase;
-  font-size: clamp(42px, 6.2vw, 108px) !important; line-height: 1.02 !important; letter-spacing: .04em !important; white-space: nowrap;
-  padding-top: .1em; margin-top: -.1em;
+body .stage.promo .dvs-h span { display: block; font-family: 'League Gothic', 'Arial Narrow', sans-serif !important; font-weight: 400 !important; text-transform: uppercase;
+  font-size: clamp(64px, 8.6vw, 150px) !important; line-height: .88 !important; letter-spacing: .005em !important; white-space: nowrap;
+  padding-top: .16em; margin-top: -.16em; /* Platz für Umlaut-Punkte (Metall malt nur in der Zeilenbox) */
   background: repeating-linear-gradient(0deg, rgba(255,255,255,.04) 0 1px, rgba(0,0,0,.035) 1px 2px, transparent 2px 3px),
     linear-gradient(180deg, #ffffff 0%, #f2f3f5 16%, #d6d9de 36%, #aab0b7 50%, #c6cad0 62%, #8b9097 80%, #5d6269 91%, #d4d7dc 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent; }
@@ -5792,10 +5792,11 @@ body .stage.promo .dvs-h .dvs-red { font-style: normal;
   background: repeating-linear-gradient(0deg, rgba(255,255,255,.04) 0 1px, rgba(0,0,0,.05) 1px 2px, transparent 2px 3px),
     linear-gradient(180deg, hsl(calc(348deg + var(--acc-dh)) 82% 76%) 0%, var(--accent-l) 26%, var(--accent) 52%, var(--accent-d) 78%, hsl(calc(347deg + var(--acc-dh)) 66% 52%) 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
-  filter: drop-shadow(0 4px 12px rgba(0,0,0,.85)) drop-shadow(0 0 18px hsl(calc(347.14deg + var(--acc-dh)) 64.71% 46.67% / 0.42)); }
-body .stage.promo .dvs-more { margin: clamp(32px, 5vw, 56px) 0 0 !important; text-align: center !important; font-family: 'Bodoni Moda', 'Bodoni 72', Didot, serif !important;
-  font-weight: 500 !important; font-variation-settings: 'opsz' 36; text-transform: uppercase; font-size: clamp(20px, 3vw, 38px) !important; letter-spacing: .14em !important; line-height: 1.1 !important;
-  background: linear-gradient(180deg, #ffffff 0%, #d6d9de 48%, #8b9097 82%, #d4d7dc 100%);
+  filter: drop-shadow(0 0 18px hsl(calc(347.14deg + var(--acc-dh)) 64.71% 46.67% / 0.55)); }
+body .stage.promo .dvs-more { margin: clamp(32px, 5vw, 56px) 0 0 !important; text-align: center !important; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif !important;
+  font-weight: 300 !important; text-transform: uppercase; font-size: clamp(24px, 3.6vw, 46px) !important; letter-spacing: .16em !important; line-height: 1 !important;
+  background: repeating-linear-gradient(0deg, rgba(255,255,255,.04) 0 1px, rgba(0,0,0,.035) 1px 2px, transparent 2px 3px),
+    linear-gradient(180deg, #ffffff 0%, #f2f3f5 16%, #d6d9de 36%, #aab0b7 50%, #c6cad0 62%, #8b9097 80%, #5d6269 91%, #d4d7dc 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent; }
 
 /* Startseite: fließende Feature-Sektion (30+ Partyspiele · Eigener Caller · Spiel gegen Freunde) in Bodoni Moda Metallschrift */
@@ -5805,10 +5806,9 @@ body .stage.promo .dvs-more { margin: clamp(32px, 5vw, 56px) 0 0 !important; tex
   background: radial-gradient(90% 80% at 50% 0%, rgba(255,255,255,.045), transparent 65%), #050505; }
 .promo .dvf-row.rev .dvf-copy { order: 2; }
 .promo .dvf-row.rev .dvf-vis { order: 1; }
-body .stage.promo .dvf-h { margin: 0 0 12px !important; font-family: 'Bodoni Moda', 'Bodoni 72', Didot, serif !important; font-weight: 500 !important; font-variation-settings: 'opsz' 72;
-  font-size: clamp(30px, 4.2vw, 54px) !important; line-height: 1.05 !important; letter-spacing: .06em !important; text-transform: uppercase;
-  background: linear-gradient(180deg, #ffffff 0%, #f2f4f7 22%, #c9ced5 50%, #7d838d 76%, #dfe3e8 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
-  filter: drop-shadow(0 4px 10px rgba(0,0,0,.75)); }
+body .stage.promo .dvf-h { margin: 0 0 10px !important; font-family: 'League Gothic', 'Arial Narrow', sans-serif !important; font-weight: 400 !important;
+  font-size: clamp(40px, 5.2vw, 72px) !important; line-height: .92 !important; letter-spacing: .02em !important; text-transform: uppercase;
+  background: linear-gradient(180deg, #ffffff 0%, #d6d9de 55%, #8b9097 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 body .stage.promo .dvf-p { margin: 0 !important; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif !important;
   font-size: clamp(15px, 1.5vw, 18px) !important; line-height: 1.5 !important; color: #9da3ab !important; max-width: 38ch; }
 .promo .dvf-party { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
@@ -5826,7 +5826,7 @@ body .stage.promo .dvf-p { margin: 0 !important; font-family: -apple-system, Bli
 .promo .dvf-wave { display: flex; align-items: center; gap: 5px; height: 24px; }
 .promo .dvf-wave i { display: block; width: 3px; border-radius: 3px; background: var(--accent-l); height: 8px; }
 .promo .dvf-wave i:nth-child(2n) { height: 18px; } .promo .dvf-wave i:nth-child(3n) { height: 24px; } .promo .dvf-wave i:nth-child(5n) { height: 12px; }
-.promo .dvf-big { font-family: 'Bodoni Moda', 'Bodoni 72', Didot, serif; font-weight: 500; font-size: clamp(46px, 6vw, 72px); line-height: .95; letter-spacing: .04em;
+.promo .dvf-big { font-family: 'League Gothic', 'Arial Narrow', sans-serif; font-weight: 400; font-size: clamp(46px, 6vw, 72px); line-height: .95; letter-spacing: .04em;
   background: linear-gradient(180deg, #ffffff 0%, #d5d9df 50%, #8d939b 85%, #eef0f3 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .promo .dvf-live { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.04);
   font-family: var(--f-num); font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: #d5d9df; }
@@ -5988,3 +5988,20 @@ body .stage.promo .ap-foot :is(button, a, p, span) { color: rgba(245,245,247,.34
 .promo .ap-foot .ap-foot-logo b { color: rgba(245,245,247,.5) !important; font-weight: 500 !important; }
 .promo .ap-foot .ap-foot-logo svg, .promo .ap-foot .ap-insta svg { opacity: .45; }
 @media (hover: hover) { body .stage.promo .ap-foot :is(button, a):hover { color: rgba(245,245,247,.7) !important; } }
+/* Startseite › „Sei dein eigener Caller“: links ein großes Chrom-Mikrofon im Stil der App-Symbole (statt Kreis, Welle und 180) */
+.promo .dvf-micbig { display: block; width: clamp(110px, 13vw, 170px); filter: drop-shadow(0 0 18px rgba(255,255,255,.16)) drop-shadow(0 22px 34px rgba(0,0,0,.7)); }
+.promo .dvf-micbig svg { display: block; width: 100%; height: auto; }
+/* More: „Eigener Caller“ und „Einstellungen“ nebeneinander, oben ein Chrom-Symbol (Mikrofon bzw. Zahnrad), darunter der Name */
+.more-clean .mc-actions { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px !important; }
+.more-clean .mc-actions .mc-playbtn { flex-direction: column; gap: 12px; min-height: 132px; padding: 18px 10px; }
+.more-clean .mc-ic { display: block; width: 46px; height: 46px; filter: drop-shadow(0 0 10px rgba(255,255,255,.22)) drop-shadow(0 4px 8px rgba(0,0,0,.7)); }
+.more-clean .mc-ic svg { display: block; width: 100%; height: 100%; }
+.more-clean .mc-actions .mc-playbtn-t { font-size: clamp(13px, 3.6vw, 17px) !important; letter-spacing: .08em !important; text-align: center; }
+/* Startseite › Spiel gegen Freunde: Restzahlen wie im Spiel – fette Systemschrift, weiß, mit weicher Spiegelung darunter */
+body .stage.promo .dvf-pr { position: relative; display: inline-block; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif !important;
+  font-weight: 800 !important; letter-spacing: -.03em !important; background: none !important; -webkit-background-clip: border-box !important; background-clip: border-box !important;
+  -webkit-text-fill-color: currentColor !important; color: #f5f5f7 !important; margin-bottom: .45em; }
+.promo .dvf-pl:not(.on) .dvf-pr { color: rgba(245,245,247,.55) !important; }
+body .stage.promo .dvf-pr.rn::after { content: attr(data-n); position: absolute; left: 0; right: 0; top: 100%; margin-top: -.06em; text-align: center; transform: scaleY(-1);
+  opacity: .22; filter: blur(3px); pointer-events: none; color: inherit; -webkit-text-fill-color: currentColor;
+  -webkit-mask-image: linear-gradient(to top, #000 0%, rgba(0,0,0,.45) 35%, transparent 75%); mask-image: linear-gradient(to top, #000 0%, rgba(0,0,0,.45) 35%, transparent 75%); }

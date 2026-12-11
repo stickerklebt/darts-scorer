@@ -84,6 +84,9 @@ const plainDart = () => `<svg viewBox="0 0 600 70" aria-label="Dart (Platzhalter
 </svg>`;
 
 
+/** Strich-Symbol (Mikrofon, Zahnrad) in Chrom wie die Symbole der Partyspiele: Verlauf, Glanzlicht, feiner Schatten */
+const metalIcon = (name) => icon(name, 1.7, 48).replace('<svg ', `<svg class="mc-metal" `).replace(/currentColor/g, `url(#mcG-${name})`)
+  .replace(/(<svg[^>]*>)/, `$1<defs><linearGradient id="mcG-${name}" gradientUnits="userSpaceOnUse" x1="3" y1="2" x2="21" y2="22"><stop offset="0" stop-color="#ffffff"/><stop offset=".3" stop-color="#d5d9df"/><stop offset=".48" stop-color="#7f858e"/><stop offset=".56" stop-color="#ffffff"/><stop offset=".78" stop-color="#a9aeb6"/><stop offset="1" stop-color="#eef0f3"/></linearGradient></defs>`);
 export function friendsView() {
   const me = auth.user, f = ui.friends?.data, err = ui.friends?.error;
   const friends = f?.friends || [], inc = f?.incoming || [], out = f?.outgoing || [];
@@ -116,8 +119,8 @@ export function friendsView() {
     ${confirmBlock()}
     ${camBlock()}
     <div class="mc-actions">
-      <button class="mc-playbtn mc-caller" data-act="callerOpen"><span class="mc-playbtn-t">Eigener Caller</span></button>
-      <button class="mc-playbtn mc-set" data-act="settings"><span class="mc-playbtn-t">Einstellungen</span></button>
+      <button class="mc-playbtn mc-caller" data-act="callerOpen"><span class="mc-ic">${metalIcon('mic')}</span><span class="mc-playbtn-t">Eigener Caller</span></button>
+      <button class="mc-playbtn mc-set" data-act="settings"><span class="mc-ic">${metalIcon('gear')}</span><span class="mc-playbtn-t">Einstellungen</span></button>
     </div>
     ${legalFoot()}
   </main>`;

@@ -228,12 +228,19 @@ const partyArt = () => `<span class="dvm-badges">${['cricket', 'killer', 'shangh
 /** Mikrofon in Chrom (Korb mit Gitter, Bügel, Fuß) – im Stil der App-Symbole */
 function micArt() {
   return `<svg viewBox="0 0 120 160" aria-hidden="true"><defs><linearGradient id="micG" gradientUnits="userSpaceOnUse" x1="20" y1="0" x2="100" y2="160">${CHROME_STOPS}</linearGradient>
-    <clipPath id="micC"><rect x="38" y="8" width="44" height="78" rx="22"/></clipPath></defs>
-    <rect x="38" y="8" width="44" height="78" rx="22" fill="#0c0c0e" stroke="url(#micG)" stroke-width="3.5"/>
-    <g clip-path="url(#micC)" stroke="url(#micG)" stroke-width="1.2" opacity=".75">${Array.from({ length: 9 }, (_, i) => `<path d="M30 ${14 + i * 8}H90"/>`).join('')}${Array.from({ length: 6 }, (_, i) => `<path d="M${42 + i * 7.5} 0V96"/>`).join('')}</g>
-    <path d="M44 20 Q48 12 58 11" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".85"/>
-    <path d="M26 62 V70 a34 34 0 0 0 68 0 V62" fill="none" stroke="url(#micG)" stroke-width="4" stroke-linecap="round"/>
-    <path d="M60 104 V132 M40 134 H80" stroke="url(#micG)" stroke-width="5" stroke-linecap="round"/></svg>`;
+    <clipPath id="micC"><rect x="36" y="8" width="48" height="82" rx="24"/></clipPath>
+    <filter id="micF" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="1.6" result="b"/>
+      <feSpecularLighting in="b" surfaceScale="3" specularConstant="1.1" specularExponent="24" lighting-color="#fff" result="sp"><feDistantLight azimuth="235" elevation="42"/></feSpecularLighting>
+      <feComposite in="sp" in2="SourceAlpha" operator="in" result="sp2"/><feComposite in="sp2" in2="SourceGraphic" operator="arithmetic" k2=".7" k3="1" result="lit"/>
+      <feDropShadow in="lit" dx="0" dy="2" stdDeviation="2" flood-color="#000" flood-opacity=".8"/></filter></defs>
+    <g filter="url(#micF)">
+      <rect x="36" y="8" width="48" height="82" rx="24" fill="#0b0b0d" stroke="url(#micG)" stroke-width="4"/>
+      <g clip-path="url(#micC)" stroke="url(#micG)" stroke-width="1.3" opacity=".8">${Array.from({ length: 10 }, (_, i) => `<path d="M30 ${14 + i * 8}H90"/>`).join('')}${Array.from({ length: 7 }, (_, i) => `<path d="M${40 + i * 6.7} 0V96"/>`).join('')}</g>
+      <rect x="34" y="46" width="52" height="8" rx="3" fill="url(#micG)"/>
+      <path d="M24 64 V72 a36 36 0 0 0 72 0 V64" fill="none" stroke="url(#micG)" stroke-width="5" stroke-linecap="round"/>
+      <path d="M60 108 V134 M38 138 H82" stroke="url(#micG)" stroke-width="6" stroke-linecap="round"/>
+    </g>
+    <path d="M43 22 Q47 13 58 12" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".9"/></svg>`;
 }
 /** Turniere: symmetrischer Turnierbaum, links und rechts je 4 → 2 → 1, in der Mitte der Dartvader-Stern als Sieger */
 function bracketArt() {
@@ -313,10 +320,7 @@ export function promoView() {
           <p class="dvf-p">Nimm deine 180 auf – deine eigene Stimme ruft jeden Wurf an.</p>
         </div>
         <div class="dvf-vis dvf-caller" aria-hidden="true">
-          <div class="dvf-mic-ring">${icon('mic', 1.7, 34)}</div>
-          <div class="dvf-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <b class="dvf-big">180</b>
-          <span class="dvf-sub">Hundertachtzig!</span>
+          <span class="dvf-micbig">${micArt()}</span>
         </div>
       </div>
 
@@ -328,8 +332,8 @@ export function promoView() {
         <div class="dvf-vis dvf-friends" aria-hidden="true">
           <div class="dvf-live"><i class="dvf-dot"></i><span>LIVE · 501 · FIRST TO 3 LEGS</span></div>
           <div class="dvf-board2">
-            <div class="dvf-pl on"><span class="dvf-pn">DU</span><b class="dvf-pr">141</b><span class="dvf-plg">2 Legs · Ø 74,2</span></div>
-            <div class="dvf-pl"><span class="dvf-pn">MAX</span><b class="dvf-pr">184</b><span class="dvf-plg">1 Leg · Ø 68,5</span></div>
+            <div class="dvf-pl on"><span class="dvf-pn">DU</span><b class="dvf-pr rn" data-n="141">141</b><span class="dvf-plg">2 Legs · Ø 74,2</span></div>
+            <div class="dvf-pl"><span class="dvf-pn">MAX</span><b class="dvf-pr rn" data-n="184">184</b><span class="dvf-plg">1 Leg · Ø 68,5</span></div>
           </div>
         </div>
       </div>
