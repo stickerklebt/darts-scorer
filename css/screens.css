@@ -3665,8 +3665,8 @@ body .tabs .tab.noic { --tic: 0px; --tgap: 0px; gap: 0; --ls: .22em; }
 .party-big svg.pb-word { flex: 0 1 auto; width: auto; height: clamp(34px, 9.4vw, 48px); max-width: 68%; }
 .party-big::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); background: var(--bordeaux-metal) !important; padding: 1.6px; background: conic-gradient(from var(--bmA), #ffffff 0deg, #9aa0a8 40deg, #e9ecf0 80deg, var(--accent-d) 130deg, hsl(calc(346.57deg + var(--acc-dh)) 68.37% 61.57%) 165deg, hsl(calc(345.56deg + var(--acc-dh)) 79.41% 13.33%) 195deg, var(--accent-b) 225deg, #f2f4f7 270deg, #7d838d 310deg, #dfe3e8 360deg) !important; animation: bmSpin 7s linear infinite; animation-delay: -3.5s; }
 .party-big svg { display: block; width: 100%; height: auto; overflow: visible; filter: brightness(1.12) contrast(1.08) drop-shadow(0 6px 8px rgba(0,0,0,.55)) drop-shadow(0 0 14px rgba(240,244,250,.28)); }
-/* Wort lesbarer: kein weißer Schleier drumherum, nur ein klarer Schatten */
-.party-big svg.pb-word { filter: brightness(1.18) contrast(1.05) drop-shadow(0 2px 3px rgba(0,0,0,.8)); }
+/* Wort lesbarer: klarer Silber-Schatten ohne überstrahlten Kontrast */
+.party-big svg.pb-word { filter: drop-shadow(0 3px 6px rgba(0,0,0,.78)); }
 .party-big:active { transform: translateY(1px) scale(.995); }
 .party-big .pg-ring { position: absolute; inset: 0; z-index: 3; border-radius: inherit; padding: 1.5px; pointer-events: none; opacity: 0;
   background: conic-gradient(from var(--mrA), transparent 0deg 20deg, hsl(calc(345.94deg + var(--acc-dh)) 73.84% 53.53%) 60deg, hsl(calc(347.69deg + var(--acc-dh)) 100% 77.06%) 72deg, transparent 110deg 360deg);
@@ -3679,9 +3679,9 @@ html.no-motion .party-big .pg-ring { animation: none; }
 .pbrowse .pb-sep { border: 0; height: 1px; margin: 22px 0 18px; background: linear-gradient(90deg, rgba(220,224,230,0), #e9ecf0 20%, #ffffff 50%, #e9ecf0 80%, rgba(220,224,230,0));
   box-shadow: 0 0 8px rgba(255,255,255,.35); }
 .bar .pb-pen { background: none !important; border: 0 !important; box-shadow: none !important; color: #e4e7ec; }
-/* „Partyspiele“ im selben Titan wie „The Game“: Bodoni Moda, Versalien, gebürstetes Silber (Filter #mtlF der 501) */
-.party-big text { font-family: 'Bodoni Moda', 'Bodoni 72', Didot, serif; font-weight: 700; font-size: 104px; font-variation-settings: 'opsz' 11; text-transform: uppercase; /* opsz klein = kräftigere Haarstriche, besser lesbar */
-  filter: url(#mtlF); } /* CSS-filter würde sonst das SVG-Attribut überschreiben */
+/* „Partyspiele“ & „Turniere“: Bodoni Moda wie die 501, aber opsz 6 + dezente helle Kontur, damit alle Haarstriche klar lesbar bleiben */
+.party-big text { font-family: 'Bodoni Moda', 'Bodoni 72', Didot, serif; font-weight: 700; font-size: 104px; font-variation-settings: 'opsz' 6; text-transform: uppercase;
+  paint-order: stroke fill; stroke: rgba(235,239,244,.26); stroke-width: 1.6; stroke-linejoin: round; }
 /* Partyspiele-Kasten: dunkler Grund wie die 501-Kachel (fast schwarz, nur ein Hauch Licht oben) */
 /* Setup-Spielerliste: Nummernfeld wie der Start-Knopf – dunkler Grund, dahinter treibt ein sehr kräftiger Farbverlauf:
    1. Spieler/Team A rot, 2./B weiß, 3./C gold (danach wieder von vorn) */
@@ -3727,15 +3727,21 @@ html.no-motion .prow .pc.pglow { animation: none; }
 .hf-dots, .kv-carousel .kv-dots { gap: 2px !important; }
 .hf-dots button, .kv-carousel .kv-dots button { box-sizing: content-box; padding: 12px !important; background-clip: content-box !important; margin: -8px 0; }
 .hf-dots button.on, .kv-carousel .kv-dots button.on { box-shadow: none !important; filter: drop-shadow(0 0 4px #fff) drop-shadow(0 0 8px rgba(255,255,255,.6)); }
-/* Überblick: Top 10, Auffällig, High Finish erst nach „Mehr“ */
-.ov-more-btn { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 8px; cursor: pointer; font-family: var(--f-num); font-size: 18px; letter-spacing: .22em; text-transform: uppercase; color: #eef0f3;
-  text-shadow: 0 0 8px rgba(255,255,255,.35); -webkit-tap-highlight-color: transparent; width: auto; min-height: 40px; justify-content: flex-start; padding: 0 4px; border: 0; background: none; border-radius: 0; margin: 22px 0 12px; }
+/* Überblick: „Mehr“/„Weniger“ mittig als ruhige Trennzeile mit feinen Haarlinien links/rechts */
+.ov-more-wrap { display: flex; align-items: center; gap: 14px; margin: 30px 0 6px; }
+.ov-more-wrap::before, .ov-more-wrap::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(222,226,231,.22)); }
+.ov-more-wrap::after { background: linear-gradient(90deg, rgba(222,226,231,.22), transparent); }
+.ov-more-btn { all: unset; box-sizing: border-box; flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer;
+  font-family: var(--f-num); font-size: 15px; letter-spacing: .2em; text-transform: uppercase; color: #eef0f3;
+  min-height: 40px; padding: 0 22px; border-radius: 999px; border: 1px solid rgba(222,226,231,.24); background: rgba(255,255,255,.035);
+  -webkit-tap-highlight-color: transparent; transition: border-color .2s, background .2s, transform .15s; }
+.ov-more-btn span { padding-left: .2em; }
 .ov-more-btn:not(.on) svg { transform: rotate(90deg); }
 .ov-more-btn:active { transform: translateY(1px); }
-.ov-more { animation: bFade .35s ease-out; }
-.ov-more > .hf-card { margin-top: 18px; }
-/* „Mehr“/„Weniger“: links, ohne Kasten, an derselben Stelle direkt unter der Karten-Box */
-.ov-more-btn svg { transition: transform .25s; transform: rotate(90deg); }
+@media (hover: hover) and (pointer: fine) { .ov-more-btn:hover { border-color: rgba(255,255,255,.55); background: rgba(255,255,255,.07); } }
+.ov-more { margin-top: 20px; animation: bFade .35s ease-out; }
+.ov-more > .sblock { margin-top: 0; }
+.ov-more-btn svg { transition: transform .25s; transform: rotate(90deg); opacity: .82; }
 .ov-more-btn.on svg { transform: rotate(-90deg); }
 
 

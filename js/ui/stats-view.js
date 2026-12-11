@@ -86,10 +86,9 @@ function overviewTab(st, pid) {
       ['Ø Darts aufs Doppel', fmt(st.dartsPerCheckout), 'pro Checkout'], ['Triple im Finish', fx.triple ? fx.triple.k : '–', rv(fx.triple ? `${fx.triple.n}× getroffen` : 'noch keins')]])}
     ${sec('Mental', [['Break', pct(fx.brk.rate), rv(`${fx.brk.hits}/${fx.brk.tries} gebreakt`)], ['Zuerst im Finish', pct(fx.first.rate), rv(`${fx.first.hits}/${fx.first.tries} Legs geholt`)],
       ['Comeback', pct(fx.comeback.rate), rv(`${fx.comeback.hits}/${fx.comeback.tries} Legs geholt`)]])}
-    <button class="ov-more-btn ${ui.ovMore ? 'on' : ''}" data-act="ovMore">${ui.ovMore ? 'Weniger' : 'Mehr'} ${icon('chevR', 2.4, 16)}</button>
+    <div class="ov-more-wrap"><button class="ov-more-btn ${ui.ovMore ? 'on' : ''}" data-act="ovMore"><span>${ui.ovMore ? 'Weniger' : 'Mehr'}</span>${icon('chevR', 2.4, 15)}</button></div>
     ${ui.ovMore ? `<div class="ov-more">
-    ${insightsBlock(cachedInsights(pid))}
-    ${hfCard(pid)}</div>` : ''}
+    ${insightsBlock(cachedInsights(pid))}</div>` : ''}
     <button class="st-share" data-act="shareStats"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 7.5L12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/></svg><span>Statistiken teilen</span></button>`;
 }
 export const statsForShare = () => { const pid = statsPid(); return { st: cachedStats(pid), name: nameOf(pid) }; };

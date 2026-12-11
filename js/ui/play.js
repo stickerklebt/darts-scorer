@@ -10,9 +10,12 @@ import { metal501, METAL_STOPS } from './metal501.js';
 import { cricketArt, bracketArt } from './titanart.js';
 import { cornerOrnament, badge, metalBadge, stars, icon, heroArt, fuse, sparkles, MODE_COLORS } from './svg.js';
 
-/** Wort im Titan der 501 (gleicher Filter #mtlF der 501-Kachel auf derselben Seite), füllt seine Breite (textLength) */
-const titanWord = (w, len, id) => `<svg class="pb-word" viewBox="0 0 ${len} 128" aria-hidden="true"><defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="22" x2="20" y2="118">${METAL_STOPS}</linearGradient></defs>
-  <text x="${len / 2}" y="104" text-anchor="middle" textLength="${len - 8}" lengthAdjust="spacing" fill="url(#${id})" filter="url(#mtlF)">${w}</text></svg>`;
+/** Helles, klares Silber-Metall für „Partyspiele“ und „Turniere“ (ohne das dunkle Mittelband der 501, damit Bodoni klar lesbar bleibt) */
+const PB_WORD_STOPS = [[0, '#ffffff'], [0.24, '#eef1f5'], [0.5, '#c6cbd3'], [0.72, '#f4f6f9'], [1, '#b8bec7']]
+  .map(([o, c]) => `<stop offset="${o}" stop-color="${c}"/>`).join('');
+/** Wort in Bodoni-Silber (gleiche Schrift wie die 501, aber ohne #mtlF-Filter, damit die feinen Haarstriche nicht verschluckt werden) */
+const titanWord = (w, len, id) => `<svg class="pb-word" viewBox="0 0 ${len} 128" aria-hidden="true"><defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="22" x2="0" y2="112">${PB_WORD_STOPS}</linearGradient></defs>
+  <text x="${len / 2}" y="104" text-anchor="middle" textLength="${len - 8}" lengthAdjust="spacing" fill="url(#${id})">${w}</text></svg>`;
 
 /** Wort + Breite je Sprache: natürliche Breite in Bodoni 104 px (gemessen) + ~15 je Buchstabenabstand – sonst staucht textLength längere
     Wörter (englisch „Tournaments“ sah zerquetscht aus). Englisch steht direkt hier, weil i18n nur den Text, nicht die Breite tauscht. */
