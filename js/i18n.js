@@ -177,6 +177,15 @@ export const DICT = {
 
   // Caller
   'Eigene Ansagen abspielen': 'Play own calls', 'Beliebt': 'Popular', 'Alle Zahlen': 'All numbers', 'Aufnehmen': 'Record', '▶ Anhören': '▶ Listen', '● Neu': '● New',
+  'Pausiert – Mikrofon antippen': 'Paused – tap the microphone', 'Mikrofon an – Punkte ansagen': 'Microphone on – call your scores', 'Weiter zuhören': 'Keep listening',
+  'Diktieren ist aus': 'Dictation is off', 'Mikrofon blockiert': 'Microphone blocked', 'Nochmal fragen': 'Ask again',
+  'Das iPhone erlaubt die Spracherkennung nur mit eingeschaltetem Diktieren.': 'The iPhone only allows speech recognition with Dictation turned on.',
+  'Der Browser hat das Mikrofon für diese Seite gerade abgelehnt.': 'The browser just blocked the microphone for this site.',
+  'iPhone-Einstellungen › Allgemein › Tastatur': 'iPhone Settings › General › Keyboard', '„Diktierfunktion“ einschalten, dann hier nochmal versuchen': 'Turn on “Dictation”, then try again here',
+  'Safari: „aA“ in der Adressleiste': 'Safari: “aA” in the address bar', 'Website-Einstellungen › Mikrofon › Erlauben': 'Website Settings › Microphone › Allow',
+  'Oder: iPhone-Einstellungen › Apps › Safari': 'Or: iPhone Settings › Apps › Safari', 'Mikrofon › Fragen oder Erlauben': 'Microphone › Ask or Allow',
+  'Chrome: Schloss links neben der Adresse': 'Chrome: lock icon next to the address', 'Mikrofon › Zulassen': 'Microphone › Allow',
+  'deine häufigsten Aufnahmen über der Tastatur · gilt für dein Handy': 'your most frequent scores above the keypad · applies to your phone',
   'Ansage für': 'Call for', 'Warte auf Mikrofon …': 'Waiting for microphone …', 'Sprich jetzt – höchstens 5 Sekunden.': 'Speak now – 5 seconds max.',
   'Mikrofon wird freigegeben … Bitte den Zugriff erlauben.': 'Enabling microphone … Please allow access.',
   'Noch keine Aufnahme. Tippe auf Aufnehmen und sag die Zahl so, wie du sie hören willst.': 'No recording yet. Tap Record and say the number the way you want to hear it.',

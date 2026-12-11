@@ -724,3 +724,8 @@ Offen: E-Mail-Bestätigung.
   Bodoni hat kein „+“), „Wähle dein Spiel.“/„Und viele mehr“ wieder Systemschrift. „Sei dein eigener Caller“: links großes Chrom-Mikrofon (`micArt`, Specular wie `metalBadge`).
   „Spiel gegen Freunde“: Restzahlen wie im Spiel (SF 800, weiß, Spiegelung `.dvf-pr.rn::after`). More: „Eigener Caller“ und „Einstellungen“ nebeneinander mit Chrom-Symbol (`metalIcon` in friends.js).
   Beim Zurückdrehen einzelner Regeln aus einem Commit nie ganze Diff-Blöcke ersetzen – darin stecken oft neue Regeln (hier ging kurz das Layout des Freunde-Kastens verloren).
+- **Mikrofon robust + oben im Kopf (11.12.2026)**: `voice.js` startet nach Safaris Selbst-Stopp still über DASSELBE Erkennungs-Objekt neu. `not-allowed` gilt nur direkt nach dem Tipp (4 s) als blockiert →
+  Fenster `micDenied` (Wege zum Freigeben + „Nochmal fragen“, startet direkt aus dem Tipp); `service-not-allowed` → „Diktieren ist aus“. `not-allowed` beim automatischen Neustart → 2 stille Wiederholungen,
+  dann Zustand `paused` (Mikrofon blinkt, „Pausiert – Mikrofon antippen“, Tipp hört weiter zu). Hintergrund → Erkennung aus, beim Zurückkommen neu. `voiceState()`: off · on · speech · paused · denied · nosiri.
+  Knopf `micBtn()` in ui/game.js: am Handy im X01-Kopf immer sichtbar, an = rot leuchtend mit zwei Schallwellen (`.live`, bei Sprache schneller `.speech`). Am Handy steht „Ich höre zu … / Gehört: …“ oben im Eingabefeld (`.mic-in`) statt als Pille.
+- **Zahl-Vorschläge am Handy standardmäßig aus** (`prefs.quickPhone`, Standard false; sonst `prefs.quick`): `isPhone()`/`quickKey()`/`quickOn()` in ui/common.js; der Schalter in Spiel-Zahnrad und Einstellungen stellt am Handy `quickPhone` um. Ohne Vorschläge füllt die Eingabezahl den Platz.

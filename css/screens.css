@@ -6005,3 +6005,47 @@ body .stage.promo .dvf-pr { position: relative; display: inline-block; font-fami
 body .stage.promo .dvf-pr.rn::after { content: attr(data-n); position: absolute; left: 0; right: 0; top: 100%; margin-top: -.06em; text-align: center; transform: scaleY(-1);
   opacity: .22; filter: blur(3px); pointer-events: none; color: inherit; -webkit-text-fill-color: currentColor;
   -webkit-mask-image: linear-gradient(to top, #000 0%, rgba(0,0,0,.45) 35%, transparent 75%); mask-image: linear-gradient(to top, #000 0%, rgba(0,0,0,.45) 35%, transparent 75%); }
+
+/* ================= Mikrofon oben im Spielkopf (11.12.2026) =================
+   Am Handy immer sichtbar (X01), sonst nur wenn an. An = leuchtet rot, zwei Schallwellen laufen nach außen (es hört zu),
+   bei erkannter Sprache schneller und heller; pausiert (Safari will einen Tipp) = langsames Blinken. */
+.game .gbar-r .mic-sq { position: relative; overflow: visible; }
+@media (max-width: 600px), (orientation: portrait) and (max-width: 767px) {
+  .game .gbar-r .mic-sq { opacity: 1; pointer-events: auto; }
+}
+.game .gbar-r .mic-sq .mic-wave { position: absolute; left: 50%; top: 50%; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%;
+  border: 1.5px solid hsl(calc(346.91deg + var(--acc-dh)) 100% 62%); opacity: 0; pointer-events: none; }
+.game .gbar-r .mic-sq.on { color: #ff3b4f !important; }
+.game .gbar-r .mic-sq.on .ic { color: #ff3b4f; filter: drop-shadow(0 0 6px rgba(255,40,60,.95)) drop-shadow(0 0 14px rgba(255,30,50,.6)); }
+.game .gbar-r .mic-sq.on::before { content: ''; position: absolute; left: 50%; top: 50%; width: 38px; height: 38px; margin: -19px 0 0 -19px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,40,60,.38), rgba(255,40,60,0) 68%); pointer-events: none; }
+.game .gbar-r .mic-sq.live .mic-wave { animation: micWave 1.8s ease-out infinite; }
+.game .gbar-r .mic-sq.live .mic-wave.w2 { animation-delay: .9s; }
+.game .gbar-r .mic-sq.speech .mic-wave { animation-duration: .9s; border-color: #ff6b7c; }
+.game .gbar-r .mic-sq.speech .mic-wave.w2 { animation-delay: .45s; }
+.game .gbar-r .mic-sq.speech::before { animation: micGlow .5s ease-in-out infinite alternate; }
+.game .gbar-r .mic-sq.paused .ic { animation: micBlink 1.4s ease-in-out infinite; filter: none; }
+.game .gbar-r .mic-sq.paused::before { display: none; }
+@keyframes micWave { 0% { transform: scale(.7); opacity: .9; } 100% { transform: scale(1.9); opacity: 0; } }
+@keyframes micGlow { from { transform: scale(.9); opacity: .7; } to { transform: scale(1.25); opacity: 1; } }
+@keyframes micBlink { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
+/* „Ich höre zu …“: roter Punkt pulsiert davor */
+.mic-heard { border-color: rgba(255,59,79,.7); box-shadow: 0 0 18px rgba(255,40,60,.25); }
+.mic-heard::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: #ff3b4f; vertical-align: 1px;
+  box-shadow: 0 0 8px #ff3b4f; animation: micBlink 1.2s ease-in-out infinite; }
+.mic-heard.paused { border-color: rgba(206,210,216,.45); box-shadow: none; }
+.mic-heard.paused::before { background: #c8ccd0; box-shadow: none; }
+.mic-help .srow { cursor: default; }
+/* Bewegung bleibt auch bei „Bewegung aus“ – sie zeigt einen Zustand (hört zu), keine Deko; nur reduced-motion macht sie ruhig */
+@media (prefers-reduced-motion: reduce) { .game .gbar-r .mic-sq .mic-wave, .mic-heard::before, .game .gbar-r .mic-sq::before { animation: none !important; } }
+/* Handy: „Ich höre zu …“ / „Gehört: …“ oben im Eingabefeld statt als schwebende Pille über den Namen */
+.game .entry .mic-in { display: none; }
+@media (max-width: 600px), (orientation: portrait) and (max-width: 767px) {
+  .mic-heard { display: none !important; }
+  .game .pad .entry.cloth { position: relative; }
+  .game .entry .mic-in { display: block; position: absolute; top: 8px; left: 0; right: 0; text-align: center; font-family: var(--f-num); font-size: 14px; letter-spacing: .06em;
+    color: #ff6b7c; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 12px; pointer-events: none; }
+  .game .entry .mic-in::before { content: ''; display: inline-block; width: 7px; height: 7px; margin-right: 7px; border-radius: 50%; background: #ff3b4f; vertical-align: 1px;
+    box-shadow: 0 0 8px #ff3b4f; animation: micBlink 1.2s ease-in-out infinite; }
+  .game .entry .mic-in.paused { color: #c8ccd0; } .game .entry .mic-in.paused::before { background: #c8ccd0; box-shadow: none; animation: none; }
+}

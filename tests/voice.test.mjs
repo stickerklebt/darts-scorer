@@ -35,3 +35,72 @@ test('Mikrofon: unmögliche Aufnahmen (169, 179 …) werden ignoriert, 159/162 g
   const { parseScores } = await import('../js/voice.js');
   assert.deepEqual(parseScores('169 159 162 163 179 hundertneunundsechzig 180'), [159, 162, 180]);
 });
+
+/* ---------- Start/Neustart wie in Safari (nachgebaute SpeechRecognition) ---------- */
+const tick = (ms) => new Promise((r) => setTimeout(r, ms));
+class FakeSR {
+  static all = []; static failNext = []; // Fehler, die die nächsten Starts auslösen ('not-allowed' …)
+  constructor() { FakeSR.all.push(this); this.starts = 0; }
+  start() {
+    this.starts++;
+    const err = FakeSR.failNext.shift();
+    queueMicrotask(() => {
+      if (err) { this.onerror?.({ error: err }); this.onend?.(); return; }
+      this.onstart?.();
+    });
+  }
+  stop() { queueMicrotask(() => this.onend?.()); }
+  abort() { queueMicrotask(() => this.onend?.()); }
+  end() { this.onend?.(); } // Safari hört von selbst auf
+}
+async function freshVoice() {
+  globalThis.window = { webkitSpeechRecognition: FakeSR };
+  globalThis.document ??= { hidden: false, addEventListener() {} };
+  FakeSR.all = []; FakeSR.failNext = [];
+  return import(`../js/voice.js?t=${Math.random()}`);
+}
+
+test('Mikrofon: Safari hört von selbst auf → startet still neu (dasselbe Objekt), kein „blockiert“', async () => {
+  const V = await freshVoice(); const states = [];
+  V.startVoice({ text() {}, state: (s) => states.push(s) });
+  await tick(5);
+  assert.equal(V.voiceState(), 'on');
+  FakeSR.all[0].end();
+  await tick(400);
+  assert.equal(FakeSR.all.length, 1);
+  assert.equal(FakeSR.all[0].starts, 2);
+  assert.equal(V.voiceState(), 'on');
+  assert.ok(!states.includes('denied'));
+  V.stopVoice();
+});
+
+test('Mikrofon: „not-allowed“ beim automatischen Neustart → nicht blockiert, sondern erst Wiederholen, dann „pausiert“; Tipp hört weiter zu', async () => {
+  const V = await freshVoice(); const states = [];
+  V.startVoice({ text() {}, state: (s) => states.push(s) });
+  await tick(5);
+  await tick(4100); // „direkt nach dem Tipp“ ist vorbei
+  FakeSR.failNext = ['not-allowed', 'not-allowed', 'not-allowed'];
+  FakeSR.all[0].end();
+  await tick(4500);
+  assert.equal(V.voiceState(), 'paused');
+  assert.ok(V.voiceOn());
+  assert.ok(!states.includes('denied'));
+  V.startVoice({ text() {}, state: (s) => states.push(s) }); // Tipp aufs Mikrofon
+  await tick(5);
+  assert.equal(V.voiceState(), 'on');
+  V.stopVoice();
+});
+
+test('Mikrofon: direkt nach dem Tipp abgelehnt → „denied“ (App fragt nach); Diktieren aus → „nosiri“', async () => {
+  let V = await freshVoice();
+  FakeSR.failNext = ['not-allowed'];
+  V.startVoice({ text() {}, state() {} });
+  await tick(5);
+  assert.equal(V.voiceState(), 'denied');
+  assert.ok(!V.voiceOn());
+  V = await freshVoice();
+  FakeSR.failNext = ['service-not-allowed'];
+  V.startVoice({ text() {}, state() {} });
+  await tick(5);
+  assert.equal(V.voiceState(), 'nosiri');
+});
