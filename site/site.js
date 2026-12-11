@@ -19,12 +19,14 @@ const DEMO_RATING = Object.fromEntries(Object.entries(DEMO_RATIO).map(([k, ratio
 /** Reihenfolge der Partyspiel-Abzeichen (Namen stehen schon übersetzt im HTML) */
 const PARTY_IDS = ['cricket', 'shanghai', 'killer', 'football', 'bobs27', 'atc'];
 
-/** 3D-Chromstern mit 18 Tiefen-Lagen */
-function star3d() {
-  const layers = Array.from({ length: 18 }, (_, i) => {
-    const z = (i - 17) * 1.1;
-    const front = i === 17;
-    const shade = Math.round(34 + i * 6);
+/** 3D-Chromstern: 18 Lagen am Desktop, 6 Lagen am Handy (gleiche Tiefe, 3× weniger SVGs) */
+function star3d(phone = false) {
+  const N = phone ? 6 : 18;
+  const step = phone ? 3.2 : 1.1;
+  const layers = Array.from({ length: N }, (_, i) => {
+    const z = (i - (N - 1)) * step;
+    const front = i === N - 1;
+    const shade = Math.round(34 + (i / Math.max(1, N - 1)) * 102);
     return `<svg class="st3-l ${front ? 'front' : ''}" viewBox="0 0 200 200" style="transform:translateZ(${z.toFixed(1)}px)">${
       front ? '<use href="#st3Front"/>' : `<path d="${STAR_D}" fill="rgb(${shade},${shade},${shade + 4})"/>`
     }</svg>`;
@@ -38,17 +40,18 @@ function star3d() {
 }
 
 
-/** Mikrofon leicht lebendig: Licht gleitet über den Korb, schwebt leicht (still bei reduzierter Bewegung) */
-function micLive() {
+/** Mikrofon leicht lebendig: Licht gleitet über den Korb, schwebt leicht (am Handy 5 statt 14 Tiefen-Lagen) */
+function micLive(phone = false) {
   const shine = `<defs><linearGradient id="micSh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
     <g clip-path="url(#tiMicC)"><rect class="mic-sh" x="40" y="-30" width="80" height="34" fill="url(#micSh)" style="mix-blend-mode:overlay"/></g></svg>`;
   // 3D wie der Stern: Schichten der Silhouette hintereinander (translateZ), vorne das Titan-Mikro
   const shape = (c) => `<path d="M24 98 V112 a56 56 0 0 0 112 0 V98" fill="none" stroke="${c}" stroke-width="11" stroke-linecap="round"/>
     <path d="M80 170 V208 M48 214 H112" fill="none" stroke="${c}" stroke-width="12" stroke-linecap="round"/>
     <rect x="44" y="10" width="72" height="126" rx="36" fill="${c}"/><rect x="40" y="70" width="80" height="14" rx="4" fill="${c}"/>`;
-  const N = 14, layers = Array.from({ length: N - 1 }, (_, i) => {
-    const g = Math.round(22 + i * 7);
-    return `<svg class="mic-l${i === 0 ? ' back' : ''}" viewBox="0 0 160 240" style="transform:translateZ(${((i - (N - 1)) * 1.3).toFixed(1)}px)">${shape(`rgb(${g},${g},${g + 4})`)}</svg>`;
+  const N = phone ? 5 : 14, step = phone ? 3.6 : 1.3;
+  const layers = Array.from({ length: N - 1 }, (_, i) => {
+    const g = Math.round(22 + (i / Math.max(1, N - 2)) * 84);
+    return `<svg class="mic-l${i === 0 ? ' back' : ''}" viewBox="0 0 160 240" style="transform:translateZ(${((i - (N - 1)) * step).toFixed(1)}px)">${shape(`rgb(${g},${g},${g + 4})`)}</svg>`;
   }).join('');
   return `<span class="mic-3d"><span class="mic-body">${layers}<span class="mic-l front">${micArt().replace(/<\/svg>$/, shine)}</span></span></span>`;
 }
@@ -92,18 +95,18 @@ function initDuel(root, reduced) {
 }
 
 /** SVG-Slots im statischen HTML mit den dynamischen Grafiken befüllen */
-function hydrateSlots(root) {
+function hydrateSlots(root, phone = false) {
   const put = (slot, html) => {
     const el = root.querySelector(`[data-slot="${slot}"]`);
     if (el) el.innerHTML = html;
   };
-  put('star3d', star3d());
+  put('star3d', star3d(phone));
   put('mode-cricket', cricketArt());
   put('mode-501', metal501(''));
   put('mode-bracket', bracketArt());
   put('heatmap', metalBoard(heatBoard(DEMO_FIELDS, null, DEMO_RATING)));
   root.querySelectorAll('[data-slot="party-badges"] .dvf-pt-ic').forEach((el, i) => { if (PARTY_IDS[i]) el.outerHTML = metalBadge(PARTY_IDS[i], 96); });
-  put('mic', micLive());
+  put('mic', micLive(phone));
   put('av1', personArt('avA'));
   put('av2', personArt('avB'));
 }
@@ -193,7 +196,7 @@ function stopTracking() {
   clearCookie('dv_aid');
 }
 
-function initConsent(root, reduced) {
+function initConsent(root, reduced, onLayout) {
   const box = document.getElementById('dv-cookie');
   if (!box) return { open: () => {}, close: () => {}, apply: () => {} };
   const btns = [...box.querySelectorAll('[data-act="consent"]')];
@@ -207,18 +210,20 @@ function initConsent(root, reduced) {
 
   const syncHeight = () => {
     if (box.hidden) return;
-    const h = Math.ceil(box.getBoundingClientRect().height);
+    const h = box.offsetHeight;
     if (h > 0) document.documentElement.style.setProperty('--ck-h', `${h}px`);
   };
 
-  const open = (focus) => {
+  const open = (focus, auto = false) => {
     clearTimeout(closeTimer);
     box.classList.remove('is-closing');
+    box.classList.toggle('is-auto', auto);
     syncPressed();
     box.hidden = false;
     syncHeight();
     document.documentElement.classList.add('ck-open');
-    requestAnimationFrame(syncHeight);
+    onLayout?.();
+    requestAnimationFrame(() => { syncHeight(); onLayout?.(); });
     if (focus) btns[0]?.focus();
   };
 
@@ -226,20 +231,21 @@ function initConsent(root, reduced) {
     if (box.hidden || box.classList.contains('is-closing')) return;
     document.documentElement.classList.remove('ck-open');
     document.documentElement.style.removeProperty('--ck-h');
+    onLayout?.();
     if (reduced) {
       box.hidden = true;
+      box.classList.remove('is-auto');
       return;
     }
     box.classList.add('is-closing');
     closeTimer = setTimeout(() => {
       box.hidden = true;
-      box.classList.remove('is-closing');
+      box.classList.remove('is-closing', 'is-auto');
     }, 220);
   };
 
   const apply = (val) => {
     setCookie('dv_consent', val, CONSENT_TTL);
-    syncPressed();
     close();
     if (val === 'stats') {
       if (!getCookie('dv_aid')) setCookie('dv_aid', makeVisitorId(), CONSENT_TTL);
@@ -251,7 +257,7 @@ function initConsent(root, reduced) {
 
   const cur = getCookie('dv_consent');
   if (cur === 'stats') startTracking(root);
-  else if (cur !== 'essential') setTimeout(() => { if (!getCookie('dv_consent')) open(false); }, 450);
+  else if (cur !== 'essential') open(false, true);
 
   return { open, close, apply, syncHeight, box };
 }
@@ -284,35 +290,7 @@ function initRevealAndTilt(root, reduced) {
     els.forEach((el) => el.classList.add('in'));
     return;
   }
-  // Handy: saubere Übergänge – immer nur EIN Abschnitt ist sichtbar: der, der gerade die Bildschirmmitte kreuzt (sonst der nächstgelegene).
-  // Der vorige blendet aus, bevor der nächste erscheint; der Hero-Schriftzug zählt als erster Abschnitt.
-  if (window.matchMedia('(max-width: 600px)').matches) {
-    const items = [...root.querySelectorAll('.ap-out'), ...els];
-    let raf = 0;
-    let cur = null;
-    const pick = () => {
-      raf = 0;
-      // Gewählt wird der Abschnitt mit dem größten sichtbaren Teil im Bildschirm – sobald der nächste mehr Platz einnimmt als der
-      // vorige, wechselt es. So steht nie ein leerer Bildschirm da (vorher: erst, wenn der nächste die Mitte erreichte).
-      const vh = window.innerHeight;
-      let best = null, bestV = 0;
-      for (const el of items) {
-        const r = el.getBoundingClientRect();
-        let v = Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, 0));
-        if (el === cur) v += vh * 0.06; // kleine Hysterese gegen Flackern an der Grenze
-        if (v > bestV) { bestV = v; best = el; }
-      }
-      if (!best) return;
-      cur = best;
-      for (const el of items) {
-        const on = el === best;
-        if (el.classList.contains('ap-out')) el.classList.toggle('gone', !on); else el.classList.toggle('in', on);
-      }
-    };
-    window.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(pick); }, { passive: true });
-    pick();
-    return;
-  }
+  // Einheitlich auf Desktop & Handy: leichtgewichtiger einmaliger IntersectionObserver ohne scroll-Listener / Layout-Thrashing
   revObs = new IntersectionObserver((entries) => {
     for (const e of entries) {
       if (e.isIntersecting) {
@@ -329,21 +307,27 @@ function initRevealAndTilt(root, reduced) {
   });
 }
 
-/* ---------- Partyspiele als Walze wie in der App: mittlere Kachel groß, Nachbarn klein und blass, dreht alle 2,6 s weiter ---------- */
+/* ---------- Partyspiele als Walze wie in der App: mittlere Kachel groß, dreht nur wenn sichtbar ---------- */
 let carTimer = 0;
 function initPartyCar(root, reduced) {
   clearInterval(carTimer);
   const items = [...root.querySelectorAll('.dvf-car .dvf-pt')];
   if (items.length < 3 || reduced) return;
   const n = items.length;
-  let c = 0;
+  let c = 0, seen = false;
   const place = () => items.forEach((el, i) => {
     let o = (i - c + n) % n;
     if (o > n / 2) o -= n;
     el.dataset.o = String(o);
   });
   place();
-  carTimer = setInterval(() => { if (!document.hidden) { c = (c + 1) % n; place(); } }, 2600);
+  const host = items[0].parentElement;
+  if (host && typeof IntersectionObserver !== 'undefined') {
+    new IntersectionObserver((es) => { seen = es.some((e) => e.isIntersecting); }, { threshold: 0.15 }).observe(host);
+  } else {
+    seen = true;
+  }
+  carTimer = setInterval(() => { if (seen && !document.hidden) { c = (c + 1) % n; place(); } }, 2600);
 }
 
 /* ---------- Hero füllt die Fläche: Schriftgröße aus Breite UND Höhe (Handy 4 Zeilen, breit 2) ---------- */
@@ -406,9 +390,10 @@ function boot() {
   if (!root) return;
 
   const reduced = Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
+  const phone = Boolean(window.matchMedia?.('(max-width: 600px)').matches);
 
-  hydrateSlots(root);
-  const consent = initConsent(root, reduced);
+  hydrateSlots(root, phone);
+  const consent = initConsent(root, reduced, () => fitHero(root));
   fitHero(root);
   initCtaGuard(root);
   // Ab und zu Bordeaux im Text: letztes Wort der markierten Überschriften („Caller“, „Freunde“), Satzzeichen bleibt Titan
@@ -422,7 +407,7 @@ function boot() {
   initPartyCar(root, reduced);
   initDuel(root, reduced);
   initRevealAndTilt(root, reduced);
-  metalLight(reduced);
+  metalLight(reduced || phone); // am Handy kein CPU-intensiver SVG-Licht-Loop (iOS rastert feSpecularLighting in Software)
   animPauseScan();
 
   // Hero bei Breitenwechsel neu einpassen (Safari meldet beim Scrollen durch die Adressleiste ständig resize – nur Breite zählt)
