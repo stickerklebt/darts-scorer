@@ -4,16 +4,32 @@
    zählt nicht in der Statistik). Teilnehmer werden über ihren Index in t.players angesprochen. */
 import { BOTS } from './bots.js';
 
-/** Klassen: cap = Average-Grenze (Bots darunter), lo = unterster Average der aufgefüllten Turnier-Bots */
+/** Average-Stufen in 5er-Schritten (< 30 bis < 80) + Alle Averages */
 export const CLASSES = [
-  { id: 'u40', name: 'Kneipen-Cup', cap: 40, lo: 26 },
-  { id: 'u50', name: 'Vereins-Pokal', cap: 50, lo: 34 },
-  { id: 'u60', name: 'Bezirks-Open', cap: 60, lo: 42 },
-  { id: 'u70', name: 'Landes-Masters', cap: 70, lo: 50 },
-  { id: 'all', name: 'Dartvader Open', cap: null, lo: 40 },
+  { id: 'u30', name: '< 30', short: '< 30', cap: 30, lo: 18 },
+  { id: 'u35', name: '< 35', short: '< 35', cap: 35, lo: 22 },
+  { id: 'u40', name: '< 40', short: '< 40', cap: 40, lo: 26 },
+  { id: 'u45', name: '< 45', short: '< 45', cap: 45, lo: 30 },
+  { id: 'u50', name: '< 50', short: '< 50', cap: 50, lo: 34 },
+  { id: 'u55', name: '< 55', short: '< 55', cap: 55, lo: 38 },
+  { id: 'u60', name: '< 60', short: '< 60', cap: 60, lo: 42 },
+  { id: 'u65', name: '< 65', short: '< 65', cap: 65, lo: 46 },
+  { id: 'u70', name: '< 70', short: '< 70', cap: 70, lo: 50 },
+  { id: 'u75', name: '< 75', short: '< 75', cap: 75, lo: 54 },
+  { id: 'u80', name: '< 80', short: '< 80', cap: 80, lo: 58 },
+  { id: 'all', name: 'Alle Averages', short: 'ALL', cap: null, lo: 40 },
+];
+/** Turnier-Modi für die quadratische Modus-Walze */
+export const MODES = [
+  { id: '501', name: '501', sub: 'Double Out' },
+  { id: 'cricket', name: 'Cricket', sub: 'Taktik' },
+  { id: 'doublein', name: 'Double In', sub: '501 Double In' },
+  { id: '301', name: '301', sub: 'Double Out' },
+  { id: 'masterout', name: 'Master Out', sub: '501 Master Out' },
 ];
 export const SIZES = [8, 16, 32];
-export const classOf = (id) => CLASSES.find((c) => c.id === id) || CLASSES[0];
+export const classOf = (id) => CLASSES.find((c) => c.id === id) || CLASSES[2];
+export const modeOf = (id) => MODES.find((m) => m.id === id) || MODES[0];
 export const capLabel = (c) => (c.cap ? `Ø unter ${c.cap}` : 'Alle Averages');
 /** Durchschnitt der Klasse (für „Favorit / Außenseiter“) */
 export const classMid = (c) => (c.cap ? (c.lo + c.cap) / 2 : 62);
@@ -58,8 +74,8 @@ export function roundName(r, rounds) {
  * Feld: bekannte Bots der Klasse (zufällig gezogen, falls mehr als Plätze) + Turnier-Bots bis zur Feldgröße.
  * Gesetzt wird nach Average (ohne eigenen Average zählt die Klassenmitte).
  */
-export function newTourney({ cls, size = 32, me, seed = Date.now() }) {
-  const c = classOf(cls), rnd = rng(seed);
+export function newTourney({ cls, mode = '501', size = 32, me, seed = Date.now() }) {
+  const c = classOf(cls), md = modeOf(mode), rnd = rng(seed);
   if (!SIZES.includes(size)) size = 32;
   const known = shuffle(BOTS.filter((b) => c.cap === null || b.avg < c.cap), rnd).slice(0, size - 1)
     .map((b) => ({ id: b.id, name: b.name, avg: b.avg, bot: true }));
@@ -81,7 +97,7 @@ export function newTourney({ cls, size = 32, me, seed = Date.now() }) {
   const R = roundCount(size);
   const rounds = Array.from({ length: R }, (_, r) => Array.from({ length: size >> (r + 1) }, () => ({ a: null, b: null, w: null })));
   rounds[0].forEach((m, i) => { m.a = bySeed(order[2 * i]); m.b = bySeed(order[2 * i + 1]); });
-  return { id: `t${seed}`, cls: c.id, size, seed, startedAt: Date.now(), players, rounds, cur: 0, done: false, champion: null };
+  return { id: `t${seed}`, cls: c.id, mode: md.id, size, seed, startedAt: Date.now(), players, rounds, cur: 0, done: false, champion: null };
 }
 
 /** Normalverteilter Zufall (Box-Muller) */

@@ -1,34 +1,185 @@
-/* Turniere (Play › Turniere): Übersicht mit Klassen + Feldgröße, laufendes Turnier mit Turnierbaum, Sieger-Screen.
-   Logik in js/tourney.js. Erste Ausbaustufe: Ergebnisse werden ausgewürfelt. Screens: 'tourney' (Übersicht), 'tourneyRun' (Turnier). */
+/* Turniere (Play › Turniere): oben wischbare Average-Walze (< 30 … < 80 · ALL) in Metallschrift,
+   darunter wischbare quadratische Rauchglas-Kästen für die Turnier-Modi (501, Cricket, Double In, 301, Master Out).
+   Logik in js/tourney.js. Screens: 'tourney' (Übersicht), 'tourneyRun' (Turnier). */
 import { S, ui } from '../store.js';
-import { icon } from './svg.js';
+import { icon, metalBadge } from './svg.js';
 import { esc, fmt } from './common.js';
-import { CLASSES, classOf, capLabel, roundName, legsFor, myMatch, myPath, myStatus, outRound, meIndex } from '../tourney.js';
+import { CLASSES, MODES, classOf, modeOf, capLabel, roundName, legsFor, myMatch, myPath, myStatus, outRound, meIndex } from '../tourney.js';
 
 const bar = (back, title) => `<header class="bar pb-bar t-bar"><button class="sq" data-act="${back}" aria-label="Zurück">${icon('chevL', 2.6)}</button><span class="bar-title">${title}</span><span class="sq t-ph" aria-hidden="true"></span></header>`;
 const CUP_IC = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4.5a1.5 1.5 0 0 0 0 3H7"/><path d="M17 6h2.5a1.5 1.5 0 0 1 0 3H17"/><path d="M12 14v4"/><path d="M8.5 20h7"/></svg>';
 
-/** Übersicht: oben ggf. „Turnier fortsetzen“ mit Löschknopf, darunter die fünf großen Glas-Kästen (immer 32 Teilnehmer) */
+const AVG_ITEM = 168;  // Breite einer Average-Stufe in .tavg-car (muss zu CSS passen)
+const MODE_ITEM = 250; // Breite einer Modus-Karte in .tmode-car (wie Partyspiele .pcar)
+
+/** Metall-Artwork in der quadratischen Rauchglas-Kachel je Turnier-Modus */
+function modeArt(m) {
+  if (m.id === 'cricket') return `<span class="tm-art tm-crk">${metalBadge('cricket', 120)}</span>`;
+  if (m.id === 'doublein') return `<span class="tm-num">501</span><span class="tm-tag">Double In</span>`;
+  if (m.id === '301') return `<span class="tm-num">301</span>`;
+  if (m.id === 'masterout') return `<span class="tm-num">501</span><span class="tm-tag">Master Out</span>`;
+  return `<span class="tm-num">501</span>`;
+}
+
+/** Übersicht: ggf. „Turnier fortsetzen“ mit Löschknopf, oben Average-Walze (< 30 … < 80 · ALL), darunter Modus-Walze */
 export function tourneyLobbyView() {
   const t = S.tourney;
+  const cls = classOf(ui.tCls || 'u40'), ci = CLASSES.indexOf(cls);
+  const mode = modeOf(ui.tMode || '501'), mi = MODES.indexOf(mode);
+  ui.tCls = cls.id; ui.tMode = mode.id;
+
   const resume = t && !t.done ? `<div class="t-resume-wrap">
-    <button class="t-resume" data-act="tourneyRun"><span class="t-resume-ic" aria-hidden="true">${CUP_IC}</span><span class="ct"><b>Turnier fortsetzen</b><small><span>${esc(classOf(t.cls).name)}</span> · <span>${roundName(t.cur, t.rounds.length)}</span></small></span></button>
+    <button class="t-resume" data-act="tourneyRun"><span class="t-resume-ic" aria-hidden="true">${CUP_IC}</span><span class="ct"><b>Turnier fortsetzen</b><small><span>${esc(modeOf(t.mode).name)}</span> · <span>${esc(classOf(t.cls).name)}</span> · <span>${roundName(t.cur, t.rounds.length)}</span></small></span></button>
     <button class="t-resume-del" data-act="tDel" aria-label="Turnier löschen" title="Turnier löschen">${icon('trash', 1.8, 20)}</button>
     <button class="t-resume-go" data-act="tourneyRun" aria-label="Turnier fortsetzen">${icon('chevR', 2.4, 22)}</button>
   </div>` : '';
-  const cards = CLASSES.map((c, idx) => {
-    const ask = ui.tConfirm === c.id, isOpen = c.cap === null;
-    return `<button class="t-card ${isOpen ? 'is-open' : ''} ${ask ? 'ask' : ''}" style="--ti:${idx}" data-act="tStart" data-v="${c.id}">
-      <b class="t-card-n">${c.name}</b>
-      <span class="t-card-avg">${capLabel(c)}</span>
+
+  const avgItems = CLASSES.map((c, k) => `<button class="tavg-i ${k === ci ? 'on' : ''}" data-act="tAvgTap" data-v="${c.id}" data-i="${k}" aria-label="${esc(capLabel(c))}"><span class="tavg-num">${esc(c.short)}</span></button>`).join('');
+
+  const modeItems = MODES.map((m, k) => {
+    const ask = ui.tConfirm === `${cls.id}:${m.id}`;
+    return `<button class="tmode-i ${k === mi ? 'on' : ''} ${ask ? 'ask' : ''}" data-act="tModeTap" data-v="${m.id}" data-i="${k}" aria-label="${esc(m.name)}">
+      <span class="tmode-tile">${modeArt(m)}</span>
+      <b class="tmode-name">${esc(m.name)}</b>
       ${ask ? '<em class="t-cls-ask">Laufendes Turnier ersetzen?</em>' : ''}
     </button>`;
   }).join('');
-  return `${bar('home', 'Turniere')}<main class="page t-page">
+
+  return `${bar('home', 'Turniere')}<main class="page t-page t-lobby">
     ${resume}
-    <div class="t-cards">${cards}</div>
+    <div class="tavg-wrap">
+      <button class="tcar-arrow l" data-act="tAvgStep" data-v="-1" aria-label="Niedrigerer Average" ${ci === 0 ? 'disabled' : ''}>${icon('chevL', 2.4, 22)}</button>
+      <div class="tavg-car" data-i="${ci}" tabindex="0" role="listbox" aria-label="Durchschnitt wählen">
+        <div class="tavg-track">${avgItems}</div>
+      </div>
+      <button class="tcar-arrow r" data-act="tAvgStep" data-v="1" aria-label="Höherer Average" ${ci === CLASSES.length - 1 ? 'disabled' : ''}>${icon('chevR', 2.4, 22)}</button>
+    </div>
+    <p class="tavg-cap">${capLabel(cls)}</p>
+    <div class="tmode-wrap">
+      <button class="tcar-arrow l" data-act="tModeStep" data-v="-1" aria-label="Vorheriger Modus" ${mi === 0 ? 'disabled' : ''}>${icon('chevL', 2.4, 26)}</button>
+      <div class="tmode-car" data-i="${mi}" tabindex="0" role="listbox" aria-label="Turnier-Modus wählen">
+        <div class="tmode-track">${modeItems}</div>
+      </div>
+      <button class="tcar-arrow r" data-act="tModeStep" data-v="1" aria-label="Nächster Modus" ${mi === MODES.length - 1 ? 'disabled' : ''}>${icon('chevR', 2.4, 26)}</button>
+    </div>
   </main>`;
 }
+
+/* ---------------- Walzen-Steuerung (Average & Modus, wie Partyspiele .pcar) ---------------- */
+let onAvgPick = () => {}, onModePick = () => {};
+const wheelBusy = new WeakMap(), wheelSettle = new WeakMap();
+
+function shadeWheel(w, itemW, sel) {
+  const mid = w.scrollLeft + w.clientWidth / 2;
+  for (const el of w.querySelectorAll(sel)) {
+    const c = el.offsetLeft + el.offsetWidth / 2;
+    const d = Math.min(1, Math.abs(c - mid) / (itemW * 1.55));
+    el.style.transform = `scale(${(1 - d * 0.42).toFixed(3)})`;
+    el.style.opacity = (1 - d * 0.66).toFixed(3);
+  }
+}
+
+export function initTourneyWheels(pickAvg, pickMode) {
+  if (pickAvg) onAvgPick = pickAvg;
+  if (pickMode) onModePick = pickMode;
+  const aw = document.querySelector('.tavg-car');
+  if (aw) {
+    const target = Number(aw.dataset.i) * AVG_ITEM;
+    if (!wheelBusy.get(aw) && Math.abs(aw.scrollLeft - target) > 2) aw.scrollLeft = target;
+    shadeWheel(aw, AVG_ITEM, '.tavg-i');
+  }
+  const mw = document.querySelector('.tmode-car');
+  if (mw) {
+    const target = Number(mw.dataset.i) * MODE_ITEM;
+    if (!wheelBusy.get(mw) && Math.abs(mw.scrollLeft - target) > 2) mw.scrollLeft = target;
+    shadeWheel(mw, MODE_ITEM, '.tmode-i');
+  }
+}
+
+document.addEventListener('scroll', (e) => {
+  const w = e.target;
+  const isAvg = w.classList?.contains('tavg-car'), isMode = w.classList?.contains('tmode-car');
+  if (!isAvg && !isMode) return;
+  const itemW = isAvg ? AVG_ITEM : MODE_ITEM;
+  const sel = isAvg ? '.tavg-i' : '.tmode-i';
+  const max = (isAvg ? CLASSES.length : MODES.length) - 1;
+  wheelBusy.set(w, true);
+  requestAnimationFrame(() => shadeWheel(w, itemW, sel));
+  clearTimeout(wheelSettle.get(w));
+  wheelSettle.set(w, setTimeout(() => {
+    wheelBusy.set(w, false);
+    const k = Math.max(0, Math.min(max, Math.round(w.scrollLeft / itemW)));
+    if (k !== Number(w.dataset.i)) {
+      w.dataset.i = String(k);
+      if (isAvg) onAvgPick(CLASSES[k].id);
+      else onModePick(MODES[k].id);
+    }
+  }, 130));
+}, true);
+
+/** Antippen auf Average-Walze: Nachbar → dorthin scrollen */
+export function tAvgTap(el) {
+  const w = el.closest('.tavg-car');
+  if (!w) return;
+  const k = Number(el.dataset.i);
+  w.scrollTo({ left: k * AVG_ITEM, behavior: 'smooth' });
+  onAvgPick(CLASSES[k].id);
+}
+export function tAvgStep(dir) {
+  const w = document.querySelector('.tavg-car');
+  if (!w) return;
+  const k = Math.max(0, Math.min(CLASSES.length - 1, Math.round(w.scrollLeft / AVG_ITEM) + dir));
+  w.scrollTo({ left: k * AVG_ITEM, behavior: 'smooth' });
+  onAvgPick(CLASSES[k].id);
+}
+/** Antippen auf Modus-Walze: Mitte → Turnier starten (true), Nachbar → dorthin drehen (false) */
+export function tModeTap(el) {
+  const w = el.closest('.tmode-car');
+  if (!w) return true;
+  const k = Number(el.dataset.i);
+  const cur = Math.max(0, Math.min(MODES.length - 1, Math.round(w.scrollLeft / MODE_ITEM)));
+  if (k === cur) return true;
+  w.scrollTo({ left: k * MODE_ITEM, behavior: 'smooth' });
+  onModePick(MODES[k].id);
+  return false;
+}
+export function tModeStep(dir) {
+  const w = document.querySelector('.tmode-car');
+  if (!w) return;
+  const k = Math.max(0, Math.min(MODES.length - 1, Math.round(w.scrollLeft / MODE_ITEM) + dir));
+  w.scrollTo({ left: k * MODE_ITEM, behavior: 'smooth' });
+  onModePick(MODES[k].id);
+}
+
+/* Maus-Ziehen auf beiden Turnier-Walzen */
+let tDrag = null;
+document.addEventListener('pointerdown', (e) => {
+  const w = e.target.closest?.('.tavg-car, .tmode-car');
+  if (!w || e.pointerType === 'touch') return;
+  tDrag = { w, itemW: w.classList.contains('tavg-car') ? AVG_ITEM : MODE_ITEM, x: e.clientX, left: w.scrollLeft, moved: false, lastX: e.clientX, lastT: performance.now(), v: 0 };
+  w.style.scrollSnapType = 'none';
+  w.classList.add('dragging');
+});
+document.addEventListener('pointermove', (e) => {
+  if (!tDrag) return;
+  const dx = e.clientX - tDrag.x;
+  if (Math.abs(dx) > 4) tDrag.moved = true;
+  tDrag.w.scrollLeft = tDrag.left - dx;
+  const now = performance.now();
+  tDrag.v = (e.clientX - tDrag.lastX) / Math.max(1, now - tDrag.lastT); tDrag.lastX = e.clientX; tDrag.lastT = now;
+});
+function endTDrag() {
+  if (!tDrag) return;
+  const { w, itemW, v, moved } = tDrag;
+  tDrag = null;
+  w.classList.remove('dragging');
+  const goal = Math.round((w.scrollLeft - v * 140) / itemW) * itemW;
+  w.style.scrollSnapType = '';
+  w.scrollTo({ left: Math.max(0, goal), behavior: 'smooth' });
+  if (moved) { const stop = (ev) => { ev.stopPropagation(); ev.preventDefault(); }; document.addEventListener('click', stop, { capture: true, once: true }); setTimeout(() => document.removeEventListener('click', stop, true), 50); }
+}
+document.addEventListener('pointerup', endTDrag);
+document.addEventListener('pointercancel', endTDrag);
 
 /** Ein Match im Turnierbaum (zwei Zeilen, Sieger hell) */
 function matchBox(t, m, me) {
@@ -60,9 +211,9 @@ function lastLine(t) {
 /** Laufendes Turnier: nächstes eigenes Match (oder „ausgeschieden“), Baum, Aufgeben */
 export function tourneyRunView() {
   const t = S.tourney;
-  if (!t) return tourneyLobbyView(null);
+  if (!t) return tourneyLobbyView();
   if (t.done) return tourneyDoneView(t);
-  const c = classOf(t.cls), R = t.rounds.length, st = myStatus(t), me = meIndex(t);
+  const c = classOf(t.cls), md = modeOf(t.mode), R = t.rounds.length, st = myStatus(t), me = meIndex(t);
   let card;
   if (st === 'alive') {
     const m = myMatch(t), opp = t.players[m.a === me ? m.b : m.a], mine = t.players[me];
@@ -78,7 +229,7 @@ export function tourneyRunView() {
       <button class="t-play" data-act="tPlay">Nächste Runde ansehen</button>
       <button class="t-link" data-act="tSimAll">Bis zum Sieger</button></section>`;
   }
-  return `${bar('tourney', c.name)}<main class="page t-page t-run">
+  return `${bar('tourney', `${md.name} · ${c.short}`)}<main class="page t-page t-run">
     <p class="t-meta"><span>${capLabel(c)}</span> · <span>${t.size}</span> <span>Teilnehmer</span></p>
     ${lastLine(t)}
     ${card}
@@ -89,10 +240,10 @@ export function tourneyRunView() {
 
 /** Turnier vorbei: Sieger groß, eigenes Abschneiden, eigener Weg, Nochmal/Fertig, darunter der Baum */
 function tourneyDoneView(t) {
-  const c = classOf(t.cls), champ = t.players[t.champion], st = myStatus(t);
+  const c = classOf(t.cls), md = modeOf(t.mode), champ = t.players[t.champion], st = myStatus(t);
   const path = myPath(t);
   const rows = path.map((x) => `<li class="${x.won ? 'won' : 'lost'}"><span class="tp-r">${x.round}</span><span class="tp-o">${esc(x.opp.name)}</span><b class="tp-sc">${x.my}:${x.their}</b></li>`).join('');
-  return `${bar('tourney', c.name)}<main class="page t-page t-done">
+  return `${bar('tourney', `${md.name} · ${c.short}`)}<main class="page t-page t-done">
     <section class="t-win">
       <small class="t-win-h">${st === 'champion' ? 'Turniersieg' : 'Turniersieger'}</small>
       <h2 class="t-win-n">${st === 'champion' ? esc(t.players[meIndex(t)].name) : esc(champ.name)}</h2>
