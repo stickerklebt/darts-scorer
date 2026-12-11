@@ -5593,21 +5593,20 @@ html.theme-light .dp-prev { filter: invert(1) hue-rotate(180deg); } /* Vorschau 
   .game .entry .mic-in.paused { color: #c8ccd0; } .game .entry .mic-in.paused::before { background: #c8ccd0; box-shadow: none; animation: none; }
 }
 
-/* ================= Haupt-Reiter + Statistik-Pille als dunkle gebürstete Metallleisten =================
-   Gleiche Form und Bedienung wie vorher, aber massives dunkles gebürstetes Titan statt durchscheinendem Liquid Glass. */
+/* ================= Haupt-Reiter + Statistik-Pille als tiefschwarzes Apple-Obsidianglas =================
+   Gleiche Form, Logos und Bedienung, aber tiefes #040405-Schwarz wie die Obsidian-Kästen der App mit feiner Glas-Kante. */
 body nav.tabs.lg, body .subpop.lg { border: 0 !important;
-  -webkit-backdrop-filter: none; backdrop-filter: none;
+  -webkit-backdrop-filter: blur(22px) saturate(130%); backdrop-filter: blur(22px) saturate(130%);
   background:
-    repeating-linear-gradient(0deg, rgba(255,255,255,.022) 0 1px, rgba(0,0,0,.04) 1px 2px, transparent 2px 3px),
-    linear-gradient(112deg, rgba(255,255,255,.05) 0%, transparent 28%, rgba(255,255,255,.035) 52%, transparent 74%, rgba(255,255,255,.045) 100%),
-    linear-gradient(180deg, #1b1d21 0%, #101114 48%, #090a0c 52%, #15171b 100%) !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.16), inset 0 -1px 0 rgba(0,0,0,.75), 0 0 20px 12px rgba(8,8,9,.75), 0 14px 34px rgba(0,0,0,.7) !important; }
+    radial-gradient(85% 65% at 50% 0%, rgba(255,255,255,.045), transparent 62%),
+    linear-gradient(180deg, rgba(10,10,12,.92) 0%, rgba(3,3,4,.96) 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.09), inset 0 -1px 0 rgba(0,0,0,.9), 0 0 22px 12px rgba(4,4,5,.82), 0 16px 36px rgba(0,0,0,.82) !important; }
 body nav.tabs.lg { width: min(400px, calc(100vw - 28px)) !important; height: 66px; padding: 4px !important; box-sizing: border-box; border-radius: 33px !important; }
 body .subpop.lg { height: 50px; padding: 3px !important; box-sizing: border-box; border-radius: 25px !important; bottom: calc(var(--sab, 0px) + 92px) !important; }
-/* Rand: feine geschliffene Titan-Kante mit Licht/Schatten-Wechsel */
-body nav.tabs.lg::before, body .subpop.lg::before { content: "" !important; display: block !important; position: absolute; inset: 0; border-radius: inherit; padding: 1.3px; pointer-events: none; z-index: 3; opacity: 1; filter: none !important; animation: none !important;
+/* Rand: hauchdünne, präzise Silberkante */
+body nav.tabs.lg::before, body .subpop.lg::before { content: "" !important; display: block !important; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; z-index: 3; opacity: 1; filter: none !important; animation: none !important;
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  background: linear-gradient(155deg, rgba(255,255,255,.72) 0%, rgba(182,188,196,.38) 22%, rgba(72,76,84,.28) 48%, rgba(235,239,244,.52) 72%, rgba(96,100,108,.35) 100%) !important; }
+  background: linear-gradient(170deg, rgba(255,255,255,.34) 0%, rgba(200,204,212,.14) 35%, rgba(255,255,255,.05) 68%, rgba(210,214,222,.18) 100%) !important; }
 body nav.tabs.lg::after, body .subpop.lg::after { display: none !important; }
 body .lgbar { position: relative; display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 !important; height: 100%; max-width: none; margin: 0 !important; padding: 0 !important; touch-action: none; user-select: none; -webkit-user-select: none; }
 body .subpop.lg .lgbar { width: 168px; }
@@ -5628,20 +5627,19 @@ body .subpop.lg nav.lgbar button.lgt::before, body .subpop.lg nav.lgbar button.l
 body .subpop.lg nav.lgbar button.lgt .ic { width: 22px; height: 22px; filter: drop-shadow(0 1px 1.5px rgba(0,0,0,.7)) !important; transition: transform .3s cubic-bezier(.3,1.4,.5,1); }
 body .subpop.lg nav.lgbar button.lgt.on, body .subpop.lg nav.lgbar button.lgt.hot { color: hsl(calc(347deg + var(--acc-dh)) 58% 52%) !important; }
 body .subpop.lg nav.lgbar button.lgt .dbl-fill { fill: currentColor; filter: none; }
-/* Schieber: massives dunkles gebürstetes Titan mit Metall-Glanzband und feiner Kante */
+/* Schieber: tiefschwarzes Rauchglas mit hauchfeiner Lichtkante oben */
 body .lgbar > i.lg-lens.lg-lens { display: block !important; position: absolute; z-index: 1; left: 0; top: 0; bottom: 0 !important; width: calc(100% / 3) !important; height: auto !important; border-radius: 29px; pointer-events: none;
   background:
-    radial-gradient(70% 55% at 50% 115%, hsl(calc(346deg + var(--acc-dh)) 70% 30% / .22), transparent 70%),
-    repeating-linear-gradient(0deg, rgba(255,255,255,.03) 0 1px, rgba(0,0,0,.05) 1px 2px, transparent 2px 3px),
-    linear-gradient(118deg, transparent 12%, rgba(255,255,255,.11) 34%, rgba(255,255,255,.03) 48%, rgba(0,0,0,.18) 62%, rgba(255,255,255,.07) 84%, transparent 100%),
-    linear-gradient(180deg, #272a30 0%, #17191d 46%, #111215 54%, #1e2126 100%) !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.38), inset 0 -1px 0 rgba(0,0,0,.78), inset 0 0 0 1px rgba(226,230,236,.24), 0 4px 12px rgba(0,0,0,.65) !important;
+    radial-gradient(70% 55% at 50% 115%, hsl(calc(346deg + var(--acc-dh)) 70% 26% / .16), transparent 72%),
+    linear-gradient(180deg, rgba(255,255,255,.065) 0%, rgba(255,255,255,.012) 44%, rgba(0,0,0,0) 65%, rgba(255,255,255,.02) 100%),
+    linear-gradient(180deg, #0b0b0d 0%, #050506 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.22), inset 0 -1px 0 rgba(0,0,0,.88), inset 0 0 0 1px rgba(255,255,255,.11), 0 4px 14px rgba(0,0,0,.8) !important;
   transform: translateX(calc(var(--i, 0) * 100%)); transition: transform .5s cubic-bezier(.3,1.35,.45,1), box-shadow .25s; animation: none !important; }
 body .subpop.lg .lgbar > i.lg-lens.lg-lens { border-radius: 22px; }
 body .lgbar > i.lg-lens.lg-lens::before, body .lgbar > i.lg-lens.lg-lens::after { display: none !important; content: none !important; }
-/* Ziehen: Metall-Schieber folgt dem Finger direkt (dezent angehoben, kein gummiartiges Aufblähen) */
+/* Ziehen: Schieber folgt dem Finger ruhig im dunklen Glas */
 body .lgbar.dragging > i.lg-lens.lg-lens { transform: translateX(var(--x)) scale(1.03, 1.04); transition: transform .08s linear, box-shadow .25s;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.52), inset 0 0 0 1px rgba(235,239,244,.32), 0 8px 18px rgba(0,0,0,.7) !important; }
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.32), inset 0 0 0 1px rgba(255,255,255,.18), 0 8px 20px rgba(0,0,0,.85) !important; }
 body .lgbar.dragging .lgt.on:not(.hot) .lgi { fill: url(#tabChrome); }
 body .lgbar.dragging .lgt.on:not(.hot) > span, body .subpop.lg .lgbar.dragging .lgt.on:not(.hot) { color: rgba(214,218,224,.62) !important; -webkit-text-fill-color: rgba(214,218,224,.62) !important; }
 body .lgbar .lgt.hot .lgi, body .lgbar .lgt.hot .ic { transform: scale(1.12); }
