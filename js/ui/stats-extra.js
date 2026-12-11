@@ -55,18 +55,12 @@ export function cumulativeAvg(series, kind = 'avg') {
 }
 export function historyCharts(st, pid = '') {
   const taps = pid ? st.series.map((s) => recAttrs({ mid: s.id }, pid)) : null;
-  const slide = (kind, title, sub, lbl) => {
+  const make = (kind, title, sub, lbl) => {
     const vals = cumulativeAvg(st.series, kind);
-    return {
-      title,
-      html: chartBox(title, sub, lineChart(vals, vals, { ...ends(st), taps,
-        key: `<span><i style="background:var(--red)"></i>${lbl} insgesamt bis zu diesem Match</span>${taps ? '<span class="ck-tap">Punkt antippen = Match</span>' : ''}` })),
-    };
+    return chartBox(title, sub, lineChart(vals, vals, { ...ends(st), taps,
+      key: `<span><i style="background:var(--red)"></i>${lbl} insgesamt bis zu diesem Match</span>${taps ? '<span class="ck-tap">Punkt antippen = Match</span>' : ''}` }));
   };
-  return chartCarousel('avgPage', [
-    slide('avg', 'Average gesamt', 'Average insgesamt nach jedem Match', 'Average'),
-    slide('f9', 'First 9 Average gesamt', 'First-9-Average insgesamt nach jedem Match', 'First 9 Average'),
-  ]);
+  return `<div class="ch-stack">${make('avg', 'Average gesamt', 'Average insgesamt nach jedem Match', 'Average')}${make('f9', 'First 9 Average gesamt', 'First-9-Average insgesamt nach jedem Match', 'First 9 Average')}</div>`;
 }
 /** Doppelquote insgesamt im Verlauf: nach jedem Match die Gesamtquote bis dahin (kumuliert, nicht pro Match).
     Die Kurve beginnt erst ab DBL_MIN Doppelversuchen – vorher springt sie zu stark (100 % … 0 %). */

@@ -4,7 +4,7 @@
    offizieller Website-Footer inkl. Instagram @dartvader.pro. */
 import { S, ui } from '../store.js';
 import { renderDart } from './dartart.js';
-import { metalBadge } from './svg.js';
+import { icon, metalBadge } from './svg.js';
 import { metal501 } from './metal501.js';
 import { realBoard, heatBoard } from './board.js';
 
@@ -213,7 +213,7 @@ function star3d() {
     <radialGradient id="st3H" cx=".38" cy=".32" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".35" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
     <g id="st3Front"><path d="${STAR_D}" fill="url(#st3G)"/><path d="${STAR_D}" fill="url(#st3H)"/><path d="${STAR_D}" fill="none" stroke="#ffffff" stroke-opacity=".85" stroke-width="1.2"/>
       <path d="M100 8 L100 192 M8 100 L192 100" stroke="#ffffff" stroke-opacity=".35" stroke-width=".8"/></g></defs></svg>
-    <div class="st3-spin">${layers}</div><i class="st3-glow"></i></div>`;
+    <div class="st3-spin">${layers}</div></div>`;
 }
 /** Hintergrund des Heros: feine Ringe und Segmentlinien wie ein Dartboard, silbern, fast unsichtbar */
 function heroRings() {
@@ -247,7 +247,7 @@ function bracketArt() {
   return `<svg viewBox="0 0 120 120"><defs><linearGradient id="brG" gradientUnits="userSpaceOnUse" x1="0" y1="10" x2="120" y2="110">${CHROME_STOPS}</linearGradient></defs>
     <path d="${side(1)}${side(-1)}" fill="none" stroke="url(#brG)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
     ${[26, 50, 70, 94].map((y) => `<circle cx="6" cy="${y}" r="2.6" fill="url(#brG)"/><circle cx="114" cy="${y}" r="2.6" fill="url(#brG)"/>`).join('')}
-    <path d="${STAR_D}" transform="translate(60 60) scale(.085) translate(-100 -100)" fill="url(#brG)"/><circle cx="60" cy="60" r="13" fill="#fff" opacity=".1"/></svg>`;
+    <path d="${STAR_D}" transform="translate(60 60) scale(.085) translate(-100 -100)" fill="url(#brG)"/></svg>`;
 }
 export function promoView() {
   const lang = S.prefs.lang === 'en' ? 'en' : 'de';
@@ -266,10 +266,10 @@ export function promoView() {
 
     <!-- Wie die Apple-Startseite: übereinander gestapelte Kacheln, je Kachel EINE Aussage (Titel · eine Zeile · zwei Knöpfe · Bild),
          darunter ein Raster kleinerer Kacheln. Wer nur scrollt, kennt nach wenigen Sekunden alles Wichtige. -->
-    <!-- Hero wie ein Plakat: riesig „THROW LIKE A PRO.“ in Chrom, dazwischen der 3D-Chromstern (ohne Ringe drumherum) -->
+    <!-- Hero wie ein Plakat: „Darts auf Profi-Niveau.“ (EN: „Throw like a pro.“) in Bodoni Moda Chrom, dazwischen der 3D-Chromstern -->
     <section id="pr-top" class="dvh">
       <div class="dvh-mid">
-      <h1 class="dvh-word" aria-label="Throw like a pro."><span class="dvh-ln" style="--i:0" aria-hidden="true"><span>Throw like</span></span><span class="dvh-ln" style="--i:1" aria-hidden="true"><span>a pro.</span></span></h1>
+      <h1 class="dvh-word" aria-label="Darts auf Profi-Niveau."><span class="dvh-ln" style="--i:0" aria-hidden="true"><span>Darts auf</span></span><span class="dvh-ln" style="--i:1" aria-hidden="true"><span>Profi-Niveau.</span></span></h1>
       <div class="dvh-icon" aria-hidden="true"><div class="dvh-bob">${star3d()}</div><i class="dvh-shadow"></i></div>
       </div>
       <div class="dvh-foot"><button class="ap-pill dvh-cta" data-act="promoLogin">Kostenlos anmelden</button></div>
@@ -286,16 +286,16 @@ export function promoView() {
       <p class="dvm-sub">Von schnellen Partyspielen über klassisches 501 bis hin zu kompletten 32er-Turnieren – jeder Modus, ein Board.</p>
     </section>
 
-    <!-- Statistik: links die Doppel-Heatmap frontal leicht nach rechts gedreht; rechts groß „Deine Quote für jedes Doppel.“ -->
+    <!-- Statistik: links die Doppel-Heatmap frontal leicht nach rechts gedreht; rechts „Deine Quote für jedes Doppel.“ in Bodoni Moda -->
     <section id="pr-stats" class="dvs ap-rev">
       <div class="dvs-stage">
         <div class="dvs-board" aria-hidden="true"><div class="dvs-float"><span class="dvs-slab">${DISC}</span><span class="dvs-face">${heatBoard(DEMO_FIELDS, null, DEMO_RATING)}</span></div><i class="dvs-shadow"></i></div>
-        <h2 class="dvs-h"><span>Deine Quote</span><span>für <em class="dvs-em">jedes</em></span><span>Doppel.</span></h2>
+        <h2 class="dvs-h"><span>Deine Quote</span><span>für <em class="dvs-red">jedes</em></span><span class="dvs-red">Doppel.</span></h2>
       </div>
-      <p class="dvs-more">Und viele mehr.</p>
+      <p class="dvs-more">Und viele weitere Statistiken.</p>
     </section>
 
-    <!-- Fließender Feature-Bereich im gleichen Obsidian-/Chrom-Stil: 30+ Partyspiele · Eigener Caller · Spiel gegen Freunde -->
+    <!-- Fließender Feature-Bereich im gleichen Obsidian-/Bodoni-Chrom-Stil: 30+ Partyspiele · Eigener Caller · Spiel gegen Freunde -->
     <section id="pr-features" class="dvf ap-rev">
       <div class="dvf-row">
         <div class="dvf-copy">
@@ -313,6 +313,7 @@ export function promoView() {
           <p class="dvf-p">Nimm deine 180 auf – deine eigene Stimme ruft jeden Wurf an.</p>
         </div>
         <div class="dvf-vis dvf-caller" aria-hidden="true">
+          <div class="dvf-mic-ring">${icon('mic', 1.7, 34)}</div>
           <div class="dvf-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
           <b class="dvf-big">180</b>
           <span class="dvf-sub">Hundertachtzig!</span>
@@ -325,8 +326,11 @@ export function promoView() {
           <p class="dvf-p">Fordere deine Freunde live online heraus – jeder wirft an seinem eigenen Board, die App zählt in Echtzeit mit. Vergleicht eure Averages, Doppelquoten und Bestleistungen direkt im Profil.</p>
         </div>
         <div class="dvf-vis dvf-friends" aria-hidden="true">
-          <div class="dvf-vs"><span>DU</span><b class="dvf-sc">2 : 1</b><span>MAX</span></div>
-          <span class="dvf-sub">501 · First to 3 Legs · live</span>
+          <div class="dvf-live"><i class="dvf-dot"></i><span>LIVE · 501 · FIRST TO 3 LEGS</span></div>
+          <div class="dvf-board2">
+            <div class="dvf-pl on"><span class="dvf-pn">DU</span><b class="dvf-pr">141</b><span class="dvf-plg">2 Legs · Ø 74,2</span></div>
+            <div class="dvf-pl"><span class="dvf-pn">MAX</span><b class="dvf-pr">184</b><span class="dvf-plg">1 Leg · Ø 68,5</span></div>
+          </div>
         </div>
       </div>
     </section>

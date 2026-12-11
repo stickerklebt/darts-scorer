@@ -7,7 +7,21 @@ import { link } from '../camera-link.js';
 import { partyTiles, partyInfo } from '../partygames.js';
 import { tileArt } from './partybrowse.js';
 import { metal501, METAL_STOPS } from './metal501.js';
-import { cornerOrnament, badge, stars, icon, heroArt, fuse, sparkles, MODE_COLORS } from './svg.js';
+import { cornerOrnament, badge, metalBadge, stars, icon, heroArt, fuse, sparkles, MODE_COLORS } from './svg.js';
+
+const PLAY_BRACKET = (() => {
+  const STAR_D = 'M100 8 C103 70 130 97 192 100 C130 103 103 130 100 192 C97 130 70 103 8 100 C70 97 97 70 100 8Z';
+  const side = (m) => {
+    const X = (x) => (m === 1 ? x : 120 - x);
+    let d = '';
+    [26, 50, 70, 94].forEach((y, i) => { if (i % 2 === 0) { const y2 = [26, 50, 70, 94][i + 1], ym = (y + y2) / 2; d += `M${X(6)} ${y}H${X(20)}Q${X(26)} ${y} ${X(26)} ${y + 6}V${y2 - 6}Q${X(26)} ${y2} ${X(20)} ${y2}H${X(6)}M${X(26)} ${ym}H${X(36)}`; } });
+    return d + `M${X(36)} 38V82M${X(36)} 60H${X(48)}`;
+  };
+  return `<svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="plBrG" gradientUnits="userSpaceOnUse" x1="0" y1="10" x2="120" y2="110">${METAL_STOPS}</linearGradient></defs>
+    <path d="${side(1)}${side(-1)}" fill="none" stroke="url(#plBrG)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+    ${[26, 50, 70, 94].map((y) => `<circle cx="6" cy="${y}" r="2.6" fill="url(#plBrG)"/><circle cx="114" cy="${y}" r="2.6" fill="url(#plBrG)"/>`).join('')}
+    <path d="${STAR_D}" transform="translate(60 60) scale(.085) translate(-100 -100)" fill="url(#plBrG)"/></svg>`;
+})();
 
 export const TABS = ['play', 'stats', 'friends'];
 export const tabIndex = () => Math.max(0, TABS.indexOf(S.tab));
@@ -88,9 +102,10 @@ export function playView() {
       ${metal501()}
     </section>
     <button class="party-big" data-act="partyBrowse" aria-label="Partyspiele"><span class="pg-ring" aria-hidden="true"></span>
-      <svg viewBox="0 0 1000 170" aria-hidden="true"><defs><linearGradient id="pgChrome" gradientUnits="userSpaceOnUse" x1="0" y1="40" x2="40" y2="150">${METAL_STOPS}</linearGradient></defs>
-        <text x="500" y="122" text-anchor="middle" textLength="880" lengthAdjust="spacing" fill="url(#pgChrome)" filter="url(#mtlF)">Partyspiele</text></svg></button>
+      <span class="pb-logo pb-crk" aria-hidden="true">${metalBadge('cricket', 120)}</span>
+      <span class="pb-title">Partyspiele</span></button>
     <button class="party-big tour-big" data-act="tourney" aria-label="Turniere"><span class="pg-ring" aria-hidden="true"></span>
-      <svg viewBox="0 0 1000 170" aria-hidden="true"><text x="500" y="122" text-anchor="middle" textLength="640" lengthAdjust="spacing" fill="url(#pgChrome)" filter="url(#mtlF)">Turniere</text></svg></button>
+      <span class="pb-logo" aria-hidden="true">${PLAY_BRACKET}</span>
+      <span class="pb-title">Turniere</span></button>
   </main>`;
 }

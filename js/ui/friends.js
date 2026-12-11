@@ -115,9 +115,9 @@ export function friendsView() {
     ${reqs}
     ${confirmBlock()}
     ${camBlock()}
-    <div class="mc-grid">
-      <button class="mc-tile" data-act="callerOpen"><span class="mc-tile-ic" aria-hidden="true">${icon('mic', 1.9, 24)}</span><span class="mc-tile-l">Eigener Caller</span></button>
-      <button class="mc-tile" data-act="settings"><span class="mc-tile-ic" aria-hidden="true">${icon('gear', 1.8, 24)}</span><span class="mc-tile-l">Einstellungen</span></button>
+    <div class="mc-actions">
+      <button class="mc-playbtn mc-caller" data-act="callerOpen"><span class="mc-playbtn-t">Eigener Caller</span></button>
+      <button class="mc-playbtn mc-set" data-act="settings"><span class="mc-playbtn-t">Einstellungen</span></button>
     </div>
     ${legalFoot()}
   </main>`;

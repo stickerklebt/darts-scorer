@@ -195,19 +195,14 @@ function coRangeChart(st, title) {
     key: '<span><i class="ck-fill"></i>Gecheckt</span><span><i class="ck-out"></i>Doppel gestellt</span>',
   }));
 }
-/** „Scoring“: zuerst die Verläufe, darunter alles Weitere eingeklappt */
+/** „Scoring“: alle 6 Verlaufs- und Verteilungs-Diagramme direkt untereinander */
 function moreTab(st, pid) {
   const lc = legCurve(matchesOf(S.matches, pid, S.statsPeriod), pid);
-  const distBox = chartCarousel('distPage', [
-    { title: 'Verteilung der Aufnahmen', html: distChart(st, 'Verteilung der Aufnahmen') },
-    { title: 'Aufnahmen im Leg', html: chartBox('Aufnahmen im Leg', `Ø Punkte je Aufnahme von 501 bis 170${lc.avgTurns ? ` · im Schnitt ${fmt(lc.avgTurns, 1)} Aufnahmen` : ''}`, legCurveChart(lc.points)) },
-  ]);
-  // Zweiter Block: Doppelquote gesamt und Checkout-Quote je Rest zum Wischen (Finishing), dritter Block: Verteilung & Aufnahmen im Leg
-  const finBox = chartCarousel('dblPage', [
-    { title: 'Doppelquote gesamt', html: doubleChart(st, pid) },
-    { title: 'Checkout-Quote je Rest', html: coRangeChart(st, 'Checkout-Quote je Rest') },
-  ]);
-  return block('', historyCharts(st, pid) + finBox + distBox);
+  const all = [
+    historyCharts(st, pid),
+    `<div class="ch-stack">${doubleChart(st, pid)}${coRangeChart(st, 'Checkout-Quote je Rest')}${distChart(st, 'Verteilung der Aufnahmen')}${chartBox('Aufnahmen im Leg', `Ø Punkte je Aufnahme von 501 bis 170${lc.avgTurns ? ` · im Schnitt ${fmt(lc.avgTurns, 1)} Aufnahmen` : ''}`, legCurveChart(lc.points))}</div>`,
+  ].join('');
+  return block('', all);
 }
 
 export function emptyState(pid, any) {
