@@ -213,16 +213,19 @@
 </div>
 
 <aside id="dv-cookie" class="dv-ck" role="region" aria-label="{{ck.aria}}" hidden>
-  <div class="dv-ck-top">
-    <p class="dv-ck-h">{{ck.title}}</p>
-    <div class="dv-ck-meta">
-      <a class="dv-ck-link" href="{{legal.privacy.href}}">{{foot.privacy}}</a>
-      <button type="button" class="dv-ck-x" data-act="cookieClose" aria-label="{{ck.close}}">
-        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>
-      </button>
+  <div class="dv-ck-copy">
+    <div class="dv-ck-top">
+      <p class="dv-ck-h">{{ck.title}}</p>
+      <div class="dv-ck-meta">
+        <a class="dv-ck-link" href="{{legal.privacy.href}}">{{foot.privacy}}</a>
+        <button type="button" class="dv-ck-x" data-act="cookieClose" aria-label="{{ck.close}}">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>
+        </button>
+      </div>
     </div>
+    <p class="dv-ck-p">{{ck.text}}</p>
+    <p class="dv-ck-sub">{{ck.short}} · <a href="{{legal.privacy.href}}">{{foot.privacy}}</a></p>
   </div>
-  <p class="dv-ck-p">{{ck.text}}</p>
   <div class="dv-ck-act">
     <button type="button" class="dv-ck-btn" data-act="consent" data-v="essential">{{ck.decline}}</button>
     <button type="button" class="dv-ck-btn is-allow" data-act="consent" data-v="stats">{{ck.allow}}</button>

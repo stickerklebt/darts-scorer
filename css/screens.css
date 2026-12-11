@@ -5648,3 +5648,44 @@ body .lgbar .lgt.hot .lgi, body .lgbar .lgt.hot .ic { transform: scale(1.12); }
 body .lgbar .lgt:active:not(.on) :is(.lgi, .ic) { transform: scale(.92); }
 @media (hover: hover) and (pointer: fine) { body .lgbar .lgt:not(.on):hover :is(.lgi, .ic) { transform: scale(1.06); } body nav.tabs.lg .tab:not(.on):hover > span { color: #e9ecf0 !important; -webkit-text-fill-color: #e9ecf0 !important; } body .subpop.lg nav.lgbar button.lgt:not(.on):hover { color: #e9ecf0 !important; } }
 @media (prefers-reduced-motion: reduce) { body .lgbar > i.lg-lens.lg-lens { transition: none; } }
+
+/* ================= 0-Spiele & wenige Doppel: sauberer Leerzustand, volle Doppel-Tafel, 1-Match-Chart ================= */
+/* Doppel-Scroll-Maske NUR wenn wirklich gescrollt werden kann (.has-more aus fitDblList) – kurze Tabellen nie abschneiden */
+.sbtable-wrap.dbl-scroll { -webkit-mask-image: none; mask-image: none; }
+.sbtable-wrap.dbl-scroll.has-more { -webkit-mask-image: linear-gradient(#000 calc(100% - 64px), transparent); mask-image: linear-gradient(#000 calc(100% - 64px), transparent); }
+.sbtable-wrap.dbl-scroll.has-more.end { -webkit-mask-image: none; mask-image: none; }
+.dbl-head .dbl-count { flex: none; font-family: var(--f-num); font-size: 13px; letter-spacing: .12em; color: rgba(207,211,217,.5); }
+.dbl-hint { margin: 8px 0 4px; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif; font-size: 13.5px; line-height: 1.45; color: #9da3ab; }
+.sbtable.dbl tr.unplayed { opacity: .34; transition: opacity .15s; }
+.sbtable.dbl tr.unplayed:hover, .sbtable.dbl tr.unplayed.sel { opacity: .72; }
+.dbl-mob-note { display: none; margin: 10px 0 0; text-align: center; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif; font-size: 12.5px; color: #7c828b; }
+@media (max-width: 899px) {
+  .sbtable.dbl tr.unplayed { display: none; }
+  .sbtable-wrap.dbl-scroll.is-empty { display: none; }
+  .dbl-hint { padding: 16px 14px; border-radius: var(--r-panel, 10px); background: rgba(255,255,255,.03); border: 1px solid rgba(222,226,231,.14); text-align: center; }
+  .dbl-mob-note { display: block; }
+}
+
+/* Moderner Leerzustand (Statistik & Spielhistorie bei 0 Spielen): ein ruhiger Silberrahmen statt altem Doppelrahmen */
+.empty { max-width: 560px; margin: 14px auto 0; }
+.empty-card { padding: 30px 24px !important; margin-bottom: 16px; border: 1px solid rgba(222,226,231,.18) !important; border-radius: 16px !important;
+  background: radial-gradient(80% 60% at 50% 0%, rgba(255,255,255,.04), transparent 70%), #08080a !important; box-shadow: 0 18px 42px rgba(0,0,0,.55) !important; text-align: center; }
+.empty-card > div { padding: 0 !important; border: 0 !important; filter: none !important; outline: 0 !important; }
+.empty-card .ec-star { display: inline-block; width: 28px; height: 28px; margin-bottom: 12px; opacity: .88; filter: drop-shadow(0 0 14px rgba(255,255,255,.22)); }
+.empty-card .ec-star svg { display: block; width: 100%; height: 100%; }
+.empty-card h2 { margin: 0 0 10px; font-family: 'Bodoni Moda', 'Bodoni 72', Didot, serif !important; font-weight: 500 !important; font-size: clamp(24px, 4.5vw, 30px) !important; letter-spacing: .01em; text-transform: none; color: #f4f5f7 !important; }
+.empty-card p { margin: 0 auto; max-width: 40ch; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif !important; font-weight: 400 !important; font-size: 14.5px !important; line-height: 1.5; color: #9da3ab !important; }
+.ec-preview { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 22px; border: 1px solid rgba(222,226,231,.12); border-radius: 10px; background: rgba(255,255,255,.02); overflow: hidden; }
+.ec-preview span { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 8px; }
+.ec-preview span + span { border-left: 1px solid rgba(222,226,231,.1); }
+.ec-preview small { font-family: var(--f-num); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #7e848d; }
+.ec-preview b { font-family: var(--f-num); font-size: 24px; font-weight: 400; color: rgba(238,240,243,.32); line-height: 1; }
+.empty-act { display: flex; flex-direction: column; gap: 10px; }
+.empty-act .btn.big { width: 100%; }
+
+/* Verlaufsdiagramm mit erst 1 Match: klare Zahl + Hinweis statt einzelnem Punkt im leeren Raster */
+.chart-one { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 132px; padding: 22px 16px;
+  border-radius: var(--r-panel, 10px); border: 1px solid rgba(222,226,231,.14); background: #070709; text-align: center; transition: border-color .18s; }
+.chart-one.dt-tap:hover { border-color: rgba(222,226,231,.32); }
+.chart-one b { font-family: var(--f-num); font-size: 46px; font-weight: 400; line-height: 1; letter-spacing: .04em; color: #f2f4f7; }
+.chart-one span { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif; font-size: 13px; color: #8d939b; }

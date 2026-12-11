@@ -152,29 +152,40 @@ function dblInfo(st, key) {
     <p class="di-n">${sd.misses} Fehlwürfe · ${sd.inside}× inside · ${sd.outside}× outside</p></div></div>`;
 }
 
+const ALL_DOUBLES = ['D20', 'D16', 'D8', 'D10', 'D12', 'D18', 'D4', 'D6', 'D2', 'D14', 'Bull',
+  'D19', 'D17', 'D15', 'D13', 'D11', 'D9', 'D7', 'D5', 'D3', 'D1'];
+
 /** Heatmap + Doppelliste. Farben relativ zur eigenen Gesamtquote, Top 3 mit Gold-/Silber-/Bronze-Rand.
-    Liste: immer beste Quote zuerst; keine Farb-Erklärung. */
+    Liste: immer alle 21 Doppel (gespielte oben, ungespielte auf breiten Bildschirmen dezent darunter, damit die Tabelle
+    nie als leere 1-Zeilen-Box neben der großen Scheibe hängt). */
 export function doublesBlock(st, sel, withList = true) {
   const fields = st.doubles.fields, rating = doubleRating(st.doubles);
-  const rows = Object.entries(fields).map(([k, v]) => ({ k, ...v, rate: v.hits / v.attempts }));
+  const played = Object.keys(fields).length;
+  const rows = ALL_DOUBLES.map((k, ord) => {
+    const v = fields[k];
+    return v ? { k, ...v, rate: v.hits / v.attempts, has: 1, ord } : { k, attempts: 0, hits: 0, rate: -1, has: 0, ord };
+  });
   const rated = (r) => (r.attempts >= MIN_ATTEMPTS ? 1 : 0);
   // Sortierung: Standard „beste zuerst“; Kopf antippen sortiert nach Feld · Versuche · Treffer · Quote (nochmal tippen = andersherum)
   const so = ui.dblSort || null, num = (k) => (k === 'Bull' ? 25 : Number(k.slice(1)));
-  if (!so) rows.sort((a, b) => rated(b) - rated(a) || b.rate - a.rate || b.attempts - a.attempts);
-  else rows.sort((a, b) => so.dir * ((so.k === 'k' ? num(a.k) - num(b.k) : a[so.k] - b[so.k]) || (b.rate - a.rate)));
+  if (!so) rows.sort((a, b) => b.has - a.has || rated(b) - rated(a) || b.rate - a.rate || b.attempts - a.attempts || a.ord - b.ord);
+  else if (so.k === 'k') rows.sort((a, b) => so.dir * (num(a.k) - num(b.k)));
+  else rows.sort((a, b) => b.has - a.has || so.dir * ((a[so.k] - b[so.k]) || (b.rate - a.rate)) || a.ord - b.ord);
   const th = (k, l) => { const on = so ? so.k === k : k === 'rate'; const dir = so ? so.dir : -1;
     return `<th class="${on ? 'sorted' : ''}" data-act="dblSort" data-v="${k}"><div>${l}${on ? `<i class="sort-ar">${dir < 0 ? '▾' : '▴'}</i>` : ''}</div></th>`; };
   const dot = (k) => { const c = ratingColor(rating[k]); return `<i class="dot ${c ? '' : 'none'}" ${c ? `style="background:${c}"` : ''}></i>`; };
+  const missing = ALL_DOUBLES.length - played;
   return `<div class="${withList ? 'dbl-layout' : ''}">${withList ? DBL_SCALE : ''}<div class="heat">
       <div class="heat-board ${withList && spotOverlay(st, sel) ? 'has-spot' : ''} ${withList && sel && !spotOverlay(st, sel) && !fields[sel] ? 'has-none' : ''}">${metalBoard(heatBoard(fields, sel || null, rating))}${withList ? spotOverlay(st, sel) : ''}${withList && sel && !spotOverlay(st, sel) && !fields[sel] ? `<div class="hb-none">${dblInfo(st, sel)}</div>` : ''}</div>
       ${withList && sel && !spotOverlay(st, sel) && fields[sel] ? dblInfo(st, sel) : ''}
     </div>
     ${withList ? `<div class="dbl-right">
-` : ''}
-    ${withList && rows.length ? `<div class="dbl-head"><h2 class="label">Deine Doppel</h2></div>
-      <div class="sbtable-wrap dbl-scroll"><table class="sbtable dbl"><tr>${th('k', 'Feld')}${th('attempts', 'Versuche')}${th('hits', 'Treffer')}${th('rate', 'Quote')}</tr>
-      ${rows.map((r, i) => `<tr class="${r.k === sel ? 'sel' : ''} ${r.attempts < MIN_ATTEMPTS ? 'few' : ''}" data-act="heat" data-v="${r.k}" style="--k:${i}"><td>${dot(r.k)}${r.k}</td><td>${r.attempts}</td><td>${r.hits}</td><td>${pct(r.rate)}</td></tr>`).join('')}</table></div>` : ''}
-    ${withList ? '</div>' : ''}</div>`;
+      <div class="dbl-head"><h2 class="label">Deine Doppel</h2>${missing > 0 ? `<span class="dbl-count">${played} / ${ALL_DOUBLES.length}</span>` : ''}</div>
+      ${played === 0 ? '<p class="dbl-hint">Noch keine Versuche aufs Doppel – nach deinem ersten Finish füllt sich hier deine Quote.</p>' : ''}
+      <div class="sbtable-wrap dbl-scroll${played === 0 ? ' is-empty' : ''}"><table class="sbtable dbl"><tr>${th('k', 'Feld')}${th('attempts', 'Versuche')}${th('hits', 'Treffer')}${th('rate', 'Quote')}</tr>
+      ${rows.map((r, i) => `<tr class="${r.k === sel ? 'sel' : ''} ${!r.has ? 'unplayed' : r.attempts < MIN_ATTEMPTS ? 'few' : ''}" data-act="heat" data-v="${r.k}" style="--k:${i}"><td>${r.has ? dot(r.k) : '<i class="dot none"></i>'}${r.k}</td><td>${r.has ? r.attempts : '–'}</td><td>${r.has ? r.hits : '–'}</td><td>${r.has ? pct(r.rate) : '–'}</td></tr>`).join('')}</table></div>
+      ${played > 0 && missing > 0 ? `<p class="dbl-mob-note">${missing} weitere Doppel noch ohne Versuch</p>` : ''}
+    </div>` : ''}</div>`;
 }
 /** Dünne Farbskala unter der Scheibe: links das dunkelste Rot (schlechtestes Doppel) bis rechts glänzend Weiß (bestes) –
     mit weichem Leuchten und Lichtern, die durch die Linie wandern (gleicher Verlauf wie ratioColor in board.js) */
@@ -204,12 +215,15 @@ function moreTab(st, pid) {
 
 export function emptyState(pid, any) {
   return `<div class="empty">
-    <div class="empty-card"><div>
-      ${stars(3, '#08080a', 14)}
-      <h2 class="display">${any ? 'Ruhige Zeiten' : 'Die Bühne ist frei'}</h2>
-      <p>${any ? 'In diesem Zeitraum wurde kein 501-Match gespielt.' : `${esc(nameOf(pid))} hat noch kein 501-Match gespielt. Nach dem ersten Match steht hier alles: Average, Doppelquote, Rekorde und mehr.`}</p>
-    </div></div>
-    <button class="btn red big" data-act="play501">501 spielen</button>
+    <div class="empty-card empty-modern">
+      <i class="ec-star" aria-hidden="true">${HS_STAR}</i>
+      <h2>${any ? 'Keine Spiele in diesem Zeitraum' : 'Noch kein 501 gespielt'}</h2>
+      <p>${any ? 'In diesem Zeitraum wurde kein 501-Match gespielt.' : 'Nach deinem ersten 501-Match erscheinen hier Average, Doppel-Heatmap, Checkout-Quote und Verlaufskurven.'}</p>
+      ${any ? '' : '<div class="ec-preview" aria-hidden="true"><span><small>Average</small><b>–</b></span><span><small>Doppelquote</small><b>–</b></span><span><small>Bestes Leg</small><b>–</b></span></div>'}
+    </div>
+    <div class="empty-act">
+      ${any ? '<button class="btn red big" data-act="period" data-v="all">Gesamten Zeitraum zeigen</button><button class="btn line big" data-act="play501">501 spielen</button>' : '<button class="btn red big" data-act="play501">Erstes 501 starten</button>'}
+    </div>
   </div>`;
 }
 

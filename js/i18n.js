@@ -127,6 +127,10 @@ export const DICT = {
   'First 9 Average pro Match': 'First 9 average per match', 'Average gesamt': 'Overall average', 'First 9 Average gesamt': 'Overall first 9 average', 'Average insgesamt nach jedem Match': 'Overall average after each match', 'First-9-Average insgesamt nach jedem Match': 'Overall first 9 average after each match', 'Average insgesamt bis zu diesem Match': 'Overall average up to this match', 'First 9 Average insgesamt bis zu diesem Match': 'Overall first 9 average up to this match', 'Ø der ersten drei Aufnahmen jedes Legs': 'Average of the first three turns of each leg',
   'Doppelquote gesamt': 'Overall checkout rate', 'nur Scoring – Rest über 170': 'scoring only – above 170 left', 'Doppelquote insgesamt bis zu diesem Match': 'Overall checkout rate up to this match',
   'Ruhige Zeiten': 'Quiet times', 'Die Bühne ist frei': 'The stage is yours', 'In diesem Zeitraum wurde kein 501-Match gespielt.': 'No 501 match was played in this period.',
+  'Noch kein 501 gespielt': 'No 501 played yet', 'Keine Spiele in diesem Zeitraum': 'No games in this period',
+  'Nach deinem ersten 501-Match erscheinen hier Average, Doppel-Heatmap, Checkout-Quote und Verlaufskurven.': 'After your first 501 match, your average, double heatmap, checkout rate and trend charts will appear here.',
+  'Erstes 501 starten': 'Start first 501', 'Gesamten Zeitraum zeigen': 'Show all time',
+  'Noch keine Versuche aufs Doppel – nach deinem ersten Finish füllt sich hier deine Quote.': 'No attempts at a double yet – after your first finish, your hit rates will appear here.',
   'Noch zu wenig Daten': 'Not enough data yet', 'Auffällig': 'Notable', 'Matchdart-Nerven': 'Match dart nerves', 'Die Hand zittert ein wenig.': 'The hand shakes a little.',
   'Eiskalt, wenn es zählt.': 'Ice cold when it counts.', 'Nerven wie Drahtseile.': 'Nerves of steel.', 'Entscheidungsleg': 'Deciding leg',
   'Du lebst für den Showdown.': 'You live for the showdown.', 'Da wird es eng in der Brust.': 'It gets tight in the chest.', 'Ganz normal weiter.': 'Business as usual.',
@@ -515,6 +519,8 @@ const PATTERNS = [
   [/^(\d+) Tore$/, (m, n) => `${n} goals`],
   [/^(\d+) Pkt$/, (m, n) => `${n} pts`],
   [/^Gegen (.+)$/, (m, n) => `Against ${n}`],
+  [/^(\d+) weitere Doppel noch ohne Versuch$/, (m, n) => `${n} more doubles not attempted yet`],
+  [/^(?:(.+) · )?1 Match · ab dem 2\. Match entsteht hier dein Verlauf$/, (m, d) => `${d ? `${d} · ` : ''}1 match · your trend starts after match 2`],
 ];
 
 export function tr(s) {

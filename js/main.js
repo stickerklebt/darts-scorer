@@ -63,11 +63,15 @@ const $ = (s) => document.querySelector(s);
 function fitDblList() {
   const dl = document.querySelector('.dbl-layout');
   if (!dl) return;
-  const board = dl.querySelector('.heat-board'), list = dl.querySelector('.dbl-scroll'), head = dl.querySelector('.dbl-head');
+  const board = dl.querySelector('.heat-board'), list = dl.querySelector('.dbl-scroll'), right = dl.querySelector('.dbl-right');
   if (!board || !list) return;
-  if (innerWidth < 900) { list.style.maxHeight = ''; return; }
-  const top = (head ? head.getBoundingClientRect().height + 10 : 0);
-  list.style.maxHeight = `${Math.max(160, Math.round(board.getBoundingClientRect().height - top))}px`;
+  if (innerWidth < 900) { list.style.maxHeight = ''; list.classList.remove('has-more'); return; }
+  let top = 0;
+  for (const c of (right?.children || [])) { if (c === list) break; top += c.getBoundingClientRect().height + 10; }
+  list.style.maxHeight = `${Math.max(180, Math.round(board.getBoundingClientRect().height - top))}px`;
+  const over = list.scrollHeight > list.clientHeight + 2;
+  list.classList.toggle('has-more', over);
+  list.classList.toggle('end', !over || list.scrollTop + list.clientHeight >= list.scrollHeight - 2);
 }
 // iPhone/iPad: beim Scrollen blendet Safari die Adressleiste ein/aus → „resize“ mit neuer Höhe. Nur auf echte Breitenänderung reagieren,
 // sonst wird beim Scrollen ständig neu eingepasst und der Inhalt springt.
@@ -1393,6 +1397,36 @@ document.addEventListener('change', async (e) => {
   finally { ui.dartBusy = false; render(); }
 });
 document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && !e.metaKey && !e.ctrlKey && !e.altKey && !e.isComposing) {
+    if (ui.chMenu) { e.preventDefault(); ui.chMenu = null; render(); return; }
+    if (ui.modal) {
+      e.preventDefault();
+      if (ui.modal.busy) return;
+      if (ui.modal.type === 'abort') actions.gear();
+      else if (ui.modal.type === 'wipe' || ui.modal.type === 'demoWipe') actions.settings();
+      else if (ui.modal.type === 'addPlayer' && ui.addFriend) actions.addFriendBack();
+      else { ui.addFriend = null; actions.closeModal(); }
+      return;
+    }
+    if (ui.dblSpot) { e.preventDefault(); actions.spotSkip(); return; }
+    const sp = document.querySelector('.demo-splash');
+    if (sp) { e.preventDefault(); sp.click(); return; }
+    if (!e.target.matches('input, textarea, select')) {
+      if (!auth.user) {
+        if (ui.auth?.step === 'forgot' || ui.auth?.step === 'sent') { e.preventDefault(); actions.authBack(); }
+        return;
+      }
+      if (!ui.landing && ui.auth?.step !== 'reset' && !ui.tour) {
+        if (S.screen === 'setup') { e.preventDefault(); actions.setupBack(); return; }
+        if (S.screen === 'partyBrowse' || S.screen === 'tourney') { e.preventDefault(); actions.home(); return; }
+        if (S.screen === 'tourneyRun') { e.preventDefault(); actions.tourney(); return; }
+        if (S.screen === 'history') { e.preventDefault(); actions.histBack(); return; }
+        if (S.screen === 'friend') { e.preventDefault(); actions.backFriends(); return; }
+        if (S.screen === 'caller') { if (!isRecording()) { e.preventDefault(); actions.crBack(); } return; }
+        if (S.screen === 'bruch' && !S.bruch) { e.preventDefault(); actions.home(); return; }
+      }
+    }
+  }
   if (e.target.matches('input')) {
     if (e.key !== 'Enter') return;
     if (e.target.id === 'newPlayer') actions.addNew();

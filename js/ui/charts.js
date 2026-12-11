@@ -36,6 +36,10 @@ const AVG_INK = [[0, acc(347.344, 69.565, 36.078)], [.18, 'var(--accent-b)'], [.
 export function lineChart(values, avg, { fmt = (v) => Math.round(v), maxHint = null, labelL = '', labelR = '', taps = null, key = null } = {}) {
   const pts = values.map((v, i) => ({ v, a: avg[i], i })).filter((p) => p.v !== null);
   if (!pts.length) return '<p class="chart-empty">Noch keine Daten in diesem Zeitraum.</p>';
+  if (pts.length === 1) {
+    const p = pts[0], tap = taps?.[p.i] || '';
+    return `<div class="chart-one${tap ? ' dt-tap' : ''}" ${tap}><b>${fmt(p.v)}</b><span>${labelL ? `${labelL} · ` : ''}1 Match · ab dem 2. Match entsteht hier dein Verlauf</span></div>`;
+  }
   const { lo, hi } = axisRange([...pts.map((p) => p.v), ...avg.filter((a) => a !== null && a !== undefined)], maxHint);
   const min = lo, max = hi;
   const n = values.length, iw = W - PAD.l - PAD.r, ih = H - PAD.t - PAD.b;
