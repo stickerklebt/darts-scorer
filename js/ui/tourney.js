@@ -266,28 +266,21 @@ function nextBox(t, r, i, me) {
   const a = i & ~1;
   return `<div class="tm-box tm-next">${feed(a)}${feed(a + 1)}</div>`;
 }
-/** Fortschritt: ein Punkt je Runde (geschafft · jetzt · später) */
-function steps(t, r0, out) {
+/** Große Runden-Zeile oben: zeigt nur die aktuelle Runde klar + die nächste Runde nach rechts ausblendend (nichts weiter vom Baum) */
+function roundTrail(t, r0, out) {
   const R = t.rounds.length;
-  return `<ol class="t-steps" aria-hidden="true">${t.rounds.map((_, r) => `<li class="${r < r0 ? 'done' : r === r0 ? (out ? 'out' : 'now') : ''}"><i></i><span>${roundName(r, R)}</span></li>`).join('')}</ol>`;
+  const next = r0 + 1 < R ? `<li class="t-tr-next"><i></i><span class="t-tr-n">${roundName(r0 + 1, R)}</span></li>` : '';
+  return `<ol class="t-trail ${next ? 'has-next' : 'solo'}" aria-label="Turnierrunde">
+    <li class="t-tr-now ${out ? 'out' : ''}"><i></i><span class="t-tr-n">${roundName(r0, R)}</span><small class="t-tr-ft"><span>First to</span> <span>${legsFor(r0, R)}</span></small></li>
+    ${next}
+  </ol>`;
 }
-/** Nur der eigene Ausschnitt des Baums: eigenes Match + das Nachbar-Match, daraus die Paarung der nächsten Runde */
+/** Nur die aktuelle Runden-Anzeige – nichts vom Turnierbaum */
 function myBracket(t) {
-  const me = meIndex(t), R = t.rounds.length, st = myStatus(t);
-  if (st === 'alive') {
-    const r = t.cur, ms = t.rounds[r], i = ms.findIndex((m) => m.a === me || m.b === me);
-    const head = `<h3 class="t-mb-h"><span>${roundName(r, R)}</span> <small><span>First to</span> <span>${legsFor(r, R)}</span></small></h3>`;
-    if (r === R - 1) return `${steps(t, r)}<section class="t-mb one">${head}<div class="t-mb-l">${myBox(t, ms[i], me)}</div></section>`;
-    const top = i & ~1, sib = (k) => myBox(t, ms[k], me, k === i ? 'mine' : 'sib');
-    return `${steps(t, r)}<section class="t-mb">
-      <div class="t-mb-c">${head}<div class="t-mb-l">${sib(top)}${sib(top + 1)}</div></div>
-      <i class="t-mb-k" aria-hidden="true"></i>
-      <div class="t-mb-c nx"><h3 class="t-mb-h"><span>${roundName(r + 1, R)}</span> <small><span>First to</span> <span>${legsFor(r + 1, R)}</span></small></h3><div class="t-mb-r">${nextBox(t, r, i, me)}</div></div>
-    </section>`;
-  }
+  const st = myStatus(t);
+  if (st === 'alive') return roundTrail(t, t.cur, false);
   const lost = myPath(t).find((x) => !x.won);
-  const r = lost ? lost.r : t.cur, m = t.rounds[r].find((x) => x.a === me || x.b === me);
-  return `${steps(t, r, true)}<section class="t-mb one"><h3 class="t-mb-h"><span>${roundName(r, R)}</span></h3><div class="t-mb-l">${m ? myBox(t, m, me) : ''}</div></section>`;
+  return roundTrail(t, lost ? lost.r : t.cur, true);
 }
 
 /** Laufendes Turnier: oben nur der eigene Ausschnitt des Baums, darunter der Start-Kasten im Stil der Play-Kästen */

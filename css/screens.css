@@ -3495,10 +3495,12 @@ html.no-motion .hero-stat.hs-epic > i { animation: none !important; }
 .mode .mode-art::after { content: none !important; display: none !important; }
 /* Partyspiel-Logos: keine runde Scheibe mehr – die Kachel ist der Rahmen, darin groß das Chrom-Symbol */
 .mode .mode-art .badge-mode.metal { height: auto !important; aspect-ratio: 1; border-radius: 0 !important; }
-/* VIP: Name kräftiger Silber-Metall (harte Hell/Dunkel-Wechsel, Glanz gleitet langsam darüber) */
-.bs-name { background: linear-gradient(100deg, #8d939c 0%, #ffffff 14%, #c9ced5 26%, #5c6169 38%, #f4f6f9 50%, #ffffff 54%, #8a9098 66%, #e3e6ea 80%, #6f747c 92%, #d9dde2 100%) 0 0 / 220% 100% !important;
+/* VIP: Name in genau der Bodoni-Silber-Schrift wie „Klassisch“ unter der 501 */
+.bs-name { font-family: 'Bodoni Moda', 'Bodoni 72', Didot, serif !important; font-weight: 500 !important; font-variation-settings: 'opsz' 28;
+  text-transform: uppercase; letter-spacing: .24em !important; padding-left: .24em;
+  background: linear-gradient(180deg, #ffffff 0%, #eef1f5 24%, #c6cbd3 52%, #f4f6f9 74%, #b8bec7 100%) !important;
   -webkit-background-clip: text; background-clip: text !important; -webkit-text-fill-color: transparent; color: transparent;
-  filter: drop-shadow(0 1px 0 rgba(0,0,0,.9)) drop-shadow(0 0 12px rgba(235,240,248,.28)); animation: vipMetal 9s ease-in-out infinite alternate; }
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,.8)) drop-shadow(0 0 12px rgba(235,240,248,.22)); animation: none; }
 @keyframes vipMetal { from { background-position: 0 0; } to { background-position: 100% 0; } }
 html.no-motion .bs-name { animation: none; }
 /* Freundesliste: nur Name · Dart · Average-Zahl */
@@ -4879,6 +4881,21 @@ html.is-demo .game header.gbar { padding-right: 176px; }
 /* Laufendes Turnier (11.12.2026): nur der eigene Ausschnitt des Baums – Fortschritt je Runde, eigenes Match + Nachbar-Match → Paarung
    der nächsten Runde –, darunter der Start-Kasten im Stil der Play-Kästen (schwarz, drehender Bordeaux/Silber-Metallrand). */
 .page.t-run.t-mine { max-width: 760px; display: flex; flex-direction: column; gap: 0; padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 28px); }
+/* Große Runden-Zeile im laufenden Turnier: aktuelle Runde groß, nächste Runde rechts weich ausgeblendet */
+.t-trail { --tgap: clamp(44px, 12vw, 96px); list-style: none; display: flex; align-items: flex-start; gap: var(--tgap); width: min(100%, 560px); margin: 14px auto 34px; padding: 4px 6px 0; overflow: hidden; }
+.t-trail.has-next { -webkit-mask-image: linear-gradient(to right, #000 0%, #000 50%, rgba(0,0,0,.45) 76%, transparent 98%); mask-image: linear-gradient(to right, #000 0%, #000 50%, rgba(0,0,0,.45) 76%, transparent 98%); }
+.t-trail.solo { justify-content: center; }
+.t-trail li { position: relative; flex: none; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.t-trail.solo li { align-items: center; text-align: center; }
+.t-trail li i { position: relative; z-index: 1; width: 14px; height: 14px; border-radius: 50%; background: #050505; border: 1.5px solid rgba(222,226,231,.35); box-sizing: border-box; margin-bottom: 4px; }
+.t-trail .t-tr-now i { width: 16px; height: 16px; margin-top: -1px; background: var(--accent); border-color: #f2f4f7; box-shadow: 0 0 12px hsl(calc(347.14deg + var(--acc-dh)) 64.71% 46.67% / .75); }
+.t-trail .t-tr-now.out i { background: #050505; border-color: var(--accent-l); box-shadow: none; }
+.t-trail.has-next .t-tr-now::after { content: ""; position: absolute; top: 6px; left: 22px; right: calc(-1 * var(--tgap) + 8px); height: 1.5px;
+  background: linear-gradient(90deg, rgba(242,244,247,.55), rgba(222,226,231,.16)); pointer-events: none; }
+.t-trail .t-tr-n { font-family: var(--f-num); font-size: clamp(28px, 7.2vw, 40px); line-height: 1; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; color: #f4f5f7; }
+.t-trail .t-tr-now.out .t-tr-n { color: var(--accent-l); }
+.t-trail .t-tr-next .t-tr-n { color: #8d939b; }
+.t-trail .t-tr-ft { font-family: var(--f-num); font-size: 14px; letter-spacing: .16em; text-transform: uppercase; color: #8d939b; }
 .t-steps { list-style: none; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin: 6px 0 26px; padding: 0; }
 .t-steps li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 0; }
 .t-steps li::before { content: ""; position: absolute; top: 5px; left: -50%; width: 100%; height: 1px; background: rgba(222,226,231,.16); z-index: 0; }
