@@ -40,7 +40,7 @@ export function chartCarousel(key, slides) {
   return `<div class="ch-car">
     <div class="ch-car-stage">
       <button class="ch-nav l" data-act="chStep" data-k="${key}" data-v="-1" aria-label="Vorheriges Diagramm">‹</button>
-      <div class="ch-one" data-k="${key}">${slides[pg].html}</div>
+      <div class="ch-one" data-k="${key}">${slides.map((sl, i) => `<div class="ch-sl ${i === pg ? 'on' : ''}" ${i === pg ? '' : 'aria-hidden="true"'}>${sl.html}</div>`).join('')}</div>
       <button class="ch-nav r" data-act="chStep" data-k="${key}" data-v="1" aria-label="Nächstes Diagramm">›</button>
     </div>
     <div class="ch-dots hf-dots">${slides.map((sl, i) => `<button class="${pg === i ? 'on' : ''}" data-act="hfPage" data-k="${key}" data-v="${i}" aria-label="${esc(sl.title)}"></button>`).join('')}</div>

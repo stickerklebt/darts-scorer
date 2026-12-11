@@ -210,6 +210,26 @@ function tourMeasure() {
   }
 }
 
+/** Überblick beim Öffnen: große Zahlen ploppen versetzt auf, die Tafel-Zahlen zählen dabei von 0 hoch (gleiche Nachkommastellen) */
+function ovCountUp() {
+  if (S.prefs.motion === false || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const els = [...document.querySelectorAll('.sub-overview .hero-stat b.shimmer, .sub-overview .record b, .sub-overview .tl-v')];
+  els.forEach((el, k) => { el.classList.remove('ov-pop'); void el.offsetWidth; el.style.setProperty('--od', `${Math.min(k, 14) * 45}ms`); el.classList.add('ov-pop'); });
+  const counters = els.filter((el) => el.classList.contains('tl-v')).map((el) => {
+    const node = [...el.childNodes].find((n) => n.nodeType === 3 && /\d/.test(n.nodeValue));
+    const m = node && /^(\s*)(\d+)(?:,(\d+))?(.*)$/s.exec(node.nodeValue);
+    return m ? { node, pre: m[1], val: Number(`${m[2]}.${m[3] || 0}`), dec: (m[3] || '').length, post: m[4] } : null;
+  }).filter(Boolean);
+  if (!counters.length) return;
+  const t0 = performance.now(), ms = 900;
+  const step = (now) => {
+    const k = Math.min(1, (now - t0) / ms), e = 1 - (1 - k) ** 3;
+    for (const c of counters) if (c.node.isConnected) c.node.nodeValue = `${c.pre}${(c.val * e).toFixed(c.dec).replace('.', ',')}${c.post}`;
+    if (k < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
 /** Eigener 501-Average für Turniere (Setzliste, „Favorit/Außenseiter“), ohne Spiele null */
 const myAvg501 = () => (S.mainId ? overview(S.matches, S.mainId).avg ?? null : null);
 
@@ -266,6 +286,7 @@ function render() {
   fitChCars();
   initPcar((id) => { if (S.screen === 'partyBrowse' && ui.pcarId !== id) { ui.pcarId = id; render(); } });
   tourApply();
+  if (ui.ovAnim && S.screen === 'home' && S.tab === 'stats' && S.statsSub === 'overview') { ui.ovAnim = false; ovCountUp(); }
   if (S.screen === 'tourneyRun') tourneyAfterRender();
   const pad = app.querySelector('.game .pad');
   if (pad) {
@@ -1045,7 +1066,7 @@ const actions = {
     S.statsModes = on ? ['501'] : ['501', ...extra]; render();
   },
   statsFold(el) { ui.statsOpen ??= new Set(); const k = el.dataset.v; if (ui.statsOpen.has(k)) ui.statsOpen.delete(k); else ui.statsOpen.add(k); render(); },
-  statsSub(el) { S.statsSub = el.dataset.v; ui.heatSel = null; ui.kvPage = 0; render(); window.scrollTo(0, 0); },
+  statsSub(el) { ui.ovAnim = el.dataset.v === 'overview'; S.statsSub = el.dataset.v; ui.heatSel = null; ui.kvPage = 0; render(); window.scrollTo(0, 0); },
   heat(el) { ui.heatSel = ui.heatSel === el.dataset.v ? null : el.dataset.v; ui.dblCurve = null; render(); },
   openMatch(el) { ui.openMatch = ui.openMatch === el.dataset.v ? null : el.dataset.v; render(); },
   compare() { const [a, b] = comparePair(); S.cmpA = a; S.cmpB = b; S.screen = 'compare'; render(); window.scrollTo(0, 0); },
