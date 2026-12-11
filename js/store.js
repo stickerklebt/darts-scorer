@@ -40,7 +40,7 @@ const DEF = () => ({
     cricket: { mode: 'points', rounds: 20 },
     football: { goal: 16, target: 3 },
   },
-  prefs: { voice: false, hints: true, dartInput: 'board', anim: true, ownCalls: true, showAvg: true, showDbl: true, quick: true, camAuto: true, camPlay: true, camDebug: false, motion: true, lang: startLang() },
+  prefs: { voice: false, hints: true, dartInput: 'board', anim: true, ownCalls: true, showAvg: true, showDbl: true, quick: true, quickPhone: false, camAuto: true, camPlay: true, camDebug: false, motion: true, lang: startLang() },
   screen: 'home',
   tab: 'play',
   statsPid: null,

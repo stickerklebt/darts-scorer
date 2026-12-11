@@ -36,37 +36,103 @@ export function parseScores(text) {
   return out;
 }
 
-/* ---------- Spracherkennung (Browser) ---------- */
-let rec = null, want = false, onText = () => {}, onState = () => {};
+/* ---------- Spracherkennung (Browser) ----------
+   Safari (iPhone) beendet die Erkennung immer wieder von selbst (Stille, ~1 min, Ansage). Neu gestartet wird über DASSELBE Objekt;
+   ein Neustart ohne Fingertipp kann dort mit „not-allowed“ scheitern, obwohl das Mikrofon erlaubt ist. Darum:
+   - „not-allowed“ direkt nach einem Tipp auf das Mikrofon = wirklich blockiert → Zustand 'denied' (App fragt nach, Knopf „Nochmal fragen“).
+   - „not-allowed“ bei einem automatischen Neustart = nicht blockiert → still noch zweimal versuchen, sonst 'paused' (ein Tipp hört weiter zu).
+   - Seite im Hintergrund → nichts versuchen, beim Zurückkommen neu starten. */
+let rec = null, want = false, running = false, byUser = false, fails = 0, retryT = 0, onText = () => {}, onState = () => {};
+let state = 'off';
 export const voiceSupported = () => !!(window.SpeechRecognition || window.webkitSpeechRecognition);
 export const voiceOn = () => want;
+/** 'off' · 'on' (hört zu) · 'speech' (hört gerade Sprache) · 'paused' (Tipp nötig) · 'denied' · 'nosiri' (Diktieren aus) */
+export const voiceState = () => state;
+const set = (st) => { if (st === state) return; state = st; onState(st); };
 
-export function startVoice({ text, state }) {
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!SR) return false;
-  onText = text; onState = state || onState; want = true;
-  if (rec) return true;
-  rec = new SR();
-  rec.lang = 'de-DE'; rec.continuous = true; rec.interimResults = true; rec.maxAlternatives = 1;
+function build(SR) {
+  const r = new SR();
+  r.lang = 'de-DE'; r.continuous = true; r.interimResults = true; r.maxAlternatives = 1;
   // Sofort eintragen: eine Zahl zählt, sobald sie 0,7 s unverändert erkannt wird (nicht erst nach einer langen Pause).
-  // Jedes Ergebnis wird nur einmal verarbeitet – auch wenn das Endergebnis später noch einmal kommt.
-  const done = new Set(), timers = new Map();
+  // Jedes Ergebnis wird nur einmal verarbeitet – auch wenn das Endergebnis später noch einmal kommt. Pro Sitzung neu (Index fängt bei 0 an).
+  let done = new Set(), timers = new Map();
+  r.onstart = () => { running = true; fails = 0; done = new Set(); timers.forEach(clearTimeout); timers = new Map(); set('on'); };
+  r.onspeechstart = () => { if (want) set('speech'); };
+  r.onspeechend = () => { if (want) set('on'); };
   const take = (i, t) => { if (done.has(i)) return; done.add(i); clearTimeout(timers.get(i)); onText(t); };
-  rec.onresult = (e) => {
+  r.onresult = (e) => {
+    fails = 0;
+    if (want && state !== 'speech') set('speech');
     for (let i = e.resultIndex; i < e.results.length; i++) {
-      const r = e.results[i], t = r[0].transcript;
-      if (r.isFinal) { take(i, t); continue; }
-      if (!parseScores(t).length) continue;
+      const res = e.results[i], t = res[0].transcript;
+      if (res.isFinal) { take(i, t); continue; }
+      if (!parseScores(t).length && !parseDarts(t).length) continue;
       clearTimeout(timers.get(i));
       timers.set(i, setTimeout(() => take(i, t), 700));
     }
   };
-  rec.onerror = (e) => { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { want = false; onState('denied'); } };
-  rec.onend = () => { rec = null; if (want) setTimeout(() => want && startVoice({ text: onText, state: onState }), 300); else onState('off'); }; // Safari hört nach einer Weile auf → neu starten
-  try { rec.start(); onState('on'); } catch { rec = null; return false; }
+  r.onerror = (e) => {
+    const err = e.error;
+    if (err === 'service-not-allowed') { want = false; set('nosiri'); return; }
+    if (err === 'not-allowed') {
+      if (byUser) { want = false; set('denied'); return; }  // direkt nach dem Tipp: wirklich blockiert
+      fails++;                                               // automatischer Neustart: Safari will einen Tipp – noch kurz probieren
+    }
+    // no-speech, aborted, audio-capture, network: kein Grund aufzuhören – onend startet neu
+  };
+  r.onend = () => {
+    running = false;
+    timers.forEach(clearTimeout); timers = new Map();
+    if (!want) { if (state !== 'denied' && state !== 'nosiri') set('off'); return; } // „blockiert“ bleibt stehen (Fenster fragt nach)
+    if (state === 'speech') set('on');
+    clearTimeout(retryT);
+    if (document.hidden) return;                    // beim Zurückkommen (visibilitychange) neu starten
+    if (fails >= 3) { set('paused'); return; }      // Safari lässt ohne Tipp nicht mehr zu → ein Tipp reicht
+    retryT = setTimeout(() => kick(false), fails ? 600 * fails : 250);
+  };
+  return r;
+}
+
+function kick(user) {
+  if (!want || running) return;
+  byUser = user;
+  if (user) fails = 0;
+  try { rec.start(); }
+  catch (e) {
+    // InvalidStateError = läuft noch (Safari meldet onend manchmal spät) → gleich nochmal; sonst wie ein Fehlversuch
+    if (e?.name === 'InvalidStateError') { running = true; return; }
+    fails++;
+    if (fails >= 3) set('paused'); else { clearTimeout(retryT); retryT = setTimeout(() => kick(false), 600 * fails); }
+  }
+  // „byUser“ gilt nur für diesen einen Start: kommt nach 4 s kein Fehler, sind spätere Fehler wieder Neustart-Fehler
+  if (user) setTimeout(() => { byUser = false; }, 4000);
+}
+
+/** Mikrofon an. Muss direkt aus einem Tipp (click) kommen – sonst fragt Safari nicht nach. */
+export function startVoice({ text, state: st }) {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) return false;
+  onText = text; if (st) onState = st;
+  want = true;
+  if (!rec) rec = build(SR);
+  if (running) { set('on'); return true; }
+  set('on');
+  kick(true);
   return true;
 }
-export function stopVoice() { want = false; try { rec?.stop(); } catch { /* */ } rec = null; onState('off'); }
+export function stopVoice() {
+  want = false; clearTimeout(retryT);
+  try { rec?.abort(); } catch { /* */ }
+  running = false; set('off');
+}
+
+if (typeof document !== 'undefined') {
+  document.addEventListener('visibilitychange', () => {
+    if (!want) return;
+    if (document.hidden) { try { rec?.abort(); } catch { /* */ } return; }
+    fails = 0; setTimeout(() => kick(false), 300);
+  });
+}
 
 /* ---------- Checkout-Modus: Dart für Dart ansagen ---------- */
 const MULT = { single: 1, einfach: 1, einzel: 1, einzelne: 1, s: 1, double: 2, doppel: 2, doppelt: 2, doppelte: 2, d: 2, dabble: 2, dobble: 2, triple: 3, tripel: 3, trippel: 3, dreifach: 3, treble: 3, t: 3 };

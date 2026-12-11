@@ -13,7 +13,7 @@ import { link, onLink, joinAsController, disconnect as camUnlink, resumeLink, se
 import { openRemoteSetup, setupMessage, openStation, closeStation, stationMessage, stationMode, stationTakeout, stationLinkChanged, stationDebug, camReady, fuseThrowsLazy } from './cam-lazy.js';
 import { labelOf } from './board-geometry.js';
 import { camFrame, paintCamViews, keepPreview, camBigView } from './ui/camview.js';
-import { parseScores, parseDarts, startVoice, stopVoice, voiceOn, voiceSupported } from './voice.js';
+import { parseScores, parseDarts, startVoice, stopVoice, voiceOn, voiceState, voiceSupported } from './voice.js';
 import { createMatch } from './match.js';
 import * as X from './x01.js';
 import * as G from './party.js';
@@ -1047,10 +1047,12 @@ const actions = {
   camSel(el) { const i = Number(el.dataset.v); ui.camSel = ui.camSel === i ? null : i; if (ui.ct) { clearTimeout(commitTimer); clearInterval(tickTimer); ui.ct.deadline = null; } render(); },
   /* Mikrofon: Punkte ansagen („37“, „Bust“, „nichts“, „null“) */
   mic() {
-    if (voiceOn()) { stopVoice(); ui.micHeard = ''; return render(); }
+    // Pausiert (Safari wollte für den Neustart einen Tipp) → weiter zuhören statt ausschalten
+    if (voiceOn() && voiceState() !== 'paused') { stopVoice(); ui.micHeard = ''; return render(); }
     if (!voiceSupported()) { toast('Spracheingabe geht in diesem Browser nicht'); return; }
+    if (ui.modal?.type === 'micDenied') ui.modal = null;
     ui.micHeard = '';
-    startVoice({ text: onVoice, state: (st) => { if (st === 'denied') toast('Mikrofon nicht erlaubt – in den Einstellungen des Browsers freigeben'); render(); } });
+    startVoice({ text: onVoice, state: onVoiceState });
     render();
   },
   camBig() { ui.modal = { type: 'camBig' }; render(); },
@@ -1531,6 +1533,11 @@ document.addEventListener('click', (e) => {
 });
 
 /* ---------------- Mikrofon: angesagte Punktzahlen eintragen ---------------- */
+/** Zustand der Spracherkennung: blockiert → Fenster mit „Nochmal fragen“ (statt nur einer Meldung), sonst nur neu zeichnen */
+function onVoiceState(st) {
+  if ((st === 'denied' || st === 'nosiri') && S.screen === 'game') { ui.micHeard = ''; ui.modal = { type: 'micDenied', why: st }; }
+  render();
+}
 function onVoice(text) {
   if (window.speechSynthesis?.speaking) return; // nur falls doch gerade etwas gesprochen wird
   const m = S.current;

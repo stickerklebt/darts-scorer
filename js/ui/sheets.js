@@ -10,7 +10,7 @@ import { pcVars } from './common.js';
 import * as G from '../party.js';
 import * as F from '../football.js';
 import { GAMES } from '../games.js';
-import { esc, seg, matchSummary } from './common.js';
+import { esc, seg, matchSummary, quickKey, isPhone } from './common.js';
 import { auth, sync } from '../sync.js';
 import { USERNAME_MIN, USERNAME_MAX } from '../../shared/limits.js';
 import { dateStr } from './stats-view.js';
@@ -53,7 +53,18 @@ export function sheetView() {
   const md = ui.modal, m = S.current;
   if (!md) return '';
   let inner = '';
-  if (md.type === 'gear') {
+  if (md.type === 'micDenied') {
+    // Safari/Chrome haben die Spracherkennung abgelehnt → erklären und nochmal fragen (der Knopf startet direkt aus dem Tipp)
+    const siri = md.why === 'nosiri';
+    inner = `<h3>${siri ? 'Diktieren ist aus' : 'Mikrofon blockiert'}</h3>
+      <p>${siri ? 'Das iPhone erlaubt die Spracherkennung nur mit eingeschaltetem Diktieren.' : 'Der Browser hat das Mikrofon für diese Seite gerade abgelehnt.'}</p>
+      <div class="slist mic-help">${siri
+        ? '<div class="srow"><span class="lbl">iPhone-Einstellungen › Allgemein › Tastatur<small>„Diktierfunktion“ einschalten, dann hier nochmal versuchen</small></span></div>'
+        : `<div class="srow"><span class="lbl">Safari: „aA“ in der Adressleiste<small>Website-Einstellungen › Mikrofon › Erlauben</small></span></div>
+          <div class="srow"><span class="lbl">Oder: iPhone-Einstellungen › Apps › Safari<small>Mikrofon › Fragen oder Erlauben</small></span></div>
+          <div class="srow"><span class="lbl">Chrome: Schloss links neben der Adresse<small>Mikrofon › Zulassen</small></span></div>`}</div>
+      <div class="sbtns"><button class="btn line" data-act="closeModal">Schließen</button><button class="btn red" data-act="mic">Nochmal fragen</button></div>`;
+  } else if (md.type === 'gear') {
     const o = m.opts;
     const info = m.game === 'x01'
       ? [['Startpunkte', o.start], ['Check-Out', o.out === 'double' ? 'Double Out' : 'Single Out'], ['Modus', `First to ${o.target} ${o.mode === 'sets' ? 'Sets' : 'Legs'}`]]
@@ -65,7 +76,7 @@ export function sheetView() {
         ${m.game === 'x01' ? `<button class="srow set-link ${voiceOn() ? 'on' : ''}" data-act="mic">${icon('mic', 1.9, 20)}<span class="lbl">Mikrofon<small>${voiceOn() ? 'an – Punkte ansagen' : 'Punkte ansagen statt tippen'}</small></span><span class="val">${voiceOn() ? 'An' : 'Aus'}</span></button>` : ''}
         ${m.game === 'x01' || m.game === 'cricket' ? `<button class="srow set-link ${ui.camLive ? 'on' : ''}" data-act="cam">${icon('cam', 1.9, 20)}<span class="lbl">Kamera<small>${ui.camLive ? 'erkennt die Darts' : 'Darts per Kamera erkennen'}</small></span>${icon('chevR', 2.4, 16)}</button>` : ''}
         ${m.game === 'x01' ? `<div class="srow col"><span class="lbl">Einzeldart-Eingabe</span>${seg('dartInput', 'v', [['keys', 'Tastatur'], ['board', 'Dartscheibe']], S.prefs.dartInput)}</div>` : ''}
-        ${tog('voice', 'Ansage')}${m.game === 'x01' ? tog('hints', 'Checkout-Hilfe') : ''}${tog('showAvg', 'Average anzeigen')}${m.game === 'x01' && m.opts.out === 'double' ? tog('showDbl', 'Doppelquote anzeigen', 'in diesem Spiel – neben Letzte und Average') : ''}${m.game === 'x01' || m.game === 'highscore' ? tog('quick', 'Zahl-Vorschläge', 'deine häufigsten Aufnahmen über der Tastatur') : ''}
+        ${tog('voice', 'Ansage')}${m.game === 'x01' ? tog('hints', 'Checkout-Hilfe') : ''}${tog('showAvg', 'Average anzeigen')}${m.game === 'x01' && m.opts.out === 'double' ? tog('showDbl', 'Doppelquote anzeigen', 'in diesem Spiel – neben Letzte und Average') : ''}${m.game === 'x01' || m.game === 'highscore' ? tog(quickKey(), 'Zahl-Vorschläge', 'deine häufigsten Aufnahmen über der Tastatur') : ''}
       </div>
       <div class="slist">${info.map(([a, b]) => `<div class="srow"><span class="lbl">${a}</span><span class="val">${b}</span></div>`).join('')}</div>
       <div class="sbtns"><button class="btn line" data-act="abort" style="color:var(--red);border-color:var(--red)">Spiel beenden</button><button class="btn red" data-act="closeModal">Fertig</button></div>`;
@@ -85,7 +96,7 @@ export function sheetView() {
   } else if (md.type === 'settings') {
     const u = auth.user;
     inner = `<h3>Einstellungen</h3><p>${S.profiles.length} Spieler · ${S.matches.length} gespeicherte Spiele</p>
-      <div class="slist sets">${tog('voice', 'Ansage')}${tog('botTalk', 'Bot-Sprüche', 'Bots sagen ab und zu etwas im Spiel')}${tog('hints', 'Checkout-Hilfe')}${tog('showAvg', 'Average im Spiel anzeigen')}${tog('showDbl', 'Doppelquote im Spiel anzeigen')}${tog('quick', 'Zahl-Vorschläge im Spiel', 'deine häufigsten Aufnahmen über der Tastatur')}
+      <div class="slist sets">${tog('voice', 'Ansage')}${tog('botTalk', 'Bot-Sprüche', 'Bots sagen ab und zu etwas im Spiel')}${tog('hints', 'Checkout-Hilfe')}${tog('showAvg', 'Average im Spiel anzeigen')}${tog('showDbl', 'Doppelquote im Spiel anzeigen')}${tog(quickKey(), 'Zahl-Vorschläge im Spiel', `deine häufigsten Aufnahmen über der Tastatur${isPhone() ? ' · gilt für dein Handy' : ''}`)}
         <div class="srow col"><span class="lbl">Sprache</span>${seg('lang', 'v', [['de', 'Deutsch'], ['en', 'English']], S.prefs.lang === 'en' ? 'en' : 'de')}</div>
         <div class="srow col"><span class="lbl">Lieblingsdoppel<small>Checkout-Vorschläge enden, wenn möglich, auf diesem Doppel</small></span>${seg('favDbl', 'v', [[16, 'D16'], [18, 'D18'], [20, 'D20']], S.prefs.favDbl || 20)}</div>
         <div class="srow col"><span class="lbl">Einzeldart-Eingabe</span>${seg('dartInput', 'v', [['keys', 'Tastatur'], ['board', 'Dartscheibe']], S.prefs.dartInput)}</div></div>

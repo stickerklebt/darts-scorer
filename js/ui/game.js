@@ -10,14 +10,14 @@ import * as SC from '../scram.js';
 import * as SB from '../shutbox.js';
 import { route, setupFor, label } from '../../shared/checkout.js';
 import { GAMES } from '../games.js';
-import { esc, fmt, pcVars, seg } from './common.js';
+import { esc, fmt, pcVars, seg, quickOn } from './common.js';
 import { throwerOf } from '../match.js';
 import { quickScores } from '../../shared/stats.js';
 import { icon } from './svg.js';
 import { fieldAt, fieldName, aimBoard, ROMAN, mmToAim } from './aimboard.js';
 import { labelOf } from '../board-geometry.js';
 import { camThumb } from './camview.js';
-import { voiceOn } from '../voice.js';
+import { voiceOn, voiceState, voiceSupported } from '../voice.js';
 import { realBoard } from './board.js';
 import { isBot, bot } from '../../shared/bots.js';
 import { PLAYER_COLORS } from './svg.js';
@@ -354,19 +354,29 @@ export function gameView() {
   const botTurn = isBot(thrower);
   return `<div class="game ${isBoard ? 'boardmode' : ''} ${C.isCk(m) ? 'cricket' : ''} ${botTurn ? 'botturn' : ''}" style="${pcVars(cur)}">
     <div class="turnbar ${swap ? 'swap' : ''}"></div>
-    ${m.game === 'x01' && voiceOn() ? `<div class="mic-heard">${esc(ui.micHeard || 'Ich höre zu …')}</div>` : ''}
+    ${m.game === 'x01' && voiceOn() ? `<div class="mic-heard ${voiceState() === 'paused' ? 'paused' : ''}">${voiceState() === 'paused' ? 'Pausiert – Mikrofon antippen' : esc(ui.micHeard || 'Ich höre zu …')}</div>` : ''}
     <header class="gbar">
       <button class="sq" data-act="home" aria-label="Übersicht">${icon('chevL', 2.6)}</button>
       <div class="gtitle one gtap"><b>${title}</b></div>
-      <div class="gbar-r">${voiceOn() ? `<button class="sq mic-sq on" data-act="mic" aria-label="Mikrofon aus" title="Mikrofon aus">${icon('mic', 2, 22)}</button>` : ''}<button class="sq gear-sq" data-act="gear" aria-label="Einstellungen">${icon('gear', 1.8)}</button></div>
+      <div class="gbar-r">${m.game === 'x01' ? micBtn() : ''}<button class="sq gear-sq" data-act="gear" aria-label="Einstellungen">${icon('gear', 1.8)}</button></div>
     </header>
     <div class="gmain"><div class="gleft">${board}${ui.camPadOn ? `<div class="cam-under">${camThumb()}</div>` : ''}${hint}</div><div class="pad ${isBoard ? 'board' : ''}">${ui.camPadOn ? '' : camBar(m, thrower)}${pad}</div></div>
   </div>`;
 }
 
+/** Mikrofon oben im Spielkopf: aus = schlichtes Symbol (am Handy immer da), an = leuchtet rot mit Schallwellen,
+    spricht man gerade = Wellen schneller, pausiert (Safari will einen Tipp) = blinkt langsam. */
+function micBtn() {
+  if (!voiceSupported()) return '';
+  const on = voiceOn(), st = voiceState();
+  const cls = !on ? '' : st === 'paused' ? 'on paused' : st === 'speech' ? 'on live speech' : 'on live';
+  const lbl = !on ? 'Mikrofon an – Punkte ansagen' : st === 'paused' ? 'Weiter zuhören' : 'Mikrofon aus';
+  return `<button class="sq mic-sq ${cls}" data-act="mic" aria-label="${lbl}" title="${lbl}"><i class="mic-wave" aria-hidden="true"></i><i class="mic-wave w2" aria-hidden="true"></i>${icon('mic', 2, 22)}</button>`;
+}
+
 function sumPad(m, thrower, locked = false) {
   let quick = [];
-  if (locked || S.prefs.quick === false) quick = [];
+  if (locked || ((m.game === 'x01' || m.game === 'highscore') && !quickOn(S.prefs))) quick = [];
   else if (m.game === 'x01' || m.game === 'highscore') quick = quickScores(S.matches, thrower, m).slice(0, 6);
   else if (m.game === 'shanghai') { const t = G.round(m) + 1; quick = [1, 2, 3, 4, 5, 6].map((k) => k * t); }
   else if (m.game === 'halveit' || m.game === 'bermuda') {
@@ -377,7 +387,8 @@ function sumPad(m, thrower, locked = false) {
   const k = (v) => `<button class="key" data-act="key" data-v="${v}"${dis}>${v}</button>`;
   const okLabel = (m.game === 'halveit' || m.game === 'bermuda') && !ui.entry ? 'Verfehlt' : 'OK';
   const entry = locked ? '' : ui.entry;
-  return `<div class="entry cloth ${locked ? 'locked' : ''}"><span class="who">${esc(nameOf(thrower))}</span><span class="val rn ${entry ? '' : 'is-empty'} ${ui.quickFlash ? 'flash' : ''}" data-n="${entry || '0'}">${entry || '0'}</span></div>
+  const micIn = m.game === 'x01' && voiceOn() ? `<span class="mic-in ${voiceState() === 'paused' ? 'paused' : ''}">${voiceState() === 'paused' ? 'Pausiert – Mikrofon antippen' : esc(ui.micHeard || 'Ich höre zu …')}</span>` : '';
+  return `<div class="entry cloth ${locked ? 'locked' : ''}">${micIn}<span class="who">${esc(nameOf(thrower))}</span><span class="val rn ${entry ? '' : 'is-empty'} ${ui.quickFlash ? 'flash' : ''}" data-n="${entry || '0'}">${entry || '0'}</span></div>
     ${quick.length ? `<div class="quick" style="grid-template-columns:repeat(${quick.length},1fr)">${quick.map((v) => `<button data-act="quick" data-v="${v}">${v}</button>`).join('')}</div>` : ''}
     <div class="keys ${locked ? 'locked' : ''}">${k(1)}${k(2)}${k(3)}${k(4)}${k(5)}${k(6)}${k(7)}${k(8)}${k(9)}
       <button class="key back" data-act="back" aria-label="${entry ? 'Löschen' : 'Rückgängig'}">${entry ? '⌫' : icon('undo', 2.4, 26)}</button>
