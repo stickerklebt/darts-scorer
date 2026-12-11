@@ -6,7 +6,7 @@ import { S, ui } from '../store.js';
 import { renderDart } from './dartart.js';
 import { metalBadge } from './svg.js';
 import { metal501 } from './metal501.js';
-import { realBoard } from './board.js';
+import { realBoard, heatBoard } from './board.js';
 
 const STAR_PATH = 'M12 1C12.48 9.28 14.72 11.52 23 12C14.72 12.48 12.48 14.72 12 23C11.52 14.72 9.28 12.48 1 12C9.28 11.52 11.52 9.28 12 1Z';
 const starSvg = (size, cls = '') => `<svg class="${cls}" width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><path d="${STAR_PATH}" fill="currentColor"/></svg>`;
@@ -194,6 +194,12 @@ const STAT_ROWS = [
 
 /** Tiefe der Karten: dünne Metall-Lagen hinter der Front (wie die Seitenkante eines iPhones) */
 const SLAB = Array.from({ length: 9 }, (_, i) => `<i style="--z:${i + 1}"></i>`).join('');
+/* Statistik-Abschnitt: Heatmap wie in der App mit Beispielwerten eines erfahrenen Spielers */
+const DEMO_RATIO = { D16: 1.75, D20: 1.45, D8: 1.35, D10: 1.15, D4: 1.05, D12: 0.95, D18: 0.9, D2: 0.85, D6: 0.75, D14: 0.7, D1: 0.6, D9: 0.55, D5: 0.6, D19: 0.65, D3: 0.5, D17: 0.55, D11: 0.5, D13: 0.45, D7: 0.5, D15: 0.48, Bull: 0.8 };
+const DEMO_FIELDS = Object.fromEntries(Object.keys(DEMO_RATIO).map((k) => [k, { attempts: 60, hits: 20 }]));
+const DEMO_RATING = Object.fromEntries(Object.entries(DEMO_RATIO).map(([k, ratio]) => [k, { ratio, top: k === 'D16' ? 1 : 0 }]));
+/** Rand der Scheibe: dünne Metall-Lagen dahinter = Dicke (wie eine echte Scheibe) */
+const DISC = Array.from({ length: 10 }, (_, i) => `<i style="--z:${i + 1}"></i>`).join('');
 const STAR_D = 'M100 8 C103 70 130 97 192 100 C130 103 103 130 100 192 C97 130 70 103 8 100 C70 97 97 70 100 8Z';
 /** 3D-Chromstern: viele dünne Lagen hintereinander geben ihm Tiefe (dreht sich langsam um die Hochachse), vorne poliertes Chrom mit Glanzlicht */
 function star3d() {
@@ -273,38 +279,14 @@ export function promoView() {
       <i class="dvm-scroll" aria-hidden="true"></i>
     </section>
 
-    <section id="pr-cam" class="ap-tile ap-rev">
-      <h2 class="ap-t-h">Kamera-Erkennung.</h2>
-      <div class="ap-t-vis">
-        <!-- Handy filmt das echte Board (Foto) → Tablet zählt -->
-        <ol class="ap-steps">
-          <li class="ap-step">
-            <div class="ap-dev ap-dev-phone ap-dev-cam" aria-hidden="true">
-              <img src="assets/promo/board-cam.jpg" alt="" width="450" height="800" loading="lazy" decoding="async">
-              <i class="ap-dev-lens"></i><i class="ap-cam-frame"></i><i class="ap-cam-hit"></i><i class="ap-cam-rec">REC</i>
-            </div>
-            <b>Handy filmt das Board</b>
-          </li>
-          <li class="ap-step-link" aria-hidden="true"><span></span><span></span></li>
-          <li class="ap-step">
-            <div class="ap-dev ap-dev-tab" aria-hidden="true"><div class="ap-dev-scr"><small>Rest</small><strong>81</strong><span>T20 · 60</span></div></div>
-            <b>Tablet zählt automatisch</b>
-          </li>
-        </ol>
+    <!-- Statistik: links die Doppel-Heatmap der App (Beispiel eines erfahrenen Spielers) als 3D-Scheibe, leicht zum Betrachter gedreht; rechts groß der Satz -->
+    <section id="pr-stats" class="dvs ap-rev">
+      <div class="dvs-stage">
+        <div class="dvs-board" aria-hidden="true"><div class="dvs-float"><span class="dvs-slab">${DISC}</span><span class="dvs-face">${heatBoard(DEMO_FIELDS, null, DEMO_RATING)}</span></div><i class="dvs-shadow"></i></div>
+        <h2 class="dvs-h"><span>Deine Quote</span><span>für jedes</span><span>Doppel.</span></h2>
       </div>
-    </section>
-
-    <section id="pr-stats" class="ap-tile ap-t-alt ap-rev">
-      <h2 class="ap-t-h">Statistiken, die coachen.</h2>
-      <div class="ap-t-vis ap-t-duo">
-        <div class="ap-hm-wrap">${heatmapPreviewSvg()}<p class="ap-vis-cap">Für jedes Doppel deine Quote.</p></div>
-        <div class="ap-t-co ap-avgline">${avgLinePreviewSvg()}<p class="ap-vis-cap">Dein Average – Spiel für Spiel nach oben.</p></div>
-      </div>
-      <!-- Die ganze Bandbreite: zwei Laufbänder mit allem, was der Statistik-Reiter misst -->
-      <h3 class="ap-wall-h">Und das ist erst der Anfang.</h3>
-      <div class="ap-wall" aria-label="Alle Statistiken">
-        ${STAT_ROWS.map((row, k) => `<div class="ap-wall-row ${k % 2 ? 'rev' : ''}"><div class="ap-wall-track">${[...row, ...row].map(([v, l]) => `<span class="ap-chip"><b>${v}</b>${l}</span>`).join('')}</div></div>`).join('')}
-      </div>
+      <p class="dvs-more">Und viele mehr.</p>
+      <i class="dvm-scroll" aria-hidden="true"></i>
     </section>
 
     <section id="pr-modes" class="ap-grid ap-rev">

@@ -705,3 +705,6 @@ Offen: E-Mail-Bestätigung.
   keine Kontur, kein Rot hinter dem Hero; Dartboard-Ringe groß (bis an den Rand), fein und blass (`opacity .09`). „Wähl dein Spiel.“ in Systemschrift (wie die 501 auf der Startseite), weit gesperrt.
   Karten mit Tiefe wie ein iPhone (`.dvm-slab`: 9 Metall-Lagen hinter der Front), Partyspiele/Turniere nach außen gedreht; Front + Lagen schweben gemeinsam (`.dvm-float`).
   Beide Abschnitte füllen den Bildschirm; unten ein leuchtender Strich mit wanderndem Lichtpunkt (`.dvh-scroll`/`.dvm-scroll`) statt angeschnittenem nächsten Abschnitt.
+- **Startseite Statistik** (11.12.2026, ersetzt Kamera-Abschnitt und alte Statistik-Kacheln mit Laufbändern): `.dvs` – links die Doppel-Heatmap der App (`heatBoard` mit `DEMO_RATIO` eines erfahrenen Spielers: D16 bestes, D20/D8 stark),
+  als dicke Scheibe im Raum (`.dvs-slab` 10 Metall-Lagen, schräg wie ein schwebendes iPhone, etwas zum Betrachter gedreht), rechts „Deine Quote für jedes Doppel.“ groß in Metallschrift,
+  darunter nur „Und viele mehr.“, dann das Viererpack. Metallschrift mit `background-clip: text` braucht oben Luft (`padding-top`), sonst fehlen Umlaut-Punkte.

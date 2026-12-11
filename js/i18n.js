@@ -421,6 +421,7 @@ export const DICT = {
   'Wähl dein Spiel.': 'Pick your game.', '30+ Modi · Cricket · Killer': '30+ modes · Cricket · Killer', 'K.-o. gegen Bots': 'Knockout vs bots', 'spiele': 'games', 'Tur': 'Tourna', 'niere': 'ments', 'Partyspiele in der Demo ansehen': 'See party games in the demo', '501 in der Demo ansehen': 'See 501 in the demo', 'Turniere in der Demo ansehen': 'See tournaments in the demo',
   'Hier wählst du deinen Spielmodus.': 'Pick your game mode here.', 'Hier siehst du deine Statistiken.': 'Your stats live here.', 'Hier findest du Freunde und Einstellungen.': 'Friends and settings are here.', 'Tippen zum Weiter': 'Tap to continue', 'Kurze Einführung': 'Quick tour',
   'Tippe zum Weiterfahren': 'Tap to continue',
+  'Deine Quote': 'Your rate', 'für jedes': 'on every', 'Doppel.': 'double.', 'Und viele mehr.': 'And much more.',
 };
 
 /** Texte mit Zahlen/Namen */

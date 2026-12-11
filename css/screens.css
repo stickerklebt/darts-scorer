@@ -5671,3 +5671,46 @@ html.tour #app main.page.tour-back { animation: tourBack .32s cubic-bezier(.33, 
 /* Play-Reiter: Kästen verschwinden beim Verlassen schnell einzeln bzw. erscheinen beim Zurückkommen einzeln – per Web-Animation in main.js › tab
    (CSS-Animationen verlieren gegen die Intro-Animation der 501-Kachel). */
 @media (prefers-reduced-motion: reduce) { html.tour #app main.page.tour-back { animation: none !important; } }
+
+/* ================= Startseite: Statistik (11.12.2026, ersetzt Kamera + alte Statistik-Kacheln) =================
+   Links die Doppel-Heatmap der App (heatBoard mit Beispielwerten eines erfahrenen Spielers) als dicke Scheibe im Raum – schräg wie ein schwebendes iPhone,
+   etwas zum Betrachter gedreht, Metallkante (10 Lagen dahinter), schwebt. Rechts groß „Deine Quote für jedes Doppel.“ in derselben Metallschrift wie oben.
+   Darunter nur „Und viele mehr.“, dann das Viererpack. */
+.promo .dvs { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: clamp(60px, 8vw, 110px) 0 140px; overflow: hidden; }
+.promo .dvs-stage { width: min(1180px, 100%); margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; gap: clamp(24px, 5vw, 90px); }
+.promo .dvs-board { position: relative; perspective: 1300px; width: min(100%, 520px); justify-self: center; }
+.promo .dvs-float { position: relative; aspect-ratio: 1; transform-style: preserve-3d; transform: rotateY(18deg) rotateX(7deg) rotateZ(-7deg); animation: dvsFloat 8s ease-in-out infinite; }
+@keyframes dvsFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -16px; } }
+.promo .dvs-slab, .promo .dvs-slab i { position: absolute; inset: 0; border-radius: 50%; }
+.promo .dvs-slab { transform-style: preserve-3d; }
+.promo .dvs-slab i { transform: translateZ(calc(var(--z) * -2.6px)); background: linear-gradient(90deg, #26282c, #c9ced5 18%, #6b7076 50%, #dfe3e8 82%, #26282c); }
+.promo .dvs-face { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; background: #0c0c0c; box-shadow: inset 0 0 0 2px rgba(255,255,255,.28), inset 0 0 40px rgba(0,0,0,.6); }
+.promo .dvs-face::after { content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none; background: linear-gradient(125deg, rgba(255,255,255,.14), transparent 35%, transparent 70%, rgba(255,255,255,.05)); }
+.promo .dvs-face svg { display: block; width: 100%; height: 100%; }
+body .stage.promo .dvs-face .hn { font-family: 'League Gothic', 'Arial Narrow', sans-serif !important; }
+.promo .dvs-shadow { position: absolute; left: 18%; right: 18%; bottom: -10%; height: 7%; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.9), transparent); animation: dvhShadow 8s ease-in-out infinite; }
+body .stage.promo .dvs-h { display: flex; flex-direction: column; margin: 0 !important; text-align: left !important; }
+body .stage.promo .dvs-h span { display: block; font-family: 'League Gothic', 'Arial Narrow', sans-serif !important; font-weight: 400 !important; text-transform: uppercase;
+  font-size: clamp(64px, 8.6vw, 150px) !important; line-height: .88 !important; letter-spacing: .005em !important; white-space: nowrap;
+  padding-top: .16em; margin-top: -.16em; /* Platz für Umlaut-Punkte (Metall malt nur in der Zeilenbox) */
+  background: repeating-linear-gradient(0deg, rgba(255,255,255,.04) 0 1px, rgba(0,0,0,.035) 1px 2px, transparent 2px 3px),
+    linear-gradient(180deg, #ffffff 0%, #f2f3f5 16%, #d6d9de 36%, #aab0b7 50%, #c6cad0 62%, #8b9097 80%, #5d6269 91%, #d4d7dc 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent; }
+body .stage.promo .dvs-more { margin: clamp(60px, 9vw, 120px) 0 0 !important; text-align: center !important; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif !important;
+  font-weight: 300 !important; text-transform: uppercase; font-size: clamp(26px, 4vw, 54px) !important; letter-spacing: .16em !important; line-height: 1 !important;
+  background: repeating-linear-gradient(0deg, rgba(255,255,255,.04) 0 1px, rgba(0,0,0,.035) 1px 2px, transparent 2px 3px),
+    linear-gradient(180deg, #ffffff 0%, #f2f3f5 16%, #d6d9de 36%, #aab0b7 50%, #c6cad0 62%, #8b9097 80%, #5d6269 91%, #d4d7dc 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent; }
+.promo .dvs:not(.in) .dvs-board { opacity: 0; translate: -60px 0; filter: blur(10px); }
+.promo .dvs:not(.in) .dvs-h { opacity: 0; translate: 40px 0; }
+.promo .dvs .dvs-board, .promo .dvs .dvs-h { transition: opacity 1s ease, translate 1.3s cubic-bezier(.16, 1, .3, 1), filter 1s ease; }
+.promo .dvs .dvs-h { transition-delay: .15s; }
+@media (max-width: 700px) {
+  .promo .dvs-stage { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 40px; }
+  .promo .dvs-board { width: 78vw; }
+  body .stage.promo .dvs-h { text-align: center !important; align-items: center; }
+  body .stage.promo .dvs-h span { font-size: 17vw !important; }
+  .promo .dvs-slab i { transform: translateZ(calc(var(--z) * -1.6px)); }
+}
+@media (prefers-reduced-motion: reduce) { .promo .dvs-float, .promo .dvs-shadow { animation: none !important; } .promo .dvs:not(.in) .dvs-board, .promo .dvs:not(.in) .dvs-h { opacity: 1; translate: none; filter: none; } }
+html.no-motion .promo :is(.dvs-float, .dvs-shadow) { animation: none !important; }
