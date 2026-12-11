@@ -104,9 +104,8 @@ export function friendsView() {
       <button class="btn line sm-btn" data-act="inviteNo" data-v="${v.id}">Ablehnen</button><button class="btn red sm-btn" data-act="inviteYes" data-v="${v.id}">Spielen</button></div>`)}</div>`) : '';
   const topHeader = me?.demo
     ? `<section class="demo-cta-card demo-cta-hero">
-        <span class="demo-cta-kicker">Demo-Modus</span>
-        <h2>Bereit für dein eigenes Konto?</h2>
-        <p>Speichere alle Spiele &amp; Statistiken auf jedem Gerät, fordere echte Freunde heraus und nimm deinen eigenen Caller auf.</p>
+        <h2>Eigenes Konto</h2>
+        <p>Speichere Spiele und Statistiken dauerhaft auf allen Geräten.</p>
         <button type="button" class="btn red big" data-act="demoSignup">Kostenloses Konto anlegen</button>
         <button type="button" class="demo-cta-sub" data-act="demoLogin">Schon ein Konto? Anmelden</button>
       </section>`

@@ -189,7 +189,7 @@ function render() {
   html += sheetView() + camPill() + spotAskView(ui.dblSpot) + (S.screen === 'game' && ui.kbDart && S.prefs.dartInput === 'keys' ? `<div class="kbd-buf" aria-live="polite"><b>${ui.kbDart}</b><i></i></div>` : '');
   if (ui.tour && S.screen === 'home' && auth.user) html += tourView();
   if (auth.user?.demo) {
-    html += `<div class="demo-ribbon" role="region" aria-label="Demo-Modus"><div class="demo-ribbon-in"><button type="button" class="demo-ribbon-back" data-act="demoExitAsk" aria-label="Demo verlassen">‹</button><span class="demo-ribbon-txt"><b class="demo-ribbon-tag">Demo</b><span>Nichts wird gespeichert</span></span><button type="button" class="demo-ribbon-cta" data-act="demoSignup">Konto anlegen</button></div></div>`;
+    html += `<div class="demo-ribbon" role="region" aria-label="Demo-Modus"><div class="demo-ribbon-in"><button type="button" class="demo-ribbon-back" data-act="demoExitAsk" aria-label="Demo verlassen">‹</button><span class="demo-ribbon-lbl">Demo</span><button type="button" class="demo-ribbon-cta" data-act="demoSignup">Konto anlegen</button></div></div>`;
   }
   if (ui.toast) html += `<div class="toast">${esc(ui.toast)}</div>`;
   // Einstellungen: Sprache (nur Oberfläche, per Übersetzung des fertigen HTML) und Bewegung in den Kästen

@@ -93,9 +93,8 @@ export function resultView() {
     ${ui.endLines?.length ? `<div class="endlines">${ui.endLines.map((l) => `<div class="endline"><div class="speech in"><b>${esc(nameOf(l.id))}</b>${esc(l.text)}</div></div>`).join('')}</div>` : ''}
     ${m.game === 'x01' ? x01Table(m) : partyRanks(m)}
     ${auth.user?.demo ? `<section class="demo-cta-card">
-      <span class="demo-cta-kicker">Demo-Modus</span>
-      <h2>Spiele &amp; Statistiken dauerhaft speichern</h2>
-      <p>In der Demo wird nichts gespeichert – erstelle jetzt in Sekunden dein kostenloses Konto.</p>
+      <h2>Spiele dauerhaft speichern</h2>
+      <p>In der Demo wird nichts gespeichert.</p>
       <button type="button" class="btn red big" data-act="demoSignup">Kostenloses Konto anlegen</button>
     </section>` : ''}
     <div class="result-btns">

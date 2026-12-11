@@ -1,7 +1,6 @@
 /* Tab „Statistiken“: Spielerwahl, Zeitfilter, Vergleichen – darunter Unter-Reiter
    Überblick · Scoring · Checkout · Doppel · Verlauf. Eine große Zahl pro Karte, Beschriftung klein. */
 import { S, ui, nameOf } from '../store.js';
-import { auth } from '../sync.js';
 import { fullStats, matchesOf, doubleRating, doubleSides, spotsIn, TIERS, MIN_ATTEMPTS, statsModes, modeLabel, finishOdds, finishExtras, doubleTriesToHit } from '../../shared/stats.js';
 import { esc, fmt } from './common.js';
 import { icon, stars, fuse, sparkles, numRing } from './svg.js';
@@ -225,10 +224,7 @@ function cachedStats(pid) {
 export function statsView() {
   const pid = statsPid();
   const st = cachedStats(pid);
-  const demoNudge = auth.user?.demo
-    ? `<div class="demo-stats-nudge"><span><strong>Beispiel-Statistiken</strong><small>Tracke deine eigenen Quoten kostenlos im eigenen Konto.</small></span><button type="button" class="demo-ribbon-cta" data-act="demoSignup">Konto anlegen</button></div>`
-    : '';
-  const head = `<main class="page stats">${demoNudge}${statsHeader(pid)}<button class="st-hist" data-act="history">${icon('clock', 2, 18)}<span>Spielhistorie</span>${icon('chevR', 2.4, 16)}</button>`;
+  const head = `<main class="page stats">${statsHeader(pid)}<button class="st-hist" data-act="history">${icon('clock', 2, 18)}<span>Spielhistorie</span>${icon('chevR', 2.4, 16)}</button>`;
   if (!st.matches) return `${head}${emptyState(pid, matchesOf(S.matches, pid).length > 0)}</main>`;
   const sub = subOf(S.statsSub);
   // Unter-Reiter als kleine Symbol-Pille, die über dem Haupt-Reiter „Statistik“ unten auftaucht; Wechsel auch per Wischen (main.js)
