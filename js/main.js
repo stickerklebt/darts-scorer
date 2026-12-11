@@ -179,8 +179,8 @@ const TOUR = [
   { tab: 'stats', text: 'Hier siehst du deine Statistiken.' },
   { tab: 'friends', text: 'Hier findest du Freunde und Einstellungen.' },
 ];
-/* Lichtkreide: Strich mit leicht unruhiger, gezeichneter Kante (Störung verschiebt die Kante um wenige Pixel) */
-const CHALK = '<svg class="tour-defs" width="0" height="0" aria-hidden="true"><filter id="tourChalk" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter></svg>';
+/* Lichtkreide: Strich mit echt kreidiger, rauher Kante; großzügiger Filterbereich (kein abgeschnittenes Rechteck beim Schein) */
+const CHALK = '<svg class="tour-defs" width="0" height="0" aria-hidden="true"><filter id="tourChalk" x="-40%" y="-40%" width="180%" height="180%"><feTurbulence type="fractalNoise" baseFrequency=".88" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4.2" xChannelSelector="R" yChannelSelector="G"/></filter></svg>';
 const tourView = () => {
   const st = TOUR[ui.tour - 1];
   return `<div class="tour-layer" data-act="tourNext" role="dialog" aria-label="Kurze Einführung"><div class="tour-cap"><b>${st.text}</b><small>Tippe zum Weiterfahren</small></div><i class="tour-arrow" aria-hidden="true"></i><i class="tour-frame" aria-hidden="true"></i><i class="tour-ring" aria-hidden="true"></i>${CHALK}</div>`;
@@ -188,11 +188,12 @@ const tourView = () => {
 /** Klassen am <html>: tour (Schritt läuft) · tour-zoom (Bereich herausgezoomt + Rahmen + Ring + Satz) · tour-hint (nach 5 s „Tippe zum Weiterfahren“) */
 function tourApply() {
   const root = document.documentElement;
-  if (!ui.tour || S.screen !== 'home') { root.classList.remove('tour', 'tour-zoom', 'tour-hint'); return; }
+  if (!ui.tour || S.screen !== 'home') { root.classList.remove('tour', 'tour-zoom', 'tour-hint', 'tour-exit'); return; }
   tourMeasure();
   root.classList.add('tour');
   root.classList.toggle('tour-zoom', !!ui.tourZoom);
   root.classList.toggle('tour-hint', !!ui.tourHint);
+  root.classList.toggle('tour-exit', !!ui.tourExit);
   // Reiter-Leiste fährt beim ersten Öffnen noch herein, Statistik baut sich noch auf → kurz danach nochmal messen
   clearTimeout(tourT1); clearTimeout(tourT2);
   tourT1 = setTimeout(tourMeasure, 350); tourT2 = setTimeout(tourMeasure, 900);
@@ -213,12 +214,15 @@ function tourMeasure() {
   const page = document.querySelector('#app main.page'), tab = document.querySelector(`.tabs .tab[data-v="${TOUR[ui.tour - 1].tab}"]`);
   if (page) {
     const avail = innerHeight - 340; // oben Luft, unten Satz, Pfeil und Reiter
-    const tz = Math.max(0.46, Math.min(0.84, avail / Math.max(1, page.scrollHeight)));
+    // Tatsächliche Höhe der Kästen messen (ohne unnötigen Leerraum unten in der Seite)
+    const kids = [...page.children].filter((c) => c.offsetHeight > 0);
+    const contentH = kids.length ? Math.max(...kids.map((c) => c.offsetTop + c.offsetHeight)) + 12 : page.scrollHeight;
+    const tz = Math.max(0.46, Math.min(0.84, avail / Math.max(1, contentH)));
     root.style.setProperty('--tz', String(tz));
     root.style.setProperty('--th', `${Math.round(avail / tz)}px`); // lange Seiten (Statistik): oben anschneiden statt winzig
-    // Lichtrahmen als eigenes Element genau um die verkleinerte Seite (aus den ungedrehten Maßen berechnet, nicht aus der laufenden Animation)
+    // Kreiderahmen genau um die verkleinerten Kästen (aus den unskalierten Maßen berechnet)
     const app = document.getElementById('app')?.getBoundingClientRect() || { left: 0, top: 0 };
-    const w = page.offsetWidth, h = Math.min(page.scrollHeight, avail / tz);
+    const w = page.offsetWidth, h = Math.min(contentH, avail / tz);
     for (const [k, v] of [['--fx', app.left + page.offsetLeft + (w - w * tz) / 2], ['--fy', app.top + page.offsetTop + 18], ['--fw', w * tz], ['--fh', h * tz]]) root.style.setProperty(k, `${Math.round(v)}px`);
   }
   if (tab) { // Ring genau um den Reiter, Pfeil über seiner Mitte
@@ -228,21 +232,26 @@ function tourMeasure() {
   }
 }
 
-/** Überblick beim Öffnen: große Zahlen ploppen versetzt auf, die Tafel-Zahlen zählen dabei von 0 hoch (gleiche Nachkommastellen) */
+/** Überblick beim Öffnen: Average oben, Doppelquote/Checkout und alle Tafel-Zahlen zählen sauber von 0 hoch */
 function ovCountUp() {
   if (S.prefs.motion === false || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const els = [...document.querySelectorAll('.sub-overview .hero-stat b.shimmer, .sub-overview .record b, .sub-overview .tl-v')];
-  els.forEach((el, k) => { el.classList.remove('ov-pop'); void el.offsetWidth; el.style.setProperty('--od', `${Math.min(k, 14) * 45}ms`); el.classList.add('ov-pop'); });
-  const counters = els.filter((el) => el.classList.contains('tl-v')).map((el) => {
+  els.forEach((el, k) => { el.classList.remove('ov-pop'); void el.offsetWidth; el.style.setProperty('--od', `${Math.min(k, 14) * 40}ms`); el.classList.add('ov-pop'); });
+  const counters = els.map((el) => {
     const node = [...el.childNodes].find((n) => n.nodeType === 3 && /\d/.test(n.nodeValue));
     const m = node && /^(\s*)(\d+)(?:,(\d+))?(.*)$/s.exec(node.nodeValue);
-    return m ? { node, pre: m[1], val: Number(`${m[2]}.${m[3] || 0}`), dec: (m[3] || '').length, post: m[4] } : null;
+    return m ? { el, node, pre: m[1], val: Number(`${m[2]}.${m[3] || 0}`), dec: (m[3] || '').length, post: m[4], hasT: el.hasAttribute('data-t') } : null;
   }).filter(Boolean);
   if (!counters.length) return;
-  const t0 = performance.now(), ms = 900;
+  const t0 = performance.now(), ms = 850;
   const step = (now) => {
     const k = Math.min(1, (now - t0) / ms), e = 1 - (1 - k) ** 3;
-    for (const c of counters) if (c.node.isConnected) c.node.nodeValue = `${c.pre}${(c.val * e).toFixed(c.dec).replace('.', ',')}${c.post}`;
+    for (const c of counters) {
+      if (!c.node.isConnected) continue;
+      const txt = `${c.pre}${(c.val * e).toFixed(c.dec).replace('.', ',')}${c.post}`;
+      c.node.nodeValue = txt;
+      if (c.hasT) c.el.dataset.t = txt.trim();
+    }
     if (k < 1) requestAnimationFrame(step);
   };
   requestAnimationFrame(step);
@@ -902,18 +911,16 @@ const actions = {
     if (!ui.tour || ui.tourBusy) return;
     ui.tourBusy = true; ui.tourHint = false; clearTimeout(tourHintT);
     const next = ui.tour + 1;
-    if (next > 3) { // Ende: im Rahmen zügig zurückwischen More → Stats → Play, dann Rahmen weg und Seite fährt wieder ran
-      const slideBack = (tab, cb) => {
-        ui.tour = TOUR.findIndex((t) => t.tab === tab) + 1; S.tab = tab; S.screen = 'home';
+    if (next > 3) { // Ende: sauber ausblenden, zurück zu Play und in einer ruhigen Bewegung auf volle Größe fahren
+      ui.tourExit = true; tourApply();
+      setTimeout(() => {
+        ui.tour = 1; S.tab = 'play'; S.screen = 'home';
         render(); window.scrollTo(0, 0);
-        const pg = document.querySelector('#app main.page');
-        if (pg) { pg.classList.remove('tour-slide', 'tour-back'); void pg.offsetWidth; pg.classList.add('tour-back'); }
-        setTimeout(cb, 330);
-      };
-      slideBack('stats', () => slideBack('play', () => {
-        ui.tourZoom = false; tourApply();
-        setTimeout(() => { ui.tour = null; ui.tourBusy = false; render(); }, 750);
-      }));
+        requestAnimationFrame(() => {
+          ui.tourZoom = false; tourApply();
+          setTimeout(() => { ui.tour = null; ui.tourExit = false; ui.tourBusy = false; tourApply(); render(); }, 650);
+        });
+      }, 260);
       return;
     }
     // Rahmen und Zoom bleiben: oben gleitet die nächste Seite von rechts herein, unten wandert der Ring zum nächsten Reiter

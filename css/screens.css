@@ -2815,13 +2815,13 @@ html.no-motion .glint::before, html.no-motion .hero::before, html.no-motion .mod
 .silk-hero:focus-visible { outline: 2px solid rgba(255,255,255,.6); outline-offset: 3px; }
 
 /* Titan-501: Bodoni Moda, viel Luft; Schatten weich und weit (beim Aufsetzen erst hart und nah – siehe Intro) */
-.m501 { position: relative; z-index: 1; width: min(78%, 520px); display: flex; flex-direction: column; align-items: center; pointer-events: none; }
+.m501 { position: relative; z-index: 1; width: min(88%, 560px); display: flex; flex-direction: column; align-items: center; pointer-events: none; }
 .m501-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 .m501-digits { display: flex; width: 100%; }
 .m501-d { flex: 1 1 0; width: 33.333%; height: auto; overflow: visible; filter: drop-shadow(0 12px 16px rgba(0,0,0,.55)); transition: filter .25s; }
 .m501-d text { font-family: 'Bodoni Moda', 'Bodoni 72', Didot, 'Times New Roman', serif; font-weight: 500; font-size: 214px; font-variation-settings: 'opsz' 96; letter-spacing: 0; }
 .m501-sub { width: 100%; height: auto; margin-top: -2%; overflow: visible; filter: drop-shadow(0 6px 8px rgba(0,0,0,.55)); }
-.m501-sub text { font-family: 'Bodoni Moda', 'Bodoni 72', Didot, serif; font-weight: 500; font-size: 30px; letter-spacing: .32em; font-variation-settings: 'opsz' 28; text-transform: uppercase; }
+.m501-sub text { font-family: 'Bodoni Moda', 'Bodoni 72', Didot, serif; font-weight: 500; font-size: 33px; letter-spacing: .34em; font-variation-settings: 'opsz' 28; text-transform: uppercase; }
 .silk-hero.pressing .m501-d { filter: drop-shadow(0 5px 6px rgba(0,0,0,.6)); }
 /* Glint: kurzer, feiner Lichtstern an einer Kante (zwei dünne, auslaufende Linien), nur wenn das Licht vorbeizieht */
 .m501-glint { position: absolute; width: 26px; height: 26px; margin: -13px 0 0 -13px; opacity: 0; pointer-events: none; }
@@ -4672,18 +4672,18 @@ html.no-motion .ap-ipad-float { animation: none; }
 .sheet .srow.ap-frow { min-height: 48px; padding: 12px 14px; }
 .sheet .srow.ap-frow .lbl { font-size: 19px; }
 
-/* Statistik › Scoring: alle Diagramm-Kästen (auch beim Hover & leer) einheitlich mit demselben Doppel-Rahmen wie unten */
+/* Statistik › Scoring (rechter Reiter): tiefes, cleanes Obsidian-Schwarz mit feiner Silber-Haarlinie wie im Überblick (123) */
 .sub-more .chart, .sub-more .chart-empty {
-  background: var(--ink) !important;
-  border: 1px solid rgba(207,211,217,.45) !important;
+  background: #050505 !important;
+  border: 1px solid rgba(222,226,231,.24) !important;
   border-radius: var(--r-panel, 10px);
-  box-shadow: inset 0 0 0 5px var(--ink), inset 0 0 0 6px rgba(207,211,217,.22) !important;
+  box-shadow: none !important;
 }
 @media (hover: hover) and (pointer: fine) {
   .sub-more .chart:hover {
-    filter: brightness(1.12);
-    border-color: rgba(238,240,243,.75) !important;
-    box-shadow: inset 0 0 0 5px var(--ink), inset 0 0 0 6px rgba(238,240,243,.34), 0 0 18px rgba(255,255,255,.14) !important;
+    filter: brightness(1.08);
+    border-color: rgba(238,240,243,.5) !important;
+    box-shadow: 0 0 14px rgba(255,255,255,.08) !important;
   }
 }
 
@@ -5591,35 +5591,29 @@ html.no-motion .promo :is(.dvh-bob, .st3-spin, .st3-glow, .dvh-shadow, .dvh-ring
    Ablauf je Reiter: Seite steht normal → zieht sich zurück (Zoom, --tz) und wird weiß leuchtend umrandet, der Reiter unten bekommt einen Ring,
    unten mittig ein kurzer Satz (nach 5 s „Tippe zum Weiterfahren“). Antippen: Rahmen weg, Seite fährt wieder ran, Reiter wechselt, nächste Seite zieht sich zurück. */
 html.tour, html.tour body { overflow: hidden; }
-html.tour #app main.page { transform-origin: 50% 0; transition: transform .75s cubic-bezier(.16, 1, .3, 1), box-shadow .45s ease, border-radius .45s ease; }
-html.tour.tour-zoom #app main.page { transform: translateY(18px) scale(var(--tz, .8)); border-radius: 22px; pointer-events: none; max-height: var(--th, none); overflow: hidden; background: #050505; }
+html.tour #app main.page { transform-origin: 50% 0; transition: transform .65s cubic-bezier(.22, 1, .36, 1), border-radius .45s ease; }
+html.tour.tour-zoom #app main.page { transform: translateY(18px) scale(var(--tz, .8)); border-radius: 22px; pointer-events: none; max-height: var(--th, none); overflow: hidden; background: transparent; }
 /* Wechsel: nächste Seite gleitet im Rahmen von rechts herein (translate, damit der Zoom-transform unberührt bleibt) */
-html.tour #app main.page.tour-slide { animation: tourSlide .6s cubic-bezier(.16, 1, .3, 1) both; }
-@keyframes tourSlide { from { translate: 55% 0; opacity: 0; } }
+html.tour #app main.page.tour-slide { animation: tourSlide .55s cubic-bezier(.22, 1, .36, 1) both; }
+@keyframes tourSlide { from { translate: 42% 0; opacity: 0; } }
 html.tour .subpop { display: none !important; }
 html.tour .tabs .tab { transition: opacity .4s ease; }
 html.tour.tour-zoom .tabs .tab:not(.on) { opacity: .28; }
 .tour-layer { position: fixed; inset: 0; z-index: 9000; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .tour-frame, .tour-ring, .tour-cap, .tour-arrow { opacity: 0; }
-.tour-cap, .tour-arrow { transition: opacity .4s ease, left .6s cubic-bezier(.16, 1, .3, 1); }
+.tour-cap, .tour-arrow { transition: opacity .35s ease, left .55s cubic-bezier(.22, 1, .36, 1); }
 html.tour-zoom .tour-frame, html.tour-zoom .tour-ring, html.tour-zoom .tour-cap, html.tour-zoom .tour-arrow { opacity: 1; }
-/* Lichtkreide-Rahmen (Seite) und -Ring (Reiter): weicher Schein · Kreidestrich mit gezeichneter Kante · ein Lichtkomet läuft ringsum.
-   Lage per --fx/--fy/--fw/--fh bzw. --rx/--ry/--rw/--rh, gleitet beim Reiterwechsel weich mit. */
-@property --tra { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
-.tour-frame, .tour-ring { position: fixed; pointer-events: none; border-radius: 22px;
-  transition: opacity .4s ease, left .6s cubic-bezier(.16, 1, .3, 1), top .6s cubic-bezier(.16, 1, .3, 1), width .6s cubic-bezier(.16, 1, .3, 1), height .6s cubic-bezier(.16, 1, .3, 1);
-  box-shadow: 0 0 26px 6px rgba(255,255,255,.22), 0 0 70px 16px rgba(255,255,255,.08), inset 0 0 22px rgba(255,255,255,.12); }
-.tour-frame { left: calc(var(--fx) - 2px); top: calc(var(--fy) - 2px); width: calc(var(--fw) + 4px); height: calc(var(--fh) + 4px); }
+html.tour.tour-exit .tour-frame, html.tour.tour-exit .tour-ring, html.tour.tour-exit .tour-cap, html.tour.tour-exit .tour-arrow { opacity: 0; transition: opacity .26s ease; }
+/* Kreide-Rahmen (Kästen) und -Ring (Reiter): echt kreidige Kante, kein Lauflicht, kein grauer Halo-Nebel */
+.tour-frame, .tour-ring { position: fixed; pointer-events: none; border-radius: 22px; overflow: visible;
+  transition: opacity .35s ease, left .55s cubic-bezier(.22, 1, .36, 1), top .55s cubic-bezier(.22, 1, .36, 1), width .55s cubic-bezier(.22, 1, .36, 1), height .55s cubic-bezier(.22, 1, .36, 1); }
+.tour-frame { left: calc(var(--fx) - 6px); top: calc(var(--fy) - 6px); width: calc(var(--fw) + 12px); height: calc(var(--fh) + 12px); }
 .tour-ring { left: calc(var(--rx) - 6px); top: calc(var(--ry) - 4px); width: calc(var(--rw) + 12px); height: calc(var(--rh) + 8px); border-radius: 999px; } /* rund wie die Reiter-Leiste */
-.tour-frame::before, .tour-ring::before { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 2.4px solid rgba(255,255,255,.92); filter: url(#tourChalk) drop-shadow(0 0 3px #fff) drop-shadow(0 0 9px rgba(255,255,255,.7)); }
-.tour-frame::after, .tour-ring::after { content: ""; position: absolute; inset: -3px; border-radius: inherit; padding: 4px;
-  background: conic-gradient(from var(--tra), transparent 0deg 250deg, rgba(255,255,255,.35) 290deg, #ffffff 340deg, rgba(255,255,255,.95) 352deg, transparent 360deg);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  filter: blur(1.5px) drop-shadow(0 0 8px #fff) drop-shadow(0 0 18px rgba(255,255,255,.8)); animation: tourRun 3.4s linear infinite; }
-.tour-ring::after { animation-duration: 2.6s; }
-@keyframes tourRun { to { --tra: 360deg; } }
-html.tour-zoom .tour-frame, html.tour-zoom .tour-ring { animation: tourDraw .9s cubic-bezier(.16, 1, .3, 1) .2s backwards; }
-@keyframes tourDraw { from { opacity: 0; scale: 1.06; filter: blur(6px); } }
+.tour-frame::before, .tour-ring::before { content: ""; position: absolute; inset: 0; border-radius: inherit;
+  border: 2.6px solid rgba(255,255,255,.94);
+  filter: url(#tourChalk) drop-shadow(0 0 2px rgba(255,255,255,.7)) drop-shadow(0 0 6px rgba(255,255,255,.28)); }
+html.tour-zoom .tour-frame, html.tour-zoom .tour-ring { animation: tourDraw .75s cubic-bezier(.22, 1, .36, 1) .15s backwards; }
+@keyframes tourDraw { from { opacity: 0; scale: 1.04; } }
 .tour-cap { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 150px); translate: -50% 0; width: min(92vw, 420px);
   display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
 .tour-cap b { font-family: system-ui, -apple-system, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif; font-weight: 650; font-size: 21px; line-height: 1.25; color: #ffffff;
@@ -5638,8 +5632,7 @@ html.tour-hint .tour-cap small { opacity: 1; }
 .ch-one { display: grid; }
 .ch-one > .ch-sl { grid-area: 1 / 1; min-width: 0; visibility: hidden; opacity: 0; transition: opacity .25s ease, visibility 0s linear .25s; }
 .ch-one > .ch-sl.on { visibility: visible; opacity: 1; transition: opacity .25s ease; }
-.ch-one > .ch-sl .chartbox { height: 100%; display: flex; flex-direction: column; }
-.ch-one > .ch-sl .chartbox > svg.chart { margin-top: auto; }
+.ch-one > .ch-sl .chartbox { display: flex; flex-direction: column; justify-content: flex-start; }
 @media (max-width: 600px) {
   body .stats .chartbox .ch-h, body .stats .ch-h { text-align: center; justify-content: center; }
   body .stats .ch-h > * { margin-left: auto; margin-right: auto; }
@@ -5647,11 +5640,11 @@ html.tour-hint .tour-cap small { opacity: 1; }
   .stats .sub-doubles, .subbody.sub-doubles { padding-top: 0 !important; }
   .dbl-scale { margin: 0 2px 8px !important; }
 }
-/* Überblick: Zahlen zählen beim Öffnen hoch und ploppen kurz (main.js › ovCountUp) – wie die Einfall-Animation im Doppel-Reiter */
-.ov-pop { animation: ovPop .55s cubic-bezier(.34, 1.56, .64, 1) both; animation-delay: var(--od, 0s); }
-@keyframes ovPop { from { opacity: 0; transform: scale(.6); filter: blur(6px); } }
+/* Überblick: Zahlen zählen beim Öffnen scharf und ohne Blur-Leuchten hoch (main.js › ovCountUp) */
+.ov-pop { animation: ovPop .45s cubic-bezier(.22, 1, .36, 1) both; animation-delay: var(--od, 0s); }
+@keyframes ovPop { from { opacity: 0; transform: scale(.86); } }
 .tl-v.ov-pop { transform-origin: 100% 50%; animation-name: ovPopR; }
-@keyframes ovPopR { from { opacity: 0; transform: scaleX(var(--num-w, 1.16)) scale(.6); filter: blur(6px); } to { transform: scaleX(var(--num-w, 1.16)); } }
+@keyframes ovPopR { from { opacity: 0; transform: scaleX(var(--num-w, 1.16)) scale(.86); } to { transform: scaleX(var(--num-w, 1.16)); } }
 @media (prefers-reduced-motion: reduce) { .ov-pop { animation: none !important; } }
 html.no-motion .ov-pop { animation: none !important; }
 
