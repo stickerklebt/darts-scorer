@@ -24,7 +24,7 @@ import { animPauseScan } from './ui/animpause.js';
 import { tabsBar, playView, tabIndex } from './ui/play.js';
 import { partyBrowseView, initPcar, pcarTap } from './ui/partybrowse.js';
 import { tourneyLobbyView, tourneyRunView, tourneyAfterRender, initTourneyWheels, tAvgTap, tAvgStep, tModeTap, tModeStep } from './ui/tourney.js';
-import { newTourney, playRound, playToEnd, myMatch, myPath } from './tourney.js';
+import { newTourney, playRound, playToEnd, recordMyMatch, myMatch, myPath, meIndex, classOf, modeOf, roundName, legsFor } from './tourney.js';
 import { addTile, removeTile, partyTiles } from './partygames.js';
 import { authView, landingView } from './ui/auth.js';
 import { initPromoReveal } from './ui/promo.js';
@@ -44,7 +44,7 @@ import { gameView } from './ui/game.js';
 import { resultView } from './ui/result.js';
 import { momentView } from './ui/moments.js';
 import { fxRunning, stopFx } from './ui/fx.js';
-import { isBot, bot, BOTS, planLines } from './bots.js';
+import { isBot, bot, BOTS, planLines, registerTourneyBot } from './bots.js';
 import { dartEngine, TWO_SIDES, MIN_TWO } from './engines.js';
 import { x01BotDart, partyBotDart, partyValue, partyTurnDone, throwBull, throwAt, sigmaFor } from './botsim.js';
 import { probeBotImages } from './ui/avatar.js';
@@ -371,6 +371,16 @@ function finish() {
   const m = S.current;
   m.endedAt = Date.now();
   archive(m);
+  if (m.tourney && S.tourney && S.tourney.id === m.tourney.id && !S.tourney.done) {
+    const mySide = m.sides.findIndex((sd) => sd.includes(S.mainId));
+    const won = mySide >= 0 && !!m.winners?.includes(mySide);
+    const my = m.game === 'x01' && mySide >= 0 ? X.legsWon(m, mySide) : (won ? 1 : 0);
+    const their = m.game === 'x01' && mySide >= 0 ? X.legsWon(m, 1 - mySide) : (won ? 0 : 1);
+    const myAvg = m.game === 'x01' && mySide >= 0 ? X.matchStats(m, { s: mySide }).avg : null;
+    const oppAvg = m.game === 'x01' && mySide >= 0 ? X.matchStats(m, { s: 1 - mySide }).avg : null;
+    recordMyMatch(S.tourney, { my, their, myAvg, oppAvg, won });
+    ui.tLast = `${S.tourney.id}-${m.tourney.r}`;
+  }
   queueConfirms(m);
   say(`${sideName(m.sides[m.winners[0]])} gewinnt`);
   ui.endLines = S.prefs.botTalk !== true ? null : botsInMatch(m).filter((id) => !bot(id).random).map((id) => ({ id, text: line(m, id, m.winners.includes(sideOfId(m, id)) ? 'win' : 'lose', 'end') })).filter((x) => x.text);
@@ -1441,11 +1451,30 @@ const actions = {
   tPlay() {
     const t = S.tourney;
     if (!t || t.done) return;
-    const playing = !!myMatch(t);
-    playRound(t);
-    if (playing) { const p = myPath(t); ui.tLast = `${t.id}-${p[p.length - 1].r}`; }
-    ui.tQuit = false; render();
-    if (t.done) window.scrollTo(0, 0);
+    const match = myMatch(t);
+    if (!match) {
+      playRound(t);
+      ui.tQuit = false; render();
+      if (t.done) window.scrollTo(0, 0);
+      return;
+    }
+    // Echtes spielbares Match gegen den Turnier-Bot starten
+    const me = meIndex(t), opp = t.players[match.a === me ? match.b : match.a];
+    const oppBot = registerTourneyBot(opp);
+    const R = t.rounds.length, ft = legsFor(t.cur, R), md = modeOf(t.mode), cls = classOf(t.cls);
+    const game = md.id === 'cricket' ? 'cricket' : 'x01';
+    const opts = game === 'cricket'
+      ? { ...(S.opts.cricket || {}), mode: 'points' }
+      : { start: md.id === '301' ? 301 : 501, in: md.id === 'doublein' ? 'double' : 'single', out: 'double', mode: 'legs', target: ft };
+    const prevVar = ui.x01Var;
+    if (md.id === 'doublein') ui.x01Var = 'other';
+    parkCurrent();
+    S.current = newMatch(game, [[S.mainId], [oppBot.id]], opts, 0, false);
+    ui.x01Var = prevVar;
+    S.current.names = { [S.mainId]: nameOf(S.mainId), [oppBot.id]: opp.name };
+    S.current.tourney = { id: t.id, cls: t.cls, mode: t.mode, name: `${md.name} · ${cls.name}`, round: roundName(t.cur, R), r: t.cur };
+    S.screen = 'game'; ui.tQuit = false;
+    requestWakeLock(); render(); window.scrollTo(0, 0);
   },
   tSimAll() { if (!S.tourney) return; playToEnd(S.tourney); ui.tQuit = false; render(); window.scrollTo(0, 0); },
   tQuit() {

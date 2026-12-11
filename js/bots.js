@@ -206,8 +206,31 @@ export const BOTS = [
 ];
 
 export const BOT_IDS = new Set(BOTS.map((b) => b.id));
-export const isBot = (id) => BOT_IDS.has(id);
-export const bot = (id) => BOTS.find((b) => b.id === id) || null;
+const TBOTS = new Map();
+/** Streuung (sigma/dsigma) für beliebigen Turnier-Average aus den kalibrierten BOTS interpolieren */
+export function botParamsForAvg(avg) {
+  const a = Math.max(25, Math.min(100, Number(avg) || 40));
+  if (a <= BOTS[0].avg) {
+    const r = BOTS[0].avg / a;
+    return { sigma: +(BOTS[0].sigma * r).toFixed(2), dsigma: +(BOTS[0].dsigma * r).toFixed(2) };
+  }
+  for (let i = 1; i < BOTS.length; i++) {
+    if (a <= BOTS[i].avg) {
+      const b0 = BOTS[i - 1], b1 = BOTS[i], t = (a - b0.avg) / Math.max(1, b1.avg - b0.avg);
+      return { sigma: +(b0.sigma + (b1.sigma - b0.sigma) * t).toFixed(2), dsigma: +(b0.dsigma + (b1.dsigma - b0.dsigma) * t).toFixed(2) };
+    }
+  }
+  const last = BOTS[BOTS.length - 1];
+  return { sigma: last.sigma, dsigma: last.dsigma };
+}
+export function registerTourneyBot(p) {
+  const id = `tbot-${p.id}`, { sigma, dsigma } = botParamsForAvg(p.avg);
+  const b = { id, name: p.name, initials: p.name.slice(0, 2).toUpperCase(), avg: p.avg, sigma, dsigma, color: '#6b7280', ink: '#eef0f3' };
+  TBOTS.set(id, b);
+  return b;
+}
+export const isBot = (id) => BOT_IDS.has(id) || TBOTS.has(id) || String(id).startsWith('tbot-');
+export const bot = (id) => BOTS.find((b) => b.id === id) || TBOTS.get(id) || null;
 export const MAX_LINES = 3;
 
 /* ---------------- Zufallssprüche (nur Bots mit `random`) ---------------- */

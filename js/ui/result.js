@@ -122,7 +122,7 @@ export function resultView() {
     ${ui.endLines?.length ? `<div class="endlines">${ui.endLines.map((l) => `<div class="endline"><div class="speech in"><b>${esc(nameOf(l.id))}</b>${esc(l.text)}</div></div>`).join('')}</div>` : ''}
     ${m.game === 'x01' ? x01Table(m) : partyRanks(m)}
     <div class="result-btns">
-      <button class="btn red big" data-act="rematch">Revanche</button>
+      ${m.tourney ? '<button class="btn red big" data-act="tourneyRun">Zurück zum Turnier</button>' : '<button class="btn red big" data-act="rematch">Revanche</button>'}
       <button class="btn line big" data-act="home">Zur Übersicht</button>
       <button class="btn textonly" data-act="undo">Letzte Eingabe zurücknehmen</button>
     </div>

@@ -23,7 +23,7 @@ test('Turnier: Feld je Klasse und Größe – voll, Namen eindeutig, Bots unter 
     assert.equal(t.players.length, size);
     assert.equal(new Set(t.players.map((p) => p.name)).size, size, `${c.id}/${size}: Namen doppelt`);
     assert.equal(t.players.filter((p) => p.me).length, 1);
-    for (const p of t.players) if (!p.me && c.cap) assert.ok(p.avg < c.cap, `${c.id}: ${p.name} Ø ${p.avg}`);
+    for (const p of t.players) if (!p.me && c.cap) assert.ok(p.avg >= c.cap - 2.5 && p.avg <= c.cap + 2.5, `${c.id}: ${p.name} Ø ${p.avg}`);
     // jeder genau einmal in Runde 1, Setzplätze 1..size
     const first = t.rounds[0].flatMap((m) => [m.a, m.b]);
     assert.equal(new Set(first).size, size);

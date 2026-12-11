@@ -429,7 +429,7 @@ export const DICT = {
   'Cricket, Shanghai, Killer, Fußball, Bob’s 27 und mehr – alles direkt spielbar.': 'Cricket, Shanghai, Killer, Football, Bob’s 27 and more – ready to play.',
   'Cricket in der Demo ansehen': 'See Cricket in the demo',
   'Freund hinzufügen …': 'Add friend …', 'In der Demo nicht verfügbar – melde dich an, um Freunde zu suchen.': 'Not available in the demo – sign in to search for friends.',
-  'Geschafft': 'Finished', 'Sieger:': 'Winner:',
+  'Geschafft': 'Finished', 'Sieger:': 'Winner:', 'Zurück zum Turnier': 'Back to tournament',
 };
 
 /** Texte mit Zahlen/Namen */

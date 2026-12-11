@@ -4,35 +4,34 @@
    zählt nicht in der Statistik). Teilnehmer werden über ihren Index in t.players angesprochen. */
 import { BOTS } from './bots.js';
 
-/** Average-Stufen in 5er-Schritten (30er bis 80er Average) + All Average */
+/** Average-Stufen: oben hoch (All, 80er …), unten tief (35er, 30er) */
 export const CLASSES = [
-  { id: 'u30', name: '30er Average', short: '30er', cap: 30, lo: 18 },
-  { id: 'u35', name: '35er Average', short: '35er', cap: 35, lo: 22 },
-  { id: 'u40', name: '40er Average', short: '40er', cap: 40, lo: 26 },
-  { id: 'u45', name: '45er Average', short: '45er', cap: 45, lo: 30 },
-  { id: 'u50', name: '50er Average', short: '50er', cap: 50, lo: 34 },
-  { id: 'u55', name: '55er Average', short: '55er', cap: 55, lo: 38 },
-  { id: 'u60', name: '60er Average', short: '60er', cap: 60, lo: 42 },
-  { id: 'u65', name: '65er Average', short: '65er', cap: 65, lo: 46 },
-  { id: 'u70', name: '70er Average', short: '70er', cap: 70, lo: 50 },
-  { id: 'u75', name: '75er Average', short: '75er', cap: 75, lo: 54 },
-  { id: 'u80', name: '80er Average', short: '80er', cap: 80, lo: 58 },
-  { id: 'all', name: 'All Average', short: 'All', cap: null, lo: 40 },
+  { id: 'all', name: 'All Average', short: 'All', cap: null, lo: 32 },
+  { id: 'u80', name: '80er Average', short: '80er', cap: 80, lo: 77.5 },
+  { id: 'u75', name: '75er Average', short: '75er', cap: 75, lo: 72.5 },
+  { id: 'u70', name: '70er Average', short: '70er', cap: 70, lo: 67.5 },
+  { id: 'u65', name: '65er Average', short: '65er', cap: 65, lo: 62.5 },
+  { id: 'u60', name: '60er Average', short: '60er', cap: 60, lo: 57.5 },
+  { id: 'u55', name: '55er Average', short: '55er', cap: 55, lo: 52.5 },
+  { id: 'u50', name: '50er Average', short: '50er', cap: 50, lo: 47.5 },
+  { id: 'u45', name: '45er Average', short: '45er', cap: 45, lo: 42.5 },
+  { id: 'u40', name: '40er Average', short: '40er', cap: 40, lo: 37.5 },
+  { id: 'u35', name: '35er Average', short: '35er', cap: 35, lo: 32.5 },
+  { id: 'u30', name: '30er Average', short: '30er', cap: 30, lo: 27.5 },
 ];
-/** Turnier-Modi für die quadratische Modus-Walze */
+/** Turnier-Modi für die quadratische Modus-Walze (ohne Master Out) */
 export const MODES = [
   { id: '501', name: '501', sub: 'Double Out' },
   { id: 'cricket', name: 'Cricket', sub: 'Taktik' },
   { id: 'doublein', name: 'Double In', sub: '501 Double In' },
   { id: '301', name: '301', sub: 'Double Out' },
-  { id: 'masterout', name: 'Master Out', sub: '501 Master Out' },
 ];
 export const SIZES = [8, 16, 32];
-export const classOf = (id) => CLASSES.find((c) => c.id === id) || CLASSES[2];
+export const classOf = (id) => CLASSES.find((c) => c.id === id) || CLASSES.find((c) => c.id === 'u40') || CLASSES[0];
 export const modeOf = (id) => MODES.find((m) => m.id === id) || MODES[0];
-export const capLabel = (c) => (c.cap ? `Ø unter ${c.cap}` : 'Alle Averages');
-/** Durchschnitt der Klasse (für „Favorit / Außenseiter“) */
-export const classMid = (c) => (c.cap ? (c.lo + c.cap) / 2 : 62);
+export const capLabel = (c) => (c.cap ? `${c.cap}er Average` : 'All Average');
+/** Durchschnitt der Klasse */
+export const classMid = (c) => (c.cap ?? 62);
 
 /** Kleiner Zufallsgenerator mit Startwert (gleiche Auslosung bei gleichem seed) */
 export function rng(seed) {
@@ -77,16 +76,19 @@ export function roundName(r, rounds) {
 export function newTourney({ cls, mode = '501', size = 32, me, seed = Date.now() }) {
   const c = classOf(cls), md = modeOf(mode), rnd = rng(seed);
   if (!SIZES.includes(size)) size = 32;
-  const known = shuffle(BOTS.filter((b) => c.cap === null || b.avg < c.cap), rnd).slice(0, size - 1)
-    .map((b) => ({ id: b.id, name: b.name, avg: b.avg, bot: true }));
+  // Bots spielen im Bereich [cap - 2.5, cap + 2.5] (z. B. 35er → 32,5 bis 37,5); bei All Average 32..98
+  const lo = c.cap === null ? 32 : c.cap - 2.5;
+  const hi = c.cap === null ? 98 : c.cap + 2.5;
+  const randAvg = () => round1(lo + rnd() * (hi - lo));
+  const known = shuffle(BOTS, rnd).slice(0, Math.min(BOTS.length, size - 1))
+    .map((b) => ({ id: b.id, name: b.name, avg: randAvg(), bot: true }));
   const used = new Set(known.map((p) => p.name));
   const fill = [];
-  const hi = c.cap === null ? 99 : c.cap - 0.6;
   while (known.length + fill.length < size - 1) {
     const name = `${FIRST[Math.floor(rnd() * FIRST.length)]} ${LAST[Math.floor(rnd() * LAST.length)]}`;
     if (used.has(name)) continue;
     used.add(name);
-    fill.push({ id: `tb-${fill.length}`, name, avg: round1(c.lo + rnd() * (hi - c.lo)), bot: true, extra: true });
+    fill.push({ id: `tb-${fill.length}`, name, avg: randAvg(), bot: true, extra: true });
   }
   const players = [{ id: me.id, name: me.name, avg: me.avg ?? null, me: true }, ...known, ...fill];
   const rankAvg = (p) => p.avg ?? classMid(c);
@@ -127,6 +129,19 @@ export function playRound(t, rnd = Math.random) {
   });
   if (!t.done) t.cur++;
   return t;
+}
+/** Echtes gespieltes Match-Ergebnis in das laufende Turnier eintragen und die restliche Runde ausspielen. */
+export function recordMyMatch(t, { my, their, myAvg = null, oppAvg = null, won }, rnd = Math.random) {
+  if (!t || t.done) return t;
+  const me = meIndex(t), m = myMatch(t);
+  if (!m) return t;
+  const mine = m.a === me;
+  m.sa = mine ? my : their;
+  m.sb = mine ? their : my;
+  m.w = won ? (mine ? 0 : 1) : (mine ? 1 : 0);
+  m.ma = mine ? (myAvg ?? t.players[me].avg ?? 50) : (oppAvg ?? t.players[m.a].avg ?? 50);
+  m.mb = mine ? (oppAvg ?? t.players[m.b].avg ?? 50) : (myAvg ?? t.players[me].avg ?? 50);
+  return playRound(t, rnd);
 }
 /** Bis zum Sieger durchspielen (wenn man selbst raus ist) */
 export function playToEnd(t, rnd = Math.random) { while (!t.done) playRound(t, rnd); return t; }

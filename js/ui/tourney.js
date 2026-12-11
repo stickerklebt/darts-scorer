@@ -17,7 +17,6 @@ function modeArt(m) {
   if (m.id === 'cricket') return `<span class="tm-art tm-crk">${metalBadge('cricket', 120)}</span>`;
   if (m.id === 'doublein') return `<span class="tm-num">501</span><span class="tm-tag">Double In</span>`;
   if (m.id === '301') return `<span class="tm-num">301</span>`;
-  if (m.id === 'masterout') return `<span class="tm-num">501</span><span class="tm-tag">Master Out</span>`;
   return `<span class="tm-num">501</span>`;
 }
 
@@ -249,7 +248,21 @@ function lastLine(t) {
   return `<p class="t-last ${x.won ? 'won' : 'lost'}"><b>${x.won ? 'Gewonnen' : 'Verloren'}</b> <span class="t-last-sc">${x.my}:${x.their}</span> <span>gegen</span> <span>${esc(x.opp.name)}</span><span class="t-last-avg"><span>Dein Ø</span> <span>${fmt(x.avg)}</span></span></p>`;
 }
 
-/** Laufendes Turnier: nächstes eigenes Match (oder „ausgeschieden“), Baum, Aufgeben */
+/** Fokussierter Turnierbaum für das Split-Layout links: zeigt die laufende Runde (+ nächste leicht ausfadend nach rechts) */
+function focusBracket(t) {
+  const me = meIndex(t), R = t.rounds.length;
+  const start = Math.max(0, Math.min(R - 1, t.cur));
+  const slice = t.rounds.slice(start, Math.min(R, start + 2));
+  const cols = slice.map((ms, idx) => {
+    const r = start + idx;
+    const pairs = [];
+    for (let i = 0; i < ms.length; i += 2) pairs.push(`<div class="tb-pair ${ms.length === 1 ? 'one' : ''}">${ms.slice(i, i + 2).map((m) => matchBox(t, m, me)).join('')}</div>`);
+    return `<div class="tb-col ${idx === 0 ? 'now' : 'fade-next'}" data-r="${r}"><h3 class="tb-h"><span>${roundName(r, R)}</span><small><span>First to</span> <span>${legsFor(r, R)}</span></small></h3><div class="tb-body">${pairs.join('')}</div></div>`;
+  }).join('');
+  return `<div class="t-split-tree"><div class="tb-focus" style="--m:${slice[0].length}">${cols}</div></div>`;
+}
+
+/** Laufendes Turnier: links aktueller Turnierbaum (fadet nach rechts weg), rechts Match-Karte mit Metall-Rot „Start“-Button */
 export function tourneyRunView() {
   const t = S.tourney;
   if (!t) return tourneyLobbyView();
@@ -258,23 +271,24 @@ export function tourneyRunView() {
   let card;
   if (st === 'alive') {
     const m = myMatch(t), opp = t.players[m.a === me ? m.b : m.a], mine = t.players[me];
-    card = `<section class="t-next">
+    card = `<section class="t-next t-next-play">
       <small class="t-next-h"><span>${roundName(t.cur, R)}</span> · <span>First to</span> <span>${legsFor(t.cur, R)}</span> <span>Legs</span></small>
       <div class="t-vs"><span class="t-side t-me"><b>Du</b><i>${mine.avg !== null ? `<span>Ø</span> ${fmt(mine.avg)}` : '<span>ohne Ø</span>'}</i></span><span class="t-v">vs</span>
         <span class="t-side"><b>${esc(opp.name)}</b><i><span>Ø</span> ${fmt(opp.avg)}</i></span></div>
-      <button class="t-play" data-act="tPlay">Match spielen</button></section>`;
+      <button class="t-start-btn" data-act="tPlay"><span class="t-start-t">Start</span></button></section>`;
   } else {
     card = `<section class="t-next out">
       <small class="t-next-h"><span>Ausgeschieden</span> · <span>${outRound(t)}</span></small>
       <p class="t-out-p"><span>Das Turnier läuft ohne dich weiter.</span></p>
-      <button class="t-play" data-act="tPlay">Nächste Runde ansehen</button>
+      <button class="t-start-btn" data-act="tPlay"><span class="t-start-t">Weiter</span></button>
       <button class="t-link" data-act="tSimAll">Bis zum Sieger</button></section>`;
   }
   return `${bar('tourney', `${md.name} · ${c.short}`)}<main class="page t-page t-run">
-    <p class="t-meta"><span>${capLabel(c)}</span> · <span>${t.size}</span> <span>Teilnehmer</span></p>
     ${lastLine(t)}
-    ${card}
-    ${bracket(t)}
+    <div class="t-split">
+      ${focusBracket(t)}
+      <div class="t-split-card">${card}</div>
+    </div>
     <button class="t-quit ${ui.tQuit ? 'ask' : ''}" data-act="tQuit">${ui.tQuit ? 'Wirklich aufgeben? Nochmal tippen' : 'Turnier aufgeben'}</button>
   </main>`;
 }
