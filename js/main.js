@@ -1333,6 +1333,9 @@ document.addEventListener('pointerdown', (e) => {
   lpTimer = setTimeout(() => { lpFired = true; navigator.vibrate?.(12); actions.tab(t); actions.periodPick(); }, 500);
 });
 for (const ev of ['pointerup', 'pointercancel', 'pointerleave']) document.addEventListener(ev, () => clearTimeout(lpTimer));
+let lpX = 0;
+document.addEventListener('pointerdown', (e) => { lpX = e.clientX; }, true);
+document.addEventListener('pointermove', (e) => { if (Math.abs(e.clientX - lpX) > 8) clearTimeout(lpTimer); }); // Finger zieht über die Reiter-Leiste → kein langes Drücken
 document.addEventListener('click', (e) => { if (lpFired && e.target.closest('.tab[data-v="stats"]')) { lpFired = false; e.stopImmediatePropagation(); e.preventDefault(); } }, true);
 document.addEventListener('contextmenu', (e) => { if (e.target.closest('.tab[data-v="stats"]')) e.preventDefault(); });
 

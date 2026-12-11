@@ -811,3 +811,8 @@ Offen: E-Mail-Bestätigung.
   dann Zustand `paused` (Mikrofon blinkt, „Pausiert – Mikrofon antippen“, Tipp hört weiter zu). Hintergrund → Erkennung aus, beim Zurückkommen neu. `voiceState()`: off · on · speech · paused · denied · nosiri.
   Knopf `micBtn()` in ui/game.js: am Handy im X01-Kopf immer sichtbar, an = rot leuchtend mit zwei Schallwellen (`.live`, bei Sprache schneller `.speech`). Am Handy steht „Ich höre zu … / Gehört: …“ oben im Eingabefeld (`.mic-in`) statt als Pille.
 - **Zahl-Vorschläge am Handy standardmäßig aus** (`prefs.quickPhone`, Standard false; sonst `prefs.quick`): `isPhone()`/`quickKey()`/`quickOn()` in ui/common.js; der Schalter in Spiel-Zahnrad und Einstellungen stellt am Handy `quickPhone` um. Ohne Vorschläge füllt die Eingabezahl den Platz.
+- **Haupt-Reiter als Metall-Glasleiste (11.12.2026, gilt vor älteren Notizen „Reiter-Leiste ohne Symbole“/„nur Wort“)**: wie die iOS-Leiste – je Reiter Symbol über dem Wort
+  (Play = Dartpfeil, Stats = drei Balken, More = drei Kacheln + Kreis; `TAB_IC` in ui/play.js, gefüllt, nicht gewählt Chrom `#tabChrome`, gewählt Bordeaux-Metall `#tabBdx`).
+  Unter dem gewählten Reiter liegt eine Glaslinse aus gebürstetem Metall mit Bordeaux-Licht von unten (`.lg-lens`, ist die `.tabline`, gleitet über `--i`).
+  **Bedienung:** Finger auf der Leiste ziehen → Linse folgt dem Finger und wird etwas größer (Lupe), der Reiter darunter leuchtet vor (`.hot`); loslassen öffnet ihn (`tDrag` in play.js);
+  normaler Tipp bleibt ein Klick. Langes Drücken auf Stats bricht beim Ziehen ab. Stil-Block am Ende von `screens.css` (`body nav.tabs.lg …`); Statistik-Pille sitzt darüber (bottom 92 px).

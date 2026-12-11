@@ -23,18 +23,66 @@ const PB_WORDS = {
 export const TABS = ['play', 'stats', 'friends'];
 export const tabIndex = () => Math.max(0, TABS.indexOf(S.tab));
 
+/* Symbole der Haupt-Reiter (gefüllt wie iOS, 24er Raster): Dartpfeil (fliegt nach links unten), Balken, Kacheln + Kreis */
+const TAB_IC = {
+  play: '<g transform="rotate(-45 12 12)"><path d="M-3.2 12 4.6 11v2Z"/><rect x="4.4" y="9.8" width="8.6" height="4.4" rx="1.9"/><rect x="12.6" y="11.2" width="5.6" height="1.6" rx=".7"/><path d="M17.4 12 21.6 6.6h5.4l-1.6 5.4 1.6 5.4h-5.4Z"/><rect x="5.6" y="9.8" width=".7" height="4.4" fill="#000" opacity=".35"/><rect x="7.4" y="9.8" width=".7" height="4.4" fill="#000" opacity=".35"/><rect x="9.2" y="9.8" width=".7" height="4.4" fill="#000" opacity=".35"/></g>',
+  stats: '<rect x="2.6" y="13" width="5" height="8.6" rx="1.4"/><rect x="9.5" y="7.6" width="5" height="14" rx="1.4"/><rect x="16.4" y="2.4" width="5" height="19.2" rx="1.4"/>',
+  friends: '<rect x="2.6" y="2.6" width="8.4" height="8.4" rx="2.3"/><rect x="13" y="2.6" width="8.4" height="8.4" rx="2.3"/><rect x="2.6" y="13" width="8.4" height="8.4" rx="2.3"/><circle cx="17.2" cy="17.2" r="4.4"/>',
+};
+/* Verläufe: Chrom (nicht gewählt) und Bordeaux-Metall (gewählt) – Akzentfarben als style, damit var() greift */
+const TAB_DEFS = `<svg class="tab-defs" width="0" height="0" aria-hidden="true"><defs>
+  <linearGradient id="tabChrome" gradientUnits="userSpaceOnUse" x1="3" y1="2" x2="21" y2="22"><stop offset="0" stop-color="#ffffff"/><stop offset=".3" stop-color="#d5d9df"/><stop offset=".46" stop-color="#7f858e"/><stop offset=".56" stop-color="#ffffff"/><stop offset=".74" stop-color="#a9aeb6"/><stop offset="1" stop-color="#f4f6f8"/></linearGradient>
+  <linearGradient id="tabBdx" gradientUnits="userSpaceOnUse" x1="3" y1="2" x2="21" y2="22"><stop offset="0" style="stop-color:hsl(calc(348deg + var(--acc-dh)) 100% 86%)"/><stop offset=".32" style="stop-color:hsl(calc(347deg + var(--acc-dh)) 82% 62%)"/><stop offset=".5" style="stop-color:hsl(calc(346deg + var(--acc-dh)) 72% 34%)"/><stop offset=".62" style="stop-color:hsl(calc(348deg + var(--acc-dh)) 95% 80%)"/><stop offset=".82" style="stop-color:hsl(calc(347deg + var(--acc-dh)) 70% 48%)"/><stop offset="1" style="stop-color:hsl(calc(348deg + var(--acc-dh)) 90% 74%)"/></linearGradient>
+</defs></svg>`;
+
+/** Haupt-Reiter unten: schwebende Glasleiste aus Metall, je Reiter Symbol + Wort; darunter gleitet eine Glaslinse (`.tabline`)
+    zum gewählten Reiter. Finger auf der Leiste ziehen → die Linse folgt, loslassen wählt (wie die iOS-Leiste, `initTabDrag`). */
 export function tabsBar() {
   const i = tabIndex(), n = incomingCount();
-  // Symbole aus Chrom: Strich mit Silber-Verlauf (gemeinsamer Verlauf #tabChrome im unsichtbaren SVG)
-  const ic = (k) => icon(k, 2).replace(/currentColor/g, 'url(#tabChrome)');
-  return `<nav class="tabs"><svg class="tab-defs" width="0" height="0" aria-hidden="true"><defs><linearGradient id="tabChrome" gradientUnits="userSpaceOnUse" x1="3" y1="2" x2="21" y2="22">
-    <stop offset="0" stop-color="#ffffff"/><stop offset=".3" stop-color="#d5d9df"/><stop offset=".46" stop-color="#7f858e"/><stop offset=".56" stop-color="#ffffff"/><stop offset=".74" stop-color="#a9aeb6"/><stop offset="1" stop-color="#f4f6f8"/></linearGradient></defs></svg><div class="tabs-in">
-    <button class="tab noic ${i === 0 ? 'on' : ''}" data-act="tab" data-v="play"><span>Play</span></button>
-    <button class="tab noic ${i === 1 ? 'on' : ''}" data-act="tab" data-v="stats"><span>Stats</span></button>
-    <button class="tab noic ${i === 2 ? 'on' : ''}" data-act="tab" data-v="friends"><span>More</span>${n ? `<i class="tab-badge">${n}</i>` : ''}</button>
-    <i class="tabline" style="--i:${ui.tabFrom ?? i}"></i>
+  const tab = (k, label, x, extra = '') => `<button class="tab lgt ${i === x ? 'on' : ''}" data-act="tab" data-v="${k}"><svg class="lgi" viewBox="0 0 24 24" aria-hidden="true">${TAB_IC[k]}</svg><span>${label}</span>${extra}</button>`;
+  return `<nav class="tabs lg">${TAB_DEFS}<div class="tabs-in">
+    <i class="tabline lg-lens" style="--i:${ui.tabFrom ?? i}" aria-hidden="true"></i>
+    ${tab('play', 'Play', 0)}${tab('stats', 'Stats', 1)}${tab('friends', 'More', 2, n ? `<i class="tab-badge">${n}</i>` : '')}
   </div></nav>`;
 }
+
+/* Ziehen auf der Leiste: die Linse folgt dem Finger, der Reiter darunter leuchtet vor; loslassen = diesen Reiter öffnen.
+   Ein normaler Tipp bleibt ein Klick (data-act="tab"). */
+let tDrag = null;
+document.addEventListener('pointerdown', (e) => {
+  const inn = e.target.closest?.('nav.tabs.lg .tabs-in');
+  if (!inn || (e.pointerType === 'mouse' && e.button !== 0)) return;
+  const lens = inn.querySelector('.lg-lens'), r = inn.getBoundingClientRect();
+  tDrag = { inn, lens, r, x0: e.clientX, moved: false, id: e.pointerId, k: null };
+});
+document.addEventListener('pointermove', (e) => {
+  if (!tDrag || e.pointerId !== tDrag.id) return;
+  const { inn, lens, r } = tDrag;
+  if (!tDrag.moved && Math.abs(e.clientX - tDrag.x0) < 8) return;
+  if (!tDrag.moved) { tDrag.moved = true; inn.classList.add('dragging'); try { inn.setPointerCapture(e.pointerId); } catch { /* egal */ } }
+  const w = r.width / 3, left = Math.max(0, Math.min(r.width - w, e.clientX - r.left - w / 2));
+  lens.style.setProperty('--x', `${left}px`);
+  const k = Math.round(left / w);
+  if (k !== tDrag.k) { tDrag.k = k; inn.querySelectorAll('.lgt').forEach((b, j) => b.classList.toggle('hot', j === k)); navigator.vibrate?.(4); }
+});
+function endTabDrag(e, cancel) {
+  if (!tDrag || (e && e.pointerId !== tDrag.id)) return;
+  const { inn, lens, moved, k } = tDrag;
+  tDrag = null;
+  if (!moved) return;
+  inn.classList.remove('dragging');
+  inn.querySelectorAll('.lgt.hot').forEach((b) => b.classList.remove('hot'));
+  lens.style.removeProperty('--x');
+  // den Klick, den der Browser nach dem Ziehen noch schickt, verschlucken
+  const stop = (ev) => { if (ev.target?.dataset?.lgsyn) return; ev.stopImmediatePropagation(); ev.preventDefault(); document.removeEventListener('click', stop, true); };
+  document.addEventListener('click', stop, true); setTimeout(() => document.removeEventListener('click', stop, true), 80);
+  if (cancel || k === null) return;
+  lens.style.setProperty('--i', k);
+  const btn = inn.querySelectorAll('.lgt')[k];
+  if (btn && !btn.classList.contains('on')) setTimeout(() => { const b = document.createElement('button'); b.dataset.act = 'tab'; b.dataset.v = btn.dataset.v; b.dataset.lgsyn = '1'; b.style.display = 'none'; document.body.append(b); b.click(); b.remove(); }, 0);
+}
+document.addEventListener('pointerup', (e) => endTabDrag(e, false));
+document.addEventListener('pointercancel', (e) => endTabDrag(e, true));
 
 /** Kamera auf dem Startbildschirm. Regie: alle Kameras mit Stand und „Einrichten“. Läuft im Konto schon eine Kamera und dieses
     Gerät ist noch nichts: wählen – Regie (hier wird gespielt) oder weitere Kamera (filmt mit). */
