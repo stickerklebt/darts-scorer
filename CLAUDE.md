@@ -684,10 +684,10 @@ Offen: E-Mail-Bestätigung.
   Danach `.dvm` nach dem Vorbild continuance.ai: „Wähl dein Spiel.“, drei quadratische Karten mit Reiter (links Partyspiele, Mitte 501 Classic, rechts Turniere; seitliche schräg zur Mitte), schweben je eigener Takt, fliegen beim Hineinscrollen ein (`.ap-rev.in`), darunter ein Dartboard aus Metall (`metalBoard()` in promo.js, per CSS flach gekippt), aus dem Bull steigt Licht. Antippen startet die Demo. Rest der Seite unverändert.
   Startseiten-Regel `body .stage.promo *` setzt die Systemschrift – eigene Schriften dort immer mit `body .stage.promo …` + `!important`.
 - **Demo-Start schlicht** (11.12.2026): `.demo-splash` zeigt nur das App-Icon (`dartvader-512.png`) und darunter „Dartvader“ (Systemschrift) – kein Rot, kein Lichtstreif.
-- **Demo-Tour** (nur beim allerersten Demo-Start, `localStorage['darts.demoTour']`, `ui.tour` 1–3, `TOUR`/`tourView`/`tourApply`/`tourMeasure` in main.js):
-  je Reiter (Play → Stats → More) wird der Bereich herausgezoomt (`--tz`, lange Seiten oben angeschnitten über `--th`) und weiß leuchtend umrandet,
-  ein Ring (`.tour-ring`, Lage per `--rx/--ry/--rw/--rh`) umrahmt den Reiter, die anderen Reiter werden dunkel, unten ein kurzer Satz + Pfeil (`--ax`).
-  Antippen irgendwo = weiter, nach More zurück auf Play. Gemessen wird sofort und nach 350/900 ms (Reiter-Leiste fährt noch herein, Statistik baut sich auf).
+- **Demo-Tour** (nur beim allerersten Demo-Start, `localStorage['darts.demoTour']`; `ui.tour` 1–3, `ui.tourZoom`, `ui.tourHint`, `ui.tourBusy`; `TOUR`/`tourView`/`tourApply`/`tourZoomIn`/`tourNext` in main.js):
+  Ablauf je Reiter (Play → Stats im rechten Unter-Reiter Scoring → More): Seite steht erst normal, zieht sich dann zurück (`html.tour-zoom`: Zoom `--tz`, lange Seiten oben angeschnitten `--th`,
+  weiß leuchtender Rahmen), Ring um den Reiter (`.tour-ring`), andere Reiter dunkel, unten nur der Satz; nach 5 s „Tippe zum Weiterfahren“ (`html.tour-hint`).
+  Antippen: Rahmen weg, Seite fährt wieder ran (Übergang .75 s), Reiter wechselt, nächste Seite zieht sich zurück. Start nach dem Demo-Start-Bild (2,5 s). Nach More zurück auf Play.
 - Statistik (11.12.2026): Diagramm-Umschalter legt alle Diagramme eines Kastens übereinander (`.ch-one > .ch-sl`, nur `.on` sichtbar) – Höhe ändert sich beim Umschalten nie; Titel am Handy mittig.
   Überblick beim Öffnen (`ui.ovAnim` → `ovCountUp`): große Zahlen ploppen versetzt auf (`.ov-pop`), Tafel-Zahlen zählen von 0 hoch. Doppel-Reiter am Handy: Farbskala direkt unter der Spielhistorie.
 - **Vorsicht beim Auflösen von Merge-Konflikten per Skript:** CSS-Kommentare enthalten Zeilen mit `=====` – nur Zeilen erkennen, die GENAU `=======` sind (`^=======$`). Am 11.12.2026 ging dadurch ein ganzer CSS-Block verloren.

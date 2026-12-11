@@ -173,6 +173,7 @@ addEventListener('popstate', (e) => {
 
 /* Demo-Tour (erster Demo-Start): je Reiter wird sein ganzer Bereich herausgezoomt und hell umrandet, der Reiter unten leuchtet,
    die anderen werden dunkler; darüber ein kurzer Satz mit Pfeil zum Reiter. Antippen = weiter. */
+const reducedTour = () => S.prefs.motion === false || matchMedia('(prefers-reduced-motion: reduce)').matches;
 const TOUR = [
   { tab: 'play', text: 'Hier wählst du deinen Spielmodus.' },
   { tab: 'stats', text: 'Hier siehst du deine Statistiken.' },
@@ -180,19 +181,30 @@ const TOUR = [
 ];
 const tourView = () => {
   const st = TOUR[ui.tour - 1];
-  return `<div class="tour-layer" data-act="tourNext" role="dialog" aria-label="Kurze Einführung"><div class="tour-cap"><b>${st.text}</b><small><span>Tippen zum Weiter</span> · ${ui.tour}/3</small></div><i class="tour-arrow" aria-hidden="true"></i><i class="tour-ring" aria-hidden="true"></i></div>`;
+  return `<div class="tour-layer" data-act="tourNext" role="dialog" aria-label="Kurze Einführung"><div class="tour-cap"><b>${st.text}</b><small>Tippe zum Weiterfahren</small></div><i class="tour-arrow" aria-hidden="true"></i><i class="tour-ring" aria-hidden="true"></i></div>`;
 };
-/** Nach dem Zeichnen: Zoomfaktor so, dass der ganze Bereich über Satz und Reitern Platz hat; Pfeil über den aktiven Reiter */
+/** Klassen am <html>: tour (Schritt läuft) · tour-zoom (Bereich herausgezoomt + Rahmen + Ring + Satz) · tour-hint (nach 5 s „Tippe zum Weiterfahren“) */
 function tourApply() {
   const root = document.documentElement;
-  root.classList.remove('tour', 'tour-1', 'tour-2', 'tour-3');
-  if (!ui.tour || S.screen !== 'home') return;
-  tourMeasure(); root.classList.add('tour', `tour-${ui.tour}`);
+  if (!ui.tour || S.screen !== 'home') { root.classList.remove('tour', 'tour-zoom', 'tour-hint'); return; }
+  tourMeasure();
+  root.classList.add('tour');
+  root.classList.toggle('tour-zoom', !!ui.tourZoom);
+  root.classList.toggle('tour-hint', !!ui.tourHint);
   // Reiter-Leiste fährt beim ersten Öffnen noch herein, Statistik baut sich noch auf → kurz danach nochmal messen
   clearTimeout(tourT1); clearTimeout(tourT2);
   tourT1 = setTimeout(tourMeasure, 350); tourT2 = setTimeout(tourMeasure, 900);
 }
-let tourT1 = 0, tourT2 = 0;
+let tourT1 = 0, tourT2 = 0, tourHintT = 0;
+/** Bereich herauszoomen, umranden, Ring um den Reiter; nach 5 s den Hinweis zum Weitertippen */
+function tourZoomIn(delay = 0) {
+  setTimeout(() => {
+    if (!ui.tour) return;
+    ui.tourZoom = true; ui.tourBusy = false; tourApply();
+    clearTimeout(tourHintT);
+    tourHintT = setTimeout(() => { if (ui.tour && ui.tourZoom) { ui.tourHint = true; tourApply(); } }, 5000);
+  }, delay);
+}
 function tourMeasure() {
   if (!ui.tour) return;
   const root = document.documentElement;
@@ -857,7 +869,7 @@ const actions = {
     // Beim allerersten Demo-Start: kurze Tour durch die drei Reiter (danach nie wieder, auch nicht nach Neuladen)
     let seen = true;
     try { seen = !!localStorage.getItem('darts.demoTour'); localStorage.setItem('darts.demoTour', '1'); } catch (e) { seen = true; }
-    if (!seen) ui.tour = 1;
+    if (!seen) { ui.tour = 1; ui.tourZoom = false; ui.tourHint = false; ui.tourBusy = true; tourZoomIn(reducedTour() ? 300 : 2500); }
     const reduced = S.prefs.motion === false || matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!reduced) {
       document.querySelector('.demo-splash')?.remove();
@@ -881,11 +893,17 @@ const actions = {
   },
   /* Demo-Tour: Antippen irgendwo → nächster Schritt (Play → Stats → More → los geht's auf Play) */
   tourNext() {
-    const next = (ui.tour || 0) + 1;
-    if (next > 3) { ui.tour = null; S.tab = 'play'; S.screen = 'home'; render(); window.scrollTo(0, 0); return; }
-    ui.tour = next; S.tab = TOUR[next - 1].tab; S.screen = 'home';
-    if (S.tab === 'stats') { S.statsPeriod = 'all'; S.statsSub = 'overview'; }
-    render(); window.scrollTo(0, 0);
+    if (!ui.tour || ui.tourBusy) return;
+    ui.tourBusy = true; ui.tourZoom = false; ui.tourHint = false; clearTimeout(tourHintT);
+    tourApply(); // Rahmen und Ring blenden aus, Seite fährt wieder auf volle Größe
+    setTimeout(() => {
+      const next = ui.tour + 1;
+      if (next > 3) { ui.tour = null; ui.tourBusy = false; S.tab = 'play'; S.screen = 'home'; render(); window.scrollTo(0, 0); return; }
+      ui.tour = next; S.tab = TOUR[next - 1].tab; S.screen = 'home';
+      if (S.tab === 'stats') { S.statsPeriod = 'all'; S.statsSub = 'more'; } // Statistik: der rechte Unter-Reiter (Verläufe)
+      render(); window.scrollTo(0, 0); // unten wandert der leuchtende Reiter weiter
+      tourZoomIn(650);
+    }, 750);
   },
   demoExit() {
     ui.modal = null; ui.showLogin = false; ui.auth = null; ui.toast = null;

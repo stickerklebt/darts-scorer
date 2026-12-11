@@ -5570,36 +5570,33 @@ body .stage.promo .dvm-meta { position: absolute; left: 7cqw; right: 7cqw; botto
 }
 html.no-motion .promo :is(.dvh-bob, .dvh-tilt, .dvh-gloss, .dvh-shadow, .dvm-card) { animation: none !important; }
 
-/* ================= Demo-Tour (erster Demo-Start, ui.tour 1–3, main.js › tourView/tourApply) =================
-   Der ganze Bereich des Reiters wird herausgezoomt (--tz passt ihn über Satz und Reiter) und hell leuchtend umrandet,
-   der Reiter unten leuchtet weiß, die anderen werden dunkler. Unten mittig ein kurzer Satz, Pfeil zeigt auf den Reiter. */
+/* ================= Demo-Tour (erster Demo-Start, main.js › tourView/tourApply/tourZoomIn/tourNext) =================
+   Ablauf je Reiter: Seite steht normal → zieht sich zurück (Zoom, --tz) und wird weiß leuchtend umrandet, der Reiter unten bekommt einen Ring,
+   unten mittig ein kurzer Satz (nach 5 s „Tippe zum Weiterfahren“). Antippen: Rahmen weg, Seite fährt wieder ran, Reiter wechselt, nächste Seite zieht sich zurück. */
 html.tour, html.tour body { overflow: hidden; }
-html.tour #app main.page { transform-origin: 50% 0; transform: translateY(18px) scale(var(--tz, .8)); border-radius: 22px; pointer-events: none; max-height: var(--th, none); overflow: hidden;
-  box-shadow: 0 0 0 2px #ffffff, 0 0 22px 6px rgba(255,255,255,.55), 0 0 70px 18px rgba(255,255,255,.18); background: #050505; }
-html.tour-1 #app main.page { animation: tourZ1 .7s cubic-bezier(.16, 1, .3, 1) both; }
-html.tour-2 #app main.page { animation: tourZ2 .7s cubic-bezier(.16, 1, .3, 1) both; }
-html.tour-3 #app main.page { animation: tourZ3 .7s cubic-bezier(.16, 1, .3, 1) both; }
-@keyframes tourZ1 { from { transform: none; box-shadow: none; } }
-@keyframes tourZ2 { from { transform: none; box-shadow: none; } }
-@keyframes tourZ3 { from { transform: none; box-shadow: none; } }
+html.tour #app main.page { transform-origin: 50% 0; transition: transform .75s cubic-bezier(.16, 1, .3, 1), box-shadow .45s ease, border-radius .45s ease; }
+html.tour.tour-zoom #app main.page { transform: translateY(18px) scale(var(--tz, .8)); border-radius: 22px; pointer-events: none; max-height: var(--th, none); overflow: hidden; background: #050505;
+  box-shadow: 0 0 0 2px #ffffff, 0 0 22px 6px rgba(255,255,255,.55), 0 0 70px 18px rgba(255,255,255,.18); }
 html.tour .subpop { display: none !important; }
-html.tour .tabs .tab { opacity: .28; transition: opacity .3s; }
-html.tour-1 .tabs .tab[data-v="play"], html.tour-2 .tabs .tab[data-v="stats"], html.tour-3 .tabs .tab[data-v="friends"] { opacity: 1; }
-.tour-ring { position: fixed; left: calc(var(--rx) - 6px); top: calc(var(--ry) - 4px); width: calc(var(--rw) + 12px); height: calc(var(--rh) + 8px); border-radius: 14px; pointer-events: none;
-  box-shadow: 0 0 0 2px #ffffff, 0 0 16px 4px rgba(255,255,255,.6), 0 0 40px 10px rgba(255,255,255,.22); animation: tourCap .5s ease .3s both; translate: none !important; }
+html.tour .tabs .tab { transition: opacity .4s ease; }
+html.tour.tour-zoom .tabs .tab:not(.on) { opacity: .28; }
 .tour-layer { position: fixed; inset: 0; z-index: 9000; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.tour-ring, .tour-cap, .tour-arrow { opacity: 0; transition: opacity .4s ease; }
+html.tour-zoom .tour-ring, html.tour-zoom .tour-cap, html.tour-zoom .tour-arrow { opacity: 1; transition-delay: .35s; }
+.tour-ring { position: fixed; left: calc(var(--rx) - 6px); top: calc(var(--ry) - 4px); width: calc(var(--rw) + 12px); height: calc(var(--rh) + 8px); border-radius: 14px; pointer-events: none;
+  box-shadow: 0 0 0 2px #ffffff, 0 0 16px 4px rgba(255,255,255,.6), 0 0 40px 10px rgba(255,255,255,.22); }
 .tour-cap { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 150px); translate: -50% 0; width: min(92vw, 420px);
-  display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; animation: tourCap .5s ease .35s both; }
+  display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
 .tour-cap b { font-family: system-ui, -apple-system, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif; font-weight: 650; font-size: 21px; line-height: 1.25; color: #ffffff;
   text-shadow: 0 2px 14px rgba(0,0,0,.9); }
-.tour-cap small { font-family: system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif; font-size: 13px; color: rgba(245,245,247,.6); }
+.tour-cap small { font-family: system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif; font-size: 13px; color: rgba(245,245,247,.6); opacity: 0; transition: opacity .6s ease; }
+html.tour-hint .tour-cap small { opacity: 1; }
 .tour-arrow { position: fixed; bottom: calc(env(safe-area-inset-bottom, 0px) + 100px); left: var(--ax, 50%); width: 2px; height: 36px; translate: -50% 0;
   background: linear-gradient(rgba(255,255,255,0), #ffffff); animation: tourArrow 1.2s ease-in-out infinite; }
 .tour-arrow::after { content: ""; position: absolute; left: 50%; bottom: -2px; width: 9px; height: 9px; translate: -50% 0; rotate: 45deg;
   border-right: 2px solid #fff; border-bottom: 2px solid #fff; }
-@keyframes tourCap { from { opacity: 0; translate: -50% 8px; } }
 @keyframes tourArrow { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
-@media (prefers-reduced-motion: reduce) { html.tour #app main.page, .tour-cap, .tour-arrow { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { html.tour #app main.page, .tour-ring, .tour-cap, .tour-arrow { transition: none !important; animation: none !important; } }
 
 /* Statistik am Handy (11.12.2026): Diagramm-Umschalter springt nicht mehr – alle Diagramme eines Kastens liegen in derselben Zelle,
    der Kasten ist so hoch wie das höchste, sichtbar ist nur das gewählte (weiches Überblenden). Titel am Handy mittig. */
