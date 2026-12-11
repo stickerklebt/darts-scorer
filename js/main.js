@@ -171,6 +171,45 @@ addEventListener('popstate', (e) => {
   } finally { navRestoring = false; }
 });
 
+/* Demo-Tour (erster Demo-Start): je Reiter wird sein ganzer Bereich herausgezoomt und hell umrandet, der Reiter unten leuchtet,
+   die anderen werden dunkler; darüber ein kurzer Satz mit Pfeil zum Reiter. Antippen = weiter. */
+const TOUR = [
+  { tab: 'play', text: 'Hier wählst du deinen Spielmodus.' },
+  { tab: 'stats', text: 'Hier siehst du deine Statistiken.' },
+  { tab: 'friends', text: 'Hier findest du Freunde und Einstellungen.' },
+];
+const tourView = () => {
+  const st = TOUR[ui.tour - 1];
+  return `<div class="tour-layer" data-act="tourNext" role="dialog" aria-label="Kurze Einführung"><div class="tour-cap"><b>${st.text}</b><small><span>Tippen zum Weiter</span> · ${ui.tour}/3</small></div><i class="tour-arrow" aria-hidden="true"></i><i class="tour-ring" aria-hidden="true"></i></div>`;
+};
+/** Nach dem Zeichnen: Zoomfaktor so, dass der ganze Bereich über Satz und Reitern Platz hat; Pfeil über den aktiven Reiter */
+function tourApply() {
+  const root = document.documentElement;
+  root.classList.remove('tour', 'tour-1', 'tour-2', 'tour-3');
+  if (!ui.tour || S.screen !== 'home') return;
+  tourMeasure(); root.classList.add('tour', `tour-${ui.tour}`);
+  // Reiter-Leiste fährt beim ersten Öffnen noch herein, Statistik baut sich noch auf → kurz danach nochmal messen
+  clearTimeout(tourT1); clearTimeout(tourT2);
+  tourT1 = setTimeout(tourMeasure, 350); tourT2 = setTimeout(tourMeasure, 900);
+}
+let tourT1 = 0, tourT2 = 0;
+function tourMeasure() {
+  if (!ui.tour) return;
+  const root = document.documentElement;
+  const page = document.querySelector('#app main.page'), tab = document.querySelector(`.tabs .tab[data-v="${TOUR[ui.tour - 1].tab}"]`);
+  if (page) {
+    const avail = innerHeight - 340; // oben Luft, unten Satz, Pfeil und Reiter
+    const tz = Math.max(0.46, Math.min(0.84, avail / Math.max(1, page.scrollHeight)));
+    root.style.setProperty('--tz', String(tz));
+    root.style.setProperty('--th', `${Math.round(avail / tz)}px`); // lange Seiten (Statistik): oben anschneiden statt winzig
+  }
+  if (tab) { // Ring genau um den Reiter, Pfeil über seiner Mitte
+    const r = tab.getBoundingClientRect();
+    root.style.setProperty('--ax', `${Math.round(r.left + r.width / 2)}px`);
+    for (const [k, v] of [['--rx', r.left], ['--ry', r.top], ['--rw', r.width], ['--rh', r.height]]) root.style.setProperty(k, `${Math.round(v)}px`);
+  }
+}
+
 /** Eigener 501-Average für Turniere (Setzliste, „Favorit/Außenseiter“), ohne Spiele null */
 const myAvg501 = () => (S.mainId ? overview(S.matches, S.mainId).avg ?? null : null);
 
@@ -198,6 +237,7 @@ function render() {
   else { S.screen = 'home'; html = tabsBar() + (S.tab === 'stats' ? statsView() : S.tab === 'friends' ? friendsView() : playView()); }
   ui.camLive = camLiveFor(m);
   html += sheetView() + camPill() + spotAskView(ui.dblSpot) + (S.screen === 'game' && ui.kbDart && S.prefs.dartInput === 'keys' ? `<div class="kbd-buf" aria-live="polite"><b>${ui.kbDart}</b><i></i></div>` : '');
+  if (ui.tour && S.screen === 'home' && auth.user) html += tourView();
   if (auth.user?.demo) html += `<button class="demo-back-pill" data-act="demoExit" aria-label="Zurück zur Startseite">‹ Startseite</button>`;
   if (ui.toast) html += `<div class="toast">${esc(ui.toast)}</div>`;
   // Einstellungen: Sprache (nur Oberfläche, per Übersetzung des fertigen HTML) und Bewegung in den Kästen
@@ -225,6 +265,7 @@ function render() {
   initWheels((k, v) => { if (S.screen === 'setup' && S.opts[S.game]) { S.opts[S.game][k] = v; render(); } });
   fitChCars();
   initPcar((id) => { if (S.screen === 'partyBrowse' && ui.pcarId !== id) { ui.pcarId = id; render(); } });
+  tourApply();
   if (S.screen === 'tourneyRun') tourneyAfterRender();
   const pad = app.querySelector('.game .pad');
   if (pad) {
@@ -792,6 +833,10 @@ const actions = {
     if (!startDemo('Demo-Spieler', (pid) => generateSimUser({ mainId: pid }))) { toast('Erst mit deinem Konto anmelden'); return; }
     ui.friends = null; loadFriends(); // Demo: erfundene Freunde gleich bereit
     ui.auth = null; S.screen = 'home'; S.tab = 'play';
+    // Beim allerersten Demo-Start: kurze Tour durch die drei Reiter (danach nie wieder, auch nicht nach Neuladen)
+    let seen = true;
+    try { seen = !!localStorage.getItem('darts.demoTour'); localStorage.setItem('darts.demoTour', '1'); } catch (e) { seen = true; }
+    if (!seen) ui.tour = 1;
     const reduced = S.prefs.motion === false || matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!reduced) {
       document.querySelector('.demo-splash')?.remove();
@@ -799,12 +844,8 @@ const actions = {
       sp.className = 'demo-splash';
       sp.setAttribute('role', 'status');
       sp.setAttribute('aria-label', 'Dartvader Demo startet');
-      sp.innerHTML = `<div class="ds-spot" aria-hidden="true"></div>
-        <div class="ds-core">
-          <svg class="ds-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1C12.48 9.28 14.72 11.52 23 12C14.72 12.48 12.48 14.72 12 23C11.52 14.72 9.28 12.48 1 12C9.28 11.52 11.52 9.28 12 1Z" fill="currentColor"/></svg>
-          <span class="ds-word">DARTVADER</span>
-          <i class="ds-line" aria-hidden="true"></i>
-        </div>`;
+      // schlicht: das App-Logo und darunter der Name – kein Rot, kein Lichtstreif
+      sp.innerHTML = `<div class="ds-core"><img class="ds-icon" src="dartvader-512.png" alt="" width="512" height="512"><span class="ds-word">Dartvader</span></div>`;
       const done = () => {
         if (sp.dataset.bye) return;
         sp.dataset.bye = '1';
@@ -815,6 +856,14 @@ const actions = {
       document.body.appendChild(sp);
       setTimeout(done, 2050);
     }
+    render(); window.scrollTo(0, 0);
+  },
+  /* Demo-Tour: Antippen irgendwo → nächster Schritt (Play → Stats → More → los geht's auf Play) */
+  tourNext() {
+    const next = (ui.tour || 0) + 1;
+    if (next > 3) { ui.tour = null; S.tab = 'play'; S.screen = 'home'; render(); window.scrollTo(0, 0); return; }
+    ui.tour = next; S.tab = TOUR[next - 1].tab; S.screen = 'home';
+    if (S.tab === 'stats') { S.statsPeriod = 'all'; S.statsSub = 'overview'; }
     render(); window.scrollTo(0, 0);
   },
   demoExit() {
