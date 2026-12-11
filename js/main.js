@@ -682,17 +682,11 @@ const actions = {
   },
   demoSignup() {
     ui.modal = null; ui.toast = null; ui.fsearch = null; ui.tour = null;
-    exitDemo();
-    ui.auth = { step: 'register', email: '' };
-    render(); window.scrollTo(0, 0);
-    setTimeout(() => $('#authEmail')?.focus(), 60);
+    exitDemo(); location.assign('/play/?auth=register');
   },
   demoLogin() {
     ui.modal = null; ui.toast = null; ui.fsearch = null; ui.tour = null;
-    exitDemo();
-    ui.auth = { step: 'login', email: '' };
-    render(); window.scrollTo(0, 0);
-    setTimeout(() => $('#authEmail')?.focus(), 60);
+    exitDemo(); location.assign('/play/?auth=login');
   },
   async logout() {
     ui.modal = null; toast('Wird gesichert …'); render();
@@ -1647,6 +1641,8 @@ setOnChange(() => render());
     const sp = new URLSearchParams(location.search);
     const reset = sp.get('reset');
     if (reset) { history.replaceState(null, '', location.pathname); ui.auth = { step: 'reset', token: reset, email: '' }; }
+    const authStep = sp.get('auth');
+    if (!reset && (authStep === 'register' || authStep === 'login')) { history.replaceState(null, '', location.pathname); ui.auth = { step: authStep, email: '' }; }
     if (sp.get('demo') === '1') { wantDemo = true; history.replaceState(null, '', location.pathname); }
   }
   const bootP = wantDemo ? Promise.resolve() : bootAuth(); // setzt auth.user synchron (kein Login-Flackern); bei ?demo=1 direkt in die Demo!
