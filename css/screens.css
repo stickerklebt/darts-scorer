@@ -3972,7 +3972,8 @@ html.theme-light .subpop::after { background: #0c0c0c !important; }
 .kv-carousel .kv-c { min-height: 0 !important; box-sizing: border-box; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-start; height: 94px !important; padding-top: 12px !important; padding-bottom: 10px !important; }
 @media (max-width: 600px) { }
 /* Doppelquote / Höchstes Checkout: kein Kasten im Kasten (innerer Rahmen und kleine Eck-Schnörkel weg) */
-.ov-duo > .record > div { border: 0 !important; outline: 0 !important; box-shadow: none; background: none !important; }
+.ov-duo > .record > div { border: 0 !important; outline: 0 !important; box-shadow: none; background: none !important; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; height: 100%; }
+.ov-duo > .record small { min-height: 2.5em; display: flex; align-items: flex-end; justify-content: center; text-align: center; }
 .ov-duo > .record > div::before, .ov-duo > .record > div::after { display: none; content: none; }
 .ov-duo > .record { box-shadow: 0 10px 26px rgba(0,0,0,.45) !important; }
 /* Haupt-Reiter: kein Strich mehr unter dem gewählten – er leuchtet einfach hell auf; Leiste weniger rund */
@@ -4641,7 +4642,7 @@ html.no-motion .ap-ipad-float { animation: none; }
 }
 
 /* ================= Demo-Modus: immer erreichbarer Zurück-Knopf + episches Apple-Intro ================= */
-.demo-back-pill { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 10px); right: 14px; z-index: 60;
+.demo-back-pill { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 10px); right: 14px; z-index: 35;
   height: 34px; padding: 0 15px; border-radius: 999px;
   background: rgba(10,10,14,.78); -webkit-backdrop-filter: saturate(180%) blur(16px); backdrop-filter: saturate(180%) blur(16px);
   border: 1px solid rgba(255,255,255,.22); color: #f5f5f7;
@@ -5363,8 +5364,8 @@ html[data-design]:not([data-design="bordeaux"]):not([data-design="weiss"]) :is(.
   background: rgba(255,255,255,.045); border-top: 1px solid rgba(255,255,255,.16); border-bottom: 1px solid rgba(255,255,255,.16); }
 .tavg-drum { position: relative; height: 100%; overflow-y: auto; overflow-x: hidden; scroll-snap-type: y mandatory; scrollbar-width: none; overscroll-behavior-y: contain;
   -webkit-overflow-scrolling: touch; cursor: grab; user-select: none; -webkit-user-select: none; outline: none;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 28%, #000 72%, transparent 100%);
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 28%, #000 72%, transparent 100%); }
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.5) 14%, #000 32%, #000 68%, rgba(0,0,0,.5) 86%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.5) 14%, #000 32%, #000 68%, rgba(0,0,0,.5) 86%, transparent 100%); }
 .tavg-drum::-webkit-scrollbar { display: none; }
 .tavg-drum.dragging { cursor: grabbing; }
 .tavg-track { display: flex; flex-direction: column; padding: 64px 0; } /* (186 - 58) / 2 = 64px */
@@ -5372,9 +5373,9 @@ html[data-design]:not([data-design="bordeaux"]):not([data-design="weiss"]) :is(.
   display: flex; align-items: baseline; justify-content: center; gap: 6px; cursor: pointer; transform-origin: 50% 50%; will-change: transform, opacity; -webkit-tap-highlight-color: transparent; }
 .tavg-n { font-family: 'Bodoni Moda', 'Bodoni 72', Didot, serif; font-weight: 500; font-variation-settings: 'opsz' 96;
   font-size: 46px; line-height: 1; letter-spacing: -.01em;
-  background: linear-gradient(180deg, #ffffff 0%, #f2f4f7 22%, #c9ced5 46%, #7d838d 66%, #eef0f3 86%, #9aa0a8 100%);
+  background: linear-gradient(180deg, #ffffff 0%, #f5f7fa 28%, #dce0e6 52%, #b5bbc4 72%, #f4f6f9 90%, #d5d9df 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
-  filter: drop-shadow(0 5px 10px rgba(0,0,0,.85)) drop-shadow(0 0 12px rgba(240,244,250,.2)); }
+  filter: drop-shadow(0 5px 10px rgba(0,0,0,.85)) drop-shadow(0 0 12px rgba(240,244,250,.22)); }
 .tavg-u { font-family: 'Bodoni Moda', 'Bodoni 72', Didot, serif; font-weight: 500; font-variation-settings: 'opsz' 28;
   font-size: 22px; line-height: 1; letter-spacing: .04em;
   background: linear-gradient(180deg, #ffffff 0%, #d5d9df 45%, #8d939b 85%, #e6e9ee 100%);
@@ -5618,7 +5619,8 @@ body .stage.promo .dvm-h { margin: 0 0 clamp(32px, 5vw, 60px) !important; text-a
 .promo .dvm-501 .m501 { width: 86%; }
 .promo .dvm-501 .m501-sub { display: none; }
 .promo .dvm-art { display: block; width: 64cqw; margin: 0; filter: drop-shadow(0 8px 14px rgba(0,0,0,.85)) drop-shadow(0 0 10px rgba(255,255,255,.18)); }
-.promo .dvm-art.dvm-cricket { width: 68cqw; filter: saturate(0) brightness(1.18) contrast(1.12) drop-shadow(0 8px 14px rgba(0,0,0,.85)) drop-shadow(0 0 10px rgba(255,255,255,.18)); }
+.promo .dvm-art .badge-mode.metal { width: 100% !important; height: 100% !important; max-width: 100%; }
+.promo .dvm-art.dvm-cricket { width: 64cqw; height: 64cqw; display: flex; align-items: center; justify-content: center; filter: saturate(0) brightness(1.18) contrast(1.12) drop-shadow(0 8px 14px rgba(0,0,0,.85)) drop-shadow(0 0 10px rgba(255,255,255,.18)); }
 body .stage.promo .dvm-sub { margin: clamp(28px, 4.5vw, 48px) auto 0 !important; padding: 0 24px; max-width: 54ch; text-align: center !important;
   font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif !important;
   font-size: clamp(15px, 1.6vw, 19px) !important; line-height: 1.5 !important; color: #a7adb5 !important; }
@@ -5780,7 +5782,7 @@ body .stage.promo .dvf-p { margin: 0 !important; font-family: -apple-system, Bli
 .promo .dvf-vs { display: flex; align-items: baseline; gap: clamp(14px, 3vw, 28px); }
 .promo .dvf-vs span { font-family: 'Cinzel', serif; font-weight: 700; font-size: clamp(18px, 2.2vw, 24px); color: #c9ced5; letter-spacing: .08em; }
 .promo .dvf-sc { font-family: 'League Gothic', 'Arial Narrow', sans-serif; font-weight: 400; font-size: clamp(54px, 6.5vw, 84px); line-height: .9; color: #f4f5f7; }
-.promo .dvf-sub { font-family: var(--f-num); font-size: 14px; letter-spacing: .16em; text-transform: uppercase; color: #9da3ab; }
+.promo .dvf-sub { font-family: var(--f-num); font-size: 13.5px; letter-spacing: .14em; text-transform: uppercase; color: #9da3ab; white-space: nowrap; }
 @media (max-width: 720px) {
   .promo .dvf-row { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .promo .dvf-row.rev .dvf-copy, .promo .dvf-row.rev .dvf-vis { order: initial; }
@@ -5899,5 +5901,14 @@ html.no-motion .promo :is(.dvs-float, .dvs-shadow) { animation: none !important;
 .vh-who { position: relative; z-index: 3; margin: 2px 0 0; font-family: system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif; font-size: 14px; color: #9da3ab; }
 .vh-who b { color: #eef0f3; font-weight: 600; }
 .vh-score { position: relative; z-index: 3; margin-top: 4px; font-family: var(--f-num); font-size: 24px; letter-spacing: .16em; text-transform: uppercase; color: #d5d9df; }
+/* Mobile-Feinschliff: keine Pfeil-Überlappungen am Handy, Demo-Badge überlappt nichts, Turnier-Kopfzeile einzeilig */
+@media (max-width: 640px) {
+  .tcar-arrow, .ch-nav { display: none !important; }
+  html.is-demo #app > main.page { padding-top: calc(env(safe-area-inset-top, 0px) + 50px); }
+}
+html.tour .demo-back-pill { opacity: 0; pointer-events: none; }
+.t-bar .bar-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.t-vs { align-items: start; }
+.t-vs .t-v { align-self: center; }
 @media (prefers-reduced-motion: reduce) { .vh-ring, .vh-prism, .vh-burst, .vh-sp, .vic-hero.is-win .vh-word { animation: none !important; } }
 html.no-motion :is(.vh-ring, .vh-prism, .vh-burst, .vh-sp, .vic-hero.is-win .vh-word) { animation: none !important; }

@@ -189,11 +189,11 @@ const tourView = () => {
 function tourApply() {
   const root = document.documentElement;
   if (!ui.tour || S.screen !== 'home') { root.classList.remove('tour', 'tour-zoom', 'tour-hint', 'tour-exit'); return; }
-  tourMeasure();
   root.classList.add('tour');
   root.classList.toggle('tour-zoom', !!ui.tourZoom);
   root.classList.toggle('tour-hint', !!ui.tourHint);
   root.classList.toggle('tour-exit', !!ui.tourExit);
+  requestAnimationFrame(tourMeasure);
   // Reiter-Leiste fährt beim ersten Öffnen noch herein, Statistik baut sich noch auf → kurz danach nochmal messen
   clearTimeout(tourT1); clearTimeout(tourT2);
   tourT1 = setTimeout(tourMeasure, 350); tourT2 = setTimeout(tourMeasure, 900);

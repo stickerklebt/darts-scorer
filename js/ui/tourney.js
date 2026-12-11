@@ -168,13 +168,14 @@ export function tAvgStep(dir) {
   w.scrollTo({ top: k * AVG_ITEM, behavior: 'smooth' });
   onAvgPick(CLASSES[k].id);
 }
-/** Antippen auf Modus-Walze: Mitte → Turnier starten (true), Nachbar → dorthin drehen (false) */
+/** Antippen auf Modus-Walze: Mitte → Turnier starten (true), Nachbar → erst sauber in die Mitte drehen (false) */
 export function tModeTap(el) {
   const w = el.closest('.tmode-car');
   if (!w) return true;
   const k = Number(el.dataset.i);
   const cur = Math.max(0, Math.min(MODES.length - 1, Math.round(w.scrollLeft / MODE_ITEM)));
-  if (k === cur) return true;
+  if (k === cur && k === Number(w.dataset.i)) return true;
+  w.dataset.i = String(k);
   w.scrollTo({ left: k * MODE_ITEM, behavior: 'smooth' });
   onModePick(MODES[k].id);
   return false;
