@@ -5079,21 +5079,22 @@ html.no-motion .game .sbp-rem .od-new { animation: none !important; }
 /* Laufendes Turnier (11.12.2026): nur der eigene Ausschnitt des Baums – Fortschritt je Runde, eigenes Match + Nachbar-Match → Paarung
    der nächsten Runde –, darunter der Start-Kasten im Stil der Play-Kästen (schwarz, drehender Bordeaux/Silber-Metallrand). */
 .page.t-run.t-mine { max-width: 760px; display: flex; flex-direction: column; gap: 0; padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 28px); }
-/* Große Runden-Zeile im laufenden Turnier: aktuelle Runde groß, nächste Runde rechts weich ausgeblendet */
-.t-trail { --tgap: clamp(44px, 12vw, 96px); list-style: none; display: flex; align-items: flex-start; gap: var(--tgap); width: min(100%, 560px); margin: 14px auto 34px; padding: 4px 6px 0; overflow: hidden; }
-.t-trail.has-next { -webkit-mask-image: linear-gradient(to right, #000 0%, #000 50%, rgba(0,0,0,.45) 76%, transparent 98%); mask-image: linear-gradient(to right, #000 0%, #000 50%, rgba(0,0,0,.45) 76%, transparent 98%); }
+/* Große Runden-Zeile im laufenden Turnier: aktuelle Runde groß & hell, alle weiteren Runden ausgegraut nach rechts ausblendend */
+.t-trail { --tgap: clamp(32px, 8vw, 68px); list-style: none; display: flex; align-items: flex-start; gap: var(--tgap); width: min(100%, 560px); margin: 10px auto 26px; padding: 4px 4px 0; overflow: hidden; }
+.t-trail.has-next { -webkit-mask-image: linear-gradient(to right, #000 0%, #000 46%, rgba(0,0,0,.55) 74%, transparent 99%); mask-image: linear-gradient(to right, #000 0%, #000 46%, rgba(0,0,0,.55) 74%, transparent 99%); }
 .t-trail.solo { justify-content: center; }
 .t-trail li { position: relative; flex: none; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
 .t-trail.solo li { align-items: center; text-align: center; }
-.t-trail li i { position: relative; z-index: 1; width: 14px; height: 14px; border-radius: 50%; background: #050505; border: 1.5px solid rgba(222,226,231,.35); box-sizing: border-box; margin-bottom: 4px; }
-.t-trail .t-tr-now i { width: 16px; height: 16px; margin-top: -1px; background: var(--accent); border-color: #f2f4f7; box-shadow: 0 0 12px hsl(calc(347.14deg + var(--acc-dh)) 64.71% 46.67% / .75); }
+.t-trail li i { position: relative; z-index: 1; width: 13px; height: 13px; border-radius: 50%; background: #050505; border: 1.5px solid rgba(222,226,231,.3); box-sizing: border-box; margin-bottom: 4px; }
+.t-trail .t-tr-now i { width: 15px; height: 15px; margin-top: -1px; background: var(--accent); border-color: #f2f4f7; box-shadow: 0 0 12px hsl(calc(347.14deg + var(--acc-dh)) 64.71% 46.67% / .75); }
 .t-trail .t-tr-now.out i { background: #050505; border-color: var(--accent-l); box-shadow: none; }
-.t-trail.has-next .t-tr-now::after { content: ""; position: absolute; top: 6px; left: 22px; right: calc(-1 * var(--tgap) + 8px); height: 1.5px;
-  background: linear-gradient(90deg, rgba(242,244,247,.55), rgba(222,226,231,.16)); pointer-events: none; }
-.t-trail .t-tr-n { font-family: var(--f-num); font-size: clamp(28px, 7.2vw, 40px); line-height: 1; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; color: #f4f5f7; }
+.t-trail li:not(:last-child)::after { content: ""; position: absolute; top: 6px; left: 20px; right: calc(-1 * var(--tgap) + 7px); height: 1.5px;
+  background: rgba(222,226,231,.22); pointer-events: none; }
+.t-trail .t-tr-now:not(:last-child)::after { background: linear-gradient(90deg, rgba(242,244,247,.55), rgba(222,226,231,.2)); }
+.t-trail .t-tr-n { font-family: var(--f-num); font-size: clamp(24px, 6.4vw, 34px); line-height: 1; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; color: #f4f5f7; }
 .t-trail .t-tr-now.out .t-tr-n { color: var(--accent-l); }
-.t-trail .t-tr-next .t-tr-n { color: #8d939b; }
-.t-trail .t-tr-ft { font-family: var(--f-num); font-size: 14px; letter-spacing: .16em; text-transform: uppercase; color: #8d939b; }
+.t-trail .t-tr-next .t-tr-n { color: #6e737c; }
+.t-mb.one { width: min(100%, 560px); margin: 0 auto 24px; }
 .t-steps { list-style: none; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin: 6px 0 26px; padding: 0; }
 .t-steps li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 0; }
 .t-steps li::before { content: ""; position: absolute; top: 5px; left: -50%; width: 100%; height: 1px; background: rgba(222,226,231,.16); z-index: 0; }
@@ -5593,21 +5594,20 @@ html.theme-light .dp-prev { filter: invert(1) hue-rotate(180deg); } /* Vorschau 
   .game .entry .mic-in.paused { color: #c8ccd0; } .game .entry .mic-in.paused::before { background: #c8ccd0; box-shadow: none; animation: none; }
 }
 
-/* ================= Haupt-Reiter + Statistik-Pille als dunkle gebürstete Metallleisten =================
-   Gleiche Form und Bedienung wie vorher, aber massives dunkles gebürstetes Titan statt durchscheinendem Liquid Glass. */
+/* ================= Haupt-Reiter + Statistik-Pille als tiefschwarzes Apple-Obsidianglas =================
+   Gleiche Form, Logos und Bedienung, aber tiefes #040405-Schwarz wie die Obsidian-Kästen der App mit feiner Glas-Kante. */
 body nav.tabs.lg, body .subpop.lg { border: 0 !important;
-  -webkit-backdrop-filter: none; backdrop-filter: none;
+  -webkit-backdrop-filter: blur(22px) saturate(130%); backdrop-filter: blur(22px) saturate(130%);
   background:
-    repeating-linear-gradient(0deg, rgba(255,255,255,.022) 0 1px, rgba(0,0,0,.04) 1px 2px, transparent 2px 3px),
-    linear-gradient(112deg, rgba(255,255,255,.05) 0%, transparent 28%, rgba(255,255,255,.035) 52%, transparent 74%, rgba(255,255,255,.045) 100%),
-    linear-gradient(180deg, #1b1d21 0%, #101114 48%, #090a0c 52%, #15171b 100%) !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.16), inset 0 -1px 0 rgba(0,0,0,.75), 0 0 20px 12px rgba(8,8,9,.75), 0 14px 34px rgba(0,0,0,.7) !important; }
+    radial-gradient(85% 65% at 50% 0%, rgba(255,255,255,.045), transparent 62%),
+    linear-gradient(180deg, rgba(10,10,12,.92) 0%, rgba(3,3,4,.96) 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.09), inset 0 -1px 0 rgba(0,0,0,.9), 0 0 22px 12px rgba(4,4,5,.82), 0 16px 36px rgba(0,0,0,.82) !important; }
 body nav.tabs.lg { width: min(400px, calc(100vw - 28px)) !important; height: 66px; padding: 4px !important; box-sizing: border-box; border-radius: 33px !important; }
 body .subpop.lg { height: 50px; padding: 3px !important; box-sizing: border-box; border-radius: 25px !important; bottom: calc(var(--sab, 0px) + 92px) !important; }
-/* Rand: feine geschliffene Titan-Kante mit Licht/Schatten-Wechsel */
-body nav.tabs.lg::before, body .subpop.lg::before { content: "" !important; display: block !important; position: absolute; inset: 0; border-radius: inherit; padding: 1.3px; pointer-events: none; z-index: 3; opacity: 1; filter: none !important; animation: none !important;
+/* Rand: hauchdünne, präzise Silberkante */
+body nav.tabs.lg::before, body .subpop.lg::before { content: "" !important; display: block !important; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; z-index: 3; opacity: 1; filter: none !important; animation: none !important;
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  background: linear-gradient(155deg, rgba(255,255,255,.72) 0%, rgba(182,188,196,.38) 22%, rgba(72,76,84,.28) 48%, rgba(235,239,244,.52) 72%, rgba(96,100,108,.35) 100%) !important; }
+  background: linear-gradient(170deg, rgba(255,255,255,.34) 0%, rgba(200,204,212,.14) 35%, rgba(255,255,255,.05) 68%, rgba(210,214,222,.18) 100%) !important; }
 body nav.tabs.lg::after, body .subpop.lg::after { display: none !important; }
 body .lgbar { position: relative; display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 !important; height: 100%; max-width: none; margin: 0 !important; padding: 0 !important; touch-action: none; user-select: none; -webkit-user-select: none; }
 body .subpop.lg .lgbar { width: 168px; }
@@ -5628,20 +5628,19 @@ body .subpop.lg nav.lgbar button.lgt::before, body .subpop.lg nav.lgbar button.l
 body .subpop.lg nav.lgbar button.lgt .ic { width: 22px; height: 22px; filter: drop-shadow(0 1px 1.5px rgba(0,0,0,.7)) !important; transition: transform .3s cubic-bezier(.3,1.4,.5,1); }
 body .subpop.lg nav.lgbar button.lgt.on, body .subpop.lg nav.lgbar button.lgt.hot { color: hsl(calc(347deg + var(--acc-dh)) 58% 52%) !important; }
 body .subpop.lg nav.lgbar button.lgt .dbl-fill { fill: currentColor; filter: none; }
-/* Schieber: massives dunkles gebürstetes Titan mit Metall-Glanzband und feiner Kante */
+/* Schieber: tiefschwarzes Rauchglas mit hauchfeiner Lichtkante oben */
 body .lgbar > i.lg-lens.lg-lens { display: block !important; position: absolute; z-index: 1; left: 0; top: 0; bottom: 0 !important; width: calc(100% / 3) !important; height: auto !important; border-radius: 29px; pointer-events: none;
   background:
-    radial-gradient(70% 55% at 50% 115%, hsl(calc(346deg + var(--acc-dh)) 70% 30% / .22), transparent 70%),
-    repeating-linear-gradient(0deg, rgba(255,255,255,.03) 0 1px, rgba(0,0,0,.05) 1px 2px, transparent 2px 3px),
-    linear-gradient(118deg, transparent 12%, rgba(255,255,255,.11) 34%, rgba(255,255,255,.03) 48%, rgba(0,0,0,.18) 62%, rgba(255,255,255,.07) 84%, transparent 100%),
-    linear-gradient(180deg, #272a30 0%, #17191d 46%, #111215 54%, #1e2126 100%) !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.38), inset 0 -1px 0 rgba(0,0,0,.78), inset 0 0 0 1px rgba(226,230,236,.24), 0 4px 12px rgba(0,0,0,.65) !important;
+    radial-gradient(70% 55% at 50% 115%, hsl(calc(346deg + var(--acc-dh)) 70% 26% / .16), transparent 72%),
+    linear-gradient(180deg, rgba(255,255,255,.065) 0%, rgba(255,255,255,.012) 44%, rgba(0,0,0,0) 65%, rgba(255,255,255,.02) 100%),
+    linear-gradient(180deg, #0b0b0d 0%, #050506 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.22), inset 0 -1px 0 rgba(0,0,0,.88), inset 0 0 0 1px rgba(255,255,255,.11), 0 4px 14px rgba(0,0,0,.8) !important;
   transform: translateX(calc(var(--i, 0) * 100%)); transition: transform .5s cubic-bezier(.3,1.35,.45,1), box-shadow .25s; animation: none !important; }
 body .subpop.lg .lgbar > i.lg-lens.lg-lens { border-radius: 22px; }
 body .lgbar > i.lg-lens.lg-lens::before, body .lgbar > i.lg-lens.lg-lens::after { display: none !important; content: none !important; }
-/* Ziehen: Metall-Schieber folgt dem Finger direkt (dezent angehoben, kein gummiartiges Aufblähen) */
+/* Ziehen: Schieber folgt dem Finger ruhig im dunklen Glas */
 body .lgbar.dragging > i.lg-lens.lg-lens { transform: translateX(var(--x)) scale(1.03, 1.04); transition: transform .08s linear, box-shadow .25s;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.52), inset 0 0 0 1px rgba(235,239,244,.32), 0 8px 18px rgba(0,0,0,.7) !important; }
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.32), inset 0 0 0 1px rgba(255,255,255,.18), 0 8px 20px rgba(0,0,0,.85) !important; }
 body .lgbar.dragging .lgt.on:not(.hot) .lgi { fill: url(#tabChrome); }
 body .lgbar.dragging .lgt.on:not(.hot) > span, body .subpop.lg .lgbar.dragging .lgt.on:not(.hot) { color: rgba(214,218,224,.62) !important; -webkit-text-fill-color: rgba(214,218,224,.62) !important; }
 body .lgbar .lgt.hot .lgi, body .lgbar .lgt.hot .ic { transform: scale(1.12); }
@@ -5689,3 +5688,49 @@ body .lgbar .lgt:active:not(.on) :is(.lgi, .ic) { transform: scale(.92); }
 .chart-one.dt-tap:hover { border-color: rgba(222,226,231,.32); }
 .chart-one b { font-family: var(--f-num); font-size: 46px; font-weight: 400; line-height: 1; letter-spacing: .04em; color: #f2f4f7; }
 .chart-one span { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif; font-size: 13px; color: #8d939b; }
+/* ================= Spiel-Karten & Handy-Checkout ruhig, groß und ohne Springen =================
+   - Beide oberen Karten am Handy IMMER exakt gleich hoch (kein Springen zwischen Modi/Checkout/Zügen)
+   - Kopfzeile einzeilig (Name links, Leg-Rauten rechts exakt auf gleicher Höhe, kein Bot-Mini-Board)
+   - Restzahl größer; Checkout-Weg kompakt einzeilig in Obsidian & Bordeaux (kein Grün)
+   - Bot-Zug: eigene Karte bleibt hell und „geht nicht aus“, Bot-Karte ohne grellen Leuchtrand;
+     Gegner-Zahl nur leicht dunkler, wenn man selbst dran ist */
+body .game .duo .sbp-head { flex-wrap: nowrap !important; align-items: center !important; min-height: 26px; gap: 6px; }
+body .game .duo .sbp-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+body .game .duo .sbp.off { filter: none !important; }
+body .game .duo .sbp.is-bot::before, body .game .duo .sbp.is-bot::after { display: none !important; content: none !important; }
+body .game .duo .sbp.is-bot.on { border-color: rgba(222,226,231,.24) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 8px 20px rgba(0,0,0,.45) !important; }
+body .game .duo .sbp.is-bot.off .sbp-rem > span { color: rgba(245,245,247,.46) !important; -webkit-text-fill-color: rgba(245,245,247,.46) !important; filter: none !important; }
+body .game .duo .sbp.is-bot.on .sbp-rem > span { color: #e8ecf0 !important; -webkit-text-fill-color: #e8ecf0 !important; filter: none !important; }
+body .game.botturn .duo .sbp:not(.is-bot) { opacity: 1 !important; filter: none !important; }
+body .game.botturn .duo .sbp:not(.is-bot) .sbp-rem > span { color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; opacity: 1 !important; }
+body .game.botturn :is(.keys.locked, .entry.locked, .dgrid.locked) { opacity: 1 !important; filter: none !important; }
+
+/* Checkout-Weg über der Restzahl: keine Kästen mehr – 1. Feld hell & leicht leuchtend, feiner Strich, nächste Felder ruhiger/dunkler */
+body .game .sbp-co { flex-wrap: nowrap !important; align-items: center !important; justify-content: center !important; gap: 7px !important;
+  height: 24px; min-height: 24px; margin: 0 0 4px !important; padding: 0 4px !important; overflow: hidden; }
+body .game .sbp-co .co-c { flex: 0 0 auto; min-width: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important;
+  background: none !important; box-shadow: none !important; font-family: var(--f-num) !important; font-weight: 400 !important; line-height: 1 !important; letter-spacing: .09em; text-transform: uppercase; }
+body .game .sbp-co .co-c.now { font-size: 22px !important; color: #ffffff !important;
+  text-shadow: 0 0 10px rgba(255,255,255,.65), 0 0 22px hsl(calc(347.14deg + var(--acc-dh)) 64.71% 46.67% / .55) !important; }
+body .game .sbp-co .co-c.now.d, body .game .sbp-co .co-c.now.b { color: #ffffff !important;
+  text-shadow: 0 0 12px rgba(255,255,255,.75), 0 0 24px hsl(calc(346.57deg + var(--acc-dh)) 78% 58% / .85) !important; }
+body .game .sbp-co .co-c.nxt { font-size: 16px !important; color: rgba(222,226,231,.42) !important; text-shadow: none !important; }
+body .game .sbp-co .co-c.nxt.n2 { color: rgba(222,226,231,.28) !important; }
+body .game .sbp-co .co-sep { flex: 0 0 auto; width: 12px; height: 1px; background: linear-gradient(90deg, rgba(255,255,255,.45), rgba(222,226,231,.16)); }
+body .game .sbp-co .co-l { font-size: 12px; letter-spacing: .08em; color: #9da3ab; white-space: nowrap; }
+
+/* Handy Hochformat: feste identische Höhe für beide Karten, Restzahl größer, kein Springen */
+@media (orientation: portrait) and (max-width: 767px) {
+  body .game .duo { flex: none !important; align-items: stretch !important; }
+  body .game .duo .sbp { height: 168px !important; min-height: 168px !important; max-height: 168px !important; padding: 10px 10px 8px !important;
+    display: flex !important; flex-direction: column !important; justify-content: space-between !important; box-sizing: border-box !important; }
+  body .game .duo .sbp-head { height: 24px !important; min-height: 24px !important; padding: 0 2px !important; }
+  body .game .duo .sbp-rem { flex: 1 1 auto !important; display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important;
+    padding: 0 !important; font-size: clamp(68px, 19.5vw, 90px) !important; line-height: .9 !important; }
+  body .game .duo .sbp-rem > span { font-size: min(1em, 48cqw) !important; }
+  body .game .duo .sbp-co { height: 22px !important; min-height: 22px !important; margin: 0 0 3px !important; gap: 6px !important; }
+  body .game .duo .sbp-co .co-c.now { font-size: 20px !important; }
+  body .game .duo .sbp-co .co-c.nxt { font-size: 15px !important; }
+  body .game .duo .sbp-co .co-sep { width: 10px; }
+  body .game .duo .sbp-stats { padding: 2px 0 0 !important; }
+}

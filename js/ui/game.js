@@ -66,10 +66,10 @@ function scoreboard(items, cur, swap) {
   const anim = (s) => (s === cur && swap ? 'swap' : '');
   const mid = S.current?.id || 'g';
   if (items.length <= 2) {
-    return `<div class="duo ${items.length === 1 ? 'solo' : ''}">${items.map((it, s) => `<div class="sbp ${s === cur ? 'on' : 'off'} ${anim(s)}" style="${pcVars(s)}">
+    return `<div class="duo ${items.length === 1 ? 'solo' : ''}">${items.map((it, s) => `<div class="sbp ${s === cur ? 'on' : 'off'} ${it.bot ? 'is-bot' : ''} ${anim(s)}" style="${pcVars(s)}">
       <div class="sbp-head"><span class="sbp-name">${esc(it.name)}</span>${it.extra || ''}<span class="sbp-gap"></span>${it.right}</div>
       ${it.team ? `<div class="sbp-team">${it.team}</div>` : ''}
-      <div class="sbp-rem">${odoScore(it.big, `${mid}:${s}`)}<div class="sbp-co ${it.co ? '' : 'empty'}">${it.co || '&nbsp;'}</div></div>
+      <div class="sbp-rem"><div class="sbp-co ${it.co ? '' : 'empty'}">${it.co || '&nbsp;'}</div>${odoScore(it.big, `${mid}:${s}`)}</div>
       ${it.stats.length ? `<div class="sbp-stats">${it.stats.map(([k, v]) => `<span><small>${k}</small><b>${v}</b></span>`).join('')}</div>` : ''}
     </div>`).join('')}</div>`;
   }
@@ -82,14 +82,12 @@ function scoreboard(items, cur, swap) {
   </div>`).join('')}</div>`;
 }
 
-/** Bot-Bereich in der Karte: (kein Bild mehr) kleine Scheibe mit den Darts der Aufnahme, Sprechblase, Andeutung bei starken Würfen. */
+/** Bot-Bereich in der Karte: kein Mini-Dartboard neben dem Namen mehr – nur ggf. die kurze Sprechblase */
 function botBox(m, s, next) {
   const side = m.sides[s], botId = isBot(next) ? next : side.find(isBot);
   if (!botId) return '';
-  const marks = (ui.botMarks?.[s] || []).map((d) => ({ x: d.x, y: d.y, color: PLAYER_COLORS[s % 6], fly: Date.now() - d.at < 450 }));
   const sp = ui.speech?.[botId];
-  return `<div class="botbox"><div class="minib">${realBoard(marks, 17)}</div>
-    ${sp && sp.until > Date.now() ? `<div class="speech">${esc(sp.text)}</div>` : ''}</div>`;
+  return sp && sp.until > Date.now() ? `<div class="botbox"><div class="speech">${esc(sp.text)}</div></div>` : '';
 }
 
 /** Teamzeile: alle Mitglieder, der nächste Werfer hervorgehoben. */
@@ -174,28 +172,35 @@ export function gameView() {
     // Handy: nur das Wichtigste (der Teil in <em> fällt dort weg)
     title = `${m.opts.start}<em> · ${X.dblIn(m) ? 'Double In · ' : ''}${m.opts.out === 'double' ? 'Double Out' : 'Single Out'}</em>`;
     sub = sets ? `Set ${l.set} · Leg ${m.legs.filter((x) => x.set === l.set).length}<em> · First to ${m.opts.target} Sets</em>` : `Leg ${m.legs.length}<em> · First to ${m.opts.target} Legs</em>`;
-    // Checkout-Weg bzw. Setup steht direkt unter dem Rest des werfenden Spielers
-    const mode = X.inputMode(m), before = X.curRem(m) - ps, left = 3 - m.pending.length;
+    // Checkout-Weg nur für menschliche Spieler – beim Bot niemals seinen Weg anzeigen;
+    // während der Bot wirft, bleibt der eigene Checkout-Weg ruhig auf der eigenen Karte stehen (kein Springen)
+    const botNow = isBot(thrower);
+    const coSide = botNow ? nextHumanSide(m, cur) : cur;
+    const coRem = coSide === null ? 0 : X.rem(m, l, coSide) - (coSide === cur ? ps : 0);
+    const coLeft = coSide === cur ? 3 - m.pending.length : 3;
+    const coIn = coSide !== null && X.isIn(m, l, coSide);
     let co = '';
-    if (!X.curIn(m)) co = '<span class="co-l">Erst ein Doppel</span><span class="co-c">Double In</span>'; // Double In: noch nicht drin
-    else if (mode === 'darts' && m.opts.out === 'double' && S.prefs.hints) {
-      const r = route(before, left);
-      if (r) co = r.map((d) => `<span class="co-c ${chipCls(d)}">${label(d)}</span>`).join('');
-      else { const su = setupFor(before, left); if (su) co = `<span class="co-l">Stellen</span><span class="co-c">${label(su.dart)}</span><span class="co-l">→ ${su.leave}</span>`; }
+    if (coSide !== null) {
+      if (!coIn) co = '<span class="co-c now d">Double In</span>';
+      else if (coRem <= X.DART_INPUT_MAX && m.opts.out === 'double' && S.prefs.hints) {
+        const r = route(coRem, coLeft);
+        if (r) co = r.map((d, i) => `<span class="co-c ${i === 0 ? 'now' : `nxt n${i}`} ${chipCls(d)}">${label(d)}</span>`).join('<i class="co-sep" aria-hidden="true"></i>');
+        else { const su = setupFor(coRem, coLeft); if (su) co = `<span class="co-c now">${label(su.dart)}</span><i class="co-sep" aria-hidden="true"></i><span class="co-c nxt">${su.leave}</span>`; }
+      }
     }
     const items = m.sides.map((side, s) => {
       const st = X.matchStats(m, { s });
       const mine = l.turns.filter((t) => t.s === s), last = mine[mine.length - 1];
       const next = throwerOf(m, s, X.sideTurnCount(m, s));
       return {
-        name: nameOf(next), team: isTeam(side) ? teamLine(side, next) : '', starter: s === l.starter, extra: botBox(m, s, next),
-        big: X.rem(m, l, s) - (s === cur ? ps : 0), co: s === cur ? co : '',
+        name: nameOf(next), bot: isBot(next), team: isTeam(side) ? teamLine(side, next) : '', starter: s === l.starter, extra: botBox(m, s, next),
+        big: X.rem(m, l, s) - (s === cur ? ps : 0), co: s === coSide ? co : '',
         right: sets ? (m.opts.target <= 7 ? setPips(m, s, m.opts.target, l.set) : `<span class="setlbl">S${X.setsWon(m, s)} · L${X.legsInSet(m, s, l.set)}</span>`) : pips(m, s, m.opts.target),
         rowInfo: sets ? `S <b>${X.setsWon(m, s)}</b> L <b>${X.legsInSet(m, s, l.set)}</b>` : `Legs <b>${X.legsWon(m, s)}</b>`,
         stats: [['Ø', fmt(st.avg)], ['Letzte', last ? (last.bust ? 'Bust' : last.score) : '–'], ...(m.opts.out === 'double' ? [['Doppel', pctTxt(st.dRate)]] : [])],
       };
     });
-    board = scoreboard(items, cur, swap);
+    board = scoreboard(items, cur, swap && !isBot(thrower));
     hint = showWho(m) ? `<div class="ticker"><span class="tk-w">${esc(whoText(m, cur, thrower))}</span></div>` : '';
     if (isBot(thrower)) {
       // Bot wirft: die eigene Eingabe bleibt stehen (gesperrt). Im Checkout-Bereich wirft er sichtbar auf genau diese Scheibe.
@@ -204,8 +209,9 @@ export function gameView() {
       isBoard = hMode === 'darts' && S.prefs.dartInput === 'board';
       pad = isBoard ? botBoardPad(m, thrower, cur) : hMode === 'darts' ? dartPad(m, hp, true) : sumPad(m, hp, true);
     } else {
+      const mode = X.inputMode(m);
       isBoard = mode === 'darts' && S.prefs.dartInput === 'board';
-      pad = mode === 'darts' ? (isBoard ? boardPad(m, thrower) : dartPad(m, thrower)) : sumPad(m, thrower);
+      pad = mode === 'darts' ? (isBoard ? boardPad(m) : dartPad(m, thrower)) : sumPad(m, thrower);
     }
   } else if (C.isCk(m)) {
     cur = C.curSide(m); thrower = C.curThrower(m);
@@ -222,7 +228,7 @@ export function gameView() {
         stats: [['Zu', `${closed}/${NT}`], ['Letzte', last ? (pts ? last.v : `${last.marks}×`) : '–'], ['Treffer', st.hits[s]]],
       };
     });
-    board = scoreboard(items, cur, swap);
+    board = scoreboard(items, cur, swap && !isBot(thrower));
     hint = showWho(m) ? `<div class="ticker"><span class="tk-w">${esc(whoText(m, cur, thrower))}</span></div>` : '';
     pad = ckBoard(m, st, cur, isBot(thrower)); // auch wenn der Bot wirft: Tafel bleibt (gesperrt), kein großes Dartboard
   } else if (m.game === 'killer') {
@@ -234,7 +240,7 @@ export function gameView() {
       return { name: nameOf(next), team: isTeam(side) ? teamLine(side, next) : '', starter: s === m.first, right: '', rowInfo: `D${st.kn[s]}`, extra: botBox(m, s, next),
         big: st.lives[s] > 0 ? '♥'.repeat(st.lives[s]) : '✕', stats: [['Zahl', `D${st.kn[s]}`], ['Killer', st.killer[s] ? '✓' : '–'], ['Leben', st.lives[s]]] };
     });
-    board = scoreboard(items, cur, swap);
+    board = scoreboard(items, cur, swap && !isBot(thrower));
     hint = `<div class="ticker"><span class="tk-l">${st.killer[cur] ? 'Killer – nimm Leben' : 'Ziel'}</span><span class="tk-target"><b>${st.killer[cur] ? 'Gegner-Doppel' : `D${st.kn[cur]}`}</b></span></div>`;
     pad = killPad(m, st, cur, isBot(thrower));
   } else if (m.game === 'tictactoe') {
@@ -247,7 +253,7 @@ export function gameView() {
       return { name: nameOf(next), team: isTeam(side) ? teamLine(side, next) : '', starter: s === m.first, right: '', rowInfo: `${n} Felder`, extra: botBox(m, s, next),
         big: s === 0 ? '✕' : '◯', stats: [['Felder', n], ['Aufnahmen', turns.length], ['Frei', st.own.filter((x) => x === null).length]] };
     });
-    board = scoreboard(items, cur, swap);
+    board = scoreboard(items, cur, swap && !isBot(thrower));
     hint = '';
     pad = tttPad(m, st, cur, isBot(thrower));
   } else if (m.game === 'scram') {
@@ -259,7 +265,7 @@ export function gameView() {
       return { name: nameOf(next), team: isTeam(side) ? teamLine(side, next) : '', starter: s === m.first, right: '', rowInfo: s === st.stopper ? 'Stopper' : 'Scorer', extra: botBox(m, s, next),
         big: st.pts[s], stats: [['Rolle', s === st.stopper ? 'Stopper' : 'Scorer'], ['Zu', `${st.closed.size}/21`], ['Hälfte', st.half + 1]] };
     });
-    board = scoreboard(items, cur, swap);
+    board = scoreboard(items, cur, swap && !isBot(thrower));
     hint = `<div class="ticker scram-strip">${SC.NUMS.map((n) => `<span class="sc-n ${st.closed.has(n) ? 'zu' : ''}">${n === 25 ? 'B' : n}</span>`).join('')}</div>`;
     pad = dartPad(m, thrower, isBot(thrower));
   } else if (m.game === 'shutbox') {
@@ -271,7 +277,7 @@ export function gameView() {
       return { name: nameOf(next), team: isTeam(side) ? teamLine(side, next) : '', starter: s === m.first, right: '', rowInfo: `Offen <b>${st.open[s].size}</b>`, extra: botBox(m, s, next),
         big: st.sum[s], stats: [['Offen', [...st.open[s]].join(' ') || '–'], ['Zu', 9 - st.open[s].size], ['Runde', `${Math.min(R, turns.length + 1)}/${R}`]] };
     });
-    board = scoreboard(items, cur, swap);
+    board = scoreboard(items, cur, swap && !isBot(thrower));
     hint = showWho(m) ? `<div class="ticker"><span class="tk-w">${esc(whoText(m, cur, thrower))}</span></div>` : '';
     pad = shutPad(m, st, cur, isBot(thrower));
   } else if (m.game === 'football') {
@@ -288,7 +294,7 @@ export function gameView() {
         stats: [['Tor', `D${F.goalOf(m, s)}`], ['Ball', st.ball === s ? 'Ja' : '–'], ['Aufnahmen', turns.length]],
       };
     });
-    board = scoreboard(items, cur, swap);
+    board = scoreboard(items, cur, swap && !isBot(thrower));
     const tgt = st.ball === cur ? `D${F.targetOf(m, cur)}` : 'Bull';
     hint = `<div class="ticker"><span class="tk-l">${st.ball === cur ? 'Aufs Tor' : st.ball === null ? 'Ball frei' : 'Ball holen'}</span><span class="tk-target"><b>${tgt}</b></span>${showWho(m) ? `<span class="tk-w">·</span><span class="tk-w">${esc(whoText(m, cur, thrower))}</span>` : ''}</div>`;
     pad = fbPad(m, st, cur, isBot(thrower));
@@ -306,7 +312,7 @@ export function gameView() {
         ...partyCard(m, s, turns, last, done),
       };
     });
-    board = scoreboard(items, cur, swap);
+    board = scoreboard(items, cur, swap && !isBot(thrower));
     let tgt = '', tl = 'Ziel';
     if (m.game === 'shanghai') tgt = String(round + 1);
     else if (m.game === 'bermuda') tgt = G.halfLabel(G.BERMUDA[round]);
@@ -488,19 +494,15 @@ function nextHumanSide(m, cur) {
 
 /** Bot wirft, während man selbst im Checkout-Bereich ist: genau die eigene Scheibe, darauf seine Darts –
     Feld blendet weich ein, heller Punkt an der Wurfstelle, daneben = kleine Welle außerhalb des Spielfelds. */
+/** Bot wirft im Dartboard-Modus: exakt dieselbe große Scheibe (kein Springen, kein Rest-Balken, keine 3 Kästen) – nur die Trefferpunkte */
 function botBoardPad(m, thrower, s) {
   const marks = ui.botMarks?.[s] || [];
   const hits = marks.map((d) => { const [x, y] = mmToAim(d.x, d.y); return { ...fieldAt(x, y), x, y }; });
-  const chip = (i) => {
-    const d = hits[i];
-    if (!d) return `<div class="ahit ${i === hits.length ? 'now' : ''}"><i>${ROMAN[i]}</i><b>–</b></div>`;
-    return `<div class="ahit done m${d.n === 0 ? 0 : d.m}"><i>${ROMAN[i]}</i><b>${fieldName(d)}</b>${d.n === 0 ? '' : `<small>${d.n * d.m}</small>`}</div>`;
-  };
-  return `<div class="entry bot-entry"><span class="who">${esc(nameOf(thrower))} wirft</span><span class="val">${X.curRem(m) - X.pendingSum(m)}<small>Rest</small></span></div>
-    <div class="ahits">${[0, 1, 2].map(chip).join('')}</div>
-    <div class="aimbox botaim">${aimBoard([], { bot: hits })}</div>
-    <div class="boardrow"><button class="dk miss" disabled>Daneben</button>
-      <button class="dk" style="color:var(--muted);display:flex;align-items:center;justify-content:center;gap:8px" data-act="back" aria-label="Rückgängig">${icon('undo', 2.4, 24)}</button></div>`;
+  return `<div class="board-stage">
+      <div class="aimbox botaim">${aimBoard([], { bot: hits })}</div>
+      <button class="dk miss board-act board-miss" disabled>Miss</button>
+      <button class="dk board-act board-undo" data-act="back" aria-label="Rückgängig">${icon('undo', 2.4, 20)}</button>
+    </div>`;
 }
 
 /* ---------- Cricket: Tafel = Eingabe ----------
