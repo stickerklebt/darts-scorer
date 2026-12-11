@@ -1,5 +1,6 @@
 /* Tabs (Spielen · Statistik · Freunde) und Tab „Spielen“. Die Anmeldung steht in ui/auth.js. */
 import { S, ui } from '../store.js';
+import { auth } from '../sync.js';
 import { GAMES } from '../games.js';
 import { esc, fmt, pcVars, matchSummary } from './common.js';
 import { incomingCount } from './friends.js';
@@ -153,6 +154,12 @@ export function playView() {
       <span class="pb-logo" aria-hidden="true">${cricketArt('plCr')}</span>${titanWord(...PB_WORDS[S.prefs.lang === 'en' ? 'en' : 'de'].party, 'plWp')}</button>
     <button class="party-big tour-big" data-act="tourney" aria-label="Turniere"><span class="pg-ring" aria-hidden="true"></span>
       <span class="pb-logo" aria-hidden="true">${bracketArt('plBr')}</span>${titanWord(...PB_WORDS[S.prefs.lang === 'en' ? 'en' : 'de'].tour, 'plWt')}</button>
-    <a class="pl-home" href="/" aria-label="Startseite">${icon('chevL', 2.4)}<span>Zurück</span></a>
+    ${auth.user?.demo ? `<section class="demo-cta-card">
+      <span class="demo-cta-kicker">Demo-Modus</span>
+      <h2>Eigene Spiele &amp; Quoten speichern</h2>
+      <p>Kostenlos, werbefrei und auf jedem Gerät synchronisiert – in 10 Sekunden startklar.</p>
+      <button type="button" class="btn red big" data-act="demoSignup">Kostenloses Konto anlegen</button>
+      <button type="button" class="demo-cta-sub" data-act="demoLogin">Schon ein Konto? Anmelden</button>
+    </section>` : `<a class="pl-home" href="/" aria-label="Startseite">${icon('chevL', 2.4)}<span>Zurück</span></a>`}
   </main>`;
 }

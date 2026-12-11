@@ -80,6 +80,10 @@ export function sheetView() {
       </div>
       <div class="slist">${info.map(([a, b]) => `<div class="srow"><span class="lbl">${a}</span><span class="val">${b}</span></div>`).join('')}</div>
       <div class="sbtns"><button class="btn line" data-act="abort" style="color:var(--red);border-color:var(--red)">Spiel beenden</button><button class="btn red" data-act="closeModal">Fertig</button></div>`;
+  } else if (md.type === 'demoExit') {
+    inner = `<h3>Demo verlassen?</h3>
+      <p>Erstelle in 10 Sekunden dein kostenloses Konto, um alle deine Spiele, Statistiken und Freunde dauerhaft zu speichern.</p>
+      <div class="sbtns"><button type="button" class="btn line" data-act="demoExit">Zur Startseite</button><button type="button" class="btn red" data-act="demoSignup">Konto anlegen</button></div>`;
   } else if (md.type === 'profile') {
     // Profil (VIP › Name antippen): im Demo-Modus direkter Conversion-Hinweis statt leerer Kontofunktionen
     const u = auth.user;

@@ -4403,29 +4403,68 @@ body .subpop { box-shadow: 0 0 20px 14px rgba(10,10,12,.88), 0 14px 34px rgba(0,
   box-shadow: 0 6px 20px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.16); cursor: pointer; transition: border-color .2s, background .2s; }
 .demo-back-pill:hover { border-color: hsl(calc(347.83deg + var(--acc-dh)) 70.41% 61.57% / 0.7); background: hsl(calc(348.67deg + var(--acc-dh)) 66.51% 42.16% / 0.24); }
 
-/* Demo-Leiste oben rechts: dezentes ‹ (zur Startseite) + präsenter Bordeaux-CTA „Konto anlegen“ */
-.demo-bar {
-  position: fixed; top: calc(env(safe-area-inset-top, 0px) + 10px); right: 14px; z-index: 35;
-  display: inline-flex; align-items: center; gap: 6px; padding: 3px; border-radius: 999px;
-  background: rgba(10,10,14,.82); -webkit-backdrop-filter: saturate(180%) blur(18px); backdrop-filter: saturate(180%) blur(18px);
-  border: 1px solid rgba(255,255,255,.16); box-shadow: 0 8px 24px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.12);
+/* Vollbreite Demo-Leiste ganz oben: auf jedem Screen sofort sichtbar, nichts wird verdeckt */
+.demo-ribbon {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 45;
+  padding-top: env(safe-area-inset-top, 0px);
+  background: rgba(10,10,14,.88); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid hsl(calc(348deg + var(--acc-dh)) 62% 46% / .38);
+  box-shadow: 0 6px 24px rgba(0,0,0,.55);
 }
-.demo-bar-back {
-  width: 30px; height: 30px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center;
-  font-size: 20px; line-height: 1; color: rgba(245,245,247,.72); background: rgba(255,255,255,.06);
+.demo-ribbon-in {
+  max-width: 960px; height: 48px; margin: 0 auto; padding: 0 12px;
+  display: flex; align-items: center; gap: 10px;
+}
+.demo-ribbon-back {
+  width: 32px; height: 32px; flex: none; border-radius: 999px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 22px; line-height: 1; color: rgba(245,245,247,.76); background: rgba(255,255,255,.07);
   transition: background .18s, color .18s;
 }
-.demo-bar-back:hover { background: rgba(255,255,255,.14); color: #ffffff; }
-.demo-bar-cta {
-  height: 30px; padding: 0 14px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center;
-  background: linear-gradient(180deg, hsl(calc(348deg + var(--acc-dh)) 58% 40%) 0%, hsl(calc(346deg + var(--acc-dh)) 68% 26%) 100%);
-  border: 1px solid hsl(calc(347deg + var(--acc-dh)) 60% 52% / .55);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.22);
+.demo-ribbon-back:hover { background: rgba(255,255,255,.15); color: #ffffff; }
+.demo-ribbon-txt {
+  flex: 1 1 auto; min-width: 0; display: inline-flex; align-items: center; gap: 8px;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+  font-size: 13.5px; color: rgba(245,245,247,.72); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.demo-ribbon-tag {
+  flex: none; padding: 2px 8px; border-radius: 999px;
+  font-family: var(--f-num); font-size: 12px; font-weight: 400; letter-spacing: .16em; text-transform: uppercase;
+  color: hsl(calc(348deg + var(--acc-dh)) 72% 72%); background: hsl(calc(348deg + var(--acc-dh)) 66% 36% / .26);
+  border: 1px solid hsl(calc(348deg + var(--acc-dh)) 66% 50% / .42);
+}
+.demo-ribbon-cta {
+  flex: none; height: 34px; padding: 0 16px; border-radius: 999px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: linear-gradient(180deg, hsl(calc(348deg + var(--acc-dh)) 60% 42%) 0%, hsl(calc(346deg + var(--acc-dh)) 70% 27%) 100%);
+  border: 1px solid hsl(calc(347deg + var(--acc-dh)) 62% 54% / .62);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.24), 0 4px 14px hsl(calc(348deg + var(--acc-dh)) 70% 28% / .45);
   color: #ffffff; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
-  font-size: 13px; font-weight: 600; letter-spacing: .01em; white-space: nowrap;
+  font-size: 13.5px; font-weight: 600; letter-spacing: .01em; white-space: nowrap;
   transition: filter .18s;
 }
-.demo-bar-cta:hover { filter: brightness(1.14); }
+.demo-ribbon-cta:hover { filter: brightness(1.14); }
+html.is-demo #app { padding-top: calc(env(safe-area-inset-top, 0px) + 50px); }
+html.theme-light .demo-ribbon { background: rgba(246,246,248,.92); border-bottom-color: rgba(179,36,63,.25); box-shadow: 0 4px 16px rgba(0,0,0,.08); }
+html.theme-light .demo-ribbon-back { color: #222; background: rgba(0,0,0,.06); }
+html.theme-light .demo-ribbon-txt { color: rgba(20,22,26,.72); }
+
+/* Demo-Hinweis im Statistik-Reiter */
+.demo-stats-nudge {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin: 4px 0 14px; padding: 12px 14px; border-radius: 14px;
+  background: radial-gradient(80% 120% at 100% 0%, hsl(calc(348deg + var(--acc-dh)) 66% 34% / .2), transparent 70%), rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.14);
+}
+.demo-stats-nudge span { display: flex; flex-direction: column; gap: 2px; min-width: 0; text-align: left; }
+.demo-stats-nudge strong { font-size: 14px; font-weight: 600; color: #f5f5f7; }
+.demo-stats-nudge small { font-size: 12.5px; line-height: 1.35; color: rgba(245,245,247,.66); }
+html.theme-light .demo-stats-nudge { background: rgba(0,0,0,.035); border-color: rgba(0,0,0,.12); }
+html.theme-light .demo-stats-nudge strong { color: #111; }
+html.theme-light .demo-stats-nudge small { color: rgba(20,22,26,.65); }
+@media (max-width: 420px) {
+  .demo-ribbon-txt > span { display: none; }
+}
 
 /* Demo-Conversion-Karte (More-Tab & nach Spielende): hochwertig, klar, nie aufdringlich */
 .demo-cta-card {
@@ -4792,7 +4831,7 @@ html.no-motion .game .sbp-rem .od-new { animation: none !important; }
 @media (prefers-reduced-motion: reduce) { .game .sbp-rem .od-old { display: none; } .game .sbp-rem .od-new { animation: none !important; } }
 
 /* Demo-Modus: der feste Knopf „‹ Startseite“ oben rechts darf im Spiel das Zahnrad nicht verdecken */
-html.is-demo .game header.gbar { padding-right: 176px; }
+/* Demo-Leiste liegt jetzt vollbreit über #app (padding-top), kein extra Rechts-Abstand mehr nötig */
 
 /* ================= Turniere (Play › Turniere, js/ui/tourney.js) =================
    Fünf eigenständige Obsidian-Kästen mit Silber-/Bordeaux-Kante; Turniernamen in Bodoni (wie „Partyspiele“),
@@ -5052,7 +5091,7 @@ html.no-motion :is(.tmode-tile, .t-start-btn::after) { animation: none !importan
   .tb { grid-auto-columns: minmax(168px, 210px); justify-content: center; }
 }
 /* Demo: der feste Knopf „‹ Startseite“ oben rechts darf den Turniertitel nicht verdecken */
-@media (max-width: 799px) { html.is-demo .bar.t-bar { padding-right: 176px; } html.is-demo .bar.t-bar .bar-title { font-size: 20px; } }
+@media (max-width: 799px) { html.is-demo .bar.t-bar .bar-title { font-size: 20px; } }
 @media (prefers-reduced-motion: reduce) { .t-card, .t-play { transition: none; } }
 
 /* ================= Statistik am Handy ruhig und eindeutig (10.12.2026) =================
@@ -5223,9 +5262,8 @@ html.no-motion .more-clean .mc-playbtn::before { animation: none !important; }
 /* Mobile-Feinschliff: keine Pfeil-Überlappungen am Handy, Demo-Badge überlappt nichts, Turnier-Kopfzeile einzeilig */
 @media (max-width: 640px) {
   .tcar-arrow, .ch-nav { display: none !important; }
-  html.is-demo #app > main.page { padding-top: calc(env(safe-area-inset-top, 0px) + 50px); }
 }
-html.tour .demo-back-pill, html.tour .demo-bar { opacity: 0; pointer-events: none; }
+html.tour .demo-back-pill, html.tour .demo-ribbon { opacity: 0; pointer-events: none; }
 .t-bar .bar-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .t-vs { align-items: start; }
 .t-vs .t-v { align-self: center; }
