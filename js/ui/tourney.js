@@ -222,7 +222,7 @@ function matchBox(t, m, me) {
   const row = (pi, sc, side) => {
     if (pi === null) return '<div class="tb-p tbd"><i class="tb-s"></i><span class="tb-n">–</span><b class="tb-sc"></b></div>';
     const p = t.players[pi], st = m.w === null ? '' : m.w === side ? 'win' : 'lose';
-    return `<div class="tb-p ${st} ${pi === me ? 'is-me' : ''}"><i class="tb-s">${p.seed}</i><span class="tb-n">${pi === me ? 'Du' : esc(p.name)}</span><b class="tb-sc">${m.w === null ? '' : sc}</b></div>`;
+    return `<div class="tb-p ${st} ${pi === me ? 'is-me' : ''}"><i class="tb-s">${p.seed}</i><span class="tb-n" translate="no">${esc(p.name)}</span><b class="tb-sc">${m.w === null ? '' : sc}</b></div>`;
   };
   return `<div class="tb-m ${m.a === me || m.b === me ? 'has-me' : ''}">${row(m.a, m.sa, 0)}${row(m.b, m.sb, 1)}</div>`;
 }
@@ -245,54 +245,51 @@ function lastLine(t) {
 }
 
 /** Kurzname für die Vorschau der nächsten Runde */
-const nm = (t, pi, me) => (pi === null ? '–' : pi === me ? '<span>Du</span>' : `<span translate="no">${esc(t.players[pi].name)}</span>`);
+const nm = (t, pi) => (pi === null ? '–' : `<span translate="no">${esc(t.players[pi].name)}</span>`);
 
-/** Ein Match im eigenen Ausschnitt: Setzplatz · Name · Ø · Stand, Sieger hell */
+/** Ein Match im eigenen Ausschnitt: Setzplatz · echter Name · Ø · Stand */
 function myBox(t, m, me, cls = '') {
   const row = (pi, sc, side) => {
     if (pi === null) return '<div class="tm-p tbd"><i class="tm-s"></i><span class="tm-n">–</span><b class="tm-sc"></b></div>';
     const p = t.players[pi], st = m.w === null ? '' : m.w === side ? 'win' : 'lose';
-    return `<div class="tm-p ${st} ${pi === me ? 'is-me' : ''}"><i class="tm-s">${p.seed}</i><span class="tm-n"${pi === me ? '' : ' translate="no"'}>${pi === me ? 'Du' : esc(p.name)}</span><b class="tm-sc">${m.w === null ? (p.avg !== null ? `<small>Ø ${fmt(p.avg)}</small>` : '') : sc}</b></div>`;
+    return `<div class="tm-p ${st} ${pi === me ? 'is-me' : ''}"><i class="tm-s">${p.seed}</i><span class="tm-n" translate="no">${esc(p.name)}</span><b class="tm-sc">${m.w === null ? (p.avg !== null ? `<small>Ø ${fmt(p.avg)}</small>` : '') : sc}</b></div>`;
   };
   return `<div class="tm-box ${cls} ${m.a === me || m.b === me ? 'has-me' : ''}">${row(m.a, m.sa, 0)}${row(m.b, m.sb, 1)}</div>`;
 }
-/** Nächste Runde als Vorschau: je Zeile die beiden möglichen Gegner aus der Vorrunde („Du / X“, „Y / Z“) */
-function nextBox(t, r, i, me) {
-  const feed = (k) => { const m = t.rounds[r][k]; return `<div class="tm-p tm-pre ${m.a === me || m.b === me ? 'is-me' : ''}"><span class="tm-n">${nm(t, m.a, me)} <em>/</em> ${nm(t, m.b, me)}</span></div>`; };
-  const a = i & ~1;
-  return `<div class="tm-box tm-next">${feed(a)}${feed(a + 1)}</div>`;
-}
-/** Große Runden-Zeile oben: zeigt nur die aktuelle Runde klar + die nächste Runde nach rechts ausblendend (nichts weiter vom Baum) */
+/** Große Runden-Zeile oben: aktuelle Runde hell + alle folgenden Runden ausgegraut nach rechts ausblendend (ohne First to) */
 function roundTrail(t, r0, out) {
   const R = t.rounds.length;
-  const next = r0 + 1 < R ? `<li class="t-tr-next"><i></i><span class="t-tr-n">${roundName(r0 + 1, R)}</span></li>` : '';
-  return `<ol class="t-trail ${next ? 'has-next' : 'solo'}" aria-label="Turnierrunde">
-    <li class="t-tr-now ${out ? 'out' : ''}"><i></i><span class="t-tr-n">${roundName(r0, R)}</span><small class="t-tr-ft"><span>First to</span> <span>${legsFor(r0, R)}</span></small></li>
-    ${next}
-  </ol>`;
+  const items = [];
+  for (let r = r0; r < R; r++) {
+    const isNow = r === r0;
+    items.push(`<li class="${isNow ? `t-tr-now ${out ? 'out' : ''}` : 't-tr-next'}"><i></i><span class="t-tr-n">${roundName(r, R)}</span></li>`);
+  }
+  return `<ol class="t-trail ${items.length > 1 ? 'has-next' : 'solo'}" aria-label="Turnierrunde">${items.join('')}</ol>`;
 }
-/** Nur die aktuelle Runden-Anzeige – nichts vom Turnierbaum */
+/** Nur das eigene aktuelle Match im Turnierbaum (mit Ø) – kein Rest des Baums */
 function myBracket(t) {
-  const st = myStatus(t);
-  if (st === 'alive') return roundTrail(t, t.cur, false);
+  const me = meIndex(t), R = t.rounds.length, st = myStatus(t);
+  if (st === 'alive') {
+    const r = t.cur, ms = t.rounds[r], i = ms.findIndex((m) => m.a === me || m.b === me);
+    return `${roundTrail(t, r, false)}<section class="t-mb one"><h3 class="t-mb-h"><span>${roundName(r, R)}</span> <small><span>First to</span> <span>${legsFor(r, R)}</span></small></h3><div class="t-mb-l">${myBox(t, ms[i], me, 'mine')}</div></section>`;
+  }
   const lost = myPath(t).find((x) => !x.won);
-  return roundTrail(t, lost ? lost.r : t.cur, true);
+  const r = lost ? lost.r : t.cur, m = t.rounds[r].find((x) => x.a === me || x.b === me);
+  return `${roundTrail(t, r, true)}<section class="t-mb one"><h3 class="t-mb-h"><span>${roundName(r, R)}</span></h3><div class="t-mb-l">${m ? myBox(t, m, me) : ''}</div></section>`;
 }
 
-/** Laufendes Turnier: oben nur der eigene Ausschnitt des Baums, darunter der Start-Kasten im Stil der Play-Kästen */
+/** Laufendes Turnier: oben Runden-Fortschritt, darunter nur das eigene Match im Baum (mit Ø), darunter der Start-Kasten (nur Namen + Start) */
 export function tourneyRunView() {
   const t = S.tourney;
   if (!t) return tourneyLobbyView();
   if (t.done) return tourneyDoneView(t);
-  const c = classOf(t.cls), md = modeOf(t.mode), R = t.rounds.length, st = myStatus(t), me = meIndex(t);
-  const quit = `<button class="t-quit ${ui.tQuit ? 'ask' : ''}" data-act="tQuit">${ui.tQuit ? 'Wirklich aufgeben? Nochmal tippen' : 'Turnier aufgeben'}</button>`;
+  const c = classOf(t.cls), md = modeOf(t.mode), st = myStatus(t), me = meIndex(t);
   let card;
   if (st === 'alive') {
     const m = myMatch(t), opp = t.players[m.a === me ? m.b : m.a], mine = t.players[me];
-    card = `<small class="t-card-h"><span>Dein Match</span></small>
-      <div class="t-duel"><span class="t-dp t-dpme"><b>Du</b><i>${mine.avg !== null ? `<span>Ø</span> ${fmt(mine.avg)}` : '<span>ohne Ø</span>'}</i></span><span class="t-dv">vs</span>
-        <span class="t-dp"><b translate="no">${esc(opp.name)}</b><i><span>Ø</span> ${fmt(opp.avg)}</i></span></div>
-      <button class="start-go t-go" data-act="tPlay"><span class="sg-bg" aria-hidden="true"></span><span class="sg-t">Start</span></button>${quit}`;
+    card = `<div class="t-duel"><span class="t-dp t-dpme"><b translate="no">${esc(mine.name)}</b></span><span class="t-dv">vs</span>
+        <span class="t-dp"><b translate="no">${esc(opp.name)}</b></span></div>
+      <button class="start-go t-go" data-act="tPlay"><span class="sg-bg" aria-hidden="true"></span><span class="sg-t">Start</span></button>`;
   } else {
     card = `<small class="t-card-h out"><span>Ausgeschieden</span> · <span>${outRound(t)}</span></small>
       <p class="t-out-p"><span>Das Turnier läuft ohne dich weiter.</span></p>

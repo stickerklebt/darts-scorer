@@ -5079,21 +5079,22 @@ html.no-motion .game .sbp-rem .od-new { animation: none !important; }
 /* Laufendes Turnier (11.12.2026): nur der eigene Ausschnitt des Baums – Fortschritt je Runde, eigenes Match + Nachbar-Match → Paarung
    der nächsten Runde –, darunter der Start-Kasten im Stil der Play-Kästen (schwarz, drehender Bordeaux/Silber-Metallrand). */
 .page.t-run.t-mine { max-width: 760px; display: flex; flex-direction: column; gap: 0; padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 28px); }
-/* Große Runden-Zeile im laufenden Turnier: aktuelle Runde groß, nächste Runde rechts weich ausgeblendet */
-.t-trail { --tgap: clamp(44px, 12vw, 96px); list-style: none; display: flex; align-items: flex-start; gap: var(--tgap); width: min(100%, 560px); margin: 14px auto 34px; padding: 4px 6px 0; overflow: hidden; }
-.t-trail.has-next { -webkit-mask-image: linear-gradient(to right, #000 0%, #000 50%, rgba(0,0,0,.45) 76%, transparent 98%); mask-image: linear-gradient(to right, #000 0%, #000 50%, rgba(0,0,0,.45) 76%, transparent 98%); }
+/* Große Runden-Zeile im laufenden Turnier: aktuelle Runde groß & hell, alle weiteren Runden ausgegraut nach rechts ausblendend */
+.t-trail { --tgap: clamp(32px, 8vw, 68px); list-style: none; display: flex; align-items: flex-start; gap: var(--tgap); width: min(100%, 560px); margin: 10px auto 26px; padding: 4px 4px 0; overflow: hidden; }
+.t-trail.has-next { -webkit-mask-image: linear-gradient(to right, #000 0%, #000 46%, rgba(0,0,0,.55) 74%, transparent 99%); mask-image: linear-gradient(to right, #000 0%, #000 46%, rgba(0,0,0,.55) 74%, transparent 99%); }
 .t-trail.solo { justify-content: center; }
 .t-trail li { position: relative; flex: none; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
 .t-trail.solo li { align-items: center; text-align: center; }
-.t-trail li i { position: relative; z-index: 1; width: 14px; height: 14px; border-radius: 50%; background: #050505; border: 1.5px solid rgba(222,226,231,.35); box-sizing: border-box; margin-bottom: 4px; }
-.t-trail .t-tr-now i { width: 16px; height: 16px; margin-top: -1px; background: var(--accent); border-color: #f2f4f7; box-shadow: 0 0 12px hsl(calc(347.14deg + var(--acc-dh)) 64.71% 46.67% / .75); }
+.t-trail li i { position: relative; z-index: 1; width: 13px; height: 13px; border-radius: 50%; background: #050505; border: 1.5px solid rgba(222,226,231,.3); box-sizing: border-box; margin-bottom: 4px; }
+.t-trail .t-tr-now i { width: 15px; height: 15px; margin-top: -1px; background: var(--accent); border-color: #f2f4f7; box-shadow: 0 0 12px hsl(calc(347.14deg + var(--acc-dh)) 64.71% 46.67% / .75); }
 .t-trail .t-tr-now.out i { background: #050505; border-color: var(--accent-l); box-shadow: none; }
-.t-trail.has-next .t-tr-now::after { content: ""; position: absolute; top: 6px; left: 22px; right: calc(-1 * var(--tgap) + 8px); height: 1.5px;
-  background: linear-gradient(90deg, rgba(242,244,247,.55), rgba(222,226,231,.16)); pointer-events: none; }
-.t-trail .t-tr-n { font-family: var(--f-num); font-size: clamp(28px, 7.2vw, 40px); line-height: 1; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; color: #f4f5f7; }
+.t-trail li:not(:last-child)::after { content: ""; position: absolute; top: 6px; left: 20px; right: calc(-1 * var(--tgap) + 7px); height: 1.5px;
+  background: rgba(222,226,231,.22); pointer-events: none; }
+.t-trail .t-tr-now:not(:last-child)::after { background: linear-gradient(90deg, rgba(242,244,247,.55), rgba(222,226,231,.2)); }
+.t-trail .t-tr-n { font-family: var(--f-num); font-size: clamp(24px, 6.4vw, 34px); line-height: 1; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; color: #f4f5f7; }
 .t-trail .t-tr-now.out .t-tr-n { color: var(--accent-l); }
-.t-trail .t-tr-next .t-tr-n { color: #8d939b; }
-.t-trail .t-tr-ft { font-family: var(--f-num); font-size: 14px; letter-spacing: .16em; text-transform: uppercase; color: #8d939b; }
+.t-trail .t-tr-next .t-tr-n { color: #6e737c; }
+.t-mb.one { width: min(100%, 560px); margin: 0 auto 24px; }
 .t-steps { list-style: none; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin: 6px 0 26px; padding: 0; }
 .t-steps li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 0; }
 .t-steps li::before { content: ""; position: absolute; top: 5px; left: -50%; width: 100%; height: 1px; background: rgba(222,226,231,.16); z-index: 0; }
