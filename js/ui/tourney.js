@@ -8,16 +8,8 @@ import { CLASSES, classOf, capLabel, roundName, legsFor, myMatch, myPath, myStat
 const bar = (back, title) => `<header class="bar pb-bar t-bar"><button class="sq" data-act="${back}" aria-label="Zurück">${icon('chevL', 2.6)}</button><span class="bar-title">${title}</span><span class="sq t-ph" aria-hidden="true"></span></header>`;
 const CUP_IC = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4.5a1.5 1.5 0 0 0 0 3H7"/><path d="M17 6h2.5a1.5 1.5 0 0 1 0 3H17"/><path d="M12 14v4"/><path d="M8.5 20h7"/></svg>';
 
-/** Wie steht man in der Klasse da? (nur mit eigenem 501-Average) */
-function standing(c, avg) {
-  if (avg === null || avg === undefined) return '';
-  // Favorit ab der Klassengrenze (bei den Open ab Ø 90), auf Augenhöhe bis 10 (Open 30) darunter
-  const top = c.cap ?? 90, even = top - (c.cap ? 10 : 30);
-  return avg >= top ? 'Favorit' : avg >= even ? 'Auf Augenhöhe' : 'Außenseiter';
-}
-
-/** Übersicht: oben ggf. „Turnier fortsetzen“ mit Löschknopf, darunter die fünf Turnier-Kästen (immer 32 Teilnehmer) */
-export function tourneyLobbyView(myAvg) {
+/** Übersicht: oben ggf. „Turnier fortsetzen“ mit Löschknopf, darunter die fünf großen Glas-Kästen (immer 32 Teilnehmer) */
+export function tourneyLobbyView() {
   const t = S.tourney;
   const resume = t && !t.done ? `<div class="t-resume-wrap">
     <button class="t-resume" data-act="tourneyRun"><span class="t-resume-ic" aria-hidden="true">${CUP_IC}</span><span class="ct"><b>Turnier fortsetzen</b><small><span>${esc(classOf(t.cls).name)}</span> · <span>${roundName(t.cur, t.rounds.length)}</span></small></span></button>
@@ -25,17 +17,11 @@ export function tourneyLobbyView(myAvg) {
     <button class="t-resume-go" data-act="tourneyRun" aria-label="Turnier fortsetzen">${icon('chevR', 2.4, 22)}</button>
   </div>` : '';
   const cards = CLASSES.map((c, idx) => {
-    const st = standing(c, myAvg), ask = ui.tConfirm === c.id, isOpen = c.cap === null;
+    const ask = ui.tConfirm === c.id, isOpen = c.cap === null;
     return `<button class="t-card ${isOpen ? 'is-open' : ''} ${ask ? 'ask' : ''}" style="--ti:${idx}" data-act="tStart" data-v="${c.id}">
-      <span class="t-card-ic" aria-hidden="true">${CUP_IC}</span>
-      <span class="t-card-body">
-        <b class="t-card-n">${c.name}</b>
-        <span class="t-card-avg">${capLabel(c)}</span>
-      </span>
-      <span class="t-card-r">
-        ${ask ? '<em class="t-cls-ask">Laufendes Turnier ersetzen?</em>' : st ? `<em class="t-cls-s ${st === 'Favorit' ? 'fav' : ''}">${st}</em>` : ''}
-        <i class="t-go" aria-hidden="true">›</i>
-      </span>
+      <b class="t-card-n">${c.name}</b>
+      <span class="t-card-avg">${capLabel(c)}</span>
+      ${ask ? '<em class="t-cls-ask">Laufendes Turnier ersetzen?</em>' : ''}
     </button>`;
   }).join('');
   return `${bar('home', 'Turniere')}<main class="page t-page">
