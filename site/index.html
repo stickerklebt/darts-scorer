@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <link rel="canonical" href="{{url}}">
 <link rel="apple-touch-icon" href="/dartvader-180.png?v=t7">
 <link rel="icon" type="image/png" sizes="180x180" href="/dartvader-180.png?v=t7">
@@ -20,14 +21,17 @@
 <meta property="og:url" content="{{url}}">
 <meta property="og:title" content="{{og.title}}">
 <meta property="og:description" content="{{og.desc}}">
-<meta property="og:image" content="https://dartvader.pro/dartvader-512.png">
-<meta property="og:image:width" content="512">
-<meta property="og:image:height" content="512">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://dartvader.pro/dartvader-og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{og.image.alt}}">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{og.title}}">
 <meta name="twitter:description" content="{{og.desc}}">
 {{head}}
-<meta name="twitter:image" content="https://dartvader.pro/dartvader-512.png">
+<meta name="twitter:image" content="https://dartvader.pro/dartvader-og.png">
+<meta name="twitter:image:alt" content="{{og.image.alt}}">
 </head>
 <body>
 <div class="stage promo ap" id="site-root">
@@ -57,7 +61,10 @@
 
         </div>
       </div>
-      <div class="dvh-foot"><a class="ap-pill dvh-cta" href="/play/" data-track="cta:hero">{{cta.play}}</a></div>
+      <div class="dvh-foot">
+        <a class="ap-pill dvh-cta" href="/play/" data-track="cta:hero">{{cta.play}}</a>
+        <a class="ap-pill-ghost dvh-demo" href="/play/?demo=1" aria-label="{{cta.demo}}" data-track="cta:demo-hero"><span class="dvh-demo-lg">{{cta.demo}}</span><span class="dvh-demo-sm" aria-hidden="true">{{cta.demo.short}}</span></a>
+      </div>
     </section>
 
     <section id="pr-modes" class="dvm ap-rev">
@@ -158,7 +165,10 @@
     <section class="ap-tile ap-t-close" aria-labelledby="close-h">
       <h2 class="ap-t-h" id="close-h">{{close.h}}</h2>
       <p class="ap-t-sub">{{close.sub}}</p>
-      <div class="ap-t-links"><a class="ap-pill" href="/play/" data-track="cta:close">{{cta.play}}</a></div>
+      <div class="ap-t-links">
+        <a class="ap-pill" href="/play/" data-track="cta:close">{{cta.play}}</a>
+        <a class="ap-pill-ghost" href="/play/?demo=1" data-track="cta:demo-close">{{cta.demo}}</a>
+      </div>
     </section>
   </main>
 
@@ -179,6 +189,7 @@
         <nav class="ap-foot-col" aria-labelledby="foot-product-h">
           <h3 id="foot-product-h">{{foot.product}}</h3>
           <a href="/play/" data-track="cta:footer">{{cta.play}}</a>
+          <a href="/play/?demo=1" data-track="cta:demo-footer">{{foot.demo}}</a>
           <a href="#pr-modes">{{foot.modes}}</a>
           <a href="#pr-stats">{{foot.stats}}</a>
           <a href="#pr-features">{{foot.features}}</a>

@@ -188,7 +188,9 @@ function render() {
   ui.camLive = camLiveFor(m);
   html += sheetView() + camPill() + spotAskView(ui.dblSpot) + (S.screen === 'game' && ui.kbDart && S.prefs.dartInput === 'keys' ? `<div class="kbd-buf" aria-live="polite"><b>${ui.kbDart}</b><i></i></div>` : '');
   if (ui.tour && S.screen === 'home' && auth.user) html += tourView();
-  if (auth.user?.demo) html += `<button class="demo-back-pill" data-act="demoExit" aria-label="Zurück zur Startseite">‹ Startseite</button>`;
+  if (auth.user?.demo) {
+    html += `<div class="demo-bar" role="region" aria-label="Demo-Modus"><button type="button" class="demo-bar-back" data-act="demoExit" aria-label="Zurück zur Startseite">‹</button><button type="button" class="demo-bar-cta" data-act="demoSignup">Konto anlegen</button></div>`;
+  }
   if (ui.toast) html += `<div class="toast">${esc(ui.toast)}</div>`;
   // Einstellungen: Sprache (nur Oberfläche, per Übersetzung des fertigen HTML) und Bewegung in den Kästen
   const root = document.documentElement, lang = S.prefs.lang === 'en' ? 'en' : 'de';
@@ -676,6 +678,20 @@ const actions = {
   demoExit() {
     ui.modal = null; ui.auth = null; ui.toast = null;
     exitDemo(); location.assign('/');
+  },
+  demoSignup() {
+    ui.modal = null; ui.toast = null; ui.fsearch = null; ui.tour = null;
+    exitDemo();
+    ui.auth = { step: 'register', email: '' };
+    render(); window.scrollTo(0, 0);
+    setTimeout(() => $('#authEmail')?.focus(), 60);
+  },
+  demoLogin() {
+    ui.modal = null; ui.toast = null; ui.fsearch = null; ui.tour = null;
+    exitDemo();
+    ui.auth = { step: 'login', email: '' };
+    render(); window.scrollTo(0, 0);
+    setTimeout(() => $('#authEmail')?.focus(), 60);
   },
   async logout() {
     ui.modal = null; toast('Wird gesichert …'); render();

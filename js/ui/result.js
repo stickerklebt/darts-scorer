@@ -1,5 +1,6 @@
 /* Ergebnis-/Sieger-Screen */
 import { S, ui, nameOf, sideName, isTeam } from '../store.js';
+import { auth } from '../sync.js';
 import * as X from '../x01.js';
 import * as G from '../party.js';
 import { dartEngine } from '../engines.js';
@@ -91,6 +92,12 @@ export function resultView() {
     </section>
     ${ui.endLines?.length ? `<div class="endlines">${ui.endLines.map((l) => `<div class="endline"><div class="speech in"><b>${esc(nameOf(l.id))}</b>${esc(l.text)}</div></div>`).join('')}</div>` : ''}
     ${m.game === 'x01' ? x01Table(m) : partyRanks(m)}
+    ${auth.user?.demo ? `<section class="demo-cta-card">
+      <span class="demo-cta-kicker">Demo-Modus</span>
+      <h2>Spiele &amp; Statistiken dauerhaft speichern</h2>
+      <p>In der Demo wird nichts gespeichert – erstelle jetzt in Sekunden dein kostenloses Konto.</p>
+      <button type="button" class="btn red big" data-act="demoSignup">Kostenloses Konto anlegen</button>
+    </section>` : ''}
     <div class="result-btns">
       ${m.tourney ? '<button class="btn red big" data-act="tourneyRun">Zurück zum Turnier</button>' : '<button class="btn red big" data-act="rematch">Revanche</button>'}
       <button class="btn line big" data-act="home">Zur Übersicht</button>

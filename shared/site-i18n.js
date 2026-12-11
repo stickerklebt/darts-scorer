@@ -49,11 +49,19 @@ export const T = {
     en: 'Darts scorer with pro-level stats, 501, bots, tournaments and 30+ party games. Free, with no ads.',
     nl: 'Darts scorer met profstatistieken, 501, bots, toernooien en 30+ partyspellen. Gratis en zonder reclame.',
   },
+  'og.image.alt': {
+    de: 'Dartvader – kostenloser Darts-Scorer im Browser mit 501, Doppel-Heatmap, Bots, Turnieren und 30+ Partyspielen',
+    en: 'Dartvader – free darts scorer in your browser with 501, double heatmap, bots, tournaments and 30+ party games',
+    nl: 'Dartvader – gratis darts scorer in je browser met 501, dubbel-heatmap, bots, toernooien en 30+ partyspellen',
+  },
   'app.name': { de: 'Dartvader – Darts-Scorer', en: 'Dartvader – Darts Scorer', nl: 'Dartvader – darts scorer' },
 
   'nav.aria': { de: 'Hauptnavigation', en: 'Main navigation', nl: 'Hoofdnavigatie' },
   'nav.play': { de: 'Spielen', en: 'Play', nl: 'Spelen' },
   'cta.play': { de: 'Jetzt spielen', en: 'Play now', nl: 'Nu spelen' },
+  'cta.demo': { de: 'Ohne Konto testen', en: 'Try without account', nl: 'Test zonder account' },
+  'cta.demo.short': { de: 'Demo', en: 'Demo', nl: 'Demo' },
+  'foot.demo': { de: 'Live-Demo', en: 'Live demo', nl: 'Live demo' },
   'star.aria': { de: 'Dartvader-Stern', en: 'Dartvader star', nl: 'Dartvader-ster' },
 
   // Hero: vier Wörter (Handy je Zeile eins, breit zwei Zeilen). sep = Leerzeichen zwischen w3 und w4 (bei „Profi-Niveau“ keins).
@@ -189,18 +197,74 @@ export function t(key, lang) {
   return e[lang] ?? e[SITE_DEFAULT];
 }
 
-/** Strukturierte Daten für Suchmaschinen (WebApplication + FAQ) – ein JSON-Block, kein ausführbares Skript */
+const FEATURES = {
+  de: [
+    '501 und X01 mit Checkout-Wegen nach Lieblingsdoppel',
+    'Doppel-Heatmap mit Quote für jedes Doppel (D1–D20 und Bull)',
+    '3-Dart-Average, First-9-Average, Checkout-Quote und 180er-Statistik',
+    'Eingabe per Zahlenfeld, Dartscheibe oder Sprache',
+    'Eigener Caller mit selbst aufgenommenen Ansagen',
+    'Bots in verschiedenen Spielstärken und 32er-Turniere',
+    'Über 30 Partyspiele wie Cricket, Shanghai, Killer und Bob’s 27',
+    'Online-Matches gegen Freunde auf getrennten Boards',
+    'Kostenlos, werbefrei und ohne Installation als Web-App (PWA)',
+  ],
+  en: [
+    '501 and X01 with checkout suggestions tailored to your favorite double',
+    'Double hit-rate heatmap for every double (D1-D20 and Bull)',
+    '3-dart average, first-9 average, checkout percentage and 180 stats',
+    'Score entry via keypad, interactive dartboard or voice',
+    'Custom voice caller with your own recorded score announcements',
+    'AI bots across realistic averages and 32-player knockout tournaments',
+    'Over 30 party games including Cricket, Shanghai, Killer and Bobs 27',
+    'Live online matches against friends on separate boards',
+    'Free, ad-free web app (PWA) with no installation required',
+  ],
+  nl: [
+    '501 en X01 met uitgooiroutes op basis van je favoriete dubbel',
+    'Dubbel-heatmap met percentage voor elke dubbel (D1-D20 en Bull)',
+    '3-dart gemiddelde, first-9 gemiddelde, uitgooipercentage en 180-statistieken',
+    'Score-invoer via toetsenbord, dartbord of spraak',
+    'Eigen caller met zelf opgenomen omroepen',
+    'Bots op realistisch niveau en toernooien met 32 spelers',
+    'Meer dan 30 partyspellen zoals Cricket, Shanghai, Killer en Bobs 27',
+    'Live online wedstrijden tegen vrienden op eigen borden',
+    'Gratis, reclamevrije web-app (PWA) zonder installatie',
+  ],
+};
+
+/** Strukturierte Daten für Suchmaschinen & KI-Systeme (WebApplication, FAQPage, Organization, WebSite) */
 function jsonLd(lang) {
+  const ogImg = `${SITE_URL}/dartvader-og.png`;
   const data = [
     {
-      '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Dartvader', alternateName: t('app.name', lang),
-      url: pageUrl(lang), inLanguage: lang, applicationCategory: 'GameApplication', operatingSystem: 'iOS, Android, Windows, macOS, Web',
-      browserRequirements: 'HTML5', description: t('meta.desc', lang), image: `${SITE_URL}/dartvader-512.png`,
-      offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+      '@context': 'https://schema.org', '@type': 'WebApplication', '@id': `${SITE_URL}/#app`,
+      name: 'Dartvader', alternateName: t('app.name', lang),
+      url: pageUrl(lang), inLanguage: lang, availableLanguage: SITE_LANGS,
+      applicationCategory: 'GameApplication', applicationSubCategory: 'Darts Scorer',
+      operatingSystem: 'iOS, Android, Windows, macOS, Linux, Web',
+      browserRequirements: 'HTML5', isAccessibleForFree: true,
+      description: t('meta.desc', lang), image: ogImg, screenshot: ogImg,
+      featureList: FEATURES[lang] || FEATURES[SITE_DEFAULT],
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR', availability: 'https://schema.org/InStock' },
+      publisher: { '@id': `${SITE_URL}/#org` },
     },
     {
-      '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: lang,
+      '@context': 'https://schema.org', '@type': 'FAQPage', '@id': `${pageUrl(lang)}#faq`,
+      url: pageUrl(lang), inLanguage: lang,
       mainEntity: FAQ_N.map((n) => ({ '@type': 'Question', name: t(`faq.${n}.q`, lang), acceptedAnswer: { '@type': 'Answer', text: t(`faq.${n}.a`, lang) } })),
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'Organization', '@id': `${SITE_URL}/#org`,
+      name: 'Dartvader', url: `${SITE_URL}/`,
+      logo: { '@type': 'ImageObject', url: `${SITE_URL}/dartvader-512.png`, width: 512, height: 512 },
+      sameAs: ['https://www.instagram.com/dartvader.pro'],
+      contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: 'kontakt@dartvader.pro', availableLanguage: ['de', 'en'] },
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE_URL}/#website`,
+      name: 'Dartvader', url: `${SITE_URL}/`, inLanguage: SITE_LANGS,
+      publisher: { '@id': `${SITE_URL}/#org` },
     },
   ];
   // „<“ maskieren, damit kein Text den Block beenden kann
@@ -211,7 +275,7 @@ function jsonLd(lang) {
 function headExtras(lang) {
   const alt = SITE_LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${pageUrl(l)}">`).join('\n');
   const loc = SITE_LANGS.filter((l) => l !== lang).map((l) => `<meta property="og:locale:alternate" content="${LOCALE[l]}">`).join('\n');
-  return `${alt}\n<link rel="alternate" hreflang="x-default" href="${SITE_URL}/">\n<meta property="og:locale" content="${LOCALE[lang]}">\n${loc}\n<script type="application/ld+json">${jsonLd(lang)}</script>`;
+  return `${alt}\n<link rel="alternate" hreflang="x-default" href="${pageUrl(SITE_DEFAULT)}">\n<meta property="og:locale" content="${LOCALE[lang]}">\n${loc}\n<script type="application/ld+json">${jsonLd(lang)}</script>`;
 }
 
 /** Sprachwahl in der Fußzeile: echte Links (crawlbar), aktuelle Sprache markiert */

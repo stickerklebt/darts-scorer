@@ -81,18 +81,24 @@ export function sheetView() {
       <div class="slist">${info.map(([a, b]) => `<div class="srow"><span class="lbl">${a}</span><span class="val">${b}</span></div>`).join('')}</div>
       <div class="sbtns"><button class="btn line" data-act="abort" style="color:var(--red);border-color:var(--red)">Spiel beenden</button><button class="btn red" data-act="closeModal">Fertig</button></div>`;
   } else if (md.type === 'profile') {
-    // Profil (VIP › Name antippen): Name, E-Mail, Daten-Stand, Passwort, Abmelden, Konto löschen
+    // Profil (VIP › Name antippen): im Demo-Modus direkter Conversion-Hinweis statt leerer Kontofunktionen
     const u = auth.user;
-    inner = `<h3>Dein Profil</h3>
-      ${u ? `<div class="slist sets acct">
-        <button class="srow" data-act="rename"><span class="lbl">Name<small>Freunde finden dich darüber</small></span><span class="val">${esc(u.username)}</span>${icon('chevR', 2.4, 16)}</button>
-        ${u.email ? `<div class="srow"><span class="lbl">E-Mail${u.createdAt ? `<small>Konto seit ${dateStr(u.createdAt)}</small>` : ''}</span><span class="val mail">${esc(u.email)}</span></div>` : ''}
-        <div class="srow"><span class="lbl">Daten</span><span class="val sync-${sync.state}">${syncText()}</span></div>
-      </div>
-      <div class="sbtns acct-btns"><button class="btn dark" data-act="pwOpen">Passwort ändern</button><button class="btn dark" data-act="logout">Abmelden</button></div>
-      ${u && !u.demo ? '<button class="btn textonly" data-act="logoutOthers">Andere Geräte abmelden</button>' : ''}` : ''}
-      <div class="sbtns"><button class="btn red" data-act="closeModal">Fertig</button></div>
-      ${u ? '<button class="btn textonly del-acct" data-act="delAcct">Konto löschen</button>' : ''}`;
+    if (u?.demo) {
+      inner = `<h3>Demo-Modus</h3>
+        <p>In der Demo werden keine Spiele gespeichert. Leg dir in Sekunden ein kostenloses Konto an, um alle Statistiken und Freunde dauerhaft zu nutzen.</p>
+        <div class="sbtns"><button type="button" class="btn line" data-act="closeModal">Weiter testen</button><button type="button" class="btn red" data-act="demoSignup">Konto anlegen</button></div>`;
+    } else {
+      inner = `<h3>Dein Profil</h3>
+        ${u ? `<div class="slist sets acct">
+          <button class="srow" data-act="rename"><span class="lbl">Name<small>Freunde finden dich darüber</small></span><span class="val">${esc(u.username)}</span>${icon('chevR', 2.4, 16)}</button>
+          ${u.email ? `<div class="srow"><span class="lbl">E-Mail${u.createdAt ? `<small>Konto seit ${dateStr(u.createdAt)}</small>` : ''}</span><span class="val mail">${esc(u.email)}</span></div>` : ''}
+          <div class="srow"><span class="lbl">Daten</span><span class="val sync-${sync.state}">${syncText()}</span></div>
+        </div>
+        <div class="sbtns acct-btns"><button class="btn dark" data-act="pwOpen">Passwort ändern</button><button class="btn dark" data-act="logout">Abmelden</button></div>
+        <button class="btn textonly" data-act="logoutOthers">Andere Geräte abmelden</button>` : ''}
+        <div class="sbtns"><button class="btn red" data-act="closeModal">Fertig</button></div>
+        ${u ? '<button class="btn textonly del-acct" data-act="delAcct">Konto löschen</button>' : ''}`;
+    }
   } else if (md.type === 'settings') {
     const u = auth.user;
     inner = `<h3>Einstellungen</h3><p>${S.profiles.length} Spieler · ${S.matches.length} gespeicherte Spiele</p>

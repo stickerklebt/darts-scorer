@@ -31,12 +31,20 @@ test('Startseite: alle Platzhalter haben Texte in allen Sprachen, nichts bleibt 
     assert.ok(html.includes(`<html lang="${l}">`));
     assert.ok(html.includes(`<link rel="canonical" href="https://dartvader.pro/${l}/">`));
     for (const x of SITE_LANGS) assert.ok(html.includes(`hreflang="${x}" href="https://dartvader.pro/${x}/"`));
-    assert.ok(html.includes('hreflang="x-default"'));
+    assert.ok(html.includes('hreflang="x-default" href="https://dartvader.pro/en/"'));
+    assert.ok(html.includes('<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">'));
+    assert.ok(html.includes('property="og:image" content="https://dartvader.pro/dartvader-og.png"'));
+    assert.ok(html.includes('name="twitter:card" content="summary_large_image"'));
     const ld = JSON.parse(/<script type="application\/ld\+json">(.*?)<\/script>/s.exec(html)[1]);
     assert.equal(ld[0]['@type'], 'WebApplication');
     assert.equal(ld[0].offers.price, '0');
+    assert.equal(ld[0].isAccessibleForFree, true);
+    assert.ok(Array.isArray(ld[0].featureList) && ld[0].featureList.length >= 6);
     assert.equal(ld[1]['@type'], 'FAQPage');
     assert.equal(ld[1].mainEntity.length, 4);
+    assert.equal(ld[2]['@type'], 'Organization');
+    assert.ok(ld[2].sameAs.includes('https://www.instagram.com/dartvader.pro'));
+    assert.equal(ld[3]['@type'], 'WebSite');
     if (l !== 'de') assert.ok(!/[äöüß]|Jetzt spielen|Partyspiele/.test(html.replace(/>Deutsch</, '')), `Deutsch in ${l}`);
   }
   assert.match(renderSite(tpl, 'en'), /<title>[^<]*Free Darts Scorer/);
@@ -110,6 +118,41 @@ test('Startseite: Server liefert je Sprache fertiges HTML, / verhandelt, /de →
     assert.match(deHtml, /data-act="consent" data-v="essential"/);
     assert.match(deHtml, /data-act="consent" data-v="stats"/);
     assert.match(deFoot, /data-act="cookieSettings"/);
+
+    // SEO & GEO: llms.txt, OG-Bild, Sitemap, robots.txt, /play/ noindex
+    const llms = await fetch(`${base}/llms.txt`);
+    assert.equal(llms.status, 200);
+    assert.match(llms.headers.get('content-type'), /text\/plain/);
+    const llmsTxt = await llms.text();
+    assert.match(llmsTxt, /^# Dartvader/m);
+    assert.match(llmsTxt, /https:\/\/dartvader\.pro\/play\/\?demo=1/);
+
+    const og = await fetch(`${base}/dartvader-og.png`);
+    assert.equal(og.status, 200);
+    assert.match(og.headers.get('content-type'), /image\/png/);
+
+    const sm = await (await fetch(`${base}/sitemap.xml`)).text();
+    assert.match(sm, /hreflang="x-default" href="https:\/\/dartvader\.pro\/en\/"/);
+    assert.match(sm, /<lastmod>/);
+    assert.ok(!sm.includes('/play/'), '/play/ gehört nicht in sitemap.xml');
+
+    const rob = await (await fetch(`${base}/robots.txt`)).text();
+    assert.match(rob, /OAI-SearchBot/);
+    assert.match(rob, /PerplexityBot/);
+    assert.match(rob, /Claude-SearchBot/);
+    assert.match(rob, /Sitemap: https:\/\/dartvader\.pro\/sitemap\.xml/);
+
+    const play = await fetch(`${base}/play/`);
+    assert.equal(play.status, 200);
+    assert.equal(play.headers.get('x-robots-tag'), 'noindex, follow');
+    assert.match(await play.text(), /<meta name="robots" content="noindex, follow">/);
+
+    // Live-Demo-Buttons neben „Jetzt spielen“ (Hero, Schluss, Footer) – bewusst nicht in der Kopfzeile
+    assert.match(deHtml, /href="\/play\/\?demo=1"[^>]*data-track="cta:demo-hero"/);
+    assert.match(deHtml, /href="\/play\/\?demo=1"[^>]*data-track="cta:demo-close"/);
+    assert.match(deFoot, /href="\/play\/\?demo=1"[^>]*data-track="cta:demo-footer"/);
+    const deNav = /<header[\s\S]*?<\/header>/.exec(deHtml)?.[0] || '';
+    assert.ok(!deNav.includes('?demo=1'), 'kein Demo-Button in der Kopfzeile');
   } finally {
     await new Promise((ok) => { app.close(); srv.close(() => { db.close(); ok(); }); });
   }

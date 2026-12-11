@@ -36,7 +36,9 @@ function searchRows() {
   const fs = ui.fsearch;
   if (!fs || fs.q.length < 2) return '';
   if (fs.busy && !fs.users) return '<p class="foot">Suche …</p>';
-  if (fs.error) return String(html`<p class="foot">${fs.error}</p>`);
+  if (fs.error) {
+    return String(html`<p class="foot">${fs.error}</p>${auth.user?.demo ? raw('<button type="button" class="btn red demo-inline-cta" data-act="demoSignup">Kostenloses Konto anlegen</button>') : ''}`);
+  }
   if (!fs.users?.length) return String(html`<p class="foot">Niemand gefunden, dessen Name mit „${noTr(fs.q)}“ beginnt.</p>`);
   return String(html`<div class="slist fsearch">${fs.users.map((u) => {
     const btn = u.relation === 'friend' ? html`<button class="btn line sm-btn" data-act="friendOpen" data-v="${u.id}">Profil</button>`
@@ -100,8 +102,17 @@ export function friendsView() {
   const invites = (ui.invites || []).length ? String(html`<h2 class="mc-h">Einladungen zum Spiel</h2><div class="slist">${ui.invites.map((v) => html`<div class="srow">${raw(chip(v.host))}
       <span class="lbl">${noTr(v.host)} möchte gegen dich spielen<small>${v.game === 'x01' ? `${v.opts?.start} · First to ${v.opts?.target}` : (GAMES[v.game]?.title || '')}</small></span>
       <button class="btn line sm-btn" data-act="inviteNo" data-v="${v.id}">Ablehnen</button><button class="btn red sm-btn" data-act="inviteYes" data-v="${v.id}">Spielen</button></div>`)}</div>`) : '';
+  const topHeader = me?.demo
+    ? `<section class="demo-cta-card demo-cta-hero">
+        <span class="demo-cta-kicker">Demo-Modus</span>
+        <h2>Bereit für dein eigenes Konto?</h2>
+        <p>Speichere alle Spiele &amp; Statistiken auf jedem Gerät, fordere echte Freunde heraus und nimm deinen eigenen Caller auf.</p>
+        <button type="button" class="btn red big" data-act="demoSignup">Kostenloses Konto anlegen</button>
+        <button type="button" class="demo-cta-sub" data-act="demoLogin">Schon ein Konto? Anmelden</button>
+      </section>`
+    : myBanner(me?.username || '');
   return `<main class="page friends backstage more-clean">
-    ${myBanner(me?.username || '')}
+    ${topHeader}
     ${invites}
     <h2 class="mc-h">Deine Freunde</h2>
     ${list}
