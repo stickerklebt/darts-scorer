@@ -902,9 +902,18 @@ const actions = {
     if (!ui.tour || ui.tourBusy) return;
     ui.tourBusy = true; ui.tourHint = false; clearTimeout(tourHintT);
     const next = ui.tour + 1;
-    if (next > 3) { // Ende: Rahmen weg, Seite fährt wieder ran, dann geht es auf Play los
-      ui.tourZoom = false; tourApply();
-      setTimeout(() => { ui.tour = null; ui.tourBusy = false; S.tab = 'play'; S.screen = 'home'; render(); window.scrollTo(0, 0); }, 750);
+    if (next > 3) { // Ende: im Rahmen zügig zurückwischen More → Stats → Play, dann Rahmen weg und Seite fährt wieder ran
+      const slideBack = (tab, cb) => {
+        ui.tour = TOUR.findIndex((t) => t.tab === tab) + 1; S.tab = tab; S.screen = 'home';
+        render(); window.scrollTo(0, 0);
+        const pg = document.querySelector('#app main.page');
+        if (pg) { pg.classList.remove('tour-slide', 'tour-back'); void pg.offsetWidth; pg.classList.add('tour-back'); }
+        setTimeout(cb, 330);
+      };
+      slideBack('stats', () => slideBack('play', () => {
+        ui.tourZoom = false; tourApply();
+        setTimeout(() => { ui.tour = null; ui.tourBusy = false; render(); }, 750);
+      }));
       return;
     }
     // Rahmen und Zoom bleiben: oben gleitet die nächste Seite von rechts herein, unten wandert der Ring zum nächsten Reiter
@@ -1029,10 +1038,28 @@ const actions = {
   },
   backFriends() { S.screen = 'home'; S.tab = 'friends'; ui.friend = null; render(); window.scrollTo(0, 0); loadFriends(); },
   tab(el) {
+    const to = el.dataset.v, quiet = S.prefs.motion === false || matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Play verlassen: die Kästen verschwinden schnell nacheinander, erst dann wechselt der Reiter
+    if (S.screen === 'home' && S.tab === 'play' && to !== 'play' && !quiet && !ui.plGo) {
+      const pg = document.querySelector('#app main.page');
+      if (pg && !ui.plOut) {
+        ui.plOut = true;
+        [...pg.children].forEach((k, i) => k.animate([{ opacity: 1, transform: 'none', filter: 'none' }, { opacity: 0, transform: 'translateY(-10px) scale(.96)', filter: 'blur(4px)' }],
+          { duration: 150, delay: i * 40, easing: 'ease-in', fill: 'forwards' }));
+        setTimeout(() => { ui.plOut = false; ui.plGo = true; try { actions.tab(el); } finally { ui.plGo = false; } }, 240);
+      }
+      return;
+    }
+    const enterPlay = to === 'play' && (S.tab !== 'play' || S.screen !== 'home') && !quiet; // Play: Kästen erscheinen gleich einzeln
     if (el.dataset.v === 'stats' && S.tab !== 'stats') { S.statsPeriod = 'all'; S.statsSub = 'doubles'; } // Statistik startet immer mit „Gesamt“ und im Reiter Doppel
     S.tab = el.dataset.v; S.screen = 'home'; if (S.current && S.current.done) S.current = null;
     ui.kvPage = 0; // Überblick: Karten-Box auf Seite 1
     render(); window.scrollTo(0, 0);
+    if (enterPlay) {
+      const pg = document.querySelector('#app main.page');
+      [...(pg?.children || [])].forEach((k, i) => k.animate([{ opacity: 0, transform: 'translateY(14px) scale(.97)', filter: 'blur(4px)' }, { opacity: 1, transform: 'none', filter: 'none' }],
+        { duration: 340, delay: i * 50, easing: 'cubic-bezier(.16, 1, .3, 1)', fill: 'backwards' }));
+    }
     if (S.tab === 'friends') { loadFriends(); loadConfirms(); }
   },
   rename() { ui.modal = { type: 'rename' }; render(); setTimeout(() => $('#nameField')?.focus(), 50); },

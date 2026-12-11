@@ -695,3 +695,6 @@ Offen: E-Mail-Bestätigung.
 - **Vorsicht beim Auflösen von Merge-Konflikten per Skript:** CSS-Kommentare enthalten Zeilen mit `=====` – nur Zeilen erkennen, die GENAU `=======` sind (`^=======$`). Am 11.12.2026 ging dadurch ein ganzer CSS-Block verloren.
 - Statistik › Scoring (Antigravity-Update 11.12.2026): Reihenfolge Average/First 9 · Doppelquote/Checkout-Quote je Rest · Verteilung/Aufnahmen im Leg; Titel mittig dicht am Kasten,
   Erklärzeile klappt beim Antippen nach unten auf (`max-height`), statt seitlich hereinzurutschen; Balken-Diagramm ohne Grundstrich; Handy: Statistik-Pille etwas größer, unten mehr Platz.
+- Reiterwechsel Play (11.12.2026): beim Verlassen verschwinden die Play-Kästen schnell einzeln (150 ms je Kasten, 40 ms versetzt), beim Zurückkommen erscheinen sie einzeln (340 ms, 50 ms versetzt) –
+  per Web-Animation in `actions.tab` (CSS-Animationen verlieren gegen die Intro-Web-Animation der 501-Kachel). Nur Play, ruhig bei „Bewegung aus“.
+  Demo-Tour-Ende: im Rahmen zügig zurückwischen More → Stats → Play (`.tour-back`), dann Rahmen weg. Ring um den Reiter rund (`border-radius: 999px`).

@@ -5599,7 +5599,7 @@ html.tour-zoom .tour-frame, html.tour-zoom .tour-ring, html.tour-zoom .tour-cap,
   transition: opacity .4s ease, left .6s cubic-bezier(.16, 1, .3, 1), top .6s cubic-bezier(.16, 1, .3, 1), width .6s cubic-bezier(.16, 1, .3, 1), height .6s cubic-bezier(.16, 1, .3, 1);
   box-shadow: 0 0 26px 6px rgba(255,255,255,.22), 0 0 70px 16px rgba(255,255,255,.08), inset 0 0 22px rgba(255,255,255,.12); }
 .tour-frame { left: calc(var(--fx) - 2px); top: calc(var(--fy) - 2px); width: calc(var(--fw) + 4px); height: calc(var(--fh) + 4px); }
-.tour-ring { left: calc(var(--rx) - 6px); top: calc(var(--ry) - 4px); width: calc(var(--rw) + 12px); height: calc(var(--rh) + 8px); border-radius: 15px; }
+.tour-ring { left: calc(var(--rx) - 6px); top: calc(var(--ry) - 4px); width: calc(var(--rw) + 12px); height: calc(var(--rh) + 8px); border-radius: 999px; } /* rund wie die Reiter-Leiste */
 .tour-frame::before, .tour-ring::before { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 2.4px solid rgba(255,255,255,.92); filter: url(#tourChalk) drop-shadow(0 0 3px #fff) drop-shadow(0 0 9px rgba(255,255,255,.7)); }
 .tour-frame::after, .tour-ring::after { content: ""; position: absolute; inset: -3px; border-radius: inherit; padding: 4px;
   background: conic-gradient(from var(--tra), transparent 0deg 250deg, rgba(255,255,255,.35) 290deg, #ffffff 340deg, rgba(255,255,255,.95) 352deg, transparent 360deg);
@@ -5643,3 +5643,10 @@ html.tour-hint .tour-cap small { opacity: 1; }
 @keyframes ovPopR { from { opacity: 0; transform: scaleX(var(--num-w, 1.16)) scale(.6); filter: blur(6px); } to { transform: scaleX(var(--num-w, 1.16)); } }
 @media (prefers-reduced-motion: reduce) { .ov-pop { animation: none !important; } }
 html.no-motion .ov-pop { animation: none !important; }
+
+/* Tour-Ende: zügig zurückwischen (von links herein) More → Stats → Play */
+html.tour #app main.page.tour-back { animation: tourBack .32s cubic-bezier(.33, 1, .68, 1) both; }
+@keyframes tourBack { from { translate: -60% 0; opacity: .2; } }
+/* Play-Reiter: Kästen verschwinden beim Verlassen schnell einzeln bzw. erscheinen beim Zurückkommen einzeln – per Web-Animation in main.js › tab
+   (CSS-Animationen verlieren gegen die Intro-Animation der 501-Kachel). */
+@media (prefers-reduced-motion: reduce) { html.tour #app main.page.tour-back { animation: none !important; } }
