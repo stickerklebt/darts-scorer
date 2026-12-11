@@ -223,22 +223,31 @@ function heroRings() {
     <g mask="url(#hrM)" fill="none" stroke="#c9ced5" stroke-width="1"><circle cx="500" cy="500" r="470"/><circle cx="500" cy="500" r="430"/><circle cx="500" cy="500" r="300"/><circle cx="500" cy="500" r="262"/><circle cx="500" cy="500" r="120"/>${spokes}</g></svg>`;
 }
 const CHROME_STOPS = '<stop offset="0" stop-color="#ffffff"/><stop offset=".3" stop-color="#d5d9df"/><stop offset=".48" stop-color="#7f858e"/><stop offset=".56" stop-color="#ffffff"/><stop offset=".78" stop-color="#a9aeb6"/><stop offset="1" stop-color="#eef0f3"/>';
-/** Partyspiele: zwei gekreuzte Darts (Chrom), in der Mitte ein kleiner Funke */
-function partyArt() {
-  // Dart waagerecht: Spitze rechts, Barrel, Schaft, Flight links – dann gedreht
-  const dart = (rot) => `<g transform="rotate(${rot} 60 60)"><path d="M100 60 L84 60" stroke="url(#paG)" stroke-width="2" stroke-linecap="round"/><rect x="58" y="55.5" width="27" height="9" rx="4" fill="url(#paG)"/>
-    <path d="M58 60 L38 60" stroke="url(#paG)" stroke-width="3.2"/><path d="M40 60 L18 46 L24 60 L18 74 Z" fill="url(#paG)"/><path d="M62 57.5 h20" stroke="#ffffff" stroke-opacity=".7" stroke-width="1"/></g>`;
-  return `<svg viewBox="0 0 120 120"><defs><linearGradient id="paG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="120" y2="120">${CHROME_STOPS}</linearGradient></defs>${dart(-45)}${dart(-135)}
-    <path d="M60 50 C61 57 63 59 70 60 C63 61 61 63 60 70 C59 63 57 61 50 60 C57 59 59 57 60 50Z" fill="#ffffff"/><circle cx="60" cy="60" r="11" fill="#ffffff" opacity=".12"/></svg>`;
+/** Partyspiele: drei Chrom-Symbole der App (wie auf der Partyspiele-Walze) im Dreieck */
+const partyArt = () => `<span class="dvm-badges">${['cricket', 'killer', 'shanghai'].map((g) => metalBadge(g, 48)).join('')}</span>`;
+/** Mikrofon in Chrom (Korb mit Gitter, Bügel, Fuß) – im Stil der App-Symbole */
+function micArt() {
+  return `<svg viewBox="0 0 120 160" aria-hidden="true"><defs><linearGradient id="micG" gradientUnits="userSpaceOnUse" x1="20" y1="0" x2="100" y2="160">${CHROME_STOPS}</linearGradient>
+    <clipPath id="micC"><rect x="38" y="8" width="44" height="78" rx="22"/></clipPath></defs>
+    <rect x="38" y="8" width="44" height="78" rx="22" fill="#0c0c0e" stroke="url(#micG)" stroke-width="3.5"/>
+    <g clip-path="url(#micC)" stroke="url(#micG)" stroke-width="1.2" opacity=".75">${Array.from({ length: 9 }, (_, i) => `<path d="M30 ${14 + i * 8}H90"/>`).join('')}${Array.from({ length: 6 }, (_, i) => `<path d="M${42 + i * 7.5} 0V96"/>`).join('')}</g>
+    <path d="M44 20 Q48 12 58 11" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".85"/>
+    <path d="M26 62 V70 a34 34 0 0 0 68 0 V62" fill="none" stroke="url(#micG)" stroke-width="4" stroke-linecap="round"/>
+    <path d="M60 104 V132 M40 134 H80" stroke="url(#micG)" stroke-width="5" stroke-linecap="round"/></svg>`;
 }
-/** Turniere: Turnierbaum (8 → 4 → 2 → 1), Chrom, mit hellem Siegerpunkt */
+/** Turniere: symmetrischer Turnierbaum, links und rechts je 4 → 2 → 1, in der Mitte der Dartvader-Stern als Sieger */
 function bracketArt() {
-  const L = [];
-  for (let i = 0; i < 4; i++) { const y1 = 14 + i * 26, y2 = y1 + 13; L.push(`M8 ${y1}H30V${y2}H8M30 ${y1 + 6.5}H44`); }
-  for (let i = 0; i < 2; i++) { const y1 = 20.5 + i * 52, y2 = y1 + 26; L.push(`M44 ${y1}H62V${y2}H44M62 ${y1 + 13}H78`); }
-  L.push('M78 33.5H94V85.5H78M94 59.5H110');
-  return `<svg viewBox="0 0 120 120"><defs><linearGradient id="brG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="120" y2="120">${CHROME_STOPS}</linearGradient></defs>
-    <path d="${L.join('')}" fill="none" stroke="url(#brG)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="110" cy="59.5" r="5" fill="#ffffff"/><circle cx="110" cy="59.5" r="10" fill="#ffffff" opacity=".18"/></svg>`;
+  const side = (m) => { // m = 1 (links) oder -1 (rechts gespiegelt um x = 60)
+    const X = (x) => (m === 1 ? x : 120 - x);
+    let d = '';
+    [26, 50, 70, 94].forEach((y, i) => { if (i % 2 === 0) { const y2 = [26, 50, 70, 94][i + 1], ym = (y + y2) / 2; d += `M${X(6)} ${y}H${X(20)}Q${X(26)} ${y} ${X(26)} ${y + 6}V${y2 - 6}Q${X(26)} ${y2} ${X(20)} ${y2}H${X(6)}M${X(26)} ${ym}H${X(36)}`; } });
+    d += `M${X(36)} 38V82M${X(36)} 60H${X(48)}`;
+    return d;
+  };
+  return `<svg viewBox="0 0 120 120"><defs><linearGradient id="brG" gradientUnits="userSpaceOnUse" x1="0" y1="10" x2="120" y2="110">${CHROME_STOPS}</linearGradient></defs>
+    <path d="${side(1)}${side(-1)}" fill="none" stroke="url(#brG)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+    ${[26, 50, 70, 94].map((y) => `<circle cx="6" cy="${y}" r="2.6" fill="url(#brG)"/><circle cx="114" cy="${y}" r="2.6" fill="url(#brG)"/>`).join('')}
+    <path d="${STAR_D}" transform="translate(60 60) scale(.085) translate(-100 -100)" fill="url(#brG)"/><circle cx="60" cy="60" r="13" fill="#fff" opacity=".1"/></svg>`;
 }
 export function promoView() {
   const lang = S.prefs.lang === 'en' ? 'en' : 'de';
@@ -265,7 +274,6 @@ export function promoView() {
       <div class="dvh-icon" aria-hidden="true"><div class="dvh-bob">${star3d()}</div><i class="dvh-shadow"></i></div>
       </div>
       <div class="dvh-foot"><button class="ap-pill dvh-cta" data-act="promoLogin">Kostenlos anmelden</button></div>
-      <i class="dvh-scroll" aria-hidden="true"></i>
     </section>
 
     <!-- Drei Spielarten als schwebende Karten im Raum (links Partyspiele, Mitte 501, rechts Turniere), neigen sich langsam und folgen der Maus -->
@@ -276,24 +284,18 @@ export function promoView() {
         <button class="dvm-p dvm-c" data-act="simUser" aria-label="501 in der Demo ansehen"><span class="dvm-float"><span class="dvm-slab" aria-hidden="true">${SLAB}</span><span class="dvm-card dvm-501">${metal501('Klassisch')}</span></span></button>
         <button class="dvm-p dvm-r" data-act="simUser" aria-label="Turniere in der Demo ansehen"><span class="dvm-float"><span class="dvm-slab" aria-hidden="true">${SLAB}</span><span class="dvm-card"><span class="dvm-art">${bracketArt()}</span><b class="dvm-name">Turniere</b></span></span></button>
       </div>
-      <i class="dvm-scroll" aria-hidden="true"></i>
     </section>
 
-    <!-- Statistik: links die Doppel-Heatmap der App (Beispiel eines erfahrenen Spielers) als 3D-Scheibe, leicht zum Betrachter gedreht; rechts groß der Satz -->
+    <!-- Statistik: nur die Doppel-Heatmap der App als Scheibe im Raum (weiter hinten, Chromring, Glanz) -->
     <section id="pr-stats" class="dvs ap-rev">
-      <div class="dvs-stage">
-        <div class="dvs-board" aria-hidden="true"><div class="dvs-float"><span class="dvs-slab">${DISC}</span><span class="dvs-face">${heatBoard(DEMO_FIELDS, null, DEMO_RATING)}</span></div><i class="dvs-shadow"></i></div>
-        <h2 class="dvs-h"><span>Deine Quote</span><span>für jedes</span><span>Doppel.</span></h2>
-      </div>
-      <p class="dvs-more">Und viele mehr.</p>
-      <i class="dvm-scroll" aria-hidden="true"></i>
+      <div class="dvs-board" role="img" aria-label="Doppel-Heatmap: für jedes Doppel deine Quote"><div class="dvs-float"><span class="dvs-slab">${DISC}</span><span class="dvs-face">${heatBoard(DEMO_FIELDS, null, DEMO_RATING)}</span><i class="dvs-bezel"></i><i class="dvs-glare"></i></div><i class="dvs-shadow"></i></div>
     </section>
 
-    <section id="pr-modes" class="ap-grid ap-rev">
-      <div class="ap-tile sm"><h3 class="ap-t-h">Mikrofon &amp; Caller.</h3><p class="ap-t-sub">Punkte ansagen. Deine Stimme als Caller.</p><div class="ap-phone" aria-hidden="true"><i class="ap-ph-isl"></i><div class="ap-ph-scr"><small>ANGESAGT</small><b class="ap-ph-n">180</b><b class="ap-ph-refl">180</b><span class="ap-ph-foot">Hundertachtzig!</span></div></div></div>
-      <div class="ap-tile sm ap-t-alt"><h3 class="ap-t-h">30+ Partyspiele.</h3><p class="ap-t-sub">Cricket, Shanghai, Killer, Bob’s 27 …</p><div class="ap-phone" aria-hidden="true"><i class="ap-ph-isl"></i><div class="ap-ph-scr"><small>PARTYSPIELE</small><b class="ap-ph-n">30+</b><b class="ap-ph-refl">30+</b><span class="ap-ph-foot">Cricket · Killer · Golf</span></div></div></div>
-      <div class="ap-tile sm ap-t-alt"><h3 class="ap-t-h">Bots von Ø 30 bis 100.</h3><p class="ap-t-sub">Ein Gegner für jede Stärke.</p><div class="ap-phone" aria-hidden="true"><i class="ap-ph-isl"></i><div class="ap-ph-scr"><small>BOT</small><b class="ap-ph-n">Ø 100</b><b class="ap-ph-refl">Ø 100</b><span class="ap-ph-foot">Der Obsidian</span></div></div></div>
-      <div class="ap-tile sm"><h3 class="ap-t-h">Online mit Freunden.</h3><p class="ap-t-sub">Statistiken vergleichen, live gegeneinander spielen.</p><div class="ap-phone" aria-hidden="true"><i class="ap-ph-isl"></i><div class="ap-ph-scr"><small>ONLINE</small><b class="ap-ph-n">2 : 1</b><b class="ap-ph-refl">2 : 1</b><span class="ap-ph-foot">Legs · live</span></div></div></div>
+    <!-- Funktionen im Apple-Stil: große Zahl, Metall-Mikrofon, ein Satz – ohne Handys -->
+    <section class="dvf ap-rev">
+      <div class="dvf-row dvf-num"><b class="dvf-big">30+</b><span class="dvf-t">Partyspiele.</span></div>
+      <div class="dvf-row dvf-mic"><span class="dvf-ic">${micArt()}</span><span class="dvf-txt"><b class="dvf-t">Sei dein eigener Caller.</b><small class="dvf-s">Nimm deine eigene 180 auf.</small></span></div>
+      <div class="dvf-row dvf-last"><b class="dvf-t">Spiele gegen Freunde.</b></div>
     </section>
 
     <section class="ap-tile ap-t-alt ap-faq ap-rev">

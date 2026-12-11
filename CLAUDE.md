@@ -712,3 +712,8 @@ Offen: E-Mail-Bestätigung.
   „Deine Freunde“ als Tafel (`.mc-list`/`.mc-row`, nur Namen in Cinzel, ›), dann Anfragen und „Freund hinzufügen“ (Suche), unten ein großer Knopf „Einstellungen“ (`.mc-settings`).
   Keine Kacheln „Mehr“/„Kamera“ – das Kamera-Gerät startet man über Einstellungen › „Als Kamera-Gerät nutzen“; `camBlock` (Kamera läuft am Handy) erscheint weiter nur bei Bedarf.
   Screenshot-Werkzeug setzt `darts.demoTour`, damit die Demo-Tour die Bilder nicht verdeckt.
+- **Startseite, Feinschliff (11.12.2026 abends, gilt vor älteren Startseiten-Notizen)**: Kartennamen, „Wähl dein Spiel.“ und die 501 in **Bodoni Moda Metall** wie die Play-Kästen der App;
+  Karten wie Titan (feine Maserung, weicher Glanz). Partyspiele-Karte zeigt die App-Symbole Cricket · Killer · Shanghai (`metalBadge`), Turniere einen symmetrischen Baum mit Stern als Sieger.
+  Statistik-Abschnitt nur noch die Heatmap-Scheibe (mittig, stärker nach hinten gekippt, Chromring `.dvs-bezel`, Glanz) – ohne „Deine Quote …“/„Und viele mehr“.
+  Statt Viererpack mit Handys: `.dvf` im Apple-Stil – „30+ Partyspiele.“, Metall-Mikrofon (`micArt`) „Sei dein eigener Caller. / Nimm deine eigene 180 auf.“, „Spiele gegen Freunde.“.
+  Danach Kurz gefragt · Kostenlos. Werbefrei. · Fußzeile gedämpft (wenig Kontrast). Keine Leuchtstriche zwischen den Abschnitten.

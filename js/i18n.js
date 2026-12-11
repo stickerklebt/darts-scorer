@@ -422,6 +422,7 @@ export const DICT = {
   'Hier wählst du deinen Spielmodus.': 'Pick your game mode here.', 'Hier siehst du deine Statistiken.': 'Your stats live here.', 'Hier findest du Freunde und Einstellungen.': 'Friends and settings are here.', 'Tippen zum Weiter': 'Tap to continue', 'Kurze Einführung': 'Quick tour',
   'Tippe zum Weiterfahren': 'Tap to continue',
   'Deine Quote': 'Your rate', 'für jedes': 'on every', 'Doppel.': 'double.', 'Und viele mehr.': 'And much more.',
+  'Partyspiele.': 'Party games.', 'Sei dein eigener Caller.': 'Be your own caller.', 'Nimm deine eigene 180 auf.': 'Record your own 180.', 'Spiele gegen Freunde.': 'Play against friends.', 'Doppel-Heatmap: für jedes Doppel deine Quote': 'Doubles heatmap: your rate on every double',
 };
 
 /** Texte mit Zahlen/Namen */
