@@ -79,7 +79,7 @@ export function barChart(items, opt = {}) {
   if (!total) return '<p class="chart-empty">Noch keine Daten in diesem Zeitraum.</p>';
   const max = Math.max(...items.map(([, c]) => c), ...(outer || [0]));
   const n = items.length, iw = W - 12, ih = H - PAD.t - 34, bw = iw / n;
-  let s = `<path d="M6 ${PAD.t + ih}H${W - 6}" stroke="${COLORS.cream2}" stroke-opacity=".6"/>`;
+  let s = '';
   items.forEach(([lbl, c], i) => {
     const h = max ? (c / max) * (ih - 24) : 0, x0 = r1(6 + i * bw + 4), w = r1(bw - 8), y0 = r1(PAD.t + ih - h);
     const outVal = outer ? Math.max(c, outer[i] || 0) : 0;

@@ -693,3 +693,5 @@ Offen: E-Mail-Bestätigung.
 - Statistik (11.12.2026): Diagramm-Umschalter legt alle Diagramme eines Kastens übereinander (`.ch-one > .ch-sl`, nur `.on` sichtbar) – Höhe ändert sich beim Umschalten nie; Titel am Handy mittig.
   Überblick beim Öffnen (`ui.ovAnim` → `ovCountUp`): große Zahlen ploppen versetzt auf (`.ov-pop`), Tafel-Zahlen zählen von 0 hoch. Doppel-Reiter am Handy: Farbskala direkt unter der Spielhistorie.
 - **Vorsicht beim Auflösen von Merge-Konflikten per Skript:** CSS-Kommentare enthalten Zeilen mit `=====` – nur Zeilen erkennen, die GENAU `=======` sind (`^=======$`). Am 11.12.2026 ging dadurch ein ganzer CSS-Block verloren.
+- Statistik › Scoring (Antigravity-Update 11.12.2026): Reihenfolge Average/First 9 · Doppelquote/Checkout-Quote je Rest · Verteilung/Aufnahmen im Leg; Titel mittig dicht am Kasten,
+  Erklärzeile klappt beim Antippen nach unten auf (`max-height`), statt seitlich hereinzurutschen; Balken-Diagramm ohne Grundstrich; Handy: Statistik-Pille etwas größer, unten mehr Platz.

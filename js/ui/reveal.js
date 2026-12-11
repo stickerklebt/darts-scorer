@@ -29,18 +29,23 @@ const anims = new WeakMap();
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 function setChart(box, on) {
   box.classList.toggle('rv-on', on);
+  const pages = box.closest('.ch-pages'), slide = box.closest('.ch-slide');
+  const fit = () => { if (pages && slide) pages.style.height = `${slide.offsetHeight}px`; };
   for (const svg of box.querySelectorAll('svg.chart[data-crop]')) {
     const from = svg.getAttribute('viewBox').split(/\s+/).map(Number), to = svg.dataset[on ? 'full' : 'crop'].split(/\s+/).map(Number);
     cancelAnimationFrame(anims.get(svg));
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { svg.setAttribute('viewBox', to.join(' ')); continue; }
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { svg.setAttribute('viewBox', to.join(' ')); fit(); continue; }
     const t0 = performance.now(), ms = 520;
     const step = (now) => {
       const k = ease(Math.min(1, (now - t0) / ms));
       svg.setAttribute('viewBox', from.map((f, i) => (f + (to[i] - f) * k).toFixed(2)).join(' '));
+      fit();
       if (k < 1) anims.set(svg, requestAnimationFrame(step));
     };
     anims.set(svg, requestAnimationFrame(step));
   }
+  fit();
+  setTimeout(fit, 360);
 }
 
 /* Doppel-Liste: unten ausblenden nur, solange noch etwas darunter kommt (ganz unten gescrollt → `.end`, kein Leerraum nötig) */
