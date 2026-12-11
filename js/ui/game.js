@@ -69,7 +69,7 @@ function scoreboard(items, cur, swap) {
     return `<div class="duo ${items.length === 1 ? 'solo' : ''}">${items.map((it, s) => `<div class="sbp ${s === cur ? 'on' : 'off'} ${it.bot ? 'is-bot' : ''} ${anim(s)}" style="${pcVars(s)}">
       <div class="sbp-head"><span class="sbp-name">${esc(it.name)}</span>${it.extra || ''}<span class="sbp-gap"></span>${it.right}</div>
       ${it.team ? `<div class="sbp-team">${it.team}</div>` : ''}
-      <div class="sbp-rem">${odoScore(it.big, `${mid}:${s}`)}<div class="sbp-co ${it.co ? '' : 'empty'}">${it.co || '&nbsp;'}</div></div>
+      <div class="sbp-rem"><div class="sbp-co ${it.co ? '' : 'empty'}">${it.co || '&nbsp;'}</div>${odoScore(it.big, `${mid}:${s}`)}</div>
       ${it.stats.length ? `<div class="sbp-stats">${it.stats.map(([k, v]) => `<span><small>${k}</small><b>${v}</b></span>`).join('')}</div>` : ''}
     </div>`).join('')}</div>`;
   }
@@ -181,11 +181,11 @@ export function gameView() {
     const coIn = coSide !== null && X.isIn(m, l, coSide);
     let co = '';
     if (coSide !== null) {
-      if (!coIn) co = '<span class="co-l">Erst ein Doppel</span><span class="co-c">Double In</span>';
+      if (!coIn) co = '<span class="co-c now d">Double In</span>';
       else if (coRem <= X.DART_INPUT_MAX && m.opts.out === 'double' && S.prefs.hints) {
         const r = route(coRem, coLeft);
-        if (r) co = r.map((d) => `<span class="co-c ${chipCls(d)}">${label(d)}</span>`).join('');
-        else { const su = setupFor(coRem, coLeft); if (su) co = `<span class="co-l">Stellen</span><span class="co-c">${label(su.dart)}</span><span class="co-l">→ ${su.leave}</span>`; }
+        if (r) co = r.map((d, i) => `<span class="co-c ${i === 0 ? 'now' : `nxt n${i}`} ${chipCls(d)}">${label(d)}</span>`).join('<i class="co-sep" aria-hidden="true"></i>');
+        else { const su = setupFor(coRem, coLeft); if (su) co = `<span class="co-c now">${label(su.dart)}</span><i class="co-sep" aria-hidden="true"></i><span class="co-c nxt">${su.leave}</span>`; }
       }
     }
     const items = m.sides.map((side, s) => {

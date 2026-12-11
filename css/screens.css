@@ -5664,14 +5664,18 @@ body .game.botturn .duo .sbp:not(.is-bot) { opacity: 1 !important; filter: none 
 body .game.botturn .duo .sbp:not(.is-bot) .sbp-rem > span { color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; opacity: 1 !important; }
 body .game.botturn :is(.keys.locked, .entry.locked, .dgrid.locked) { opacity: 1 !important; filter: none !important; }
 
-/* Checkout-Weg: einzeilig, kompakt, clean in Obsidian & Bordeaux (kein Grün) */
-body .game .sbp-co { flex-wrap: nowrap !important; gap: 5px !important; height: 28px; min-height: 28px; margin-top: 6px !important; padding: 0 4px !important; overflow: hidden; }
-body .game .sbp-co .co-c { flex: 0 1 auto; min-width: 0 !important; padding: 4px 8px !important; border-radius: 7px !important;
-  font-family: var(--f-num) !important; font-weight: 400 !important; font-size: 16px !important; line-height: 1 !important; letter-spacing: .08em;
-  background: rgba(255,255,255,.09) !important; color: #f4f6f9 !important; border: 1px solid rgba(255,255,255,.22) !important; box-shadow: none !important; }
-body .game .sbp-co .co-c.d, body .game .sbp-co .co-c.b {
-  background: hsl(calc(347.14deg + var(--acc-dh)) 64.71% 46.67% / .32) !important;
-  border-color: hsl(calc(346.57deg + var(--acc-dh)) 68.37% 58% / .72) !important; color: #ffffff !important; }
+/* Checkout-Weg über der Restzahl: keine Kästen mehr – 1. Feld hell & leicht leuchtend, feiner Strich, nächste Felder ruhiger/dunkler */
+body .game .sbp-co { flex-wrap: nowrap !important; align-items: center !important; justify-content: center !important; gap: 7px !important;
+  height: 24px; min-height: 24px; margin: 0 0 4px !important; padding: 0 4px !important; overflow: hidden; }
+body .game .sbp-co .co-c { flex: 0 0 auto; min-width: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important;
+  background: none !important; box-shadow: none !important; font-family: var(--f-num) !important; font-weight: 400 !important; line-height: 1 !important; letter-spacing: .09em; text-transform: uppercase; }
+body .game .sbp-co .co-c.now { font-size: 22px !important; color: #ffffff !important;
+  text-shadow: 0 0 10px rgba(255,255,255,.65), 0 0 22px hsl(calc(347.14deg + var(--acc-dh)) 64.71% 46.67% / .55) !important; }
+body .game .sbp-co .co-c.now.d, body .game .sbp-co .co-c.now.b { color: #ffffff !important;
+  text-shadow: 0 0 12px rgba(255,255,255,.75), 0 0 24px hsl(calc(346.57deg + var(--acc-dh)) 78% 58% / .85) !important; }
+body .game .sbp-co .co-c.nxt { font-size: 16px !important; color: rgba(222,226,231,.42) !important; text-shadow: none !important; }
+body .game .sbp-co .co-c.nxt.n2 { color: rgba(222,226,231,.28) !important; }
+body .game .sbp-co .co-sep { flex: 0 0 auto; width: 12px; height: 1px; background: linear-gradient(90deg, rgba(255,255,255,.45), rgba(222,226,231,.16)); }
 body .game .sbp-co .co-l { font-size: 12px; letter-spacing: .08em; color: #9da3ab; white-space: nowrap; }
 
 /* Handy Hochformat: feste identische Höhe für beide Karten, Restzahl größer, kein Springen */
@@ -5683,7 +5687,9 @@ body .game .sbp-co .co-l { font-size: 12px; letter-spacing: .08em; color: #9da3a
   body .game .duo .sbp-rem { flex: 1 1 auto !important; display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important;
     padding: 0 !important; font-size: clamp(68px, 19.5vw, 90px) !important; line-height: .9 !important; }
   body .game .duo .sbp-rem > span { font-size: min(1em, 48cqw) !important; }
-  body .game .duo .sbp-co { height: 26px !important; min-height: 26px !important; margin-top: 4px !important; gap: 4px !important; }
-  body .game .duo .sbp-co .co-c { font-size: 14.5px !important; padding: 3px 7px !important; }
+  body .game .duo .sbp-co { height: 22px !important; min-height: 22px !important; margin: 0 0 3px !important; gap: 6px !important; }
+  body .game .duo .sbp-co .co-c.now { font-size: 20px !important; }
+  body .game .duo .sbp-co .co-c.nxt { font-size: 15px !important; }
+  body .game .duo .sbp-co .co-sep { width: 10px; }
   body .game .duo .sbp-stats { padding: 2px 0 0 !important; }
 }
