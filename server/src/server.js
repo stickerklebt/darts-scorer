@@ -35,8 +35,15 @@ server.listen(config.port, config.host, () => log.info('listening', {
   host: config.host, port: config.port, data: config.dataDir, schema: schemaVersion(db), rev: gitRev(), node: process.version, ms: Date.now() - t0,
 }));
 
-// Abgelaufene Sitzungen stündlich entfernen
-const sweep = setInterval(() => { try { const n = app.sessions.sweep(); if (n) log.info('sessions_swept', { n }); } catch (e) { log.error('sweep_failed', { e }); } }, 3600e3);
+// Abgelaufene Sitzungen und veraltete Statistik-Ereignisse (> 180 Tage) stündlich entfernen
+const sweep = setInterval(() => {
+  try {
+    const n = app.sessions.sweep();
+    if (n) log.info('sessions_swept', { n });
+    const a = app.analytics.sweep();
+    if (a) log.info('analytics_swept', { n: a });
+  } catch (e) { log.error('sweep_failed', { e }); }
+}, 3600e3);
 sweep.unref();
 
 let stopping = false;

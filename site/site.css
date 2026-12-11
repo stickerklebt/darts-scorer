@@ -778,3 +778,59 @@ html.no-motion .promo .mic-body, html.no-motion .promo .mic-sh { animation: none
 .promo.dv-legal-page .dv-legal-foot { padding: 0 0 calc(env(safe-area-inset-bottom, 0px) + 28px); }
 .promo.dv-legal-page .dv-legal-foot .ap-foot-bot { padding-top: 24px; }
 .promo.dv-legal-page .ap-nav-cta { display: inline-flex; }
+
+/* ---------- Dezentes Cookie-Banner unten rechts (.dv-ck) ---------- */
+.dv-ck {
+  position: fixed; right: 20px; bottom: 20px; z-index: 55;
+  width: min(332px, calc(100vw - 32px)); padding: 16px 16px 14px;
+  border-radius: 16px;
+  background: rgba(14, 15, 19, .92);
+  -webkit-backdrop-filter: blur(20px) saturate(1.25);
+  backdrop-filter: blur(20px) saturate(1.25);
+  border: 1px solid rgba(255, 255, 255, .14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 20px 48px rgba(0, 0, 0, .72);
+  color: #f5f5f7;
+  font-family: var(--ap-disp);
+  animation: dvCkIn .24s cubic-bezier(.16, 1, .3, 1);
+}
+.dv-ck[hidden] { display: none; }
+.dv-ck-h {
+  margin: 0 0 6px; font-size: 11.5px; font-weight: 600;
+  letter-spacing: .12em; text-transform: uppercase; color: rgba(245, 245, 247, .88);
+}
+.dv-ck-p {
+  margin: 0; font-size: 13px; line-height: 1.5; color: rgba(245, 245, 247, .7);
+}
+.dv-ck-p a {
+  color: rgba(245, 245, 247, .92); text-decoration: underline; text-underline-offset: 3px;
+  text-decoration-color: rgba(245, 245, 247, .38); white-space: nowrap;
+}
+.dv-ck-p a:hover { color: #ffffff; text-decoration-color: #ffffff; }
+.dv-ck-act { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+.dv-ck-btn {
+  height: 36px; padding: 0 12px; border-radius: 999px;
+  font-family: var(--ap-disp); font-size: 13px; font-weight: 500; letter-spacing: .01em;
+  color: #f5f5f7; background: rgba(255, 255, 255, .07);
+  border: 1px solid rgba(255, 255, 255, .18);
+  transition: background .18s, border-color .18s, color .18s;
+}
+.dv-ck-btn.is-allow {
+  background: rgba(255, 255, 255, .14); border-color: rgba(255, 255, 255, .3); color: #ffffff;
+}
+.dv-ck-btn[aria-pressed="true"] {
+  border-color: rgba(226, 88, 116, .75); background: rgba(179, 36, 63, .22);
+}
+@media (hover: hover) {
+  .dv-ck-btn:hover { background: rgba(255, 255, 255, .2); border-color: rgba(255, 255, 255, .42); color: #ffffff; }
+}
+.dv-ck :is(a, button):focus-visible {
+  outline: 2px solid rgba(245, 245, 247, .8); outline-offset: 2px;
+}
+@keyframes dvCkIn { from { opacity: 0; transform: translateY(10px); } }
+@media (max-width: 600px) {
+  .dv-ck {
+    left: 12px; right: 12px; width: auto;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 96px);
+  }
+}
+@media (prefers-reduced-motion: reduce) { .dv-ck { animation: none; } }

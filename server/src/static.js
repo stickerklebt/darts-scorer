@@ -30,12 +30,12 @@ const MIME = {
 const SITE_PAGES = new Set(['', 'index.html', ...SITE_LANGS.map((l) => `${l}/`)]);
 const LONG_CACHE = new Set(['.woff2', '.png', '.jpg', '.jpeg', '.webp', '.svg', '.ico']);
 
-export function createStatic(appDir) {
+export function createStatic(appDir, { onSiteView } = {}) {
   const root = normalize(appDir + sep);
   const tplFile = join(root, 'site/index.html');
   let tpl = null; // { mtime, size, pages: { de, en, nl } }
 
-  async function serveSite(req, res, rel) {
+  async function serveSite(req, res, rel, url) {
     let st;
     try { st = await stat(tplFile); } catch { return false; }
     if (!tpl || tpl.mtime !== st.mtimeMs || tpl.size !== st.size) {
@@ -44,6 +44,7 @@ export function createStatic(appDir) {
     }
     const fixed = rel.endsWith('/') ? rel.slice(0, -1) : null;
     const lang = fixed || cookieLang(req.headers.cookie) || pickLang(req.headers['accept-language']);
+    if (onSiteView && url) onSiteView(req, url, lang);
     const body = tpl.pages[lang];
     const etag = `W/"${st.size.toString(16)}-${Math.floor(st.mtimeMs).toString(16)}-${lang}"`;
     const headers = { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache', 'Content-Language': lang, ETag: etag, 'Last-Modified': st.mtime.toUTCString() };
@@ -54,12 +55,12 @@ export function createStatic(appDir) {
     return true;
   }
 
-  return async function serveStatic(req, res, pathname) {
+  return async function serveStatic(req, res, pathname, url = null) {
     let rel;
     try { rel = decodeURIComponent(pathname).replace(/^\/+/, ''); } catch { return false; }
     if (rel.includes('\0') || rel.split('/').some((p) => p === '..' || p.startsWith('.'))) return false;
 
-    if (SITE_PAGES.has(rel)) return serveSite(req, res, rel);
+    if (SITE_PAGES.has(rel)) return serveSite(req, res, rel, url);
     if (Object.hasOwn(LEGAL_ROUTES, rel)) {
       const { kind, lang } = LEGAL_ROUTES[rel];
       const body = Buffer.from(renderLegalPage(kind, lang));

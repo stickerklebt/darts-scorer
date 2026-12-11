@@ -39,7 +39,7 @@
       </button>
       <nav class="ap-nav-act" aria-label="{{nav.aria}}">
         <span class="ap-flags" role="group" aria-label="{{foot.lang}}">{{flags}}</span>
-        <a class="ap-nav-cta" href="/play/" data-role="nav-login">{{nav.play}}</a>
+        <a class="ap-nav-cta" href="/play/" data-role="nav-login" data-track="cta:nav">{{nav.play}}</a>
       </nav>
     </div>
   </header>
@@ -57,26 +57,26 @@
 
         </div>
       </div>
-      <div class="dvh-foot"><a class="ap-pill dvh-cta" href="/play/">{{cta.play}}</a></div>
+      <div class="dvh-foot"><a class="ap-pill dvh-cta" href="/play/" data-track="cta:hero">{{cta.play}}</a></div>
     </section>
 
     <section id="pr-modes" class="dvm ap-rev">
       <p class="ap-kick">{{kick.club}}</p>
       <h2 class="dvm-h" aria-label="{{modes.h1}} {{modes.h2}}"><span aria-hidden="true">{{modes.h1}}</span> <span aria-hidden="true">{{modes.h2}}</span></h2>
       <div class="dvm-stage">
-        <a class="dvm-p dvm-l" href="/play/" aria-label="{{modes.cricket}}">
+        <a class="dvm-p dvm-l" href="/play/" aria-label="{{modes.cricket}}" data-track="cta:mode-cricket">
           <span class="dvm-float">
             <span class="dvm-slab" aria-hidden="true"><i style="--z:1"></i><i style="--z:2"></i><i style="--z:3"></i><i style="--z:4"></i><i style="--z:5"></i><i style="--z:6"></i><i style="--z:7"></i><i style="--z:8"></i><i style="--z:9"></i></span>
             <span class="dvm-card"><span class="dvm-art dvm-cricket" data-slot="mode-cricket"></span></span>
           </span>
         </a>
-        <a class="dvm-p dvm-c" href="/play/" aria-label="{{modes.501}}">
+        <a class="dvm-p dvm-c" href="/play/" aria-label="{{modes.501}}" data-track="cta:mode-501">
           <span class="dvm-float">
             <span class="dvm-slab" aria-hidden="true"><i style="--z:1"></i><i style="--z:2"></i><i style="--z:3"></i><i style="--z:4"></i><i style="--z:5"></i><i style="--z:6"></i><i style="--z:7"></i><i style="--z:8"></i><i style="--z:9"></i></span>
             <span class="dvm-card dvm-501" data-slot="mode-501"></span>
           </span>
         </a>
-        <a class="dvm-p dvm-r" href="/play/" aria-label="{{modes.tour}}">
+        <a class="dvm-p dvm-r" href="/play/" aria-label="{{modes.tour}}" data-track="cta:mode-tour">
           <span class="dvm-float">
             <span class="dvm-slab" aria-hidden="true"><i style="--z:1"></i><i style="--z:2"></i><i style="--z:3"></i><i style="--z:4"></i><i style="--z:5"></i><i style="--z:6"></i><i style="--z:7"></i><i style="--z:8"></i><i style="--z:9"></i></span>
             <span class="dvm-card"><span class="dvm-art" data-slot="mode-bracket"></span></span>
@@ -158,7 +158,7 @@
     <section class="ap-tile ap-t-close" aria-labelledby="close-h">
       <h2 class="ap-t-h" id="close-h">{{close.h}}</h2>
       <p class="ap-t-sub">{{close.sub}}</p>
-      <div class="ap-t-links"><a class="ap-pill" href="/play/">{{cta.play}}</a></div>
+      <div class="ap-t-links"><a class="ap-pill" href="/play/" data-track="cta:close">{{cta.play}}</a></div>
     </section>
   </main>
 
@@ -171,14 +171,14 @@
             <b>Dartvader</b>
           </a>
           <p class="ap-foot-desc">{{foot.desc}}</p>
-          <a class="ap-insta" href="https://www.instagram.com/dartvader.pro" target="_blank" rel="noopener noreferrer" aria-label="{{foot.insta.aria}} (@dartvader.pro)">
+          <a class="ap-insta" href="https://www.instagram.com/dartvader.pro" target="_blank" rel="noopener noreferrer" aria-label="{{foot.insta.aria}} (@dartvader.pro)" data-track="outbound:instagram">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".9" fill="currentColor" stroke="none"/></svg>
             <span>@dartvader.pro</span>
           </a>
         </div>
         <nav class="ap-foot-col" aria-labelledby="foot-product-h">
           <h3 id="foot-product-h">{{foot.product}}</h3>
-          <a href="/play/">{{cta.play}}</a>
+          <a href="/play/" data-track="cta:footer">{{cta.play}}</a>
           <a href="#pr-modes">{{foot.modes}}</a>
           <a href="#pr-stats">{{foot.stats}}</a>
           <a href="#pr-features">{{foot.features}}</a>
@@ -190,6 +190,7 @@
           <a href="{{legal.privacy.href}}">{{foot.privacy}}</a>
           <a href="{{legal.terms.href}}">{{foot.terms}}</a>
           {{foot.contact.link}}
+          <button type="button" data-act="cookieSettings">{{foot.cookies}}</button>
         </nav>
       </div>
       <div class="ap-foot-bot">
@@ -199,6 +200,15 @@
     </div>
   </footer>
 </div>
+
+<aside id="dv-cookie" class="dv-ck" role="region" aria-label="{{ck.aria}}" hidden>
+  <p class="dv-ck-h">{{ck.title}}</p>
+  <p class="dv-ck-p">{{ck.text}} <a href="{{legal.privacy.href}}">{{foot.privacy}}</a></p>
+  <div class="dv-ck-act">
+    <button type="button" class="dv-ck-btn" data-act="consent" data-v="essential">{{ck.decline}}</button>
+    <button type="button" class="dv-ck-btn is-allow" data-act="consent" data-v="stats">{{ck.allow}}</button>
+  </div>
+</aside>
 
 <script type="module" src="/site/site.js"></script>
 </body>

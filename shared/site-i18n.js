@@ -162,7 +162,18 @@ export const T = {
   'foot.privacy': { de: 'Datenschutz', en: 'Privacy policy', nl: 'Privacy' },
   'foot.terms': { de: 'Nutzungsbedingungen', en: 'Terms of use', nl: 'Gebruiksvoorwaarden' },
   'foot.contact': { de: 'Kontakt', en: 'Contact', nl: 'Contact' },
+  'foot.cookies': { de: 'Cookie-Einstellungen', en: 'Cookie settings', nl: 'Cookie-instellingen' },
   'foot.rights': { de: '© 2026 Dartvader. Alle Rechte vorbehalten.', en: '© 2026 Dartvader. All rights reserved.', nl: '© 2026 Dartvader. Alle rechten voorbehouden.' },
+
+  'ck.aria': { de: 'Cookie-Einstellungen', en: 'Cookie settings', nl: 'Cookie-instellingen' },
+  'ck.title': { de: 'Cookies & Statistik', en: 'Cookies & stats', nl: 'Cookies & statistieken' },
+  'ck.text': {
+    de: 'Wir messen anonyme Seitenstatistiken auf unserem eigenen Server – ohne Werbung und ohne Weitergabe an Dritte.',
+    en: 'We measure anonymous site stats on our own server – no ads, no third-party sharing.',
+    nl: 'We meten anonieme websitestatistieken op onze eigen server – zonder reclame en zonder delen met derden.',
+  },
+  'ck.decline': { de: 'Ablehnen', en: 'Decline', nl: 'Weigeren' },
+  'ck.allow': { de: 'Erlauben', en: 'Allow', nl: 'Toestaan' },
 };
 
 const LANG_NAME = { de: 'Deutsch', en: 'English', nl: 'Nederlands' };

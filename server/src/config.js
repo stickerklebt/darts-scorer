@@ -40,6 +40,8 @@ export function loadConfig(env = process.env, over = {}) {
       from: String(env.MAIL_FROM || `Dartvader <${smtpUser}>`).trim(),
     },
     resetMinutes: 60,
+    /** Optionales Geheimnis für GET /api/analytics/summary (aus .env: ANALYTICS_TOKEN). Leer = Endpunkt aus (404). */
+    analyticsToken: String(env.ANALYTICS_TOKEN || '').trim(),
     ...over,
   };
 }

@@ -17,6 +17,7 @@ import { clientLogRoutes } from './routes/client-log.js';
 import { gameRoutes } from './routes/games.js';
 import { camlinkRoutes } from './routes/camlink.js';
 import { dartscanRoutes } from './routes/dartscan.js';
+import { analyticsRoutes } from './routes/analytics.js';
 
 const CSP = [
   "default-src 'self'", "script-src 'self'", "style-src 'self' 'unsafe-inline'", "img-src 'self' data: blob:", "font-src 'self'",
@@ -37,6 +38,7 @@ export function createApp({ config, db, log }) {
     camlink: createLimiter({ limit: 900, windowMs: 60e3 }),        // Kamera-Kopplung: beide Geräte fragen oft nach
     forgot: createLimiter({ limit: 3, windowMs: 60 * 60e3 }),      // Passwort-vergessen-Mails je Konto und Stunde
     dartscan: createLimiter({ limit: 30, windowMs: 60 * 60e3 }),   // Dart-Fotos fürs Protokoll je Konto und Stunde
+    analytics: createLimiter({ limit: 60, windowMs: 60e3 }),       // Marketing-Webanalyse je IP und Minute
   };
   const router = createRouter();
   const deps = { db, sessions, config, limits, log };
@@ -49,8 +51,11 @@ export function createApp({ config, db, log }) {
   clientLogRoutes(router, deps);
   gameRoutes(router, deps);
   dartscanRoutes(router, deps);
+  const analytics = analyticsRoutes(router, deps);
   router.get('/healthz', () => { db.prepare('SELECT 1').get(); return { ok: true }; }, { public: true });
-  const serveStatic = createStatic(config.appDir);
+  const serveStatic = createStatic(config.appDir, {
+    onSiteView: (req, url, lang) => analytics.recordSiteView({ req, url, lang, ip: clientIp(req, config.trustProxy) }),
+  });
 
   function securityHeaders(req, res, pathname) {
     const isApp = pathname === '/play' || pathname.startsWith('/play/') || pathname.startsWith('/api/');
@@ -153,7 +158,7 @@ export function createApp({ config, db, log }) {
         res.end();
         return;
       }
-      if (!(await serveStatic(req, res, url.pathname))) { res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }); res.end('Nicht gefunden'); }
+      if (!(await serveStatic(req, res, url.pathname, url))) { res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }); res.end('Nicht gefunden'); }
     } catch (e) {
       if (res.headersSent) { res.locals.log.error('response_failed', { p: url.pathname, e }); res.destroy(); return; }
       if (e instanceof HttpError) {
@@ -170,7 +175,7 @@ export function createApp({ config, db, log }) {
   };
 
   return {
-    handler, sessions,
+    handler, sessions, analytics,
     close() { Object.values(limits).forEach((l) => l.stop()); camlink.stop(); },
   };
 }

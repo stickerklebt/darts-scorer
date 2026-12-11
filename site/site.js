@@ -108,15 +108,123 @@ function hydrateSlots(root) {
   put('av2', personArt('avB'));
 }
 
-/* Sprache: der Server liefert die Seite schon fertig übersetzt (shared/site-i18n.js) – hier nur merken, damit die App
-   (/play/) in derselben Sprache startet (App kennt de/en; nl → en) und / beim nächsten Besuch dieselbe Sprache wählt. */
+/* Sprache: der Server liefert die Seite schon fertig übersetzt (shared/site-i18n.js) – erst bei bewusstem Klick
+   auf eine Sprachwahl merken (Zero-Storage beim passiven Erstbesuch nach § 25 TDDDG). */
 const PAGE_LANG = ['de', 'en', 'nl'].includes(document.documentElement.lang) ? document.documentElement.lang : 'en';
-function rememberLang(lang, cookie) {
+const COOKIE_SEC = location.protocol === 'https:' ? '; Secure' : '';
+
+function getCookie(name) {
+  const m = new RegExp(`(?:^|;\\s*)${name}=([^;]*)`).exec(document.cookie || '');
+  return m ? decodeURIComponent(m[1]) : null;
+}
+
+function setCookie(name, val, maxAgeSec) {
+  document.cookie = `${name}=${encodeURIComponent(val)}; Max-Age=${maxAgeSec}; Path=/; SameSite=Lax${COOKIE_SEC}`;
+}
+
+function clearCookie(name) {
+  document.cookie = `${name}=; Max-Age=0; Path=/; SameSite=Lax${COOKIE_SEC}`;
+}
+
+function rememberLang(lang) {
   try {
     localStorage.setItem('darts.lang', lang);
-    if (cookie) localStorage.setItem('darts.langPick', String(Date.now())); // bewusste Wahl (Flagge/Fußzeile) → die App übernimmt sie beim nächsten Start
+    localStorage.setItem('darts.langPick', String(Date.now())); // bewusste Wahl (Flagge/Fußzeile) → die App übernimmt sie beim nächsten Start
   } catch { /* ignore */ }
-  if (cookie) document.cookie = `dv_lang=${lang}; Max-Age=31536000; Path=/; SameSite=Lax${location.protocol === 'https:' ? '; Secure' : ''}`;
+  setCookie('dv_lang', lang, 31536000);
+}
+
+/* ---------- First-Party-Webanalyse (nur nach ausdrücklicher Cookie-Einwilligung dv_consent=stats) ---------- */
+const CONSENT_TTL = 180 * 86400;
+let trackingStarted = false;
+let sectionObs = null;
+
+function makeVisitorId() {
+  if (typeof crypto?.randomUUID === 'function') return crypto.randomUUID().replace(/-/g, '');
+  const buf = new Uint8Array(16);
+  crypto.getRandomValues(buf);
+  return [...buf].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+function getDeviceClass() {
+  const w = window.innerWidth || 1280;
+  return w <= 600 ? 'mobile' : w <= 1024 ? 'tablet' : 'desktop';
+}
+
+function sendEvent(ev, extra = {}, beacon = false) {
+  if (getCookie('dv_consent') !== 'stats' || !getCookie('dv_aid')) return;
+  const path = ['/de/', '/en/', '/nl/', '/'].includes(location.pathname) ? location.pathname : `/${PAGE_LANG}/`;
+  const payload = JSON.stringify({ ev, path, lang: PAGE_LANG, device: getDeviceClass(), ...extra });
+  try {
+    if (beacon && typeof navigator.sendBeacon === 'function') {
+      navigator.sendBeacon('/api/analytics', new Blob([payload], { type: 'application/json' }));
+      return;
+    }
+    fetch('/api/analytics', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload, keepalive: true }).catch(() => {});
+  } catch { /* ignore */ }
+}
+
+function startTracking(root) {
+  if (trackingStarted || getCookie('dv_consent') !== 'stats') return;
+  if (!getCookie('dv_aid')) setCookie('dv_aid', makeVisitorId(), CONSENT_TTL);
+  trackingStarted = true;
+
+  // Seitenaufrufe zählt der Server bereits cookiefrei beim Laden – hier nur Interaktionen & Scroll-Abschnitte
+  if (typeof IntersectionObserver !== 'undefined') {
+    const seen = new Set();
+    sectionObs = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        const name = e.target.id.replace(/^pr-/, '');
+        if (!name || seen.has(name)) continue;
+        seen.add(name);
+        sendEvent('section', { target: name });
+        sectionObs?.unobserve(e.target);
+      }
+    }, { threshold: 0.4 });
+    root.querySelectorAll('#pr-modes, #pr-stats, #pr-features, #pr-faq').forEach((el) => sectionObs.observe(el));
+  }
+}
+
+function stopTracking() {
+  sectionObs?.disconnect();
+  sectionObs = null;
+  trackingStarted = false;
+  clearCookie('dv_aid');
+}
+
+function initConsent(root) {
+  const box = document.getElementById('dv-cookie');
+  if (!box) return { open: () => {} };
+  const btns = [...box.querySelectorAll('[data-act="consent"]')];
+
+  const syncPressed = () => {
+    const cur = getCookie('dv_consent');
+    btns.forEach((b) => b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === cur)));
+  };
+
+  const open = (focus) => {
+    syncPressed();
+    box.hidden = false;
+    if (focus) btns[0]?.focus();
+  };
+
+  const apply = (val) => {
+    setCookie('dv_consent', val, CONSENT_TTL);
+    box.hidden = true;
+    if (val === 'stats') {
+      if (!getCookie('dv_aid')) setCookie('dv_aid', makeVisitorId(), CONSENT_TTL);
+      startTracking(root);
+    } else {
+      stopTracking();
+    }
+  };
+
+  const cur = getCookie('dv_consent');
+  if (cur === 'stats') startTracking(root);
+  else if (cur !== 'essential') setTimeout(() => { if (!getCookie('dv_consent')) open(false); }, 450);
+
+  return { open, apply, box };
 }
 
 
@@ -271,8 +379,7 @@ function boot() {
   const reduced = Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
 
   hydrateSlots(root);
-  const currentLang = PAGE_LANG;
-  rememberLang(currentLang, false);
+  const consent = initConsent(root);
   fitHero(root);
   initCtaGuard(root);
   // Ab und zu Bordeaux im Text: letztes Wort der markierten Überschriften („Caller“, „Freunde“), Satzzeichen bleibt Titan
@@ -299,17 +406,37 @@ function boot() {
     const target = e.target instanceof Element ? e.target : null;
     if (!target) return;
 
+    const track = target.closest('[data-track]');
+    if (track) {
+      const [ev, name] = (track.getAttribute('data-track') || '').split(':');
+      if (ev && name) sendEvent(ev, { target: name }, true);
+    }
+
     const btn = target.closest('[data-act]');
     if (!btn) return;
     const act = btn.getAttribute('data-act');
 
     if (act === 'lang') {
-      // echter Link auf /de/ /en/ /nl/ – nur die Wahl merken (Cookie für /), der Browser lädt die Seite
+      // echter Link auf /de/ /en/ /nl/ – bewusste Wahl merken (Cookie für / + App), der Browser lädt die Seite
       const next = btn.getAttribute('data-v');
-      if (['de', 'en', 'nl'].includes(next)) rememberLang(next, true);
+      if (['de', 'en', 'nl'].includes(next)) {
+        sendEvent('lang', { target: next }, true);
+        rememberLang(next);
+      }
     } else if (act === 'promoJump') {
       e.preventDefault();
       window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+    } else if (act === 'consent') {
+      const choice = btn.getAttribute('data-v') === 'stats' ? 'stats' : 'essential';
+      consent.apply(choice);
+    } else if (act === 'cookieSettings') {
+      consent.open(true);
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && consent.box && !consent.box.hidden && getCookie('dv_consent')) {
+      consent.box.hidden = true;
     }
   });
 }

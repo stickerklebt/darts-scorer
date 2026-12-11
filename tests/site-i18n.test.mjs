@@ -102,7 +102,83 @@ test('Startseite: Server liefert je Sprache fertiges HTML, / verhandelt, /de →
       const redir = await fetch(`${base}${path}/`, { redirect: 'manual' });
       assert.equal(redir.status, 301, `${path}/`);
       assert.equal(redir.headers.get('location'), path, `${path}/`);
+      assert.ok(!body.includes('id="dv-cookie"'), `kein Cookie-Banner auf ${path}`);
     }
+
+    // Cookie-Banner unten rechts & Widerrufs-Knopf im Footer vorhanden (DE/EN/NL)
+    assert.match(deHtml, /id="dv-cookie"[^>]*hidden/);
+    assert.match(deHtml, /data-act="consent" data-v="essential"/);
+    assert.match(deHtml, /data-act="consent" data-v="stats"/);
+    assert.match(deFoot, /data-act="cookieSettings"/);
+  } finally {
+    await new Promise((ok) => { app.close(); srv.close(() => { db.close(); ok(); }); });
+  }
+});
+
+test('Webanalyse (zweistufig): cookiefreier Tages-Hash ohne IP + Interaktionen nur mit Einwilligung + Summary-Schutz', async () => {
+  const config = loadConfig({}, { scryptLogN: 10, logRequests: false, analyticsToken: 'test-secret-token' });
+  const db = openDb(':memory:');
+  const app = createApp({ config, db, log: createLogger({ level: 'error', sink: () => {} }) });
+  const srv = createServer(app.handler);
+  await new Promise((ok) => srv.listen(0, '127.0.0.1', ok));
+  const base = `http://127.0.0.1:${srv.address().port}`;
+  try {
+    // 1. Cookiefreier Besuch mit UTM & externem Referrer → gezählt, aber keine rohe IP in SQLite
+    const ip = '203.0.113.42';
+    const r1 = await fetch(`${base}/de/?utm_source=instagram&utm_medium=bio&utm_campaign=launch`, {
+      headers: { 'User-Agent': 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Mobile', Referer: 'https://l.instagram.com/?u=https%3A%2F%2Fdartvader.pro', 'X-Forwarded-For': ip },
+    });
+    assert.equal(r1.status, 200);
+
+    // 2. Bot wird ignoriert
+    await fetch(`${base}/de/`, { headers: { 'User-Agent': 'Googlebot/2.1 (+http://www.google.com/bot.html)', 'X-Forwarded-For': '198.51.100.7' } });
+
+    // 3. Interaktions-Event OHNE Einwilligung wird serverseitig ignoriert
+    const noConsent = await fetch(`${base}/api/analytics`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ev: 'cta', path: '/de/', lang: 'de', target: 'hero', device: 'mobile' }),
+    });
+    assert.equal(noConsent.status, 200);
+    assert.equal((await noConsent.json()).skipped, true);
+
+    // 4. Besuch & Interaktion MIT Cookie-Einwilligung (dv_consent=stats + dv_aid)
+    const cookie = 'dv_consent=stats; dv_aid=visitor_abc123456789';
+    await fetch(`${base}/en/`, { headers: { 'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X)', Cookie: cookie } });
+    const withConsent = await fetch(`${base}/api/analytics`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Cookie: cookie },
+      body: JSON.stringify({ ev: 'cta', path: '/en/', lang: 'en', target: 'hero', device: 'desktop' }),
+    });
+    assert.equal(withConsent.status, 200);
+    assert.equal((await withConsent.json()).skipped, undefined);
+
+    // Keine rohe IP in der Tabelle gespeichert
+    const allRows = db.prepare('SELECT * FROM site_events').all();
+    assert.equal(allRows.length, 3); // 1 cookiefrei + 1 consented pageview + 1 CTA (Bot & no-consent fehlen)
+    assert.ok(!JSON.stringify(allRows).includes(ip), 'rohe IP darf nie in site_events landen');
+    assert.ok(allRows[0].vid.startsWith('d_'), 'cookiefreier Besuch nutzt Tages-Hash');
+    assert.equal(allRows[0].ref_host, 'l.instagram.com');
+    assert.equal(allRows[0].utm_source, 'instagram');
+    assert.equal(allRows[0].device, 'mobile');
+
+    // 5. Summary-Endpunkt geschützt (401 ohne/falsches Token, 200 mit gültigem Bearer-Token)
+    assert.equal((await fetch(`${base}/api/analytics/summary`)).status, 401);
+    assert.equal((await fetch(`${base}/api/analytics/summary`, { headers: { Authorization: 'Bearer wrong' } })).status, 401);
+    const sumRes = await fetch(`${base}/api/analytics/summary?days=7`, { headers: { Authorization: 'Bearer test-secret-token' } });
+    assert.equal(sumRes.status, 200);
+    const sum = await sumRes.json();
+    assert.equal(sum.totals.pageviews, 2);
+    assert.equal(sum.totals.visitors, 2);
+    assert.equal(sum.totals.consentedVisitors, 1);
+    assert.equal(sum.totals.ctaClicks, 1);
+    assert.equal(sum.topReferrers[0].host, 'l.instagram.com');
+    assert.equal(sum.topCampaigns[0].source, 'instagram');
+
+    // 6. Sweep löscht Einträge älter als 180 Tage
+    const oldTs = Date.now() - 181 * 86_400_000;
+    db.prepare(`INSERT INTO site_events (ts, vid, ev, path, lang, device) VALUES (?, 'd_old', 'pageview', '/de/', 'de', 'desktop')`).run(oldTs);
+    assert.equal(app.analytics.sweep(), 1);
   } finally {
     await new Promise((ok) => { app.close(); srv.close(() => { db.close(); ok(); }); });
   }

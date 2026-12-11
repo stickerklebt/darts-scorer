@@ -95,6 +95,24 @@ const MIGRATIONS = [
   /* 5: Vorberechnete Freundes-Zusammenfassung (kein 500-Nutzer-RAM-Cache, kein Massen-JSON.parse beim Abruf) */
   `ALTER TABLE user_state ADD COLUMN friend_summary TEXT;
    ALTER TABLE user_state ADD COLUMN friend_summary_rev INTEGER NOT NULL DEFAULT -1;`,
+  /* 6: First-Party-Webanalyse der Marketing-Website (nur nach Einwilligung, ohne IP/Konto, max. 180 Tage) */
+  `CREATE TABLE site_events (
+     id         INTEGER PRIMARY KEY AUTOINCREMENT,
+     ts         INTEGER NOT NULL,
+     vid        TEXT NOT NULL,
+     ev         TEXT NOT NULL,
+     path       TEXT NOT NULL,
+     lang       TEXT NOT NULL,
+     target     TEXT,
+     ref_host   TEXT,
+     utm_source TEXT,
+     utm_medium TEXT,
+     utm_camp   TEXT,
+     device     TEXT NOT NULL
+   );
+   CREATE INDEX site_events_ts ON site_events(ts);
+   CREATE INDEX site_events_ev_ts ON site_events(ev, ts);
+   CREATE INDEX site_events_vid_ts ON site_events(vid, ts);`,
 ];
 
 export function openDb(file, log = null) {
