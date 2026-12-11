@@ -708,3 +708,7 @@ Offen: E-Mail-Bestätigung.
 - **Startseite Statistik** (11.12.2026, ersetzt Kamera-Abschnitt und alte Statistik-Kacheln mit Laufbändern): `.dvs` – links die Doppel-Heatmap der App (`heatBoard` mit `DEMO_RATIO` eines erfahrenen Spielers: D16 bestes, D20/D8 stark),
   als dicke Scheibe im Raum (`.dvs-slab` 10 Metall-Lagen, schräg wie ein schwebendes iPhone, etwas zum Betrachter gedreht), rechts „Deine Quote für jedes Doppel.“ groß in Metallschrift,
   darunter nur „Und viele mehr.“, dann das Viererpack. Metallschrift mit `background-clip: text` braucht oben Luft (`padding-top`), sonst fehlen Umlaut-Punkte.
+- **More aufgeräumt (11.12.2026, ersetzt ältere VIP/More-Beschreibungen mit Dart, Ø und Kacheln)**: oben nur der Name (`myBanner`, antippen = Profil), kein Dart darunter;
+  „Deine Freunde“ als Tafel (`.mc-list`/`.mc-row`, nur Namen in Cinzel, ›), dann Anfragen und „Freund hinzufügen“ (Suche), unten ein großer Knopf „Einstellungen“ (`.mc-settings`).
+  Keine Kacheln „Mehr“/„Kamera“ – das Kamera-Gerät startet man über Einstellungen › „Als Kamera-Gerät nutzen“; `camBlock` (Kamera läuft am Handy) erscheint weiter nur bei Bedarf.
+  Screenshot-Werkzeug setzt `darts.demoTour`, damit die Demo-Tour die Bilder nicht verdeckt.

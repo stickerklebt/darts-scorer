@@ -5714,3 +5714,25 @@ body .stage.promo .dvs-more { margin: clamp(60px, 9vw, 120px) 0 0 !important; te
 }
 @media (prefers-reduced-motion: reduce) { .promo .dvs-float, .promo .dvs-shadow { animation: none !important; } .promo .dvs:not(.in) .dvs-board, .promo .dvs:not(.in) .dvs-h { opacity: 1; translate: none; filter: none; } }
 html.no-motion .promo :is(.dvs-float, .dvs-shadow) { animation: none !important; }
+
+/* ================= More aufgeräumt (11.12.2026) =================
+   Oben nur der Name, dann „Deine Freunde“ als Tafel (eine Umrandung, Haarlinien, nur Namen in Cinzel wie die Spielernamen der App),
+   Anfragen/Suche schlicht darunter, unten ein großer Knopf „Einstellungen“ mit Zahnrad. Kein Dart, kein Average, keine Kacheln. */
+.more-clean { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 120px); }
+.more-clean .vip-head { margin-bottom: 18px; }
+.more-clean .mc-h { margin: 26px 2px 10px; font-family: var(--f-num); font-weight: 400; font-size: 15px; letter-spacing: .2em; text-transform: uppercase; color: #c9ced5; }
+.more-clean .mc-list { display: grid; gap: 1px; overflow: hidden; border: 1px solid rgba(222,226,231,.24); border-radius: var(--r-panel, 10px); background: rgba(222,226,231,.13); }
+.more-clean .mc-row { all: unset; box-sizing: border-box; position: relative; display: flex; align-items: center; min-height: 64px; padding: 0 44px 0 20px; background: #050505; cursor: pointer;
+  -webkit-tap-highlight-color: transparent; transition: background .2s; }
+.more-clean .mc-row:active { background: #111111; }
+@media (hover: hover) { .more-clean .mc-row:hover { background: #0e0e0e; } .more-clean .mc-row:hover .mc-go { color: #eef0f3; } }
+.more-clean .mc-row:focus-visible { outline: 2px solid rgba(238,240,243,.75); outline-offset: -3px; }
+.more-clean .mc-n { font-family: 'Cinzel', serif; font-weight: 700; font-size: 21px; letter-spacing: .03em; color: #f2f4f7; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.more-clean .mc-go { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); font-style: normal; font-family: var(--f-num); font-size: 24px; line-height: 1; color: #8d939b; }
+.more-clean .mc-empty { margin: 0 2px; font-family: system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif; font-size: 14px; line-height: 1.45; color: #8d939b; }
+.more-clean .mc-settings { all: unset; box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; min-height: 72px; margin: 34px 0 0;
+  border: 1px solid rgba(222,226,231,.3); border-radius: 14px; background: #050505; cursor: pointer; color: #f2f4f7;
+  font-family: var(--f-num); font-size: 22px; letter-spacing: .18em; text-transform: uppercase; box-shadow: inset 0 1px 0 rgba(255,255,255,.1); transition: background .2s, border-color .2s; }
+.more-clean .mc-settings:active { background: #111111; }
+@media (hover: hover) { .more-clean .mc-settings:hover { background: #0e0e0e; border-color: rgba(238,240,243,.55); } }
+.more-clean .mc-settings:focus-visible { outline: 2px solid rgba(238,240,243,.75); outline-offset: 3px; }

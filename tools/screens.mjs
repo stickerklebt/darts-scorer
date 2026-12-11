@@ -208,6 +208,7 @@ async function main() {
   try {
     for (const size of SIZES) {
       const ctx = await browser.newContext({ ...VIEWPORTS[size], locale: 'de-DE', timezoneId: 'Europe/Berlin', serviceWorkers: 'block', bypassCSP: true });
+      await ctx.addInitScript(() => { try { localStorage.setItem('darts.demoTour', '1'); } catch (e) { /* */ } }); // Demo-Tour (erster Demo-Start) überspringen
       if (CSS_REF) {
         const ref = readFileSync(CSS_REF, 'utf8');
         await ctx.route(/\/css\/screens\.css\?old$/, (r) => r.fulfill({ status: 200, contentType: 'text/css', body: ref }));
@@ -262,6 +263,7 @@ async function main() {
     if (PERF) for (const size of SIZES) {
       // Leistung: echte Zeit (keine Spieluhr), Animationen laufen normal
       const ctx = await browser.newContext({ ...VIEWPORTS[size], locale: 'de-DE', timezoneId: 'Europe/Berlin', serviceWorkers: 'block', bypassCSP: true });
+      await ctx.addInitScript(() => { try { localStorage.setItem('darts.demoTour', '1'); } catch (e) { /* */ } }); // Demo-Tour (erster Demo-Start) überspringen
       await ctx.addInitScript(INIT);
       const page = await ctx.newPage();
       await page.goto(`${srv.url}?intro=off`); await tick(page, 1500);
