@@ -74,8 +74,7 @@ export function authView() {
   }
 
   return String(html`<div class="stage auth auth-min">
-    <a class="demo-back-pill" href="/" aria-label="Zurück zur Startseite">‹ Startseite</a>
-    <div class="auth-crest">${raw(crestLine({ size: 140 }))}</div>
+    <a class="auth-crest" href="/" aria-label="Dartvader – Zurück zur Startseite">${raw(crestLine({ size: 140 }))}</a>
     <section class="auth-card">${body}</section>
     <div class="auth-bottom">${raw(legalFoot())}</div>
   </div>`);
