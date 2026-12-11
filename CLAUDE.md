@@ -701,3 +701,7 @@ Offen: E-Mail-Bestätigung.
 - Reiterwechsel Play (11.12.2026): beim Verlassen verschwinden die Play-Kästen schnell einzeln (150 ms je Kasten, 40 ms versetzt), beim Zurückkommen erscheinen sie einzeln (340 ms, 50 ms versetzt) –
   per Web-Animation in `actions.tab` (CSS-Animationen verlieren gegen die Intro-Web-Animation der 501-Kachel). Nur Play, ruhig bei „Bewegung aus“.
   Demo-Tour-Ende: im Rahmen zügig zurückwischen More → Stats → Play (`.tour-back`), dann Rahmen weg. Ring um den Reiter rund (`border-radius: 999px`).
+- Startseite (11.12.2026, später): Schrift im Hero und in „Wähl dein Spiel“ als **gebürstetes Metall wie die 501** (heller Verlauf oben, feine waagerechte Bürstenstriche, dunkler unten, helle Unterkante),
+  keine Kontur, kein Rot hinter dem Hero; Dartboard-Ringe groß (bis an den Rand), fein und blass (`opacity .09`). „Wähl dein Spiel.“ in Systemschrift (wie die 501 auf der Startseite), weit gesperrt.
+  Karten mit Tiefe wie ein iPhone (`.dvm-slab`: 9 Metall-Lagen hinter der Front), Partyspiele/Turniere nach außen gedreht; Front + Lagen schweben gemeinsam (`.dvm-float`).
+  Beide Abschnitte füllen den Bildschirm; unten ein leuchtender Strich mit wanderndem Lichtpunkt (`.dvh-scroll`/`.dvm-scroll`) statt angeschnittenem nächsten Abschnitt.

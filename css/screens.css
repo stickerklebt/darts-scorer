@@ -5493,23 +5493,24 @@ html body svg.chart, html body .stats svg.chart, html body .page svg.chart { box
    „Wähl dein Spiel.“: drei quadratische Karten mit drehendem Bordeaux/Silber-Rand wie in der App, Chrom-Symbol + Name unten; schweben im Raum,
    neigen sich langsam (eigener Takt je Karte) und folgen am Mac leicht der Maus (--mx/--my, promo.js). Eigene Schriften: body .stage.promo … !important. */
 .promo .dvh { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: calc(100svh - 52px);
-  padding: 20px 0 110px; overflow: hidden; isolation: isolate; background: radial-gradient(ellipse 70% 60% at 50% 48%, #121216 0%, #050506 60%, #000 100%); }
-.promo .dvh::before { content: ""; position: absolute; left: 50%; top: 48%; width: 62vmin; height: 62vmin; translate: -50% -50%; z-index: -1; border-radius: 50%;
-  background: radial-gradient(circle, hsl(calc(348.67deg + var(--acc-dh)) 66.51% 42.16% / .35), transparent 66%); filter: blur(34px); }
-.promo .dvh-rings { position: absolute; inset: 0; z-index: -1; opacity: .16; pointer-events: none; }
-.promo .dvh-rings svg { width: 100%; height: 100%; animation: dvhRings 90s linear infinite; }
+  padding: 20px 0 110px; overflow: hidden; isolation: isolate; background: #000; }
+/* Dartboard-Ringe: groß (am PC bis an den Rand), fein und blass, drehen sehr langsam */
+.promo .dvh-rings { position: absolute; left: 50%; top: 50%; width: max(104vw, 104svh); aspect-ratio: 1; translate: -50% -50%; z-index: -1; opacity: .09; pointer-events: none; }
+.promo .dvh-rings svg { width: 100%; height: 100%; animation: dvhRings 120s linear infinite; }
+.promo .dvh-rings svg g { stroke-width: .7; }
 @keyframes dvhRings { to { transform: rotate(360deg); } }
 .promo .dvh-mid { position: relative; width: 100%; }
 body .stage.promo .dvh-word { margin: 0 !important; display: flex; flex-direction: column; align-items: center; gap: clamp(60px, 9vw, 150px); text-align: center !important; width: 100%; }
 body .stage.promo .dvh-ln { display: block; overflow: hidden; padding: .04em 0 0; }
 body .stage.promo .dvh-ln > span { display: block; font-family: 'League Gothic', 'Arial Narrow', sans-serif !important; font-weight: 400 !important; text-transform: uppercase;
   font-size: clamp(110px, 21.5vw, 360px) !important; line-height: .84 !important; letter-spacing: .005em !important; white-space: nowrap;
-  background: linear-gradient(100deg, transparent 40%, rgba(255,255,255,.95) 50%, transparent 60%) 220% 0 / 250% 100% no-repeat,
-    linear-gradient(180deg, #ffffff 0%, #eef0f3 24%, #b9bec5 44%, #6b7076 50%, #f4f6f9 54%, #c9ced5 74%, #8d939b 100%);
-  -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 2px 0 rgba(0,0,0,.6)) drop-shadow(0 18px 30px rgba(0,0,0,.6));
+  background: linear-gradient(100deg, transparent 40%, rgba(255,255,255,.9) 50%, transparent 60%) 220% 0 / 250% 100% no-repeat,
+    repeating-linear-gradient(0deg, rgba(255,255,255,.04) 0 1px, rgba(0,0,0,.035) 1px 2px, transparent 2px 3px),
+    linear-gradient(180deg, #ffffff 0%, #f2f3f5 16%, #d6d9de 36%, #aab0b7 50%, #c6cad0 62%, #8b9097 80%, #5d6269 91%, #d4d7dc 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
   animation: dvhUp 1s cubic-bezier(.19, 1, .22, 1) backwards, dvhSweep 7s ease-in-out 1.6s infinite; animation-delay: calc(var(--i) * 120ms + 100ms), calc(var(--i) * .4s + 1.6s); }
 @keyframes dvhUp { from { transform: translateY(100%); } }
-@keyframes dvhSweep { 0%, 70% { background-position: 220% 0, 0 0; } 100% { background-position: -120% 0, 0 0; } }
+@keyframes dvhSweep { 0%, 70% { background-position: 220% 0, 0 0, 0 0; } 100% { background-position: -120% 0, 0 0, 0 0; } }
 .promo .dvh-icon { position: absolute; left: 50%; top: 50%; width: clamp(170px, 21vw, 320px); translate: -50% -50%; z-index: 2;
   animation: dvhDrop 1.3s cubic-bezier(.34, 1.4, .5, 1) .5s backwards; }
 @keyframes dvhDrop { from { opacity: 0; translate: -50% -150%; scale: .7; } }
@@ -5526,14 +5527,22 @@ body .stage.promo .dvh-ln > span { display: block; font-family: 'League Gothic',
 .promo .dvh-shadow { position: absolute; left: 22%; right: 22%; bottom: -14%; height: 8%; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.9), transparent);
   animation: dvhShadow 4.2s ease-in-out infinite; }
 @keyframes dvhShadow { 0%, 100% { transform: scale(1); opacity: .9; } 50% { transform: scale(.75); opacity: .5; } }
-.promo .dvh-foot { position: absolute; left: 0; right: 0; bottom: 40px; display: flex; justify-content: center; animation: dcFade .7s ease 1.2s backwards; }
+.promo .dvh-foot { position: absolute; left: 0; right: 0; bottom: 96px; display: flex; justify-content: center; animation: dcFade .7s ease 1.2s backwards; }
 @keyframes dcFade { from { opacity: 0; transform: translateY(10px); } }
-.promo .dvh-scroll { position: absolute; left: 50%; bottom: 0; width: 1px; height: 30px; background: linear-gradient(rgba(255,255,255,.55), transparent); }
+.promo .dvh-scroll, .promo .dvm-scroll { position: absolute; left: 50%; bottom: 14px; width: 2px; height: 64px; translate: -50% 0; border-radius: 2px; overflow: hidden;
+  background: linear-gradient(rgba(255,255,255,.08), rgba(255,255,255,.22)); box-shadow: 0 0 10px rgba(255,255,255,.25); }
+/* „Es geht weiter nach unten“: ein heller, leuchtender Lichtpunkt läuft den Strich hinunter */
+.promo .dvh-scroll::after, .promo .dvm-scroll::after { content: ""; position: absolute; left: 0; right: 0; top: -40%; height: 40%;
+  background: linear-gradient(transparent, #ffffff); box-shadow: 0 0 12px #fff, 0 0 24px rgba(255,255,255,.7); animation: dvScroll 1.8s cubic-bezier(.55, 0, .45, 1) infinite; }
+@keyframes dvScroll { to { top: 100%; } }
 
-.promo .dvm { padding: clamp(60px, 10vw, 140px) 0 clamp(70px, 10vw, 140px); overflow: hidden; }
-body .stage.promo .dvm-h { margin: 0 0 clamp(34px, 6vw, 80px) !important; text-align: center !important; font-family: 'League Gothic', 'Arial Narrow', sans-serif !important;
-  font-weight: 400 !important; text-transform: uppercase; font-size: clamp(48px, 7.5vw, 104px) !important; line-height: .9 !important; letter-spacing: .01em !important;
-  background: linear-gradient(180deg, #ffffff 0%, #e6e9ee 40%, #8d939b 52%, #f4f6f9 58%, #b9bec5 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.promo .dvm { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: clamp(60px, 8vw, 110px) 0 120px; overflow: hidden; }
+body .stage.promo .dvm-h { margin: 0 0 clamp(40px, 7vw, 90px) !important; text-align: center !important; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif !important;
+  font-weight: 300 !important; text-transform: uppercase; font-size: clamp(30px, 5vw, 70px) !important; line-height: 1 !important; letter-spacing: .14em !important;
+  background: linear-gradient(100deg, transparent 40%, rgba(255,255,255,.9) 50%, transparent 60%) 220% 0 / 250% 100% no-repeat,
+    repeating-linear-gradient(0deg, rgba(255,255,255,.04) 0 1px, rgba(0,0,0,.035) 1px 2px, transparent 2px 3px),
+    linear-gradient(180deg, #ffffff 0%, #f2f3f5 16%, #d6d9de 36%, #aab0b7 50%, #c6cad0 62%, #8b9097 80%, #5d6269 91%, #d4d7dc 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent; }
 .promo .dvm-stage { --mx: 0; --my: 0; position: relative; width: min(1120px, 100%); margin: 0 auto; padding: 0 16px; display: flex; justify-content: center; align-items: center;
   gap: clamp(12px, 3vw, 44px); perspective: 1400px; }
 .promo .dvm-stage::before { content: ""; position: absolute; left: 50%; top: 50%; width: 70%; height: 120%; translate: -50% -50%; z-index: 0; border-radius: 50%;
@@ -5542,16 +5551,20 @@ body .stage.promo .dvm-h { margin: 0 0 clamp(34px, 6vw, 80px) !important; text-a
   transform-style: preserve-3d; -webkit-tap-highlight-color: transparent;
   transform: rotateY(calc(var(--ry, 0deg) + var(--mx) * 14deg)) rotateX(calc(var(--my) * -10deg)); transition: transform .5s cubic-bezier(.16, 1, .3, 1); }
 .promo .dvm-c { width: clamp(124px, 31vw, 350px); }
-.promo .dvm-l { --ry: 22deg; } .promo .dvm-r { --ry: -22deg; }
+.promo .dvm-l { --ry: -26deg; } .promo .dvm-r { --ry: 26deg; } /* drehen sich nach außen, weg von der 501 */
+.promo .dvm-float { position: relative; display: block; transform-style: preserve-3d; animation: dvmSway 9s ease-in-out infinite; }
+.promo .dvm-c .dvm-float { animation-duration: 11s; animation-delay: -4s; } .promo .dvm-r .dvm-float { animation-duration: 10s; animation-delay: -2s; }
+.promo .dvm-slab, .promo .dvm-slab i { position: absolute; inset: 0; border-radius: 18px; }
+.promo .dvm-slab { transform-style: preserve-3d; }
+.promo .dvm-slab i { transform: translateZ(calc(var(--z) * -2.4px)); background: linear-gradient(90deg, #26282c, #c9ced5 18%, #6b7076 50%, #dfe3e8 82%, #26282c); }
+.promo .dvm-slab i:last-child { box-shadow: 0 40px 80px rgba(0,0,0,.75); }
 .promo .dvm-p:focus-visible .dvm-card { outline: 2px solid rgba(238,240,243,.8); outline-offset: 4px; }
 .promo .dvm-card { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; aspect-ratio: 1; border-radius: 18px; container-type: inline-size;
   border: 1.6px solid transparent; isolation: isolate;
   background: radial-gradient(90% 70% at 50% 0%, rgba(255,255,255,.07), transparent 60%) padding-box, linear-gradient(#060607, #060607) padding-box,
     conic-gradient(from var(--bmA, 0deg), #ffffff 0deg, #9aa0a8 40deg, #e9ecf0 80deg, #6b1226 130deg, #e05a78 165deg, #3d0714 195deg, #c42a4b 225deg, #f2f4f7 270deg, #7d838d 310deg, #dfe3e8 360deg) border-box;
-  box-shadow: 0 40px 80px rgba(0,0,0,.7), 0 0 40px hsl(calc(348.67deg + var(--acc-dh)) 66.51% 42.16% / .12);
-  animation: bmSpin 8s linear infinite, dvmSway 9s ease-in-out infinite; }
-.promo .dvm-c .dvm-card { animation-duration: 8s, 11s; animation-delay: -3s, -4s; }
-.promo .dvm-r .dvm-card { animation-duration: 8s, 10s; animation-delay: -5s, -2s; }
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.14); animation: bmSpin 8s linear infinite; }
+.promo .dvm-c .dvm-card { animation-delay: -3s; } .promo .dvm-r .dvm-card { animation-delay: -5s; }
 /* Schweben im Raum: heben/senken + leichte Eigenneigung (wie Tafeln, die im Raum hängen) */
 @keyframes dvmSway { 0%, 100% { translate: 0 0; rotate: 0deg; } 25% { translate: 0 -14px; rotate: .8deg; } 50% { translate: 0 -6px; rotate: 0deg; } 75% { translate: 0 -16px; rotate: -.8deg; } }
 /* Glanz wandert ab und zu über die Karte */
@@ -5562,9 +5575,12 @@ body .stage.promo .dvm-h { margin: 0 0 clamp(34px, 6vw, 80px) !important; text-a
 .promo .dvm-501 .m501 { width: 82%; }
 .promo .dvm-art { display: block; width: 60cqw; margin: -10cqw 0 0; filter: drop-shadow(0 0 10px rgba(255,255,255,.25)); }
 .promo .dvm-art svg { display: block; width: 100%; height: auto; }
-body .stage.promo .dvm-name { position: absolute; left: 0; right: 0; bottom: 9cqw; font-family: 'Bodoni Moda', 'Bodoni 72', Didot, serif !important; font-weight: 650; font-variation-settings: 'opsz' 14;
-  font-size: 9.6cqw; line-height: 1; text-align: center; text-transform: uppercase; letter-spacing: .12em;
-  background: linear-gradient(180deg, #ffffff, #c9ced5 55%, #8d939b 80%, #eef0f3); -webkit-background-clip: text; background-clip: text; color: transparent; }
+body .stage.promo .dvm-name { position: absolute; left: 0; right: 0; bottom: 9cqw; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif !important; font-weight: 400;
+  font-size: 8.4cqw; line-height: 1.1; text-align: center; text-transform: uppercase; letter-spacing: .2em;
+  background: linear-gradient(100deg, transparent 40%, rgba(255,255,255,.9) 50%, transparent 60%) 220% 0 / 250% 100% no-repeat,
+    repeating-linear-gradient(0deg, rgba(255,255,255,.04) 0 1px, rgba(0,0,0,.035) 1px 2px, transparent 2px 3px),
+    linear-gradient(180deg, #ffffff 0%, #f2f3f5 16%, #d6d9de 36%, #aab0b7 50%, #c6cad0 62%, #8b9097 80%, #5d6269 91%, #d4d7dc 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent; }
 .promo .dvm:not(.in) .dvm-p { opacity: 0; translate: 0 70px; filter: blur(12px); }
 .promo .dvm .dvm-p { transition: transform .5s cubic-bezier(.16, 1, .3, 1), opacity 1s ease, translate 1.3s cubic-bezier(.16, 1, .3, 1), filter 1s ease; }
 .promo .dvm .dvm-c { transition-delay: 0s, .12s, .12s, .12s; } .promo .dvm .dvm-r { transition-delay: 0s, .24s, .24s, .24s; }
@@ -5577,15 +5593,16 @@ body .stage.promo .dvm-name { position: absolute; left: 0; right: 0; bottom: 9cq
   .promo .dvh-foot { display: none; }
   .promo .dvm-stage { gap: 6px; padding: 0 8px; }
   .promo .dvm-p { width: 29vw; } .promo .dvm-c { width: 35vw; }
-  .promo .dvm-l { --ry: 14deg; } .promo .dvm-r { --ry: -14deg; }
-  .promo .dvm-card { border-radius: 12px; }
+  .promo .dvm-l { --ry: -16deg; } .promo .dvm-r { --ry: 16deg; }
+  .promo .dvm-card, .promo .dvm-slab, .promo .dvm-slab i { border-radius: 12px; }
+  .promo .dvm-slab i { transform: translateZ(calc(var(--z) * -1.4px)); }
 }
 @media (prefers-reduced-motion: reduce) {
   body .stage.promo .dvh-ln > span, .promo .dvh-icon, .promo .dvh-bob, .promo .st3-spin, .promo .st3-glow, .promo .dvh-shadow, .promo .dvh-foot, .promo .dvh-rings svg,
-  .promo .dvm-card, .promo .dvm-card::after { animation: none !important; }
+  .promo .dvm-card, .promo .dvm-card::after, .promo .dvm-float, .promo .dvh-scroll::after, .promo .dvm-scroll::after { animation: none !important; }
   .promo .dvm:not(.in) .dvm-p { opacity: 1; translate: none; filter: none; }
 }
-html.no-motion .promo :is(.dvh-bob, .st3-spin, .st3-glow, .dvh-shadow, .dvh-rings svg, .dvm-card, .dvm-card::after) { animation: none !important; }
+html.no-motion .promo :is(.dvh-bob, .st3-spin, .st3-glow, .dvh-shadow, .dvh-rings svg, .dvm-card, .dvm-card::after, .dvm-float) { animation: none !important; }
 
 /* ================= Demo-Tour (erster Demo-Start, main.js › tourView/tourApply/tourZoomIn/tourNext) =================
    Ablauf je Reiter: Seite steht normal → zieht sich zurück (Zoom, --tz) und wird weiß leuchtend umrandet, der Reiter unten bekommt einen Ring,

@@ -192,6 +192,8 @@ const STAT_ROWS = [
    ['57 %', 'Checkout 2–40'], ['84 %', 'Doppel gestellt'], ['22 %', 'High Finish 3 Darts'], ['↗', 'Average-Verlauf'], ['▮▮▮', 'Verteilung der Aufnahmen'], ['184', 'Spiele in der Historie']],
 ];
 
+/** Tiefe der Karten: dünne Metall-Lagen hinter der Front (wie die Seitenkante eines iPhones) */
+const SLAB = Array.from({ length: 9 }, (_, i) => `<i style="--z:${i + 1}"></i>`).join('');
 const STAR_D = 'M100 8 C103 70 130 97 192 100 C130 103 103 130 100 192 C97 130 70 103 8 100 C70 97 97 70 100 8Z';
 /** 3D-Chromstern: viele dünne Lagen hintereinander geben ihm Tiefe (dreht sich langsam um die Hochachse), vorne poliertes Chrom mit Glanzlicht */
 function star3d() {
@@ -264,10 +266,11 @@ export function promoView() {
     <section id="pr-modes" class="dvm ap-rev">
       <h2 class="dvm-h">Wähl dein Spiel.</h2>
       <div class="dvm-stage">
-        <button class="dvm-p dvm-l" data-act="simUser" aria-label="Partyspiele in der Demo ansehen"><span class="dvm-card"><span class="dvm-art">${partyArt()}</span><b class="dvm-name">Partyspiele</b></span></button>
-        <button class="dvm-p dvm-c" data-act="simUser" aria-label="501 in der Demo ansehen"><span class="dvm-card dvm-501">${metal501('Klassisch')}</span></button>
-        <button class="dvm-p dvm-r" data-act="simUser" aria-label="Turniere in der Demo ansehen"><span class="dvm-card"><span class="dvm-art">${bracketArt()}</span><b class="dvm-name">Turniere</b></span></button>
+        <button class="dvm-p dvm-l" data-act="simUser" aria-label="Partyspiele in der Demo ansehen"><span class="dvm-float"><span class="dvm-slab" aria-hidden="true">${SLAB}</span><span class="dvm-card"><span class="dvm-art">${partyArt()}</span><b class="dvm-name">Partyspiele</b></span></span></button>
+        <button class="dvm-p dvm-c" data-act="simUser" aria-label="501 in der Demo ansehen"><span class="dvm-float"><span class="dvm-slab" aria-hidden="true">${SLAB}</span><span class="dvm-card dvm-501">${metal501('Klassisch')}</span></span></button>
+        <button class="dvm-p dvm-r" data-act="simUser" aria-label="Turniere in der Demo ansehen"><span class="dvm-float"><span class="dvm-slab" aria-hidden="true">${SLAB}</span><span class="dvm-card"><span class="dvm-art">${bracketArt()}</span><b class="dvm-name">Turniere</b></span></span></button>
       </div>
+      <i class="dvm-scroll" aria-hidden="true"></i>
     </section>
 
     <section id="pr-cam" class="ap-tile ap-rev">
