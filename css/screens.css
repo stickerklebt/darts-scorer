@@ -5335,7 +5335,7 @@ body .subpop.lg .lgbar { width: 168px; }
 body .lgbar::before, body .lgbar::after { display: none !important; }
 body nav.tabs.lg .tab { position: relative; z-index: 2; height: 100% !important; padding: 0 !important; margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px !important;
   border-radius: 29px; background: none !important; box-shadow: none !important; -webkit-tap-highlight-color: transparent; }
-body nav.tabs.lg .tab::before, body nav.tabs.lg .tab::after, body nav.tabs.lg .tab > span::before, body nav.tabs.lg .tab > span::after { display: none !important; content: none !important; }
+body nav.tabs.lg .tabs-in .tab::before, body nav.tabs.lg .tabs-in .tab::after, body nav.tabs.lg .tabs-in .tab.on::before, body nav.tabs.lg .tabs-in .tab.on::after, body nav.tabs.lg .tab > span::before, body nav.tabs.lg .tab > span::after { display: none !important; content: none !important; }
 body nav.tabs.lg .lgi { width: 25px; height: 25px; fill: url(#tabChrome); opacity: .85; filter: drop-shadow(0 1px 1.5px rgba(0,0,0,.7)); transition: transform .3s cubic-bezier(.3,1.4,.5,1), opacity .2s; }
 body nav.tabs.lg .tab > span { margin: 0; padding: 0 0 0 .12em !important; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif !important; font-weight: 600 !important;
   font-size: 11.5px !important; letter-spacing: .12em !important; text-transform: uppercase; line-height: 1; color: rgba(214,218,224,.62) !important; -webkit-text-fill-color: rgba(214,218,224,.62) !important; text-shadow: none !important; }
@@ -5343,27 +5343,27 @@ body nav.tabs.lg .tab.on .lgi, body nav.tabs.lg .tab.hot .lgi { fill: url(#tabBd
 body nav.tabs.lg .tab.on > span, body nav.tabs.lg .tab.hot > span { color: hsl(calc(347deg + var(--acc-dh)) 58% 52%) !important; -webkit-text-fill-color: hsl(calc(347deg + var(--acc-dh)) 58% 52%) !important; }
 body nav.tabs.lg .tab-badge { position: absolute; top: 6px; left: calc(50% + 8px); margin: 0; }
 /* Statistik-Pille: Symbole wie die Reiter (Silber, gewählt Bordeaux) */
-body .subpop.lg .lgt { position: relative; z-index: 2; height: 100% !important; padding: 0 !important; margin: 0; display: flex; align-items: center; justify-content: center; border-radius: 22px;
+body .subpop.lg nav.lgbar button.lgt { position: relative; z-index: 2; height: 100% !important; padding: 0 !important; margin: 0; display: flex; align-items: center; justify-content: center; border-radius: 22px;
   background: none !important; box-shadow: none !important; opacity: 1 !important; filter: none !important; color: rgba(214,218,224,.7) !important; -webkit-tap-highlight-color: transparent; }
-body .subpop.lg .lgt::before, body .subpop.lg .lgt::after { display: none !important; content: none !important; }
-body .subpop.lg .lgt .ic { width: 22px; height: 22px; filter: drop-shadow(0 1px 1.5px rgba(0,0,0,.7)) !important; transition: transform .3s cubic-bezier(.3,1.4,.5,1); }
-body .subpop.lg .lgt.on, body .subpop.lg .lgt.hot { color: hsl(calc(347deg + var(--acc-dh)) 58% 52%) !important; }
-body .subpop.lg .lgt .dbl-fill { fill: currentColor; }
+body .subpop.lg nav.lgbar button.lgt::before, body .subpop.lg nav.lgbar button.lgt::after { display: none !important; content: none !important; }
+body .subpop.lg nav.lgbar button.lgt .ic { width: 22px; height: 22px; filter: drop-shadow(0 1px 1.5px rgba(0,0,0,.7)) !important; transition: transform .3s cubic-bezier(.3,1.4,.5,1); }
+body .subpop.lg nav.lgbar button.lgt.on, body .subpop.lg nav.lgbar button.lgt.hot { color: hsl(calc(347deg + var(--acc-dh)) 58% 52%) !important; }
+body .subpop.lg nav.lgbar button.lgt .dbl-fill { fill: currentColor; filter: none; }
 /* Linse: dunkles, gebürstetes Metall mit Lichtkante oben, kaum Farbe */
-body .lgbar .lg-lens { display: block !important; position: absolute; z-index: 1; left: 0; top: 0; bottom: 0 !important; width: calc(100% / 3) !important; height: auto !important; border-radius: 29px; pointer-events: none;
-  background: radial-gradient(70% 60% at 50% 115%, hsl(calc(346deg + var(--acc-dh)) 70% 30% / .28), transparent 70%),
-    linear-gradient(180deg, rgba(255,255,255,.13) 0%, rgba(255,255,255,.045) 45%, rgba(255,255,255,.02) 60%, rgba(255,255,255,.06) 100%),
-    repeating-linear-gradient(90deg, rgba(255,255,255,.02) 0 1px, transparent 1px 3px), #141416 !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.3), inset 0 -1px 0 rgba(0,0,0,.6), inset 0 0 0 1px rgba(210,214,220,.12), 0 3px 10px rgba(0,0,0,.55) !important;
+body .lgbar > i.lg-lens.lg-lens { display: block !important; position: absolute; z-index: 1; left: 0; top: 0; bottom: 0 !important; width: calc(100% / 3) !important; height: auto !important; border-radius: 29px; pointer-events: none;
+  background: radial-gradient(70% 60% at 50% 115%, hsl(calc(346deg + var(--acc-dh)) 70% 28% / .22), transparent 70%),
+    linear-gradient(180deg, rgba(255,255,255,.08) 0%, rgba(255,255,255,.025) 45%, rgba(255,255,255,.01) 60%, rgba(255,255,255,.04) 100%),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.014) 0 1px, transparent 1px 3px), #0f0f11 !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.24), inset 0 -1px 0 rgba(0,0,0,.6), inset 0 0 0 1px rgba(210,214,220,.14), 0 3px 10px rgba(0,0,0,.55) !important;
   transform: translateX(calc(var(--i, 0) * 100%)); transition: transform .5s cubic-bezier(.3,1.35,.45,1), box-shadow .25s; animation: none !important; }
-body .subpop.lg .lg-lens { border-radius: 22px; }
-body .lgbar .lg-lens::before, body .lgbar .lg-lens::after { display: none !important; content: none !important; }
+body .subpop.lg .lgbar > i.lg-lens.lg-lens { border-radius: 22px; }
+body .lgbar > i.lg-lens.lg-lens::before, body .lgbar > i.lg-lens.lg-lens::after { display: none !important; content: none !important; }
 /* Ziehen: Linse hängt am Finger, wird etwas größer (Lupe); der Eintrag darunter leuchtet vor */
-body .lgbar.dragging .lg-lens { transform: translateX(var(--x)) scale(1.1, 1.14); transition: transform .08s linear, box-shadow .25s;
+body .lgbar.dragging > i.lg-lens.lg-lens { transform: translateX(var(--x)) scale(1.1, 1.14); transition: transform .08s linear, box-shadow .25s;
   box-shadow: inset 0 1px 0 rgba(255,255,255,.45), inset 0 0 0 1px rgba(225,228,232,.22), 0 8px 20px rgba(0,0,0,.6) !important; }
 body .lgbar.dragging .lgt.on:not(.hot) .lgi { fill: url(#tabChrome); }
 body .lgbar.dragging .lgt.on:not(.hot) > span, body .subpop.lg .lgbar.dragging .lgt.on:not(.hot) { color: rgba(214,218,224,.62) !important; -webkit-text-fill-color: rgba(214,218,224,.62) !important; }
 body .lgbar .lgt.hot .lgi, body .lgbar .lgt.hot .ic { transform: scale(1.12); }
 body .lgbar .lgt:active:not(.on) :is(.lgi, .ic) { transform: scale(.92); }
-@media (hover: hover) and (pointer: fine) { body .lgbar .lgt:not(.on):hover :is(.lgi, .ic) { transform: scale(1.06); } body nav.tabs.lg .tab:not(.on):hover > span { color: #e9ecf0 !important; -webkit-text-fill-color: #e9ecf0 !important; } body .subpop.lg .lgt:not(.on):hover { color: #e9ecf0 !important; } }
-@media (prefers-reduced-motion: reduce) { body .lgbar .lg-lens { transition: none; } }
+@media (hover: hover) and (pointer: fine) { body .lgbar .lgt:not(.on):hover :is(.lgi, .ic) { transform: scale(1.06); } body nav.tabs.lg .tab:not(.on):hover > span { color: #e9ecf0 !important; -webkit-text-fill-color: #e9ecf0 !important; } body .subpop.lg nav.lgbar button.lgt:not(.on):hover { color: #e9ecf0 !important; } }
+@media (prefers-reduced-motion: reduce) { body .lgbar > i.lg-lens.lg-lens { transition: none; } }

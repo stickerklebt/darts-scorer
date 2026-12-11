@@ -32,7 +32,7 @@ const TAB_IC = {
 /* Verläufe: Chrom (nicht gewählt) und Bordeaux-Metall (gewählt) – Akzentfarben als style, damit var() greift */
 const TAB_DEFS = `<svg class="tab-defs" width="0" height="0" aria-hidden="true"><defs>
   <linearGradient id="tabChrome" gradientUnits="userSpaceOnUse" x1="3" y1="2" x2="21" y2="22"><stop offset="0" stop-color="#ffffff"/><stop offset=".3" stop-color="#d5d9df"/><stop offset=".46" stop-color="#7f858e"/><stop offset=".56" stop-color="#ffffff"/><stop offset=".74" stop-color="#a9aeb6"/><stop offset="1" stop-color="#f4f6f8"/></linearGradient>
-  <linearGradient id="tabBdx" gradientUnits="userSpaceOnUse" x1="3" y1="2" x2="21" y2="22"><stop offset="0" style="stop-color:hsl(calc(348deg + var(--acc-dh)) 100% 86%)"/><stop offset=".32" style="stop-color:hsl(calc(347deg + var(--acc-dh)) 82% 62%)"/><stop offset=".5" style="stop-color:hsl(calc(346deg + var(--acc-dh)) 72% 34%)"/><stop offset=".62" style="stop-color:hsl(calc(348deg + var(--acc-dh)) 95% 80%)"/><stop offset=".82" style="stop-color:hsl(calc(347deg + var(--acc-dh)) 70% 48%)"/><stop offset="1" style="stop-color:hsl(calc(348deg + var(--acc-dh)) 90% 74%)"/></linearGradient>
+  <linearGradient id="tabBdx" gradientUnits="userSpaceOnUse" x1="3" y1="2" x2="21" y2="22"><stop offset="0" style="stop-color:hsl(calc(348deg + var(--acc-dh)) 62% 66%)"/><stop offset=".34" style="stop-color:hsl(calc(347deg + var(--acc-dh)) 60% 46%)"/><stop offset=".5" style="stop-color:hsl(calc(345deg + var(--acc-dh)) 72% 24%)"/><stop offset=".62" style="stop-color:hsl(calc(348deg + var(--acc-dh)) 62% 58%)"/><stop offset=".82" style="stop-color:hsl(calc(346deg + var(--acc-dh)) 66% 34%)"/><stop offset="1" style="stop-color:hsl(calc(347deg + var(--acc-dh)) 60% 50%)"/></linearGradient>
 </defs></svg>`;
 
 /** Haupt-Reiter unten: schwebende Glasleiste aus Metall, je Reiter Symbol + Wort; darunter gleitet eine Glaslinse (`.tabline`)
@@ -40,27 +40,27 @@ const TAB_DEFS = `<svg class="tab-defs" width="0" height="0" aria-hidden="true">
 export function tabsBar() {
   const i = tabIndex(), n = incomingCount();
   const tab = (k, label, x, extra = '') => `<button class="tab lgt ${i === x ? 'on' : ''}" data-act="tab" data-v="${k}"><svg class="lgi" viewBox="0 0 24 24" aria-hidden="true">${TAB_IC[k]}</svg><span>${label}</span>${extra}</button>`;
-  return `<nav class="tabs lg">${TAB_DEFS}<div class="tabs-in">
+  return `<nav class="tabs lg">${TAB_DEFS}<div class="tabs-in lgbar">
     <i class="tabline lg-lens" style="--i:${ui.tabFrom ?? i}" aria-hidden="true"></i>
     ${tab('play', 'Play', 0)}${tab('stats', 'Stats', 1)}${tab('friends', 'More', 2, n ? `<i class="tab-badge">${n}</i>` : '')}
   </div></nav>`;
 }
 
-/* Ziehen auf der Leiste: die Linse folgt dem Finger, der Reiter darunter leuchtet vor; loslassen = diesen Reiter öffnen.
+/* Ziehen auf einer Glasleiste (.lgbar: Haupt-Reiter und Statistik-Pille): die Linse folgt dem Finger, der Reiter darunter leuchtet vor; loslassen = diesen Reiter öffnen.
    Ein normaler Tipp bleibt ein Klick (data-act="tab"). */
 let tDrag = null;
 document.addEventListener('pointerdown', (e) => {
-  const inn = e.target.closest?.('nav.tabs.lg .tabs-in');
+  const inn = e.target.closest?.('.lgbar');
   if (!inn || (e.pointerType === 'mouse' && e.button !== 0)) return;
   const lens = inn.querySelector('.lg-lens'), r = inn.getBoundingClientRect();
-  tDrag = { inn, lens, r, x0: e.clientX, moved: false, id: e.pointerId, k: null };
+  tDrag = { inn, lens, r, n: inn.querySelectorAll('.lgt').length, x0: e.clientX, moved: false, id: e.pointerId, k: null };
 });
 document.addEventListener('pointermove', (e) => {
   if (!tDrag || e.pointerId !== tDrag.id) return;
-  const { inn, lens, r } = tDrag;
+  const { inn, lens, r, n } = tDrag;
   if (!tDrag.moved && Math.abs(e.clientX - tDrag.x0) < 8) return;
   if (!tDrag.moved) { tDrag.moved = true; inn.classList.add('dragging'); try { inn.setPointerCapture(e.pointerId); } catch { /* egal */ } }
-  const w = r.width / 3, left = Math.max(0, Math.min(r.width - w, e.clientX - r.left - w / 2));
+  const w = r.width / n, left = Math.max(0, Math.min(r.width - w, e.clientX - r.left - w / 2));
   lens.style.setProperty('--x', `${left}px`);
   const k = Math.round(left / w);
   if (k !== tDrag.k) { tDrag.k = k; inn.querySelectorAll('.lgt').forEach((b, j) => b.classList.toggle('hot', j === k)); navigator.vibrate?.(4); }
@@ -79,7 +79,7 @@ function endTabDrag(e, cancel) {
   if (cancel || k === null) return;
   lens.style.setProperty('--i', k);
   const btn = inn.querySelectorAll('.lgt')[k];
-  if (btn && !btn.classList.contains('on')) setTimeout(() => { const b = document.createElement('button'); b.dataset.act = 'tab'; b.dataset.v = btn.dataset.v; b.dataset.lgsyn = '1'; b.style.display = 'none'; document.body.append(b); b.click(); b.remove(); }, 0);
+  if (btn && !btn.classList.contains('on')) setTimeout(() => { const b = document.createElement('button'); b.dataset.act = btn.dataset.act; b.dataset.v = btn.dataset.v; b.dataset.lgsyn = '1'; b.style.display = 'none'; document.body.append(b); b.click(); b.remove(); }, 0);
 }
 document.addEventListener('pointerup', (e) => endTabDrag(e, false));
 document.addEventListener('pointercancel', (e) => endTabDrag(e, true));

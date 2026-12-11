@@ -229,7 +229,8 @@ export function statsView() {
   if (!st.matches) return `${head}${emptyState(pid, matchesOf(S.matches, pid).length > 0)}</main>`;
   const sub = subOf(S.statsSub);
   // Unter-Reiter als kleine Symbol-Pille, die über dem Haupt-Reiter „Statistik“ unten auftaucht; Wechsel auch per Wischen (main.js)
-  const nav = `<div class="subpop"><nav class="subtabs three" style="--n:${SUBTABS.findIndex(([k]) => k === sub)}">${SUBTABS.map(([k, l]) => `<button class="${k === sub ? 'on' : ''}" data-act="statsSub" data-v="${k}" aria-label="${l}" title="${l}">${subIcon(k)}</button>`).join('')}<i class="sub-line"></i></nav></div>`; // Zeitraum: lange auf den Reiter „Statistik“ drücken (main.js)
+  const si = SUBTABS.findIndex(([k]) => k === sub);
+  const nav = `<div class="subpop lg"><nav class="subtabs three lgbar" style="--n:${si}"><i class="sub-line lg-lens" style="--i:${si}" aria-hidden="true"></i>${SUBTABS.map(([k, l]) => `<button class="lgt ${k === sub ? 'on' : ''}" data-act="statsSub" data-v="${k}" aria-label="${l}" title="${l}">${subIcon(k)}</button>`).join('')}</nav></div>`; // Zeitraum: lange auf den Reiter „Statistik“ drücken (main.js)
   const body = sub === 'doubles' ? doublesBlock(st, ui.heatSel) : sub === 'more' ? moreTab(st, pid) : overviewTab(st, pid);
   return `${head}
     <div class="subbody sub-${sub}">${body}</div>

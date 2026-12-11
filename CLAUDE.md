@@ -816,3 +816,6 @@ Offen: E-Mail-Bestätigung.
   Unter dem gewählten Reiter liegt eine Glaslinse aus gebürstetem Metall mit Bordeaux-Licht von unten (`.lg-lens`, ist die `.tabline`, gleitet über `--i`).
   **Bedienung:** Finger auf der Leiste ziehen → Linse folgt dem Finger und wird etwas größer (Lupe), der Reiter darunter leuchtet vor (`.hot`); loslassen öffnet ihn (`tDrag` in play.js);
   normaler Tipp bleibt ein Klick. Langes Drücken auf Stats bricht beim Ziehen ab. Stil-Block am Ende von `screens.css` (`body nav.tabs.lg …`); Statistik-Pille sitzt darüber (bottom 92 px).
+- **Reiter-Leiste + Statistik-Pille dunkel (11.12.2026, ersetzt Farbangaben der Notiz davor)**: beide Leisten fast schwarzes Glas mit feiner Silberkante (kein Bordeaux im Rand),
+  Linse dunkles gebürstetes Metall (#0f0f11, leise Lichtkante, nur ein Hauch Bordeaux von unten). Bordeaux nur noch für Symbol + Wort des Gewählten (tiefes Bordeaux-Metall `#tabBdx`, Text hsl 347 58 % 52 %).
+  Die Statistik-Pille (`.subpop.lg`, `nav.subtabs.lgbar`, Linse = `.sub-line.lg-lens` mit `--i`) hat dieselbe Linse und lässt sich genauso ziehen – Ziehen gilt für jede `.lgbar` (Einträge `.lgt`, deren data-act/data-v werden ausgelöst).
