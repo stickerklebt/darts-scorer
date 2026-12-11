@@ -192,16 +192,45 @@ const STAT_ROWS = [
    ['57 %', 'Checkout 2–40'], ['84 %', 'Doppel gestellt'], ['22 %', 'High Finish 3 Darts'], ['↗', 'Average-Verlauf'], ['▮▮▮', 'Verteilung der Aufnahmen'], ['184', 'Spiele in der Historie']],
 ];
 
-/** Dartboard aus gebürstetem Metall (Draufsicht): Ringe + 20 Segmentdrähte, leuchtendes Bull – per CSS flach in den Raum gekippt */
-function metalBoard() {
-  const spokes = Array.from({ length: 20 }, (_, i) => { const a = ((i * 18 + 9) * Math.PI) / 180; return `<path d="M${(100 + 16 * Math.sin(a)).toFixed(1)} ${(100 - 16 * Math.cos(a)).toFixed(1)}L${(100 + 92 * Math.sin(a)).toFixed(1)} ${(100 - 92 * Math.cos(a)).toFixed(1)}"/>`; }).join('');
-  return `<svg viewBox="0 0 200 200"><defs>
-    <radialGradient id="mbMetal" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f4f6f9"/><stop offset=".35" stop-color="#9aa0a8"/><stop offset=".55" stop-color="#e9ecf0"/><stop offset=".78" stop-color="#6b7076"/><stop offset=".9" stop-color="#d9dde2"/><stop offset="1" stop-color="#4b5056"/></radialGradient>
-    <radialGradient id="mbBull" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#ffe9ee"/><stop offset="1" stop-color="#b3243f" stop-opacity="0"/></radialGradient></defs>
-    <circle cx="100" cy="100" r="99" fill="url(#mbMetal)"/>
-    <circle cx="100" cy="100" r="92" fill="#0c0c0e"/>
-    <g fill="none" stroke="#c9ced5" stroke-width=".9"><circle cx="100" cy="100" r="92"/><circle cx="100" cy="100" r="84"/><circle cx="100" cy="100" r="56"/><circle cx="100" cy="100" r="49"/><circle cx="100" cy="100" r="16"/><circle cx="100" cy="100" r="7"/>${spokes}</g>
-    <circle cx="100" cy="100" r="22" fill="url(#mbBull)"/></svg>`;
+const STAR_D = 'M100 8 C103 70 130 97 192 100 C130 103 103 130 100 192 C97 130 70 103 8 100 C70 97 97 70 100 8Z';
+/** 3D-Chromstern: viele dünne Lagen hintereinander geben ihm Tiefe (dreht sich langsam um die Hochachse), vorne poliertes Chrom mit Glanzlicht */
+function star3d() {
+  const layers = Array.from({ length: 18 }, (_, i) => {
+    const z = (i - 17) * 1.1, front = i === 17, shade = Math.round(34 + i * 6);
+    return `<svg class="st3-l ${front ? 'front' : ''}" viewBox="0 0 200 200" style="transform:translateZ(${z.toFixed(1)}px)">${front
+      ? '<use href="#st3Front"/>' : `<path d="${STAR_D}" fill="rgb(${shade},${shade},${shade + 4})"/>`}</svg>`;
+  }).join('');
+  return `<div class="st3" role="img" aria-label="Dartvader-Stern"><svg width="0" height="0" class="st3-defs" aria-hidden="true"><defs>
+    <linearGradient id="st3G" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".22" stop-color="#e6e9ee"/><stop offset=".4" stop-color="#9aa0a8"/><stop offset=".5" stop-color="#fbfcfd"/><stop offset=".62" stop-color="#7d838d"/><stop offset=".8" stop-color="#dfe3e8"/><stop offset="1" stop-color="#5e636c"/></linearGradient>
+    <radialGradient id="st3H" cx=".38" cy=".32" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".35" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <g id="st3Front"><path d="${STAR_D}" fill="url(#st3G)"/><path d="${STAR_D}" fill="url(#st3H)"/><path d="${STAR_D}" fill="none" stroke="#ffffff" stroke-opacity=".85" stroke-width="1.2"/>
+      <path d="M100 8 L100 192 M8 100 L192 100" stroke="#ffffff" stroke-opacity=".35" stroke-width=".8"/></g></defs></svg>
+    <div class="st3-spin">${layers}</div><i class="st3-glow"></i></div>`;
+}
+/** Hintergrund des Heros: feine Ringe und Segmentlinien wie ein Dartboard, silbern, fast unsichtbar */
+function heroRings() {
+  const spokes = Array.from({ length: 20 }, (_, i) => { const a = ((i * 18 + 9) * Math.PI) / 180; return `<path d="M${(500 + 120 * Math.sin(a)).toFixed(1)} ${(500 - 120 * Math.cos(a)).toFixed(1)}L${(500 + 470 * Math.sin(a)).toFixed(1)} ${(500 - 470 * Math.cos(a)).toFixed(1)}"/>`; }).join('');
+  return `<svg viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="hrF" cx=".5" cy=".5" r=".5"><stop offset=".15" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <mask id="hrM"><rect width="1000" height="1000" fill="url(#hrF)"/></mask></defs>
+    <g mask="url(#hrM)" fill="none" stroke="#c9ced5" stroke-width="1"><circle cx="500" cy="500" r="470"/><circle cx="500" cy="500" r="430"/><circle cx="500" cy="500" r="300"/><circle cx="500" cy="500" r="262"/><circle cx="500" cy="500" r="120"/>${spokes}</g></svg>`;
+}
+const CHROME_STOPS = '<stop offset="0" stop-color="#ffffff"/><stop offset=".3" stop-color="#d5d9df"/><stop offset=".48" stop-color="#7f858e"/><stop offset=".56" stop-color="#ffffff"/><stop offset=".78" stop-color="#a9aeb6"/><stop offset="1" stop-color="#eef0f3"/>';
+/** Partyspiele: zwei gekreuzte Darts (Chrom), in der Mitte ein kleiner Funke */
+function partyArt() {
+  // Dart waagerecht: Spitze rechts, Barrel, Schaft, Flight links – dann gedreht
+  const dart = (rot) => `<g transform="rotate(${rot} 60 60)"><path d="M100 60 L84 60" stroke="url(#paG)" stroke-width="2" stroke-linecap="round"/><rect x="58" y="55.5" width="27" height="9" rx="4" fill="url(#paG)"/>
+    <path d="M58 60 L38 60" stroke="url(#paG)" stroke-width="3.2"/><path d="M40 60 L18 46 L24 60 L18 74 Z" fill="url(#paG)"/><path d="M62 57.5 h20" stroke="#ffffff" stroke-opacity=".7" stroke-width="1"/></g>`;
+  return `<svg viewBox="0 0 120 120"><defs><linearGradient id="paG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="120" y2="120">${CHROME_STOPS}</linearGradient></defs>${dart(-45)}${dart(-135)}
+    <path d="M60 50 C61 57 63 59 70 60 C63 61 61 63 60 70 C59 63 57 61 50 60 C57 59 59 57 60 50Z" fill="#ffffff"/><circle cx="60" cy="60" r="11" fill="#ffffff" opacity=".12"/></svg>`;
+}
+/** Turniere: Turnierbaum (8 → 4 → 2 → 1), Chrom, mit hellem Siegerpunkt */
+function bracketArt() {
+  const L = [];
+  for (let i = 0; i < 4; i++) { const y1 = 14 + i * 26, y2 = y1 + 13; L.push(`M8 ${y1}H30V${y2}H8M30 ${y1 + 6.5}H44`); }
+  for (let i = 0; i < 2; i++) { const y1 = 20.5 + i * 52, y2 = y1 + 26; L.push(`M44 ${y1}H62V${y2}H44M62 ${y1 + 13}H78`); }
+  L.push('M78 33.5H94V85.5H78M94 59.5H110');
+  return `<svg viewBox="0 0 120 120"><defs><linearGradient id="brG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="120" y2="120">${CHROME_STOPS}</linearGradient></defs>
+    <path d="${L.join('')}" fill="none" stroke="url(#brG)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="110" cy="59.5" r="5" fill="#ffffff"/><circle cx="110" cy="59.5" r="10" fill="#ffffff" opacity=".18"/></svg>`;
 }
 export function promoView() {
   const lang = S.prefs.lang === 'en' ? 'en' : 'de';
@@ -220,24 +249,24 @@ export function promoView() {
 
     <!-- Wie die Apple-Startseite: übereinander gestapelte Kacheln, je Kachel EINE Aussage (Titel · eine Zeile · zwei Knöpfe · Bild),
          darunter ein Raster kleinerer Kacheln. Wer nur scrollt, kennt nach wenigen Sekunden alles Wichtige. -->
-    <!-- Hero wie ein Plakat: riesig „THROW LIKE A PRO.“, davor schwebt das App-Icon (echtes dartvader-512.png) und hüpft leicht -->
+    <!-- Hero wie ein Plakat: riesig „THROW LIKE A PRO.“ in Chrom, dazwischen ein 3D-Chromstern, dahinter feine Dartboard-Ringe aus Silber -->
     <section id="pr-top" class="dvh">
+      <div class="dvh-rings" aria-hidden="true">${heroRings()}</div>
       <div class="dvh-mid">
       <h1 class="dvh-word" aria-label="Throw like a pro."><span class="dvh-ln" style="--i:0" aria-hidden="true"><span>Throw like</span></span><span class="dvh-ln" style="--i:1" aria-hidden="true"><span>a pro.</span></span></h1>
-      <div class="dvh-icon" aria-hidden="true"><div class="dvh-bob"><div class="dvh-tilt"><img src="dartvader-512.png" alt="" width="512" height="512" decoding="async"><i class="dvh-gloss"></i></div></div><i class="dvh-shadow"></i></div>
+      <div class="dvh-icon" aria-hidden="true"><div class="dvh-bob">${star3d()}</div><i class="dvh-shadow"></i></div>
       </div>
       <div class="dvh-foot"><button class="ap-pill dvh-cta" data-act="promoLogin">Kostenlos anmelden</button></div>
       <i class="dvh-scroll" aria-hidden="true"></i>
     </section>
 
-    <!-- Drei Spielarten wie Karten über einem Sockel: links Partyspiele, Mitte 501, rechts Turniere; darunter ein Dartboard aus Metall, aus dem Licht steigt -->
+    <!-- Drei Spielarten als schwebende Karten im Raum (links Partyspiele, Mitte 501, rechts Turniere), neigen sich langsam und folgen der Maus -->
     <section id="pr-modes" class="dvm ap-rev">
       <h2 class="dvm-h">Wähl dein Spiel.</h2>
       <div class="dvm-stage">
-        <button class="dvm-p dvm-l" data-act="simUser" aria-label="Partyspiele in der Demo ansehen"><span class="dvm-tab">Partyspiele</span><span class="dvm-card"><b class="dvm-name">Party<br>spiele</b><small class="dvm-meta">30+ Modi · Cricket · Killer</small></span></button>
-        <button class="dvm-p dvm-c" data-act="simUser" aria-label="501 in der Demo ansehen"><span class="dvm-tab">501 Klassisch</span><span class="dvm-card dvm-501">${metal501('Double Out')}</span></button>
-        <button class="dvm-p dvm-r" data-act="simUser" aria-label="Turniere in der Demo ansehen"><span class="dvm-tab">Turniere</span><span class="dvm-card"><b class="dvm-name">Tur<br>niere</b><small class="dvm-meta">K.-o. gegen Bots</small></span></button>
-        <div class="dvm-base" aria-hidden="true">${metalBoard()}</div>
+        <button class="dvm-p dvm-l" data-act="simUser" aria-label="Partyspiele in der Demo ansehen"><span class="dvm-card"><span class="dvm-art">${partyArt()}</span><b class="dvm-name">Partyspiele</b></span></button>
+        <button class="dvm-p dvm-c" data-act="simUser" aria-label="501 in der Demo ansehen"><span class="dvm-card dvm-501">${metal501('Klassisch')}</span></button>
+        <button class="dvm-p dvm-r" data-act="simUser" aria-label="Turniere in der Demo ansehen"><span class="dvm-card"><span class="dvm-art">${bracketArt()}</span><b class="dvm-name">Turniere</b></span></button>
       </div>
     </section>
 
@@ -342,7 +371,14 @@ export function promoView() {
 
 /* Ruhige Apple-Scroll-Choreografie: Sektionen gleiten beim Erreichen des Viewports weich ins Bild */
 let revObs = null;
+const tilted = new WeakSet();
 export function initPromoReveal(reduced = false) {
+  const stage = document.querySelector('.stage.promo .dvm-stage');
+  if (stage && !reduced && !tilted.has(stage) && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    tilted.add(stage);
+    stage.addEventListener('pointermove', (e) => { const r = stage.getBoundingClientRect(); stage.style.setProperty('--mx', ((e.clientX - r.left) / r.width - 0.5).toFixed(3)); stage.style.setProperty('--my', ((e.clientY - r.top) / r.height - 0.5).toFixed(3)); });
+    stage.addEventListener('pointerleave', () => { stage.style.setProperty('--mx', '0'); stage.style.setProperty('--my', '0'); });
+  }
   const els = document.querySelectorAll('.stage.promo .ap-rev');
   if (!els.length) { revObs?.disconnect(); revObs = null; return; }
   if (reduced || typeof IntersectionObserver === 'undefined') {

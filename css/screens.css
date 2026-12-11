@@ -5487,94 +5487,105 @@ html body svg.chart, html body .stats svg.chart, html body .page svg.chart { box
 .game .sbp { container-type: inline-size; }
 .game .sbp-rem > span { font-size: min(1em, 40cqw); }
 
-/* ================= Startseite: Plakat-Hero + „Wähl dein Spiel“ (10.12.2026) =================
-   Hero nach dem Vorbild kvartobrenovac.rs: riesig „THROW LIKE A PRO.“ über die ganze Breite, davor schwebt das echte App-Icon
-   (dartvader-512.png) und hüpft/kippt langsam, Schatten darunter atmet mit. Kaum Text am Rand.
-   Danach nach dem Vorbild continuance.ai: drei quadratische Karten (Partyspiele · 501 · Turniere) mit Reiter oben, schräg im Raum,
-   über einem Dartboard aus Metall, aus dessen Bull Licht steigt. Die allgemeine Regel .stage.promo * (Systemschrift) wird gezielt überstimmt. */
-.promo .dvh { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: calc(100svh - 56px);
-  padding: 20px 0 90px; overflow: hidden; isolation: isolate; }
-.promo .dvh::before { content: ""; position: absolute; left: 50%; top: 48%; width: 70vmin; height: 70vmin; translate: -50% -50%; z-index: -1; border-radius: 50%;
-  background: radial-gradient(circle, rgba(179,36,63,.32), transparent 66%); filter: blur(30px); }
+/* ================= Startseite: Plakat-Hero + „Wähl dein Spiel“ (11.12.2026) =================
+   Hero füllt den ersten Bildschirm: „THROW LIKE A PRO.“ in Chrom (Verlauf mit Horizont wie die Titan-501, ab und zu ein Lichtstreif),
+   dazwischen ein 3D-Chromstern (Lagen hintereinander = Tiefe, dreht langsam, schwebt), dahinter feine Dartboard-Ringe in Silber und ein leiser Bordeaux-Schein.
+   „Wähl dein Spiel.“: drei quadratische Karten mit drehendem Bordeaux/Silber-Rand wie in der App, Chrom-Symbol + Name unten; schweben im Raum,
+   neigen sich langsam (eigener Takt je Karte) und folgen am Mac leicht der Maus (--mx/--my, promo.js). Eigene Schriften: body .stage.promo … !important. */
+.promo .dvh { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: calc(100svh - 52px);
+  padding: 20px 0 110px; overflow: hidden; isolation: isolate; background: radial-gradient(ellipse 70% 60% at 50% 48%, #121216 0%, #050506 60%, #000 100%); }
+.promo .dvh::before { content: ""; position: absolute; left: 50%; top: 48%; width: 62vmin; height: 62vmin; translate: -50% -50%; z-index: -1; border-radius: 50%;
+  background: radial-gradient(circle, hsl(calc(348.67deg + var(--acc-dh)) 66.51% 42.16% / .35), transparent 66%); filter: blur(34px); }
+.promo .dvh-rings { position: absolute; inset: 0; z-index: -1; opacity: .16; pointer-events: none; }
+.promo .dvh-rings svg { width: 100%; height: 100%; animation: dvhRings 90s linear infinite; }
+@keyframes dvhRings { to { transform: rotate(360deg); } }
 .promo .dvh-mid { position: relative; width: 100%; }
 body .stage.promo .dvh-word { margin: 0 !important; display: flex; flex-direction: column; align-items: center; gap: clamp(60px, 9vw, 150px); text-align: center !important; width: 100%; }
 body .stage.promo .dvh-ln { display: block; overflow: hidden; padding: .04em 0 0; }
 body .stage.promo .dvh-ln > span { display: block; font-family: 'League Gothic', 'Arial Narrow', sans-serif !important; font-weight: 400 !important; text-transform: uppercase;
   font-size: clamp(110px, 21.5vw, 360px) !important; line-height: .84 !important; letter-spacing: .005em !important; white-space: nowrap;
-  background: linear-gradient(180deg, #ffffff 0%, #eef0f3 45%, #b9bec5 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
-  animation: dvhUp 1s cubic-bezier(.19, 1, .22, 1) backwards; animation-delay: calc(var(--i) * 120ms + 100ms); }
+  background: linear-gradient(100deg, transparent 40%, rgba(255,255,255,.95) 50%, transparent 60%) 220% 0 / 250% 100% no-repeat,
+    linear-gradient(180deg, #ffffff 0%, #eef0f3 24%, #b9bec5 44%, #6b7076 50%, #f4f6f9 54%, #c9ced5 74%, #8d939b 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 2px 0 rgba(0,0,0,.6)) drop-shadow(0 18px 30px rgba(0,0,0,.6));
+  animation: dvhUp 1s cubic-bezier(.19, 1, .22, 1) backwards, dvhSweep 7s ease-in-out 1.6s infinite; animation-delay: calc(var(--i) * 120ms + 100ms), calc(var(--i) * .4s + 1.6s); }
 @keyframes dvhUp { from { transform: translateY(100%); } }
-.promo .dvh-icon { position: absolute; left: 50%; top: 50%; width: clamp(120px, 15vw, 230px); translate: -50% -50%; z-index: 2; perspective: 900px;
-  animation: dvhDrop 1.2s cubic-bezier(.34, 1.4, .5, 1) .55s backwards; }
-@keyframes dvhDrop { from { opacity: 0; translate: -50% -150%; scale: .8; } }
-.promo .dvh-bob { animation: dvhBob 3.6s ease-in-out infinite; }
-@keyframes dvhBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-18px); } }
-.promo .dvh-tilt { position: relative; aspect-ratio: 1; border-radius: 22.5%; overflow: hidden; transform-style: preserve-3d;
-  box-shadow: 0 40px 70px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.14), inset 0 1px 0 rgba(255,255,255,.25); animation: dvhTilt 7s ease-in-out infinite; }
-@keyframes dvhTilt { 0%, 100% { transform: rotateX(8deg) rotateY(-14deg) rotateZ(-4deg); } 50% { transform: rotateX(-4deg) rotateY(14deg) rotateZ(3deg); } }
-.promo .dvh-tilt img { display: block; width: 100%; height: 100%; }
-.promo .dvh-gloss { position: absolute; inset: 0; background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.22) 45%, transparent 60%); background-size: 260% 100%;
-  animation: dvhGloss 7s ease-in-out infinite; pointer-events: none; }
-@keyframes dvhGloss { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0 0; } }
-.promo .dvh-shadow { position: absolute; left: 15%; right: 15%; bottom: -16%; height: 9%; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.85), transparent);
-  animation: dvhShadow 3.6s ease-in-out infinite; }
-@keyframes dvhShadow { 0%, 100% { transform: scale(1); opacity: .9; } 50% { transform: scale(.78); opacity: .55; } }
-.promo .dvh-foot { position: absolute; left: 0; right: 0; bottom: 34px; display: flex; justify-content: center; animation: dcFade .7s ease 1.2s backwards; }
+@keyframes dvhSweep { 0%, 70% { background-position: 220% 0, 0 0; } 100% { background-position: -120% 0, 0 0; } }
+.promo .dvh-icon { position: absolute; left: 50%; top: 50%; width: clamp(170px, 21vw, 320px); translate: -50% -50%; z-index: 2;
+  animation: dvhDrop 1.3s cubic-bezier(.34, 1.4, .5, 1) .5s backwards; }
+@keyframes dvhDrop { from { opacity: 0; translate: -50% -150%; scale: .7; } }
+.promo .dvh-bob { animation: dvhBob 4.2s ease-in-out infinite; }
+@keyframes dvhBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-16px); } }
+.promo .st3 { position: relative; aspect-ratio: 1; perspective: 700px; }
+.promo .st3-defs { position: absolute; }
+.promo .st3-spin { position: absolute; inset: 0; transform-style: preserve-3d; animation: st3Spin 9s ease-in-out infinite; }
+@keyframes st3Spin { 0%, 100% { transform: rotateX(10deg) rotateY(-32deg) rotateZ(-3deg); } 50% { transform: rotateX(-6deg) rotateY(32deg) rotateZ(3deg); } } /* pendelt: meist von vorn, Tiefe an der Seite sichtbar */
+.promo .st3-l { position: absolute; inset: 0; width: 100%; height: 100%; backface-visibility: visible; }
+.promo .st3-l.front { filter: drop-shadow(0 0 10px rgba(255,255,255,.35)); }
+.promo .st3-glow { position: absolute; inset: 22%; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.55), transparent 70%); filter: blur(14px); z-index: -1; animation: st3Glow 4.2s ease-in-out infinite; }
+@keyframes st3Glow { 0%, 100% { opacity: .55; } 50% { opacity: .9; } }
+.promo .dvh-shadow { position: absolute; left: 22%; right: 22%; bottom: -14%; height: 8%; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.9), transparent);
+  animation: dvhShadow 4.2s ease-in-out infinite; }
+@keyframes dvhShadow { 0%, 100% { transform: scale(1); opacity: .9; } 50% { transform: scale(.75); opacity: .5; } }
+.promo .dvh-foot { position: absolute; left: 0; right: 0; bottom: 40px; display: flex; justify-content: center; animation: dcFade .7s ease 1.2s backwards; }
 @keyframes dcFade { from { opacity: 0; transform: translateY(10px); } }
-.promo .dvh-scroll { position: absolute; left: 50%; bottom: 0; width: 1px; height: 26px; background: linear-gradient(rgba(255,255,255,.5), transparent); }
+.promo .dvh-scroll { position: absolute; left: 50%; bottom: 0; width: 1px; height: 30px; background: linear-gradient(rgba(255,255,255,.55), transparent); }
 
-.promo .dvm { padding: clamp(40px, 8vw, 110px) 0 clamp(40px, 6vw, 80px); overflow: hidden; }
-body .stage.promo .dvm-h { margin: 0 0 clamp(26px, 5vw, 60px) !important; text-align: center !important; font-family: 'League Gothic', 'Arial Narrow', sans-serif !important;
-  font-weight: 400 !important; text-transform: uppercase; font-size: clamp(44px, 7vw, 96px) !important; line-height: .9 !important; letter-spacing: .01em !important; color: #eef0f3; }
-.promo .dvm-stage { position: relative; width: min(1120px, 100%); margin: 0 auto; padding: 0 16px clamp(120px, 18vw, 230px); display: flex; justify-content: center; align-items: flex-start;
-  gap: clamp(10px, 2.4vw, 34px); perspective: 1600px; }
-.promo .dvm-p { all: unset; box-sizing: border-box; position: relative; z-index: 2; display: flex; flex-direction: column; width: clamp(96px, 26vw, 300px); cursor: pointer;
-  transform-style: preserve-3d; -webkit-tap-highlight-color: transparent; }
-.promo .dvm-c { width: clamp(120px, 31vw, 350px); margin-top: clamp(14px, 3vw, 40px); }
-.promo .dvm-l { transform: rotateY(26deg) rotateZ(-2deg); transform-origin: 100% 50%; }
-.promo .dvm-r { transform: rotateY(-26deg) rotateZ(2deg); transform-origin: 0 50%; }
-.promo .dvm-p:focus-visible .dvm-card { outline: 2px solid rgba(238,240,243,.8); outline-offset: 3px; }
-body .stage.promo .dvm-tab { align-self: flex-start; padding: 6px 14px 5px; border-radius: 8px 8px 0 0; background: #2a2b2f; color: #d9dde2;
-  font-family: 'League Gothic', 'Arial Narrow', sans-serif !important; font-size: clamp(13px, 1.6vw, 19px) !important; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
-.promo .dvm-card { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; aspect-ratio: 1; border-radius: 0 12px 12px 12px; container-type: inline-size;
-  background: linear-gradient(160deg, rgba(255,255,255,.07), rgba(255,255,255,.015) 45%), #0a0a0c; border: 1px solid rgba(222,226,231,.22);
-  box-shadow: 0 30px 60px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.12); backdrop-filter: blur(6px); }
+.promo .dvm { padding: clamp(60px, 10vw, 140px) 0 clamp(70px, 10vw, 140px); overflow: hidden; }
+body .stage.promo .dvm-h { margin: 0 0 clamp(34px, 6vw, 80px) !important; text-align: center !important; font-family: 'League Gothic', 'Arial Narrow', sans-serif !important;
+  font-weight: 400 !important; text-transform: uppercase; font-size: clamp(48px, 7.5vw, 104px) !important; line-height: .9 !important; letter-spacing: .01em !important;
+  background: linear-gradient(180deg, #ffffff 0%, #e6e9ee 40%, #8d939b 52%, #f4f6f9 58%, #b9bec5 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.promo .dvm-stage { --mx: 0; --my: 0; position: relative; width: min(1120px, 100%); margin: 0 auto; padding: 0 16px; display: flex; justify-content: center; align-items: center;
+  gap: clamp(12px, 3vw, 44px); perspective: 1400px; }
+.promo .dvm-stage::before { content: ""; position: absolute; left: 50%; top: 50%; width: 70%; height: 120%; translate: -50% -50%; z-index: 0; border-radius: 50%;
+  background: radial-gradient(ellipse, hsl(calc(348.67deg + var(--acc-dh)) 66.51% 42.16% / .22), transparent 65%); filter: blur(30px); pointer-events: none; }
+.promo .dvm-p { all: unset; box-sizing: border-box; position: relative; z-index: 2; display: block; width: clamp(100px, 26vw, 300px); cursor: pointer;
+  transform-style: preserve-3d; -webkit-tap-highlight-color: transparent;
+  transform: rotateY(calc(var(--ry, 0deg) + var(--mx) * 14deg)) rotateX(calc(var(--my) * -10deg)); transition: transform .5s cubic-bezier(.16, 1, .3, 1); }
+.promo .dvm-c { width: clamp(124px, 31vw, 350px); }
+.promo .dvm-l { --ry: 22deg; } .promo .dvm-r { --ry: -22deg; }
+.promo .dvm-p:focus-visible .dvm-card { outline: 2px solid rgba(238,240,243,.8); outline-offset: 4px; }
+.promo .dvm-card { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; aspect-ratio: 1; border-radius: 18px; container-type: inline-size;
+  border: 1.6px solid transparent; isolation: isolate;
+  background: radial-gradient(90% 70% at 50% 0%, rgba(255,255,255,.07), transparent 60%) padding-box, linear-gradient(#060607, #060607) padding-box,
+    conic-gradient(from var(--bmA, 0deg), #ffffff 0deg, #9aa0a8 40deg, #e9ecf0 80deg, #6b1226 130deg, #e05a78 165deg, #3d0714 195deg, #c42a4b 225deg, #f2f4f7 270deg, #7d838d 310deg, #dfe3e8 360deg) border-box;
+  box-shadow: 0 40px 80px rgba(0,0,0,.7), 0 0 40px hsl(calc(348.67deg + var(--acc-dh)) 66.51% 42.16% / .12);
+  animation: bmSpin 8s linear infinite, dvmSway 9s ease-in-out infinite; }
+.promo .dvm-c .dvm-card { animation-duration: 8s, 11s; animation-delay: -3s, -4s; }
+.promo .dvm-r .dvm-card { animation-duration: 8s, 10s; animation-delay: -5s, -2s; }
+/* Schweben im Raum: heben/senken + leichte Eigenneigung (wie Tafeln, die im Raum hängen) */
+@keyframes dvmSway { 0%, 100% { translate: 0 0; rotate: 0deg; } 25% { translate: 0 -14px; rotate: .8deg; } 50% { translate: 0 -6px; rotate: 0deg; } 75% { translate: 0 -16px; rotate: -.8deg; } }
+/* Glanz wandert ab und zu über die Karte */
+.promo .dvm-card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 3;
+  background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.13) 48%, transparent 60%) 200% 0 / 250% 100% no-repeat; animation: dvmGloss 8s ease-in-out infinite; }
+.promo .dvm-c .dvm-card::after { animation-delay: 2.6s; } .promo .dvm-r .dvm-card::after { animation-delay: 5.2s; }
+@keyframes dvmGloss { 0%, 65% { background-position: 200% 0; } 100% { background-position: -100% 0; } }
 .promo .dvm-501 .m501 { width: 82%; }
-body .stage.promo .dvm-name { font-family: 'Bodoni Moda', 'Bodoni 72', Didot, serif !important; font-weight: 650; font-variation-settings: 'opsz' 14; font-size: 17cqw; line-height: .95; text-align: center;
-  text-transform: uppercase; letter-spacing: .04em; background: linear-gradient(180deg, #ffffff, #c9ced5 55%, #8d939b 80%, #eef0f3); -webkit-background-clip: text; background-clip: text; color: transparent; }
-body .stage.promo .dvm-meta { position: absolute; left: 7cqw; right: 7cqw; bottom: 6cqw; font-family: 'League Gothic', 'Arial Narrow', sans-serif !important; font-size: 6.2cqw !important;
-  letter-spacing: .1em; text-transform: uppercase; color: #8d939b; text-align: left; }
-/* schweben: jede Karte eigener Takt; Einflug, sobald der Abschnitt ins Bild kommt (.ap-rev.in) */
-.promo .dvm-p .dvm-card { animation: dvmFloat 6s ease-in-out infinite; }
-.promo .dvm-c .dvm-card { animation-duration: 7s; animation-delay: -2s; }
-.promo .dvm-r .dvm-card { animation-duration: 6.6s; animation-delay: -4s; }
-@keyframes dvmFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -12px; } }
-.promo .dvm:not(.in) .dvm-p { opacity: 0; translate: 0 60px; filter: blur(10px); }
-.promo .dvm .dvm-p { transition: opacity 1s ease, translate 1.2s cubic-bezier(.16, 1, .3, 1), filter 1s ease; }
-.promo .dvm .dvm-c { transition-delay: .12s; } .promo .dvm .dvm-r { transition-delay: .24s; }
-@media (hover: hover) { .promo .dvm-p:hover .dvm-card { border-color: rgba(238,240,243,.55); } }
-.promo .dvm-base { position: absolute; left: 50%; bottom: 0; width: clamp(260px, 62vw, 700px); translate: -50% 0; z-index: 1; perspective: 900px; }
-.promo .dvm-base svg { display: block; width: 100%; height: auto; transform: rotateX(72deg); transform-origin: 50% 100%; filter: drop-shadow(0 30px 40px rgba(0,0,0,.8)); }
-.promo .dvm-base::before { content: ""; position: absolute; left: 28%; right: 28%; bottom: 18%; height: 260%; z-index: -1;
-  background: radial-gradient(ellipse 50% 60% at 50% 100%, rgba(255,240,244,.55), rgba(179,36,63,.18) 45%, transparent 75%); filter: blur(18px); animation: dvmGlow 5s ease-in-out infinite; }
-@keyframes dvmGlow { 0%, 100% { opacity: .75; } 50% { opacity: 1; } }
+.promo .dvm-art { display: block; width: 60cqw; margin: -10cqw 0 0; filter: drop-shadow(0 0 10px rgba(255,255,255,.25)); }
+.promo .dvm-art svg { display: block; width: 100%; height: auto; }
+body .stage.promo .dvm-name { position: absolute; left: 0; right: 0; bottom: 9cqw; font-family: 'Bodoni Moda', 'Bodoni 72', Didot, serif !important; font-weight: 650; font-variation-settings: 'opsz' 14;
+  font-size: 9.6cqw; line-height: 1; text-align: center; text-transform: uppercase; letter-spacing: .12em;
+  background: linear-gradient(180deg, #ffffff, #c9ced5 55%, #8d939b 80%, #eef0f3); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.promo .dvm:not(.in) .dvm-p { opacity: 0; translate: 0 70px; filter: blur(12px); }
+.promo .dvm .dvm-p { transition: transform .5s cubic-bezier(.16, 1, .3, 1), opacity 1s ease, translate 1.3s cubic-bezier(.16, 1, .3, 1), filter 1s ease; }
+.promo .dvm .dvm-c { transition-delay: 0s, .12s, .12s, .12s; } .promo .dvm .dvm-r { transition-delay: 0s, .24s, .24s, .24s; }
+@media (hover: hover) { .promo .dvm-p:hover .dvm-card { box-shadow: 0 40px 80px rgba(0,0,0,.7), 0 0 50px rgba(255,255,255,.14); } }
 @media (max-width: 600px) {
-  .promo .dvh { min-height: calc(100svh - 56px); }
+  .promo .dvh { min-height: calc(100svh - 52px); }
   body .stage.promo .dvh-ln > span { font-size: 27vw !important; }
-  .promo .dvh-icon { width: 30vw; }
-  body .stage.promo .dvh-word { gap: 20vw; }
+  body .stage.promo .dvh-word { gap: 22vw; }
+  .promo .dvh-icon { width: 40vw; }
   .promo .dvh-foot { display: none; }
-  .promo .dvm-stage { gap: 6px; padding-left: 8px; padding-right: 8px; }
-  .promo .dvm-p { width: 29vw; } .promo .dvm-c { width: 34vw; }
-  body .stage.promo .dvm-tab { padding: 4px 8px 3px; }
-  .promo .dvm-l { transform: rotateY(16deg); } .promo .dvm-r { transform: rotateY(-16deg); }
+  .promo .dvm-stage { gap: 6px; padding: 0 8px; }
+  .promo .dvm-p { width: 29vw; } .promo .dvm-c { width: 35vw; }
+  .promo .dvm-l { --ry: 14deg; } .promo .dvm-r { --ry: -14deg; }
+  .promo .dvm-card { border-radius: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  body .stage.promo .dvh-ln > span, .promo .dvh-icon, .promo .dvh-bob, .promo .dvh-tilt, .promo .dvh-gloss, .promo .dvh-shadow, .promo .dvh-foot,
-  .promo .dvm-p .dvm-card, .promo .dvm-base::before { animation: none !important; }
+  body .stage.promo .dvh-ln > span, .promo .dvh-icon, .promo .dvh-bob, .promo .st3-spin, .promo .st3-glow, .promo .dvh-shadow, .promo .dvh-foot, .promo .dvh-rings svg,
+  .promo .dvm-card, .promo .dvm-card::after { animation: none !important; }
   .promo .dvm:not(.in) .dvm-p { opacity: 1; translate: none; filter: none; }
 }
-html.no-motion .promo :is(.dvh-bob, .dvh-tilt, .dvh-gloss, .dvh-shadow, .dvm-card) { animation: none !important; }
+html.no-motion .promo :is(.dvh-bob, .st3-spin, .st3-glow, .dvh-shadow, .dvh-rings svg, .dvm-card, .dvm-card::after) { animation: none !important; }
 
 /* ================= Demo-Tour (erster Demo-Start, main.js › tourView/tourApply/tourZoomIn/tourNext) =================
    Ablauf je Reiter: Seite steht normal → zieht sich zurück (Zoom, --tz) und wird weiß leuchtend umrandet, der Reiter unten bekommt einen Ring,
