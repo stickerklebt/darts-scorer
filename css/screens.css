@@ -4484,12 +4484,17 @@ body .subpop { box-shadow: 0 0 20px 14px rgba(10,10,12,.88), 0 14px 34px rgba(0,
 .auth-min .auth-sublink { display: block; margin: 14px auto 0; padding: 4px 8px; font-family: var(--f-num); font-size: 13px;
   letter-spacing: .12em; text-transform: uppercase; color: rgba(222,226,231,.52); text-decoration: none; }
 .auth-min .auth-sublink:hover { color: var(--cream); }
+.auth-min .auth-legal { margin: 12px 2px 0; font-size: 12.5px; line-height: 1.5; text-align: center; color: rgba(222,226,231,.58); }
+.auth-min .auth-legal button { display: inline; padding: 0; font: inherit; color: rgba(245,245,247,.84); text-decoration: underline; text-underline-offset: 2px; }
+.auth-min .auth-legal button:hover { color: #fff; }
 .auth-min .auth-bottom { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 26px; }
 .auth-min .auth-bottom .legal-foot { margin: 0 !important; padding: 0 !important; display: inline-flex; align-items: center; gap: 10px; }
 html.theme-light .auth-min .auth-tabs { background: rgba(0,0,0,.04); border-color: rgba(0,0,0,.12); }
 html.theme-light .auth-min .auth-tabs button { color: rgba(20,22,26,.55); }
 html.theme-light .auth-min .auth-tabs button.on { background: #fff; color: #111; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
 html.theme-light .auth-min .auth-sublink, html.theme-light .auth-min .auth-eye { color: rgba(20,22,26,.55); }
+html.theme-light .auth-min .auth-legal { color: rgba(20,22,26,.6); }
+html.theme-light .auth-min .auth-legal button { color: rgba(20,22,26,.88); }
 /* Impressum/Datenschutz im Fenster */
 .sheet .legal h3 { font-family: var(--f-display) !important; }
 .sheet .legal-body { text-align: left; max-height: min(62vh, 640px); overflow-y: auto; padding-right: 6px; overscroll-behavior: contain; }
@@ -5312,45 +5317,53 @@ html.theme-light .dp-prev { filter: invert(1) hue-rotate(180deg); } /* Vorschau 
   .game .entry .mic-in.paused { color: #c8ccd0; } .game .entry .mic-in.paused::before { background: #c8ccd0; box-shadow: none; animation: none; }
 }
 
-/* ================= Haupt-Reiter als Metall-Glasleiste (11.12.2026, ersetzt die Wort-Leiste ohne Symbole) =================
-   Wie die iOS-Leiste: Symbol über dem Wort, unter dem gewählten Reiter liegt eine Glaslinse aus gebürstetem Metall mit Bordeaux-Schein,
-   die weich gleitet (`--i`) und beim Ziehen dem Finger folgt (`.dragging` + `--x`, play.js). Gewählt: Symbol + Wort in Bordeaux-Metall. */
-body nav.tabs.lg { width: min(400px, calc(100vw - 28px)) !important; height: 66px; padding: 4px !important; box-sizing: border-box; border-radius: 33px !important;
-  border: 0 !important; background: linear-gradient(180deg, rgba(34,34,38,.78), rgba(10,10,12,.86)) !important;
-  -webkit-backdrop-filter: blur(22px) saturate(160%); backdrop-filter: blur(22px) saturate(160%);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.16), inset 0 -1px 0 rgba(0,0,0,.6), 0 0 20px 12px rgba(10,10,12,.7), 0 14px 34px rgba(0,0,0,.6) !important; }
-/* Rand: feine Metallkante (hell oben links, dunkel unten, Bordeaux-Hauch rechts) */
-body nav.tabs.lg::before { content: "" !important; display: block !important; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; z-index: 3; opacity: 1; filter: none !important; animation: none !important;
+/* ================= Haupt-Reiter + Statistik-Pille als dunkle Metall-Glasleisten (11.12.2026) =================
+   Wie die iOS-Leiste: fast schwarzes Glas mit feiner Silberkante; unter dem gewählten Eintrag eine Linse aus dunklem, gebürstetem Metall,
+   die weich gleitet (`--i`) und beim Ziehen dem Finger folgt (`.lgbar.dragging` + `--x`, play.js). Bordeaux nur sparsam: Symbol + Wort des Gewählten. */
+body nav.tabs.lg, body .subpop.lg { border: 0 !important; background: linear-gradient(180deg, rgba(16,16,18,.94), rgba(5,5,6,.96)) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(140%); backdrop-filter: blur(20px) saturate(140%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 0 20px 12px rgba(8,8,9,.75), 0 14px 34px rgba(0,0,0,.65) !important; }
+body nav.tabs.lg { width: min(400px, calc(100vw - 28px)) !important; height: 66px; padding: 4px !important; box-sizing: border-box; border-radius: 33px !important; }
+body .subpop.lg { height: 50px; padding: 3px !important; box-sizing: border-box; border-radius: 25px !important; bottom: calc(var(--sab, 0px) + 92px) !important; }
+/* Rand: feine Silberkante, oben heller, unten dunkler */
+body nav.tabs.lg::before, body .subpop.lg::before { content: "" !important; display: block !important; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; z-index: 3; opacity: 1; filter: none !important; animation: none !important;
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  background: linear-gradient(160deg, rgba(255,255,255,.75) 0%, rgba(190,196,204,.35) 22%, rgba(90,94,100,.25) 50%, hsl(calc(347deg + var(--acc-dh)) 60% 45% / .45) 78%, rgba(220,224,230,.5) 100%) !important; }
-body nav.tabs.lg::after { display: none !important; }
-body nav.tabs.lg .tabs-in { position: relative; display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 !important; height: 100%; max-width: none; touch-action: none; user-select: none; -webkit-user-select: none; }
+  background: linear-gradient(170deg, rgba(255,255,255,.5) 0%, rgba(190,196,204,.24) 30%, rgba(80,84,90,.2) 60%, rgba(200,204,210,.32) 100%) !important; }
+body nav.tabs.lg::after, body .subpop.lg::after { display: none !important; }
+body .lgbar { position: relative; display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 !important; height: 100%; max-width: none; margin: 0 !important; padding: 0 !important; touch-action: none; user-select: none; -webkit-user-select: none; }
+body .subpop.lg .lgbar { width: 168px; }
+body .lgbar::before, body .lgbar::after { display: none !important; }
 body nav.tabs.lg .tab { position: relative; z-index: 2; height: 100% !important; padding: 0 !important; margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px !important;
-  border-radius: 29px; background: none !important; box-shadow: none !important; -webkit-tap-highlight-color: transparent; transition: transform .25s cubic-bezier(.3,1.4,.5,1); }
+  border-radius: 29px; background: none !important; box-shadow: none !important; -webkit-tap-highlight-color: transparent; }
 body nav.tabs.lg .tab::before, body nav.tabs.lg .tab::after, body nav.tabs.lg .tab > span::before, body nav.tabs.lg .tab > span::after { display: none !important; content: none !important; }
-body nav.tabs.lg .lgi { width: 25px; height: 25px; fill: url(#tabChrome); filter: drop-shadow(0 1px 1.5px rgba(0,0,0,.7)); transition: transform .3s cubic-bezier(.3,1.4,.5,1); }
+body nav.tabs.lg .lgi { width: 25px; height: 25px; fill: url(#tabChrome); opacity: .85; filter: drop-shadow(0 1px 1.5px rgba(0,0,0,.7)); transition: transform .3s cubic-bezier(.3,1.4,.5,1), opacity .2s; }
 body nav.tabs.lg .tab > span { margin: 0; padding: 0 0 0 .12em !important; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif !important; font-weight: 600 !important;
-  font-size: 11.5px !important; letter-spacing: .12em !important; text-transform: uppercase; line-height: 1; color: rgba(226,229,234,.72) !important; -webkit-text-fill-color: rgba(226,229,234,.72) !important; text-shadow: none !important; }
-body nav.tabs.lg .tab.on .lgi { fill: url(#tabBdx); filter: drop-shadow(0 1px 1.5px rgba(0,0,0,.7)) drop-shadow(0 0 8px hsl(calc(347deg + var(--acc-dh)) 80% 50% / .45)); }
-body nav.tabs.lg .tab.on > span { color: hsl(calc(348deg + var(--acc-dh)) 92% 80%) !important; -webkit-text-fill-color: hsl(calc(348deg + var(--acc-dh)) 92% 80%) !important; }
+  font-size: 11.5px !important; letter-spacing: .12em !important; text-transform: uppercase; line-height: 1; color: rgba(214,218,224,.62) !important; -webkit-text-fill-color: rgba(214,218,224,.62) !important; text-shadow: none !important; }
+body nav.tabs.lg .tab.on .lgi, body nav.tabs.lg .tab.hot .lgi { fill: url(#tabBdx); opacity: 1; }
+body nav.tabs.lg .tab.on > span, body nav.tabs.lg .tab.hot > span { color: hsl(calc(347deg + var(--acc-dh)) 58% 52%) !important; -webkit-text-fill-color: hsl(calc(347deg + var(--acc-dh)) 58% 52%) !important; }
 body nav.tabs.lg .tab-badge { position: absolute; top: 6px; left: calc(50% + 8px); margin: 0; }
-/* Linse: gebürstetes Metallglas, Lichtkante oben, Bordeaux-Licht von unten */
-body nav.tabs.lg .lg-lens { display: block !important; position: absolute; z-index: 1; left: 0; top: 0; bottom: 0; width: calc(100% / 3); height: auto; border-radius: 29px; pointer-events: none;
-  background: radial-gradient(80% 70% at 50% 110%, hsl(calc(347deg + var(--acc-dh)) 75% 42% / .55), transparent 70%),
-    linear-gradient(180deg, rgba(255,255,255,.2) 0%, rgba(255,255,255,.07) 42%, rgba(255,255,255,.03) 58%, rgba(255,255,255,.1) 100%),
-    repeating-linear-gradient(90deg, rgba(255,255,255,.025) 0 1px, transparent 1px 3px), rgba(40,40,44,.55) !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.45), inset 0 -1px 0 rgba(0,0,0,.45), inset 0 0 0 1px rgba(220,224,230,.16), 0 4px 14px rgba(0,0,0,.45) !important;
-  transform: translateX(calc(var(--i, 0) * 100%)); transition: transform .5s cubic-bezier(.3,1.35,.45,1), width .25s, box-shadow .25s, background .25s; animation: none !important; }
-body nav.tabs.lg .lg-lens::before, body nav.tabs.lg .lg-lens::after { display: none !important; content: none !important; }
-/* Ziehen: Linse hängt am Finger, wird etwas größer und heller (wie eine Lupe aus Glas); der Reiter darunter leuchtet vor */
-body nav.tabs.lg .tabs-in.dragging .lg-lens { transform: translateX(var(--x)) scale(1.1, 1.14); transition: transform .08s linear, box-shadow .25s;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.6), inset 0 0 0 1px rgba(235,238,242,.3), 0 0 18px hsl(calc(347deg + var(--acc-dh)) 75% 45% / .35), 0 8px 20px rgba(0,0,0,.5) !important; }
-body nav.tabs.lg .tabs-in.dragging .tab.on:not(.hot) .lgi { fill: url(#tabChrome); filter: drop-shadow(0 1px 1.5px rgba(0,0,0,.7)); }
-body nav.tabs.lg .tabs-in.dragging .tab.on:not(.hot) > span { color: rgba(226,229,234,.72) !important; -webkit-text-fill-color: rgba(226,229,234,.72) !important; }
-body nav.tabs.lg .tab.hot .lgi { fill: url(#tabBdx); transform: scale(1.14); }
-body nav.tabs.lg .tab.hot > span { color: hsl(calc(348deg + var(--acc-dh)) 92% 80%) !important; -webkit-text-fill-color: hsl(calc(348deg + var(--acc-dh)) 92% 80%) !important; }
-body nav.tabs.lg .tab:active:not(.on) .lgi { transform: scale(.92); }
-@media (hover: hover) and (pointer: fine) { body nav.tabs.lg .tab:not(.on):hover .lgi { transform: scale(1.06); } body nav.tabs.lg .tab:not(.on):hover > span { color: #fff !important; -webkit-text-fill-color: #fff !important; } }
-@media (prefers-reduced-motion: reduce) { body nav.tabs.lg .lg-lens { transition: none; } }
-/* Statistik-Pille sitzt über der höheren Leiste */
-body:has(nav.tabs.lg) .subpop { bottom: calc(var(--sab, 0px) + 92px) !important; }
+/* Statistik-Pille: Symbole wie die Reiter (Silber, gewählt Bordeaux) */
+body .subpop.lg .lgt { position: relative; z-index: 2; height: 100% !important; padding: 0 !important; margin: 0; display: flex; align-items: center; justify-content: center; border-radius: 22px;
+  background: none !important; box-shadow: none !important; opacity: 1 !important; filter: none !important; color: rgba(214,218,224,.7) !important; -webkit-tap-highlight-color: transparent; }
+body .subpop.lg .lgt::before, body .subpop.lg .lgt::after { display: none !important; content: none !important; }
+body .subpop.lg .lgt .ic { width: 22px; height: 22px; filter: drop-shadow(0 1px 1.5px rgba(0,0,0,.7)) !important; transition: transform .3s cubic-bezier(.3,1.4,.5,1); }
+body .subpop.lg .lgt.on, body .subpop.lg .lgt.hot { color: hsl(calc(347deg + var(--acc-dh)) 58% 52%) !important; }
+body .subpop.lg .lgt .dbl-fill { fill: currentColor; }
+/* Linse: dunkles, gebürstetes Metall mit Lichtkante oben, kaum Farbe */
+body .lgbar .lg-lens { display: block !important; position: absolute; z-index: 1; left: 0; top: 0; bottom: 0 !important; width: calc(100% / 3) !important; height: auto !important; border-radius: 29px; pointer-events: none;
+  background: radial-gradient(70% 60% at 50% 115%, hsl(calc(346deg + var(--acc-dh)) 70% 30% / .28), transparent 70%),
+    linear-gradient(180deg, rgba(255,255,255,.13) 0%, rgba(255,255,255,.045) 45%, rgba(255,255,255,.02) 60%, rgba(255,255,255,.06) 100%),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.02) 0 1px, transparent 1px 3px), #141416 !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.3), inset 0 -1px 0 rgba(0,0,0,.6), inset 0 0 0 1px rgba(210,214,220,.12), 0 3px 10px rgba(0,0,0,.55) !important;
+  transform: translateX(calc(var(--i, 0) * 100%)); transition: transform .5s cubic-bezier(.3,1.35,.45,1), box-shadow .25s; animation: none !important; }
+body .subpop.lg .lg-lens { border-radius: 22px; }
+body .lgbar .lg-lens::before, body .lgbar .lg-lens::after { display: none !important; content: none !important; }
+/* Ziehen: Linse hängt am Finger, wird etwas größer (Lupe); der Eintrag darunter leuchtet vor */
+body .lgbar.dragging .lg-lens { transform: translateX(var(--x)) scale(1.1, 1.14); transition: transform .08s linear, box-shadow .25s;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.45), inset 0 0 0 1px rgba(225,228,232,.22), 0 8px 20px rgba(0,0,0,.6) !important; }
+body .lgbar.dragging .lgt.on:not(.hot) .lgi { fill: url(#tabChrome); }
+body .lgbar.dragging .lgt.on:not(.hot) > span, body .subpop.lg .lgbar.dragging .lgt.on:not(.hot) { color: rgba(214,218,224,.62) !important; -webkit-text-fill-color: rgba(214,218,224,.62) !important; }
+body .lgbar .lgt.hot .lgi, body .lgbar .lgt.hot .ic { transform: scale(1.12); }
+body .lgbar .lgt:active:not(.on) :is(.lgi, .ic) { transform: scale(.92); }
+@media (hover: hover) and (pointer: fine) { body .lgbar .lgt:not(.on):hover :is(.lgi, .ic) { transform: scale(1.06); } body nav.tabs.lg .tab:not(.on):hover > span { color: #e9ecf0 !important; -webkit-text-fill-color: #e9ecf0 !important; } body .subpop.lg .lgt:not(.on):hover { color: #e9ecf0 !important; } }
+@media (prefers-reduced-motion: reduce) { body .lgbar .lg-lens { transition: none; } }

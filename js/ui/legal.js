@@ -9,5 +9,5 @@ export function legalSheet(k, lang = S.prefs.lang) {
   return `<div class="legal" data-notr><h3>${L.title}</h3><div class="legal-body">${L.body}</div></div>
     <div class="sbtns"><button class="btn red" data-act="closeModal">${lang === 'en' ? 'Close' : 'Schließen'}</button></div>`;
 }
-/** Dezente Fußzeile: Impressum · Datenschutz (Anmeldung, More) */
-export const legalFoot = (extra = '') => `<footer class="legal-foot"><button data-act="legal" data-v="imprint">Impressum</button><i>·</i><button data-act="legal" data-v="privacy">Datenschutz</button>${extra}</footer>`;
+/** Dezente Fußzeile: Impressum · Datenschutz · Nutzungsbedingungen (Anmeldung, More) */
+export const legalFoot = (extra = '') => `<footer class="legal-foot"><button type="button" data-act="legal" data-v="imprint">Impressum</button><i>·</i><button type="button" data-act="legal" data-v="privacy">Datenschutz</button><i>·</i><button type="button" data-act="legal" data-v="terms">Nutzungsbedingungen</button>${extra}</footer>`;

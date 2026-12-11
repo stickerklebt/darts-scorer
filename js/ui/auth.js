@@ -56,6 +56,7 @@ export function authView() {
       <input id="authPw2" class="field plain" type="${type}" placeholder="Passwort wiederholen" aria-label="Passwort wiederholen" autocomplete="new-password" enterkeyhint="go">
       ${err}
       <button class="btn red big" data-act="authRegister" ${busy}>${a.busy ? 'Moment …' : 'Konto anlegen'}</button>
+      <p class="auth-legal"><span>Mit „Konto anlegen“ akzeptierst du die</span> <button type="button" data-act="legal" data-v="terms">Nutzungsbedingungen</button> <span>und unsere</span> <button type="button" data-act="legal" data-v="privacy">Datenschutzerklärung</button><span>.</span></p>
     </div>`;
   } else {
     body = html`<div class="auth-form" data-key="auth-login">

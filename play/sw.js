@@ -1,5 +1,5 @@
 // Offline-Cache für die App unter /play/: startet ohne Internet, Updates werden im Hintergrund geladen.
-const CACHE = 'dartvader-play-v647';
+const CACHE = 'dartvader-play-v648';
 const ASSETS = [
   '/play/', '/play/index.html', '/play/manifest.webmanifest',
   '/dartvader-180.png', '/dartvader-512.png', '/dartvader.svg', '/favicon.ico',
