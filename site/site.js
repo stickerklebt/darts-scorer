@@ -4,7 +4,6 @@ import { metalBadge } from '../js/ui/svg.js';
 import { metal501, metalLight } from '../js/ui/metal501.js';
 import { cricketArt, bracketArt, micArt, personArt, titanDefs, metalBoard } from '../js/ui/titanart.js';
 import { heatBoard } from '../js/ui/board.js';
-import { legalContent } from '../js/legal-data.js';
 import { animPauseScan } from '../js/ui/animpause.js';
 
 const STAR_D = 'M100 8 C103 70 130 97 192 100 C130 103 103 130 100 192 C97 130 70 103 8 100 C70 97 97 70 100 8Z';
@@ -112,9 +111,6 @@ function hydrateSlots(root) {
 /* Sprache: der Server liefert die Seite schon fertig übersetzt (shared/site-i18n.js) – hier nur merken, damit die App
    (/play/) in derselben Sprache startet (App kennt de/en; nl → en) und / beim nächsten Besuch dieselbe Sprache wählt. */
 const PAGE_LANG = ['de', 'en', 'nl'].includes(document.documentElement.lang) ? document.documentElement.lang : 'en';
-const UI = {
-  close: { de: 'Schließen', en: 'Close', nl: 'Sluiten' },
-};
 function rememberLang(lang, cookie) {
   try {
     localStorage.setItem('darts.lang', lang);
@@ -267,39 +263,10 @@ function initCtaGuard(root) {
   root.querySelectorAll('.dvh-cta, .ap-t-close .ap-pill').forEach((el) => ctaObs.observe(el));
 }
 
-/* ---------- Legal Modal ---------- */
-let lastFocus = null;
-
-function openLegal(modalHost, kind, lang) {
-  lastFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-  const L = legalContent(kind, lang === 'de' ? 'de' : 'en');
-  modalHost.innerHTML = `<div class="scrim" data-act="closeModal">
-    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="legal-title">
-      <div class="legal">
-        <h3 id="legal-title">${L.title}</h3>
-        <div class="legal-body">${L.body}</div>
-      </div>
-      <div class="sbtns">
-        <button type="button" class="btn red" data-act="closeModal">${UI.close[lang] || UI.close.en}</button>
-      </div>
-    </div>
-  </div>`;
-  const closeBtn = modalHost.querySelector('button[data-act="closeModal"]');
-  closeBtn?.focus();
-}
-
-function closeLegal(modalHost) {
-  if (!modalHost.innerHTML) return;
-  modalHost.innerHTML = '';
-  if (lastFocus && lastFocus.isConnected) lastFocus.focus();
-  lastFocus = null;
-}
-
 /* ---------- Boot ---------- */
 function boot() {
   const root = document.getElementById('site-root');
-  const modalHost = document.getElementById('legal-modal');
-  if (!root || !modalHost) return;
+  if (!root) return;
 
   const reduced = Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
 
@@ -332,24 +299,11 @@ function boot() {
     const target = e.target instanceof Element ? e.target : null;
     if (!target) return;
 
-    // Klick direkt auf den Modal-Scrim schließt das Fenster
-    if (target.classList.contains('scrim') && target.dataset.act === 'closeModal') {
-      closeLegal(modalHost);
-      return;
-    }
-
     const btn = target.closest('[data-act]');
     if (!btn) return;
     const act = btn.getAttribute('data-act');
 
-    if (act === 'closeModal' && btn.tagName === 'BUTTON') {
-      closeLegal(modalHost);
-    } else if (act === 'legal') {
-      // Mit Modifier-Taste oder Mittelklick öffnet der echte Link (/impressum, /datenschutz, …) direkt im neuen Tab
-      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-      e.preventDefault();
-      openLegal(modalHost, btn.getAttribute('data-v') || 'imprint', currentLang);
-    } else if (act === 'lang') {
+    if (act === 'lang') {
       // echter Link auf /de/ /en/ /nl/ – nur die Wahl merken (Cookie für /), der Browser lädt die Seite
       const next = btn.getAttribute('data-v');
       if (['de', 'en', 'nl'].includes(next)) rememberLang(next, true);
@@ -357,10 +311,6 @@ function boot() {
       e.preventDefault();
       window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
     }
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && modalHost.innerHTML) closeLegal(modalHost);
   });
 }
 

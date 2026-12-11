@@ -72,6 +72,7 @@ test('Startseite: Server liefert je Sprache fertiges HTML, / verhandelt, /de →
     assert.equal((deFoot.match(/href="\/datenschutz"/g) || []).length, 1);
     assert.equal((deFoot.match(/href="\/nutzungsbedingungen"/g) || []).length, 1);
     assert.match(deFoot, /href="mailto:kontakt@dartvader\.pro"/);
+    assert.ok(!deHtml.includes('id="legal-modal"') && !deHtml.includes('data-act="legal"'), 'keine Rechtstext-Modals mehr auf der Website');
     assert.ok(!/\[[A-ZÄÖÜß .-]{3,}\]/.test(deFoot));
 
     // Niederländisch verlinkt bewusst auf die englischen Rechtstext-Seiten

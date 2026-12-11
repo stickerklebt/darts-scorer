@@ -2,7 +2,7 @@
    So sehen Besucher, Google und Social-Crawler sofort fertigen Text in ihrer Sprache (kein Umschalten im Browser, kein Flackern).
    Neue Texte auf der Startseite: Platzhalter {{schlüssel}} in site/index.html + Eintrag hier in ALLEN Sprachen (Test prüft das).
    Rein, ohne DOM – wird vom Server (server/src/static.js) und von Tests benutzt. */
-import { legalContent, legalHref, contactHref, hasOperatorMail } from './legal-data.js';
+import { legalContent, legalHref, contactHref } from './legal-data.js';
 
 export const SITE_LANGS = ['de', 'en', 'nl'];
 export const SITE_DEFAULT = 'en';
@@ -221,8 +221,7 @@ function langFlags(lang) {
 
 function contactLink(lang) {
   const label = esc(t('foot.contact', lang));
-  if (hasOperatorMail()) return `<a href="${esc(contactHref(lang))}">${label}</a>`;
-  return `<a href="${esc(legalHref('imprint', lang))}" data-act="legal" data-v="imprint">${label}</a>`;
+  return `<a href="${esc(contactHref(lang))}">${label}</a>`;
 }
 
 /** Vorlage füllen: {{schlüssel}} → Text (maskiert), dazu Spezialwerte. Unbekannte Schlüssel werfen. */
