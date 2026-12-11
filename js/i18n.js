@@ -41,6 +41,7 @@ export const DICT = {
   'Registrieren': 'Sign up', 'Postfach prüfen': 'Check your inbox', 'Spielername': 'Username', 'Demo ansehen': 'Try demo', 'Startseite': 'Home',
   'Falls ein Konto existiert, ist ein Einmal-Link unterwegs (60 Min. gültig).': 'If an account exists, a one-time link is on its way (valid for 60 min).',
   'Passwort (mind. 8 Zeichen)': 'Password (at least 8 chars)', 'Neues Passwort (mind. 8 Zeichen)': 'New password (at least 8 chars)',
+  'Ohne Konto · Demo mit Beispielspielen': 'No account · Demo with sample matches',
   'Andere Geräte abmelden': 'Sign out other devices', 'Andere Geräte abgemeldet': 'Other devices signed out', 'Keine anderen Geräte angemeldet': 'No other devices signed in',
 
   // Play

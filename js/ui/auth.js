@@ -69,11 +69,15 @@ export function authView() {
       ${err}
       <button class="btn red big" data-act="authLogin" ${busy}>${a.busy ? 'Moment …' : 'Anmelden'}</button>
       <button class="auth-sublink" data-act="authMode" data-v="forgot" type="button" ${busy}>Passwort vergessen?</button>
-      <button class="auth-try" data-act="simUser" type="button" ${busy}><b>Erst mal reinschauen</b><small>ohne Konto · ein Jahr Beispielspiele</small></button>
+      <div class="auth-sep" aria-hidden="true"><span></span></div>
+      <button class="auth-try" data-act="simUser" type="button" ${busy}><b>Erst mal reinschauen</b><small>Ohne Konto · Demo mit Beispielspielen</small></button>
     </div>`;
   }
 
   return String(html`<div class="stage auth auth-min">
+    <div class="auth-top">
+      <a class="auth-back" href="/" aria-label="Zurück zur Startseite"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 3.5L6 8l4.5 4.5"/></svg></a>
+    </div>
     <a class="auth-crest" href="/" aria-label="Dartvader – Zurück zur Startseite">${raw(crestLine({ size: 140 }))}</a>
     <section class="auth-card">${body}</section>
     <div class="auth-bottom">${raw(legalFoot())}</div>
