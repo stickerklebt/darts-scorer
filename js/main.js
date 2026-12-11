@@ -179,9 +179,11 @@ const TOUR = [
   { tab: 'stats', text: 'Hier siehst du deine Statistiken.' },
   { tab: 'friends', text: 'Hier findest du Freunde und Einstellungen.' },
 ];
+/* Lichtkreide: Strich mit leicht unruhiger, gezeichneter Kante (Störung verschiebt die Kante um wenige Pixel) */
+const CHALK = '<svg class="tour-defs" width="0" height="0" aria-hidden="true"><filter id="tourChalk" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter></svg>';
 const tourView = () => {
   const st = TOUR[ui.tour - 1];
-  return `<div class="tour-layer" data-act="tourNext" role="dialog" aria-label="Kurze Einführung"><div class="tour-cap"><b>${st.text}</b><small>Tippe zum Weiterfahren</small></div><i class="tour-arrow" aria-hidden="true"></i><i class="tour-ring" aria-hidden="true"></i></div>`;
+  return `<div class="tour-layer" data-act="tourNext" role="dialog" aria-label="Kurze Einführung"><div class="tour-cap"><b>${st.text}</b><small>Tippe zum Weiterfahren</small></div><i class="tour-arrow" aria-hidden="true"></i><i class="tour-frame" aria-hidden="true"></i><i class="tour-ring" aria-hidden="true"></i>${CHALK}</div>`;
 };
 /** Klassen am <html>: tour (Schritt läuft) · tour-zoom (Bereich herausgezoomt + Rahmen + Ring + Satz) · tour-hint (nach 5 s „Tippe zum Weiterfahren“) */
 function tourApply() {
@@ -214,6 +216,10 @@ function tourMeasure() {
     const tz = Math.max(0.46, Math.min(0.84, avail / Math.max(1, page.scrollHeight)));
     root.style.setProperty('--tz', String(tz));
     root.style.setProperty('--th', `${Math.round(avail / tz)}px`); // lange Seiten (Statistik): oben anschneiden statt winzig
+    // Lichtrahmen als eigenes Element genau um die verkleinerte Seite (aus den ungedrehten Maßen berechnet, nicht aus der laufenden Animation)
+    const app = document.getElementById('app')?.getBoundingClientRect() || { left: 0, top: 0 };
+    const w = page.offsetWidth, h = Math.min(page.scrollHeight, avail / tz);
+    for (const [k, v] of [['--fx', app.left + page.offsetLeft + (w - w * tz) / 2], ['--fy', app.top + page.offsetTop + 18], ['--fw', w * tz], ['--fh', h * tz]]) root.style.setProperty(k, `${Math.round(v)}px`);
   }
   if (tab) { // Ring genau um den Reiter, Pfeil über seiner Mitte
     const r = tab.getBoundingClientRect();
@@ -878,7 +884,7 @@ const actions = {
       sp.setAttribute('role', 'status');
       sp.setAttribute('aria-label', 'Dartvader Demo startet');
       // schlicht: das App-Logo und darunter der Name – kein Rot, kein Lichtstreif
-      sp.innerHTML = `<div class="ds-core"><img class="ds-icon" src="dartvader-512.png" alt="" width="512" height="512"><span class="ds-word">Dartvader</span></div>`;
+      sp.innerHTML = `<div class="ds-core">${crestLine({ size: 260 })}</div>`; // Stern + Name in Metall, wie das Start-Logo
       const done = () => {
         if (sp.dataset.bye) return;
         sp.dataset.bye = '1';
@@ -894,16 +900,20 @@ const actions = {
   /* Demo-Tour: Antippen irgendwo → nächster Schritt (Play → Stats → More → los geht's auf Play) */
   tourNext() {
     if (!ui.tour || ui.tourBusy) return;
-    ui.tourBusy = true; ui.tourZoom = false; ui.tourHint = false; clearTimeout(tourHintT);
-    tourApply(); // Rahmen und Ring blenden aus, Seite fährt wieder auf volle Größe
-    setTimeout(() => {
-      const next = ui.tour + 1;
-      if (next > 3) { ui.tour = null; ui.tourBusy = false; S.tab = 'play'; S.screen = 'home'; render(); window.scrollTo(0, 0); return; }
-      ui.tour = next; S.tab = TOUR[next - 1].tab; S.screen = 'home';
-      if (S.tab === 'stats') { S.statsPeriod = 'all'; S.statsSub = 'more'; } // Statistik: der rechte Unter-Reiter (Verläufe)
-      render(); window.scrollTo(0, 0); // unten wandert der leuchtende Reiter weiter
-      tourZoomIn(650);
-    }, 750);
+    ui.tourBusy = true; ui.tourHint = false; clearTimeout(tourHintT);
+    const next = ui.tour + 1;
+    if (next > 3) { // Ende: Rahmen weg, Seite fährt wieder ran, dann geht es auf Play los
+      ui.tourZoom = false; tourApply();
+      setTimeout(() => { ui.tour = null; ui.tourBusy = false; S.tab = 'play'; S.screen = 'home'; render(); window.scrollTo(0, 0); }, 750);
+      return;
+    }
+    // Rahmen und Zoom bleiben: oben gleitet die nächste Seite von rechts herein, unten wandert der Ring zum nächsten Reiter
+    ui.tour = next; S.tab = TOUR[next - 1].tab; S.screen = 'home';
+    if (S.tab === 'stats') { S.statsPeriod = 'all'; S.statsSub = 'more'; } // Statistik: der rechte Unter-Reiter (Verläufe)
+    render(); window.scrollTo(0, 0);
+    const page = document.querySelector('#app main.page');
+    if (page) { page.classList.remove('tour-slide'); void page.offsetWidth; page.classList.add('tour-slide'); }
+    tourZoomIn(700);
   },
   demoExit() {
     ui.modal = null; ui.showLogin = false; ui.auth = null; ui.toast = null;

@@ -235,7 +235,7 @@ export function promoView() {
       <h2 class="dvm-h">Wähl dein Spiel.</h2>
       <div class="dvm-stage">
         <button class="dvm-p dvm-l" data-act="simUser" aria-label="Partyspiele in der Demo ansehen"><span class="dvm-tab">Partyspiele</span><span class="dvm-card"><b class="dvm-name">Party<br>spiele</b><small class="dvm-meta">30+ Modi · Cricket · Killer</small></span></button>
-        <button class="dvm-p dvm-c" data-act="simUser" aria-label="501 in der Demo ansehen"><span class="dvm-tab">501 Classic</span><span class="dvm-card dvm-501">${metal501('Double Out')}</span></button>
+        <button class="dvm-p dvm-c" data-act="simUser" aria-label="501 in der Demo ansehen"><span class="dvm-tab">501 Klassisch</span><span class="dvm-card dvm-501">${metal501('Double Out')}</span></button>
         <button class="dvm-p dvm-r" data-act="simUser" aria-label="Turniere in der Demo ansehen"><span class="dvm-tab">Turniere</span><span class="dvm-card"><b class="dvm-name">Tur<br>niere</b><small class="dvm-meta">K.-o. gegen Bots</small></span></button>
         <div class="dvm-base" aria-hidden="true">${metalBoard()}</div>
       </div>

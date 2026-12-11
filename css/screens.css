@@ -5575,16 +5575,34 @@ html.no-motion .promo :is(.dvh-bob, .dvh-tilt, .dvh-gloss, .dvh-shadow, .dvm-car
    unten mittig ein kurzer Satz (nach 5 s „Tippe zum Weiterfahren“). Antippen: Rahmen weg, Seite fährt wieder ran, Reiter wechselt, nächste Seite zieht sich zurück. */
 html.tour, html.tour body { overflow: hidden; }
 html.tour #app main.page { transform-origin: 50% 0; transition: transform .75s cubic-bezier(.16, 1, .3, 1), box-shadow .45s ease, border-radius .45s ease; }
-html.tour.tour-zoom #app main.page { transform: translateY(18px) scale(var(--tz, .8)); border-radius: 22px; pointer-events: none; max-height: var(--th, none); overflow: hidden; background: #050505;
-  box-shadow: 0 0 0 2px #ffffff, 0 0 22px 6px rgba(255,255,255,.55), 0 0 70px 18px rgba(255,255,255,.18); }
+html.tour.tour-zoom #app main.page { transform: translateY(18px) scale(var(--tz, .8)); border-radius: 22px; pointer-events: none; max-height: var(--th, none); overflow: hidden; background: #050505; }
+/* Wechsel: nächste Seite gleitet im Rahmen von rechts herein (translate, damit der Zoom-transform unberührt bleibt) */
+html.tour #app main.page.tour-slide { animation: tourSlide .6s cubic-bezier(.16, 1, .3, 1) both; }
+@keyframes tourSlide { from { translate: 55% 0; opacity: 0; } }
 html.tour .subpop { display: none !important; }
 html.tour .tabs .tab { transition: opacity .4s ease; }
 html.tour.tour-zoom .tabs .tab:not(.on) { opacity: .28; }
 .tour-layer { position: fixed; inset: 0; z-index: 9000; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.tour-ring, .tour-cap, .tour-arrow { opacity: 0; transition: opacity .4s ease; }
-html.tour-zoom .tour-ring, html.tour-zoom .tour-cap, html.tour-zoom .tour-arrow { opacity: 1; transition-delay: .35s; }
-.tour-ring { position: fixed; left: calc(var(--rx) - 6px); top: calc(var(--ry) - 4px); width: calc(var(--rw) + 12px); height: calc(var(--rh) + 8px); border-radius: 14px; pointer-events: none;
-  box-shadow: 0 0 0 2px #ffffff, 0 0 16px 4px rgba(255,255,255,.6), 0 0 40px 10px rgba(255,255,255,.22); }
+.tour-frame, .tour-ring, .tour-cap, .tour-arrow { opacity: 0; }
+.tour-cap, .tour-arrow { transition: opacity .4s ease, left .6s cubic-bezier(.16, 1, .3, 1); }
+html.tour-zoom .tour-frame, html.tour-zoom .tour-ring, html.tour-zoom .tour-cap, html.tour-zoom .tour-arrow { opacity: 1; }
+/* Lichtkreide-Rahmen (Seite) und -Ring (Reiter): weicher Schein · Kreidestrich mit gezeichneter Kante · ein Lichtkomet läuft ringsum.
+   Lage per --fx/--fy/--fw/--fh bzw. --rx/--ry/--rw/--rh, gleitet beim Reiterwechsel weich mit. */
+@property --tra { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.tour-frame, .tour-ring { position: fixed; pointer-events: none; border-radius: 22px;
+  transition: opacity .4s ease, left .6s cubic-bezier(.16, 1, .3, 1), top .6s cubic-bezier(.16, 1, .3, 1), width .6s cubic-bezier(.16, 1, .3, 1), height .6s cubic-bezier(.16, 1, .3, 1);
+  box-shadow: 0 0 26px 6px rgba(255,255,255,.22), 0 0 70px 16px rgba(255,255,255,.08), inset 0 0 22px rgba(255,255,255,.12); }
+.tour-frame { left: calc(var(--fx) - 2px); top: calc(var(--fy) - 2px); width: calc(var(--fw) + 4px); height: calc(var(--fh) + 4px); }
+.tour-ring { left: calc(var(--rx) - 6px); top: calc(var(--ry) - 4px); width: calc(var(--rw) + 12px); height: calc(var(--rh) + 8px); border-radius: 15px; }
+.tour-frame::before, .tour-ring::before { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 2.4px solid rgba(255,255,255,.92); filter: url(#tourChalk) drop-shadow(0 0 3px #fff) drop-shadow(0 0 9px rgba(255,255,255,.7)); }
+.tour-frame::after, .tour-ring::after { content: ""; position: absolute; inset: -3px; border-radius: inherit; padding: 4px;
+  background: conic-gradient(from var(--tra), transparent 0deg 250deg, rgba(255,255,255,.35) 290deg, #ffffff 340deg, rgba(255,255,255,.95) 352deg, transparent 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  filter: blur(1.5px) drop-shadow(0 0 8px #fff) drop-shadow(0 0 18px rgba(255,255,255,.8)); animation: tourRun 3.4s linear infinite; }
+.tour-ring::after { animation-duration: 2.6s; }
+@keyframes tourRun { to { --tra: 360deg; } }
+html.tour-zoom .tour-frame, html.tour-zoom .tour-ring { animation: tourDraw .9s cubic-bezier(.16, 1, .3, 1) .2s backwards; }
+@keyframes tourDraw { from { opacity: 0; scale: 1.06; filter: blur(6px); } }
 .tour-cap { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 150px); translate: -50% 0; width: min(92vw, 420px);
   display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
 .tour-cap b { font-family: system-ui, -apple-system, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif; font-weight: 650; font-size: 21px; line-height: 1.25; color: #ffffff;
@@ -5596,7 +5614,7 @@ html.tour-hint .tour-cap small { opacity: 1; }
 .tour-arrow::after { content: ""; position: absolute; left: 50%; bottom: -2px; width: 9px; height: 9px; translate: -50% 0; rotate: 45deg;
   border-right: 2px solid #fff; border-bottom: 2px solid #fff; }
 @keyframes tourArrow { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
-@media (prefers-reduced-motion: reduce) { html.tour #app main.page, .tour-ring, .tour-cap, .tour-arrow { transition: none !important; animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { html.tour #app main.page, .tour-frame, .tour-ring, .tour-frame::after, .tour-ring::after, .tour-cap, .tour-arrow { transition: none !important; animation: none !important; } }
 
 /* Statistik am Handy (11.12.2026): Diagramm-Umschalter springt nicht mehr – alle Diagramme eines Kastens liegen in derselben Zelle,
    der Kasten ist so hoch wie das höchste, sichtbar ist nur das gewählte (weiches Überblenden). Titel am Handy mittig. */
