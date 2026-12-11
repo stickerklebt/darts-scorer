@@ -4,20 +4,20 @@
    zählt nicht in der Statistik). Teilnehmer werden über ihren Index in t.players angesprochen. */
 import { BOTS } from './bots.js';
 
-/** Average-Stufen in 5er-Schritten (< 30 bis < 80) + Alle Averages */
+/** Average-Stufen in 5er-Schritten (30er bis 80er Average) + All Average */
 export const CLASSES = [
-  { id: 'u30', name: '< 30', short: '< 30', cap: 30, lo: 18 },
-  { id: 'u35', name: '< 35', short: '< 35', cap: 35, lo: 22 },
-  { id: 'u40', name: '< 40', short: '< 40', cap: 40, lo: 26 },
-  { id: 'u45', name: '< 45', short: '< 45', cap: 45, lo: 30 },
-  { id: 'u50', name: '< 50', short: '< 50', cap: 50, lo: 34 },
-  { id: 'u55', name: '< 55', short: '< 55', cap: 55, lo: 38 },
-  { id: 'u60', name: '< 60', short: '< 60', cap: 60, lo: 42 },
-  { id: 'u65', name: '< 65', short: '< 65', cap: 65, lo: 46 },
-  { id: 'u70', name: '< 70', short: '< 70', cap: 70, lo: 50 },
-  { id: 'u75', name: '< 75', short: '< 75', cap: 75, lo: 54 },
-  { id: 'u80', name: '< 80', short: '< 80', cap: 80, lo: 58 },
-  { id: 'all', name: 'Alle Averages', short: 'ALL', cap: null, lo: 40 },
+  { id: 'u30', name: '30er Average', short: '30er', cap: 30, lo: 18 },
+  { id: 'u35', name: '35er Average', short: '35er', cap: 35, lo: 22 },
+  { id: 'u40', name: '40er Average', short: '40er', cap: 40, lo: 26 },
+  { id: 'u45', name: '45er Average', short: '45er', cap: 45, lo: 30 },
+  { id: 'u50', name: '50er Average', short: '50er', cap: 50, lo: 34 },
+  { id: 'u55', name: '55er Average', short: '55er', cap: 55, lo: 38 },
+  { id: 'u60', name: '60er Average', short: '60er', cap: 60, lo: 42 },
+  { id: 'u65', name: '65er Average', short: '65er', cap: 65, lo: 46 },
+  { id: 'u70', name: '70er Average', short: '70er', cap: 70, lo: 50 },
+  { id: 'u75', name: '75er Average', short: '75er', cap: 75, lo: 54 },
+  { id: 'u80', name: '80er Average', short: '80er', cap: 80, lo: 58 },
+  { id: 'all', name: 'All Average', short: 'All', cap: null, lo: 40 },
 ];
 /** Turnier-Modi für die quadratische Modus-Walze */
 export const MODES = [

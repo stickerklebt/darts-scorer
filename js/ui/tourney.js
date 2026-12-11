@@ -9,7 +9,7 @@ import { CLASSES, MODES, classOf, modeOf, capLabel, roundName, legsFor, myMatch,
 const bar = (back, title) => `<header class="bar pb-bar t-bar"><button class="sq" data-act="${back}" aria-label="Zurück">${icon('chevL', 2.6)}</button><span class="bar-title">${title}</span><span class="sq t-ph" aria-hidden="true"></span></header>`;
 const CUP_IC = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4.5a1.5 1.5 0 0 0 0 3H7"/><path d="M17 6h2.5a1.5 1.5 0 0 1 0 3H17"/><path d="M12 14v4"/><path d="M8.5 20h7"/></svg>';
 
-const AVG_ITEM = 168;  // Breite einer Average-Stufe in .tavg-car (muss zu CSS passen)
+const AVG_ITEM = 58;   // Zeilenhöhe im vertikalen Apple-Wecker-Zahlenrad (muss zu .tavg-i in CSS passen)
 const MODE_ITEM = 250; // Breite einer Modus-Karte in .tmode-car (wie Partyspiele .pcar)
 
 /** Metall-Artwork in der quadratischen Rauchglas-Kachel je Turnier-Modus */
@@ -34,7 +34,9 @@ export function tourneyLobbyView() {
     <button class="t-resume-go" data-act="tourneyRun" aria-label="Turnier fortsetzen">${icon('chevR', 2.4, 22)}</button>
   </div>` : '';
 
-  const avgItems = CLASSES.map((c, k) => `<button class="tavg-i ${k === ci ? 'on' : ''}" data-act="tAvgTap" data-v="${c.id}" data-i="${k}" aria-label="${esc(capLabel(c))}"><span class="tavg-num">${esc(c.short)}</span></button>`).join('');
+  const avgItems = CLASSES.map((c, k) => `<button class="tavg-i ${k === ci ? 'on' : ''}" data-act="tAvgTap" data-v="${c.id}" data-i="${k}" aria-label="${esc(c.name)}">
+    <span class="tavg-n">${c.cap ? c.cap : 'All'}</span><span class="tavg-u">${c.cap ? 'er Average' : 'Average'}</span>
+  </button>`).join('');
 
   const modeItems = MODES.map((m, k) => {
     const ask = ui.tConfirm === `${cls.id}:${m.id}`;
@@ -47,14 +49,12 @@ export function tourneyLobbyView() {
 
   return `${bar('home', 'Turniere')}<main class="page t-page t-lobby">
     ${resume}
-    <div class="tavg-wrap">
-      <button class="tcar-arrow l" data-act="tAvgStep" data-v="-1" aria-label="Niedrigerer Average" ${ci === 0 ? 'disabled' : ''}>${icon('chevL', 2.4, 22)}</button>
-      <div class="tavg-car" data-i="${ci}" tabindex="0" role="listbox" aria-label="Durchschnitt wählen">
+    <div class="tavg-drum-wrap">
+      <i class="tavg-band" aria-hidden="true"></i>
+      <div class="tavg-drum" data-i="${ci}" tabindex="0" role="listbox" aria-label="Average-Stufe wählen">
         <div class="tavg-track">${avgItems}</div>
       </div>
-      <button class="tcar-arrow r" data-act="tAvgStep" data-v="1" aria-label="Höherer Average" ${ci === CLASSES.length - 1 ? 'disabled' : ''}>${icon('chevR', 2.4, 22)}</button>
     </div>
-    <p class="tavg-cap">${capLabel(cls)}</p>
     <div class="tmode-wrap">
       <button class="tcar-arrow l" data-act="tModeStep" data-v="-1" aria-label="Vorheriger Modus" ${mi === 0 ? 'disabled' : ''}>${icon('chevL', 2.4, 26)}</button>
       <div class="tmode-car" data-i="${mi}" tabindex="0" role="listbox" aria-label="Turnier-Modus wählen">
@@ -65,9 +65,38 @@ export function tourneyLobbyView() {
   </main>`;
 }
 
-/* ---------------- Walzen-Steuerung (Average & Modus, wie Partyspiele .pcar) ---------------- */
+/* ---------------- Walzen-Steuerung: vertikales 3D-Zahlenrad (Apple-Wecker-Stil) + waagerechte Modus-Walze ---------------- */
 let onAvgPick = () => {}, onModePick = () => {};
-const wheelBusy = new WeakMap(), wheelSettle = new WeakMap();
+const wheelBusy = new WeakMap(), wheelSettle = new WeakMap(), lastDrumTick = new WeakMap();
+const PHONE = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
+let hapticEl = null;
+function drumTick() {
+  if (!PHONE) return;
+  if (navigator.vibrate) { navigator.vibrate(5); return; }
+  if (!hapticEl) {
+    hapticEl = document.createElement('label');
+    hapticEl.setAttribute('aria-hidden', 'true');
+    hapticEl.style.cssText = 'position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden;left:-10px;top:0';
+    const cb = document.createElement('input'); cb.type = 'checkbox'; cb.setAttribute('switch', ''); cb.tabIndex = -1;
+    hapticEl.appendChild(cb); document.body.appendChild(hapticEl);
+  }
+  hapticEl.click();
+}
+
+/** 3D-Zylinder-Optik wie beim Apple-Wecker: Mitte voll & scharf, oben/unten nach hinten gekrümmt */
+function shadeDrum(w) {
+  const mid = w.scrollTop + w.clientHeight / 2;
+  for (const el of w.querySelectorAll('.tavg-i')) {
+    const c = el.offsetTop + el.offsetHeight / 2;
+    const dy = (c - mid) / AVG_ITEM;
+    const ad = Math.abs(dy);
+    const deg = Math.max(-64, Math.min(64, -dy * 26));
+    const sc = Math.max(0.74, 1 - Math.min(1, ad / 2.5) * 0.24);
+    const op = Math.max(0.14, 1 - Math.min(1, ad / 1.85) * 0.82);
+    el.style.transform = `perspective(420px) rotateX(${deg.toFixed(1)}deg) scale(${sc.toFixed(3)})`;
+    el.style.opacity = op.toFixed(3);
+  }
+}
 
 function shadeWheel(w, itemW, sel) {
   const mid = w.scrollLeft + w.clientWidth / 2;
@@ -82,11 +111,11 @@ function shadeWheel(w, itemW, sel) {
 export function initTourneyWheels(pickAvg, pickMode) {
   if (pickAvg) onAvgPick = pickAvg;
   if (pickMode) onModePick = pickMode;
-  const aw = document.querySelector('.tavg-car');
+  const aw = document.querySelector('.tavg-drum');
   if (aw) {
     const target = Number(aw.dataset.i) * AVG_ITEM;
-    if (!wheelBusy.get(aw) && Math.abs(aw.scrollLeft - target) > 2) aw.scrollLeft = target;
-    shadeWheel(aw, AVG_ITEM, '.tavg-i');
+    if (!wheelBusy.get(aw) && Math.abs(aw.scrollTop - target) > 2) aw.scrollTop = target;
+    shadeDrum(aw);
   }
   const mw = document.querySelector('.tmode-car');
   if (mw) {
@@ -98,38 +127,45 @@ export function initTourneyWheels(pickAvg, pickMode) {
 
 document.addEventListener('scroll', (e) => {
   const w = e.target;
-  const isAvg = w.classList?.contains('tavg-car'), isMode = w.classList?.contains('tmode-car');
-  if (!isAvg && !isMode) return;
-  const itemW = isAvg ? AVG_ITEM : MODE_ITEM;
-  const sel = isAvg ? '.tavg-i' : '.tmode-i';
-  const max = (isAvg ? CLASSES.length : MODES.length) - 1;
-  wheelBusy.set(w, true);
-  requestAnimationFrame(() => shadeWheel(w, itemW, sel));
-  clearTimeout(wheelSettle.get(w));
-  wheelSettle.set(w, setTimeout(() => {
-    wheelBusy.set(w, false);
-    const k = Math.max(0, Math.min(max, Math.round(w.scrollLeft / itemW)));
-    if (k !== Number(w.dataset.i)) {
-      w.dataset.i = String(k);
-      if (isAvg) onAvgPick(CLASSES[k].id);
-      else onModePick(MODES[k].id);
-    }
-  }, 130));
+  if (w.classList?.contains('tavg-drum')) {
+    wheelBusy.set(w, true);
+    requestAnimationFrame(() => shadeDrum(w));
+    const cur = Math.max(0, Math.min(CLASSES.length - 1, Math.round(w.scrollTop / AVG_ITEM)));
+    if (lastDrumTick.has(w) && lastDrumTick.get(w) !== cur) drumTick();
+    lastDrumTick.set(w, cur);
+    clearTimeout(wheelSettle.get(w));
+    wheelSettle.set(w, setTimeout(() => {
+      wheelBusy.set(w, false);
+      const k = Math.max(0, Math.min(CLASSES.length - 1, Math.round(w.scrollTop / AVG_ITEM)));
+      if (k !== Number(w.dataset.i)) { w.dataset.i = String(k); onAvgPick(CLASSES[k].id); }
+    }, 130));
+    return;
+  }
+  if (w.classList?.contains('tmode-car')) {
+    wheelBusy.set(w, true);
+    requestAnimationFrame(() => shadeWheel(w, MODE_ITEM, '.tmode-i'));
+    clearTimeout(wheelSettle.get(w));
+    wheelSettle.set(w, setTimeout(() => {
+      wheelBusy.set(w, false);
+      const k = Math.max(0, Math.min(MODES.length - 1, Math.round(w.scrollLeft / MODE_ITEM)));
+      if (k !== Number(w.dataset.i)) { w.dataset.i = String(k); onModePick(MODES[k].id); }
+    }, 130));
+  }
 }, true);
 
-/** Antippen auf Average-Walze: Nachbar → dorthin scrollen */
+/** Antippen auf Zahlenrad: Zahl darüber/darunter dreht weich in die Mitte */
 export function tAvgTap(el) {
-  const w = el.closest('.tavg-car');
+  const w = el.closest('.tavg-drum');
   if (!w) return;
   const k = Number(el.dataset.i);
-  w.scrollTo({ left: k * AVG_ITEM, behavior: 'smooth' });
+  w.scrollTo({ top: k * AVG_ITEM, behavior: 'smooth' });
   onAvgPick(CLASSES[k].id);
 }
 export function tAvgStep(dir) {
-  const w = document.querySelector('.tavg-car');
+  const w = document.querySelector('.tavg-drum');
   if (!w) return;
-  const k = Math.max(0, Math.min(CLASSES.length - 1, Math.round(w.scrollLeft / AVG_ITEM) + dir));
-  w.scrollTo({ left: k * AVG_ITEM, behavior: 'smooth' });
+  const k = Math.max(0, Math.min(CLASSES.length - 1, Math.round(w.scrollTop / AVG_ITEM) + dir));
+  w.scrollTo({ top: k * AVG_ITEM, behavior: 'smooth' });
   onAvgPick(CLASSES[k].id);
 }
 /** Antippen auf Modus-Walze: Mitte → Turnier starten (true), Nachbar → dorthin drehen (false) */
@@ -151,31 +187,35 @@ export function tModeStep(dir) {
   onModePick(MODES[k].id);
 }
 
-/* Maus-Ziehen auf beiden Turnier-Walzen */
+/* Maus-Ziehen auf vertikalem Zahlenrad (y) und waagerechter Modus-Walze (x) */
 let tDrag = null;
 document.addEventListener('pointerdown', (e) => {
-  const w = e.target.closest?.('.tavg-car, .tmode-car');
+  const w = e.target.closest?.('.tavg-drum, .tmode-car');
   if (!w || e.pointerType === 'touch') return;
-  tDrag = { w, itemW: w.classList.contains('tavg-car') ? AVG_ITEM : MODE_ITEM, x: e.clientX, left: w.scrollLeft, moved: false, lastX: e.clientX, lastT: performance.now(), v: 0 };
+  const vert = w.classList.contains('tavg-drum');
+  tDrag = { w, vert, itemW: vert ? AVG_ITEM : MODE_ITEM, start: vert ? e.clientY : e.clientX, pos: vert ? w.scrollTop : w.scrollLeft, moved: false, last: vert ? e.clientY : e.clientX, lastT: performance.now(), v: 0 };
   w.style.scrollSnapType = 'none';
   w.classList.add('dragging');
 });
 document.addEventListener('pointermove', (e) => {
   if (!tDrag) return;
-  const dx = e.clientX - tDrag.x;
-  if (Math.abs(dx) > 4) tDrag.moved = true;
-  tDrag.w.scrollLeft = tDrag.left - dx;
+  const cur = tDrag.vert ? e.clientY : e.clientX;
+  const d = cur - tDrag.start;
+  if (Math.abs(d) > 4) tDrag.moved = true;
+  if (tDrag.vert) tDrag.w.scrollTop = tDrag.pos - d;
+  else tDrag.w.scrollLeft = tDrag.pos - d;
   const now = performance.now();
-  tDrag.v = (e.clientX - tDrag.lastX) / Math.max(1, now - tDrag.lastT); tDrag.lastX = e.clientX; tDrag.lastT = now;
+  tDrag.v = (cur - tDrag.last) / Math.max(1, now - tDrag.lastT); tDrag.last = cur; tDrag.lastT = now;
 });
 function endTDrag() {
   if (!tDrag) return;
-  const { w, itemW, v, moved } = tDrag;
+  const { w, vert, itemW, v, moved } = tDrag;
   tDrag = null;
   w.classList.remove('dragging');
-  const goal = Math.round((w.scrollLeft - v * 140) / itemW) * itemW;
+  const raw = vert ? w.scrollTop : w.scrollLeft;
+  const goal = Math.max(0, Math.round((raw - v * 140) / itemW) * itemW);
   w.style.scrollSnapType = '';
-  w.scrollTo({ left: Math.max(0, goal), behavior: 'smooth' });
+  w.scrollTo(vert ? { top: goal, behavior: 'smooth' } : { left: goal, behavior: 'smooth' });
   if (moved) { const stop = (ev) => { ev.stopPropagation(); ev.preventDefault(); }; document.addEventListener('click', stop, { capture: true, once: true }); setTimeout(() => document.removeEventListener('click', stop, true), 50); }
 }
 document.addEventListener('pointerup', endTDrag);
