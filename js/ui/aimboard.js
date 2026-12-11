@@ -152,20 +152,26 @@ export function aimLoupe(svg, x, y, clientX, clientY) {
     lp.querySelectorAll('.amark').forEach((n) => n.remove());
     document.body.appendChild(lp);
   }
-  // Handy: die Lupe steht groß oben über dem Bereich mit Rest und Karten (dort wird gerade nichts gebraucht) – stärker vergrößert
+  // Handy: die Lupe liegt als großer rechteckiger Kasten exakt über den beiden Spielerkarten oben (gleiche Position & Größe)
   const top = matchMedia('(pointer: coarse)').matches && document.querySelector('.game .duo, .game .rows');
+  const svgEl = lp.querySelector('svg');
   if (top) {
-    const r = top.getBoundingClientRect(), size = Math.round(Math.max(170, Math.min(r.height + 40, window.innerWidth - 32, 300)));
-    lp.classList.add('top'); lp.style.width = lp.style.height = `${size}px`;
-    lp.style.left = `${Math.round((window.innerWidth - size) / 2)}px`;
-    lp.style.top = `${Math.max(8, Math.round(r.top + r.height / 2 - size / 2))}px`;
+    const r = top.getBoundingClientRect();
+    const w = Math.max(200, Math.round(r.width)), h = Math.max(130, Math.round(r.height));
+    lp.classList.add('top');
+    lp.style.width = `${w}px`;
+    lp.style.height = `${h}px`;
+    lp.style.left = `${Math.round(r.left)}px`;
+    lp.style.top = `${Math.round(r.top)}px`;
+    const zh = ZOOM * 0.76, zw = zh * (w / h);
+    svgEl.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+    svgEl.setAttribute('viewBox', `${x - zw / 2} ${y - zh / 2} ${zw} ${zh}`);
   } else {
     const size = 156, above = clientY - size - 70 > 0;
     lp.style.left = `${Math.min(window.innerWidth - size - 6, Math.max(6, clientX - size / 2))}px`;
     lp.style.top = `${above ? clientY - size - 70 : clientY + 56}px`;
+    svgEl.setAttribute('viewBox', `${x - ZOOM / 2} ${y - ZOOM / 2} ${ZOOM} ${ZOOM}`);
   }
-  const z = top ? ZOOM * 0.8 : ZOOM;
-  lp.querySelector('svg').setAttribute('viewBox', `${x - z / 2} ${y - z / 2} ${z} ${z}`);
   const d = fieldAt(x, y);
   const t = lp.querySelector('.lp-t');
   t.textContent = fieldName(d);

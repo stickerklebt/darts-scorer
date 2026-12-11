@@ -12,7 +12,7 @@ const bar = (back, title) => `<header class="bar pb-bar t-bar"><button class="sq
 const CUP_IC = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4.5a1.5 1.5 0 0 0 0 3H7"/><path d="M17 6h2.5a1.5 1.5 0 0 1 0 3H17"/><path d="M12 14v4"/><path d="M8.5 20h7"/></svg>';
 
 const AVG_ITEM = 58;   // Zeilenhöhe im vertikalen Apple-Wecker-Zahlenrad (muss zu .tavg-i in CSS passen)
-const MODE_ITEM = 250; // Breite einer Modus-Karte in .tmode-car (wie Partyspiele .pcar)
+const MODE_ITEM = 300; // Breite einer Modus-Karte in .tmode-car (muss zu .tmode-i in screens.css passen)
 
 /** Artwork je Turnier-Modus: Cricket-Zeichen bzw. die Titan-501 der Play-Kachel mit „Double Out“/„Double In“ */
 function modeArt(m) {
@@ -22,29 +22,25 @@ function modeArt(m) {
 
 /** Übersicht: ggf. „Turnier fortsetzen“ mit Löschknopf, oben Average-Walze (< 30 … < 80 · ALL), darunter Modus-Walze */
 export function tourneyLobbyView() {
-  const t = S.tourney;
+  const open = [S.tourney, ...(S.parkedTourneys || [])].filter((t, i, a) => t && !t.done && a.findIndex((x) => x?.id === t.id) === i);
   const cls = classOf(ui.tCls || 'u40'), ci = CLASSES.indexOf(cls);
   const mode = modeOf(ui.tMode || '501'), mi = MODES.indexOf(mode);
   ui.tCls = cls.id; ui.tMode = mode.id;
 
-  const resume = t && !t.done ? `<div class="t-resume-wrap">
-    <button class="t-resume" data-act="tourneyRun"><span class="t-resume-ic" aria-hidden="true">${CUP_IC}</span><span class="ct"><b>Turnier fortsetzen</b><small><span>${esc(modeOf(t.mode).name)}</span> · <span>${esc(classOf(t.cls).name)}</span> · <span>${roundName(t.cur, t.rounds.length)}</span></small></span></button>
-    <button class="t-resume-del" data-act="tDel" aria-label="Turnier löschen" title="Turnier löschen">${icon('trash', 1.8, 20)}</button>
-    <button class="t-resume-go" data-act="tourneyRun" aria-label="Turnier fortsetzen">${icon('chevR', 2.4, 22)}</button>
-  </div>` : '';
+  const resume = open.length ? `<div class="t-resume-list">${open.map((t) => `<div class="t-resume-wrap" data-key="tr-${t.id}">
+    <button class="t-resume" data-act="tourneyRun" data-v="${t.id}"><span class="t-resume-ic" aria-hidden="true">${CUP_IC}</span><span class="ct"><b>${esc(modeOf(t.mode).name)} · ${esc(classOf(t.cls).short)}</b><small><span>Turnier fortsetzen</span> · <span>${roundName(t.cur, t.rounds.length)}</span></small></span></button>
+    <button class="t-resume-del" data-act="tDel" data-v="${t.id}" aria-label="Turnier löschen" title="Turnier löschen">${icon('trash', 1.8, 20)}</button>
+    <button class="t-resume-go" data-act="tourneyRun" data-v="${t.id}" aria-label="Turnier fortsetzen">${icon('chevR', 2.4, 22)}</button>
+  </div>`).join('')}</div>` : '';
 
   const avgItems = CLASSES.map((c, k) => `<button class="tavg-i ${k === ci ? 'on' : ''}" data-act="tAvgTap" data-v="${c.id}" data-i="${k}" aria-label="${esc(c.name)}">
     <span class="tavg-n">${c.cap ? c.cap : 'All'}</span><span class="tavg-u">${c.cap ? 'er Average' : 'Average'}</span>
   </button>`).join('');
 
-  const modeItems = MODES.map((m, k) => {
-    const ask = ui.tConfirm === `${cls.id}:${m.id}`;
-    return `<button class="tmode-i ${k === mi ? 'on' : ''} ${ask ? 'ask' : ''}" data-act="tModeTap" data-v="${m.id}" data-i="${k}" aria-label="${esc(m.name)}">
+  const modeItems = MODES.map((m, k) => `<button class="tmode-i ${k === mi ? 'on' : ''}" data-act="tModeTap" data-v="${m.id}" data-i="${k}" aria-label="${esc(m.name)}">
       <span class="tmode-tile">${modeArt(m)}</span>
       <b class="tmode-name">${esc(m.label || m.name)}</b>
-      ${ask ? '<em class="t-cls-ask">Laufendes Turnier ersetzen?</em>' : ''}
-    </button>`;
-  }).join('');
+    </button>`).join('');
 
   return `${bar('home', 'Turniere')}<main class="page t-page t-lobby">
     ${resume}

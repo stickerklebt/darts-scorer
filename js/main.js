@@ -271,15 +271,18 @@ function finish() {
   const m = S.current;
   m.endedAt = Date.now();
   archive(m);
-  if (m.tourney && S.tourney && S.tourney.id === m.tourney.id && !S.tourney.done) {
-    const mySide = m.sides.findIndex((sd) => sd.includes(S.mainId));
-    const won = mySide >= 0 && !!m.winners?.includes(mySide);
-    const my = m.game === 'x01' && mySide >= 0 ? X.legsWon(m, mySide) : (won ? 1 : 0);
-    const their = m.game === 'x01' && mySide >= 0 ? X.legsWon(m, 1 - mySide) : (won ? 0 : 1);
-    const myAvg = m.game === 'x01' && mySide >= 0 ? X.matchStats(m, { s: mySide }).avg : null;
-    const oppAvg = m.game === 'x01' && mySide >= 0 ? X.matchStats(m, { s: 1 - mySide }).avg : null;
-    recordMyMatch(S.tourney, { my, their, myAvg, oppAvg, won });
-    ui.tLast = `${S.tourney.id}-${m.tourney.r}`;
+  if (m.tourney) {
+    const t = activateTourney(m.tourney.id);
+    if (t && t.id === m.tourney.id && !t.done) {
+      const mySide = m.sides.findIndex((sd) => sd.includes(S.mainId));
+      const won = mySide >= 0 && !!m.winners?.includes(mySide);
+      const my = m.game === 'x01' && mySide >= 0 ? X.legsWon(m, mySide) : (won ? 1 : 0);
+      const their = m.game === 'x01' && mySide >= 0 ? X.legsWon(m, 1 - mySide) : (won ? 0 : 1);
+      const myAvg = m.game === 'x01' && mySide >= 0 ? X.matchStats(m, { s: mySide }).avg : null;
+      const oppAvg = m.game === 'x01' && mySide >= 0 ? X.matchStats(m, { s: 1 - mySide }).avg : null;
+      recordMyMatch(t, { my, their, myAvg, oppAvg, won });
+      ui.tLast = `${t.id}-${m.tourney.r}`;
+    }
   }
   queueConfirms(m);
   say(`${sideName(m.sides[m.winners[0]])} gewinnt`);
@@ -580,6 +583,33 @@ function parkCurrent() {
   if (!m || m.done || m.online) return;
   S.parked = [m, ...(S.parked || []).filter((x) => x.id !== m.id)].slice(0, MAX_OPEN - 1);
   S.current = null; ui.botMarks = {}; ui.botTurn = null; ui.aimPos = null;
+}
+/** Alle offenen (nicht abgeschlossenen) Turniere: aktives zuerst, bis zu 3 gleichzeitig */
+const openTourneys = () => [S.tourney, ...(S.parkedTourneys || [])].filter((t, i, a) => t && !t.done && a.findIndex((x) => x?.id === t.id) === i);
+function activateTourney(id) {
+  if (!id || S.tourney?.id === id) return S.tourney;
+  const list = [...(S.parkedTourneys || [])];
+  const idx = list.findIndex((x) => x && x.id === id);
+  if (idx < 0) return S.tourney;
+  const [picked] = list.splice(idx, 1);
+  if (S.tourney && !S.tourney.done) list.unshift(S.tourney);
+  S.parkedTourneys = list.filter((x) => x && !x.done && x.id !== picked.id).slice(0, MAX_OPEN - 1);
+  S.tourney = picked;
+  return picked;
+}
+function removeTourney(id) {
+  const list = (S.parkedTourneys || []).filter((x) => x && x.id !== id);
+  if (S.tourney?.id === id) S.tourney = list.shift() || null;
+  S.parkedTourneys = list;
+}
+function startNewTourney(cls, mode) {
+  if (openTourneys().length >= MAX_OPEN) { ui.modal = { type: 'tTooMany' }; render(); return; }
+  if (S.tourney && !S.tourney.done) {
+    S.parkedTourneys = [S.tourney, ...(S.parkedTourneys || []).filter((x) => x && !x.done && x.id !== S.tourney.id)].slice(0, MAX_OPEN - 1);
+  }
+  ui.tConfirm = null; ui.tLast = null; ui.tQuit = false;
+  S.tourney = newTourney({ cls, mode, size: 32, me: { id: S.mainId, name: nameOf(S.mainId), avg: myAvg501() } });
+  S.screen = 'tourneyRun'; render(); window.scrollTo(0, 0);
 }
 
 /* ---------------- Aktionen ---------------- */
@@ -1164,30 +1194,24 @@ const actions = {
     handle(throwOne(m, d.n, d.n === 0 ? 1 : d.m));
   },
   dartInput(el) { S.prefs.dartInput = el.dataset.v; render(); },
-  /* Turniere (Play › Turniere, js/tourney.js): Average-Walze + quadratische Modus-Walze (immer 32 Teilnehmer). */
+  /* Turniere (Play › Turniere, js/tourney.js): bis zu 3 Turniere gleichzeitig; Average-Walze + quadratische Modus-Walze (immer 32 Teilnehmer). */
   tourney() { S.screen = 'tourney'; ui.tConfirm = null; ui.tQuit = false; render(); window.scrollTo(0, 0); },
-  tourneyRun() { if (!S.tourney) { actions.tourney(); return; } S.screen = 'tourneyRun'; ui.tQuit = false; render(); window.scrollTo(0, 0); },
-  tDel() { if (!S.tourney) return; ui.modal = { type: 'tDel' }; render(); },
-  tDelForce() { S.tourney = null; ui.modal = null; ui.tConfirm = null; ui.tQuit = false; render(); toast('Turnier gelöscht'); },
+  tourneyRun(el) {
+    if (el?.dataset?.v) activateTourney(el.dataset.v);
+    if (!S.tourney) { actions.tourney(); return; }
+    S.screen = 'tourneyRun'; ui.tQuit = false; render(); window.scrollTo(0, 0);
+  },
+  tDel(el) { const id = el?.dataset?.v || S.tourney?.id; if (!id) return; ui.modal = { type: 'tDel', id }; render(); },
+  tDelForce() { removeTourney(ui.modal?.id || S.tourney?.id); ui.modal = null; ui.tConfirm = null; ui.tQuit = false; render(); toast('Turnier gelöscht'); },
   tAvgTap(el) { tAvgTap(el); },
   tAvgStep(el) { tAvgStep(Number(el.dataset.v)); },
   tModeStep(el) { tModeStep(Number(el.dataset.v)); },
   tModeTap(el) {
     if (!tModeTap(el)) return;
-    const cls = ui.tCls || 'u40', mode = el.dataset.v || ui.tMode || '501';
-    const key = `${cls}:${mode}`;
-    if (S.tourney && !S.tourney.done && ui.tConfirm !== key) { ui.tConfirm = key; render(); return; }
-    ui.tConfirm = null; ui.tLast = null; ui.tQuit = false;
-    S.tourney = newTourney({ cls, mode, size: 32, me: { id: S.mainId, name: nameOf(S.mainId), avg: myAvg501() } });
-    S.screen = 'tourneyRun'; render(); window.scrollTo(0, 0);
+    startNewTourney(ui.tCls || 'u40', el.dataset.v || ui.tMode || '501');
   },
   tStart(el) {
-    const cls = el.dataset.v || ui.tCls || 'u40', mode = ui.tMode || '501';
-    const key = `${cls}:${mode}`;
-    if (S.tourney && !S.tourney.done && ui.tConfirm !== key) { ui.tConfirm = key; render(); return; }
-    ui.tConfirm = null; ui.tLast = null; ui.tQuit = false;
-    S.tourney = newTourney({ cls, mode, size: 32, me: { id: S.mainId, name: nameOf(S.mainId), avg: myAvg501() } });
-    S.screen = 'tourneyRun'; render(); window.scrollTo(0, 0);
+    startNewTourney(el.dataset.v || ui.tCls || 'u40', ui.tMode || '501');
   },
   tPlay() {
     const t = S.tourney;
@@ -1220,7 +1244,7 @@ const actions = {
   tSimAll() { if (!S.tourney) return; playToEnd(S.tourney); ui.tQuit = false; render(); window.scrollTo(0, 0); },
   tQuit() {
     if (!ui.tQuit) { ui.tQuit = true; render(); return; }
-    S.tourney = null; ui.tQuit = false; S.screen = 'tourney'; render(); window.scrollTo(0, 0);
+    removeTourney(S.tourney?.id); ui.tQuit = false; S.screen = 'tourney'; render(); window.scrollTo(0, 0);
   },
   tAgain() {
     const t = S.tourney;
@@ -1228,7 +1252,7 @@ const actions = {
     S.tourney = newTourney({ cls: t.cls, mode: t.mode || '501', size: 32, me: { id: S.mainId, name: nameOf(S.mainId), avg: myAvg501() } });
     ui.tLast = null; ui.tQuit = false; render(); window.scrollTo(0, 0);
   },
-  tClose() { S.tourney = null; S.screen = 'tourney'; render(); window.scrollTo(0, 0); },
+  tClose() { removeTourney(S.tourney?.id); S.screen = 'tourney'; render(); window.scrollTo(0, 0); },
   partyBrowse(el) { S.screen = 'partyBrowse'; ui.partyEdit = false; ui.pbHi = el?.dataset?.hi || null; render(); window.scrollTo(0, 0); }, // data-hi: diesen Modus hervorheben (z. B. X01 aus dem Setup)
   partyAdd(el) { addTile(S.prefs, el.dataset.v); toast('Auf deinem Play-Reiter'); render(); },
   partyDel(el) { removeTile(S.prefs, el.dataset.v); render(); },

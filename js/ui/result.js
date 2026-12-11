@@ -98,7 +98,7 @@ export function resultView() {
       <button type="button" class="btn red big" data-act="demoSignup">Kostenloses Konto anlegen</button>
     </section>` : ''}
     <div class="result-btns">
-      ${m.tourney ? '<button class="btn red big" data-act="tourneyRun">Zurück zum Turnier</button>' : '<button class="btn red big" data-act="rematch">Revanche</button>'}
+      ${m.tourney ? `<button class="btn red big" data-act="tourneyRun" data-v="${esc(m.tourney.id || '')}">Zurück zum Turnier</button>` : '<button class="btn red big" data-act="rematch">Revanche</button>'}
       <button class="btn line big" data-act="home">Zur Übersicht</button>
       <button class="btn textonly" data-act="undo">Letzte Eingabe zurücknehmen</button>
     </div>

@@ -2,7 +2,7 @@
 import { renderDart } from './dartart.js';
 import { availableModes, statsModes, modeLabel } from '../../shared/stats.js';
 import { S, ui, nameOf } from '../store.js';
-import { classOf, roundName } from '../tourney.js';
+import { classOf, modeOf, roundName } from '../tourney.js';
 import { BOTS } from '../../shared/bots.js';
 import { avatar } from './avatar.js';
 import { icon, divider } from './svg.js';
@@ -10,7 +10,7 @@ import { pcVars } from './common.js';
 import * as G from '../party.js';
 import * as F from '../football.js';
 import { GAMES } from '../games.js';
-import { esc, seg, matchSummary, quickKey, isPhone } from './common.js';
+import { esc, seg, matchSummary, quickKey, lastKey, isPhone } from './common.js';
 import { auth, sync } from '../sync.js';
 import { USERNAME_MIN, USERNAME_MAX } from '../../shared/limits.js';
 import { dateStr } from './stats-view.js';
@@ -76,7 +76,7 @@ export function sheetView() {
         ${m.game === 'x01' ? `<button class="srow set-link ${voiceOn() ? 'on' : ''}" data-act="mic">${icon('mic', 1.9, 20)}<span class="lbl">Mikrofon<small>${voiceOn() ? 'an – Punkte ansagen' : 'Punkte ansagen statt tippen'}</small></span><span class="val">${voiceOn() ? 'An' : 'Aus'}</span></button>` : ''}
         ${m.game === 'x01' || m.game === 'cricket' ? `<button class="srow set-link ${ui.camLive ? 'on' : ''}" data-act="cam">${icon('cam', 1.9, 20)}<span class="lbl">Kamera<small>${ui.camLive ? 'erkennt die Darts' : 'Darts per Kamera erkennen'}</small></span>${icon('chevR', 2.4, 16)}</button>` : ''}
         ${m.game === 'x01' ? `<div class="srow col"><span class="lbl">Einzeldart-Eingabe</span>${seg('dartInput', 'v', [['keys', 'Tastatur'], ['board', 'Dartscheibe']], S.prefs.dartInput)}</div>` : ''}
-        ${tog('voice', 'Ansage')}${m.game === 'x01' ? tog('hints', 'Checkout-Hilfe') : ''}${tog('showAvg', 'Average anzeigen')}${m.game === 'x01' && m.opts.out === 'double' ? tog('showDbl', 'Doppelquote anzeigen', 'in diesem Spiel – neben Letzte und Average') : ''}${m.game === 'x01' || m.game === 'highscore' ? tog(quickKey(), 'Zahl-Vorschläge', 'deine häufigsten Aufnahmen über der Tastatur') : ''}
+        ${tog('voice', 'Ansage')}${m.game === 'x01' ? tog('hints', 'Checkout-Hilfe') : ''}${tog('showAvg', 'Average anzeigen')}${m.game === 'x01' && m.opts.out === 'double' ? tog('showDbl', 'Doppelquote anzeigen', 'in diesem Spiel – neben Letzte und Average') : ''}${tog(lastKey(), 'Letzte Aufnahme anzeigen')}${m.game === 'x01' || m.game === 'highscore' ? tog(quickKey(), 'Zahl-Vorschläge', 'deine häufigsten Aufnahmen über der Tastatur') : ''}
       </div>
       <div class="slist">${info.map(([a, b]) => `<div class="srow"><span class="lbl">${a}</span><span class="val">${b}</span></div>`).join('')}</div>
       <div class="sbtns"><button class="btn line" data-act="abort" style="color:var(--red);border-color:var(--red)">Spiel beenden</button><button class="btn red" data-act="closeModal">Fertig</button></div>`;
@@ -106,7 +106,7 @@ export function sheetView() {
   } else if (md.type === 'settings') {
     const u = auth.user;
     inner = `<h3>Einstellungen</h3><p>${S.profiles.length} Spieler · ${S.matches.length} gespeicherte Spiele</p>
-      <div class="slist sets">${tog('voice', 'Ansage')}${tog('botTalk', 'Bot-Sprüche', 'Bots sagen ab und zu etwas im Spiel')}${tog('hints', 'Checkout-Hilfe')}${tog('showAvg', 'Average im Spiel anzeigen')}${tog('showDbl', 'Doppelquote im Spiel anzeigen')}${tog(quickKey(), 'Zahl-Vorschläge im Spiel', `deine häufigsten Aufnahmen über der Tastatur${isPhone() ? ' · gilt für dein Handy' : ''}`)}
+      <div class="slist sets">${tog('voice', 'Ansage')}${tog('botTalk', 'Bot-Sprüche', 'Bots sagen ab und zu etwas im Spiel')}${tog('hints', 'Checkout-Hilfe')}${tog('showAvg', 'Average im Spiel anzeigen')}${tog('showDbl', 'Doppelquote im Spiel anzeigen')}${tog(lastKey(), 'Letzte Aufnahme im Spiel anzeigen', isPhone() ? 'gilt für dein Handy' : '')}${tog(quickKey(), 'Zahl-Vorschläge im Spiel', `deine häufigsten Aufnahmen über der Tastatur${isPhone() ? ' · gilt für dein Handy' : ''}`)}
         <div class="srow col"><span class="lbl">Sprache</span>${seg('lang', 'v', [['de', 'Deutsch'], ['en', 'English']], S.prefs.lang === 'en' ? 'en' : 'de')}</div>
         <div class="srow col"><span class="lbl">Lieblingsdoppel<small>Checkout-Vorschläge enden, wenn möglich, auf diesem Doppel</small></span>${seg('favDbl', 'v', [[16, 'D16'], [18, 'D18'], [20, 'D20']], S.prefs.favDbl || 20)}</div>
         <div class="srow col"><span class="lbl">Einzeldart-Eingabe</span>${seg('dartInput', 'v', [['keys', 'Tastatur'], ['board', 'Dartscheibe']], S.prefs.dartInput)}</div></div>
@@ -226,9 +226,12 @@ export function sheetView() {
     inner = `<h3>Spiel löschen?</h3><p>${dm ? matchSummary(dm) : ''}${dm?.online ? ` · endet auch bei ${esc(dm.online.other || 'deinem Freund')}` : ''}</p>
       <div class="sbtns"><button class="btn line" data-act="closeModal">Abbrechen</button><button class="btn red" data-act="discardForce">Löschen</button></div>`;
   } else if (md.type === 'tDel') {
-    const t = S.tourney;
-    inner = `<h3>Turnier löschen?</h3><p>${t ? `${esc(classOf(t.cls).name)} · ${roundName(t.cur, t.rounds.length)}` : ''}</p>
+    const t = [S.tourney, ...(S.parkedTourneys || [])].find((x) => x && x.id === md.id) || S.tourney;
+    inner = `<h3>Turnier löschen?</h3><p>${t ? `${esc(modeOf(t.mode).name)} · ${esc(classOf(t.cls).name)} · ${roundName(t.cur, t.rounds.length)}` : ''}</p>
       <div class="sbtns"><button class="btn line" data-act="closeModal">Abbrechen</button><button class="btn red" data-act="tDelForce">Löschen</button></div>`;
+  } else if (md.type === 'tTooMany') {
+    inner = `<h3>Du hast noch 3 Turniere offen</h3><p>Spiel eins davon zu Ende oder lösche eins oben in der Liste (Mülleimer) – dann kannst du ein neues starten.</p>
+      <div class="sbtns"><button class="btn red" data-act="closeModal">Verstanden</button></div>`;
   } else if (md.type === 'tooMany') {
     inner = `<h3>Du hast noch 3 Spiele offen</h3><p>Spiel eins davon zu Ende oder lösche eins auf der Play-Seite (Mülleimer) – dann kannst du ein neues starten.</p>
       <div class="sbtns"><button class="btn red" data-act="home">Zu den offenen Spielen</button><button class="btn line" data-act="closeModal">Abbrechen</button></div>`;

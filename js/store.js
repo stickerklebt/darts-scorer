@@ -21,7 +21,8 @@ const DEF = () => ({
   matches: [],                  // abgeschlossene Matches
   current: null,                // laufendes Match
   parked: [],
-  tourney: null,                // laufendes/letztes Turnier gegen Bots (js/tourney.js), nur lokal, zählt nicht in der Statistik
+  tourney: null,                // aktives/letztes Turnier gegen Bots (js/tourney.js), nur lokal, zählt nicht in der Statistik
+  parkedTourneys: [],           // weitere offene Turniere (bis zu 2 – zusammen mit tourney höchstens 3), nur lokal
   trash: [],                    // Papierkorb der Spielhistorie (gelöschte Spiele, 30 Tage, nur lokal)                   // weitere offene Matches (bis zu 2 – zusammen mit current höchstens 3), nur lokal
   lineup: [],                   // [{ id, team }]
   teamMode: false,
@@ -40,7 +41,7 @@ const DEF = () => ({
     cricket: { mode: 'points', rounds: 20 },
     football: { goal: 16, target: 3 },
   },
-  prefs: { voice: false, hints: true, dartInput: 'board', anim: true, ownCalls: true, showAvg: true, showDbl: true, quick: true, quickPhone: false, camAuto: true, camPlay: true, camDebug: false, motion: true, lang: startLang() },
+  prefs: { voice: false, hints: true, dartInput: 'board', anim: true, ownCalls: true, showAvg: true, showDbl: true, showLast: true, showLastPhone: false, quick: true, quickPhone: false, camAuto: true, camPlay: true, camDebug: false, motion: true, lang: startLang() },
   screen: 'home',
   tab: 'play',
   statsPid: null,

@@ -9,6 +9,9 @@ export const isPhone = () => typeof matchMedia === 'function' && matchMedia('(ma
 /** Pref-Schlüssel der Zahl-Vorschläge: am Handy eigener Schalter `quickPhone` (Standard aus), sonst `quick` (Standard an) */
 export const quickKey = () => (isPhone() ? 'quickPhone' : 'quick');
 export const quickOn = (prefs) => (isPhone() ? prefs.quickPhone === true : prefs.quick !== false);
+/** Pref-Schlüssel für „Letzte“ auf den Spielerkarten: am Handy standardmäßig aus, sonst an */
+export const lastKey = () => (isPhone() ? 'showLastPhone' : 'showLast');
+export const lastOn = (prefs) => (isPhone() ? prefs.showLastPhone === true : prefs.showLast !== false);
 export const fmt = (x, d = 1) => (x === null || x === undefined ? '–' : x.toFixed(d).replace('.', ','));
 /** Spielerfarbe als CSS-Variablen; Spieler 1 = Akzentfarbe (folgt dem Farb-Design, Bordeaux = #b3243f) */
 export const pcVars = (i) => `--pc:${i % 6 === 0 ? 'var(--accent)' : PLAYER_COLORS[i % 6]};--pi:${PLAYER_INK[i % 6]}`;
