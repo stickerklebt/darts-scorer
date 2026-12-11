@@ -39,7 +39,7 @@ a { color: inherit; text-decoration: none; touch-action: manipulation; }
 
 /* ---------- Sticky Frosted-Glass Sub-Nav ---------- */
 .ap-nav {
-  position: sticky; top: 0; z-index: 40; width: 100%;
+  position: sticky; top: 0; z-index: 60; width: 100%;
   padding-top: env(safe-area-inset-top, 0px);
   background: rgba(0, 0, 0, .74);
   -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
@@ -168,10 +168,10 @@ a { color: inherit; text-decoration: none; touch-action: manipulation; }
   gap: clamp(12px, 3vw, 44px); perspective: 1400px;
 }
 .promo .dvm-stage::before {
-  content: ""; position: absolute; left: 50%; top: 50%; width: 68%; height: 110%;
+  content: ""; position: absolute; left: 50%; top: 50%; width: 78%; height: 120%;
   translate: -50% -50%; z-index: 0; border-radius: 50%;
-  background: radial-gradient(ellipse, rgba(255, 255, 255, .07), transparent 64%);
-  filter: blur(34px); pointer-events: none;
+  background: radial-gradient(ellipse, rgba(255, 255, 255, .065) 0%, rgba(255, 255, 255, .02) 40%, transparent 72%);
+  pointer-events: none;
 }
 .promo .dvm-p {
   position: relative; z-index: 2; display: block; width: clamp(100px, 26vw, 300px); cursor: pointer;
@@ -205,7 +205,6 @@ a { color: inherit; text-decoration: none; touch-action: manipulation; }
   position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
   aspect-ratio: 1; border-radius: 18px; container-type: inline-size;
   border: 1px solid rgba(255, 255, 255, .22); isolation: isolate; overflow: hidden;
-  -webkit-backdrop-filter: blur(18px) saturate(110%); backdrop-filter: blur(18px) saturate(110%);
   background:
     linear-gradient(138deg, rgba(255, 255, 255, .11) 0%, rgba(255, 255, 255, .035) 33%, transparent 35%, transparent 74%, rgba(255, 255, 255, .045) 100%),
     radial-gradient(85% 60% at 24% 8%, rgba(255, 255, 255, .1), transparent 60%),
@@ -588,6 +587,7 @@ a { color: inherit; text-decoration: none; touch-action: manipulation; }
   .promo .dvm-slab i { transform: translateZ(calc(var(--z) * -1.4px)); }
 }
 @media (max-width: 520px) {
+  :root { --nav-h: 50px; }
   .ap-nav-in { height: 50px; }
   .ap-brand { font-size: 12.5px; letter-spacing: .16em; }
   .ap-nav-act { gap: 10px; }
@@ -618,7 +618,7 @@ a { color: inherit; text-decoration: none; touch-action: manipulation; }
   filter: drop-shadow(0 .005em 0 #8a8f97) drop-shadow(0 .005em 0 #5c6067) drop-shadow(0 .005em 0 #3a3d42)
     drop-shadow(0 .006em 0 #1c1d20) drop-shadow(0 .05em .05em rgba(0, 0, 0, .7));
 }
-@media (max-width: 600px) { .promo .dvh-w { animation: none; } } /* Handy: Filter nicht dauernd neu rechnen */
+/* (Handy-Performance-Overrides liegen gebündelt ganz unten am Ende der Datei) */
 
 /* ---------- Modus-Karten: echte Metallkante statt gleichmäßigem weißen Strich ---------- */
 .promo .dvm-card { border-color: transparent; box-shadow: 0 26px 60px rgba(0, 0, 0, .85); }
@@ -829,6 +829,7 @@ html.no-motion .promo .mic-body, html.no-motion .promo .mic-sh { animation: none
   transition: opacity .2s ease, transform .22s cubic-bezier(.4, 0, 1, 1);
 }
 .dv-ck[hidden] { display: none; }
+.dv-ck.is-auto { animation: dvCkIn .24s cubic-bezier(.16, 1, .3, 1) .4s backwards; }
 .dv-ck.is-closing { opacity: 0; transform: translateY(12px); pointer-events: none; }
 .dv-ck-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
 .dv-ck-h {
@@ -851,6 +852,8 @@ html.no-motion .promo .mic-body, html.no-motion .promo .mic-sh { animation: none
 .dv-ck-p {
   margin: 0; font-size: 14px; line-height: 1.5; color: rgba(245, 245, 247, .64);
 }
+.dv-ck-sub { display: none; margin: 2px 0 0; font-size: 11px; line-height: 1.3; color: rgba(245, 245, 247, .54); white-space: nowrap; }
+.dv-ck-sub a { color: rgba(245, 245, 247, .76); text-decoration: none; }
 .dv-ck-act { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
 .dv-ck-btn {
   height: 44px; padding: 0 16px; border-radius: 12px; border: 0;
@@ -878,33 +881,57 @@ html.no-motion .promo .mic-body, html.no-motion .promo .mic-sh { animation: none
   outline: 2px solid rgba(245, 245, 247, .65); outline-offset: 2px;
 }
 @keyframes dvCkIn { from { opacity: 0; transform: translateY(10px); } }
+@keyframes dvCkPillIn { from { opacity: 0; transform: translateY(-14px) scale(.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
 @keyframes dvCkSheetIn { from { opacity: 0; transform: translateY(100%); } to { opacity: 1; transform: translateY(0); } }
 @media (max-width: 600px) {
-  /* „Jetzt spielen“ & „Demo“ bleiben IMMER bedienbar: solange das kompakte Cookie-Sheet offen ist, rücken sie genau darüber */
-  .promo .dvh-foot { transition: bottom .3s cubic-bezier(.16, 1, .3, 1); }
-  html.ck-open .promo .dvh-foot { bottom: calc(var(--ck-h, 134px) + 12px); }
+  /* Handy: schwebende, schlanke 1-Zeilen-Kapsel (iOS-Toast-Stil) oben mit Luft zur Kopfzeile.
+     „Jetzt spielen“ & „Demo“ bleiben unten unberührt; Hero bleibt praktisch in voller Größe. */
+  html.ck-open .promo .dvh { padding-top: calc(var(--ck-h, 54px) + 18px); }
   .dv-ck {
-    left: 0; right: 0; bottom: 0; width: auto; border: 0;
-    padding: 14px max(16px, calc(env(safe-area-inset-right, 0px) + 14px)) calc(env(safe-area-inset-bottom, 0px) + 12px) max(16px, calc(env(safe-area-inset-left, 0px) + 14px));
-    border-radius: 20px 20px 0 0;
-    background: #16161a;
+    top: calc(env(safe-area-inset-top, 0px) + var(--nav-h, 52px) + 8px);
+    left: max(12px, env(safe-area-inset-left, 0px));
+    right: max(12px, env(safe-area-inset-right, 0px));
+    bottom: auto; width: auto; border: 0;
+    padding: 9px 10px 9px 14px;
+    border-radius: 18px;
+    background: #1a1a1f;
     -webkit-backdrop-filter: none; backdrop-filter: none;
-    box-shadow: 0 -10px 32px rgba(0, 0, 0, .65);
-    animation: dvCkSheetIn .3s cubic-bezier(.16, 1, .3, 1);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, .72);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    animation: dvCkPillIn .28s cubic-bezier(.16, 1, .3, 1);
   }
+  .dv-ck.is-auto { animation: dvCkPillIn .3s cubic-bezier(.16, 1, .3, 1) .35s backwards; }
   .dv-ck.is-closing {
-    opacity: 0; transform: translateY(100%);
-    transition: transform .22s cubic-bezier(.4, 0, 1, 1), opacity .18s ease;
+    opacity: 0; transform: translateY(-12px) scale(.97);
+    transition: transform .2s cubic-bezier(.4, 0, 1, 1), opacity .18s ease;
   }
-  .dv-ck-top { margin-bottom: 4px; gap: 8px; }
-  .dv-ck-h { font-size: 14px; line-height: 1.25; }
-  .dv-ck-link { font-size: 12.5px; }
-  .dv-ck-x { width: 28px; height: 28px; }
-  .dv-ck-p { font-size: 12.5px; line-height: 1.42; }
-  .dv-ck-act { gap: 8px; margin-top: 12px; }
-  .dv-ck-btn { height: 42px; padding: 0 12px; font-size: 14px; border-radius: 12px; }
+  .dv-ck-copy { min-width: 0; flex: 1 1 auto; }
+  .dv-ck-top { margin: 0; gap: 8px; }
+  .dv-ck-h { font-size: 12.5px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dv-ck-meta { display: none; }
+  .dv-ck-p { display: none; }
+  .dv-ck-sub { display: block; }
+  .dv-ck-act { display: flex; align-items: center; gap: 6px; margin-top: 0; flex: none; }
+  .dv-ck-btn { height: 34px; padding: 0 12px; font-size: 12.5px; border-radius: 999px; }
+
+  /* Beim erneuten Öffnen aus der Fußzeile („Cookie-Einstellungen“): volle Info + Schließen-Button */
+  .dv-ck[data-decided="1"] {
+    display: block; padding: 14px 16px 14px; border-radius: 18px;
+  }
+  .dv-ck[data-decided="1"] .dv-ck-top { margin-bottom: 5px; }
+  .dv-ck[data-decided="1"] .dv-ck-h { font-size: 14px; }
+  .dv-ck[data-decided="1"] .dv-ck-meta { display: inline-flex; }
+  .dv-ck[data-decided="1"] .dv-ck-p { display: block; font-size: 12.5px; line-height: 1.42; }
+  .dv-ck[data-decided="1"] .dv-ck-sub { display: none; }
+  .dv-ck[data-decided="1"] .dv-ck-act { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .dv-ck[data-decided="1"] .dv-ck-btn { height: 40px; font-size: 13.5px; border-radius: 12px; }
 }
-@media (max-height: 500px) and (pointer: coarse) {
+@media (max-width: 355px) {
+  .dv-ck { display: block; padding: 12px 14px; }
+  .dv-ck-act { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .dv-ck-btn { height: 36px; }
+}
+@media (min-width: 601px) and (max-height: 500px) and (pointer: coarse) {
   .dv-ck {
     left: 0; right: 0; bottom: 0; width: auto; border: 0;
     padding: 10px max(16px, calc(env(safe-area-inset-right, 0px) + 14px)) calc(env(safe-area-inset-bottom, 0px) + 10px) max(16px, calc(env(safe-area-inset-left, 0px) + 14px));
@@ -918,6 +945,22 @@ html.no-motion .promo .mic-body, html.no-motion .promo .mic-sh { animation: none
   .dv-ck-p { font-size: 12px; line-height: 1.35; }
   .dv-ck-act { margin-top: 8px; }
   .dv-ck-btn { height: 38px; font-size: 13.5px; }
+}
+/* ---------- Mobile-Performance (<= 600px): weniger 3D-Lagen & keine teuren Blur-/Drop-Shadow-Ketten ---------- */
+@media (max-width: 600px) {
+  .ap-nav { background: rgba(0, 0, 0, .92); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .promo .dvm, .promo .dvs, .promo .dvf, .promo .dvq { content-visibility: auto; contain-intrinsic-size: auto 620px; }
+  .promo .dvh-w { animation: none; }
+  .promo .dvh-t { filter: drop-shadow(0 .025em .035em rgba(0, 0, 0, .75)); }
+  .promo .dvm:not(.in) .dvm-p { translate: 0 32px; filter: none; }
+  .promo .dvs:not(.in) .dvs-board { translate: 0 32px; filter: none; }
+  .promo .dvm-p, .promo .dvs .dvs-board, .promo .dvs .dvs-copy { transition: opacity .55s ease, translate .65s cubic-bezier(.16, 1, .3, 1); }
+  .promo .dvm-slab i:nth-child(n+4), .promo .dvs-slab i:nth-child(n+5) { display: none; }
+  .promo .dvm-slab i { transform: translateZ(calc(var(--z) * -3.5px)); filter: none; }
+  .promo .dvs-slab i { transform: translateZ(calc(var(--z) * -3.8px)); }
+  .promo .dvm-card::after { animation: none; }
+  .promo .dvf-pt[data-o="1"], .promo .dvf-pt[data-o="-1"], .promo .dvf-pr.rn::after, .promo .mic-l.back { filter: none; }
+  .promo .dvf-pr.rn::after { opacity: .14; }
 }
 @media (prefers-reduced-motion: reduce) {
   .dv-ck, .promo .dvh-foot { animation: none; transition: none; }
