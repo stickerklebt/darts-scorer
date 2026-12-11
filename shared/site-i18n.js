@@ -2,6 +2,7 @@
    So sehen Besucher, Google und Social-Crawler sofort fertigen Text in ihrer Sprache (kein Umschalten im Browser, kein Flackern).
    Neue Texte auf der Startseite: Platzhalter {{schlüssel}} in site/index.html + Eintrag hier in ALLEN Sprachen (Test prüft das).
    Rein, ohne DOM – wird vom Server (server/src/static.js) und von Tests benutzt. */
+import { legalContent, legalHref, contactHref, hasOperatorMail } from './legal-data.js';
 
 export const SITE_LANGS = ['de', 'en', 'nl'];
 export const SITE_DEFAULT = 'en';
@@ -148,12 +149,17 @@ export const T = {
     en: 'Browser-based darts scorer with stats, bots, tournaments and over 30 party games. Free, with no ads.',
     nl: 'Darts scorer in de browser met statistieken, bots, toernooien en meer dan 30 partyspellen. Gratis & zonder reclame.',
   },
+  'foot.top': { de: 'Nach oben', en: 'Back to top', nl: 'Naar boven' },
+  'foot.insta.aria': { de: 'Dartvader auf Instagram', en: 'Dartvader on Instagram', nl: 'Dartvader op Instagram' },
   'foot.product': { de: 'Produkt', en: 'Product', nl: 'Product' },
-  'foot.account': { de: 'Anmelden / Konto anlegen', en: 'Sign in / create account', nl: 'Inloggen / account maken' },
+  'foot.modes': { de: 'Spielmodi', en: 'Game modes', nl: 'Spelmodi' },
+  'foot.stats': { de: 'Statistiken', en: 'Statistics', nl: 'Statistieken' },
+  'foot.features': { de: 'Funktionen', en: 'Features', nl: 'Functies' },
+  'foot.faq': { de: 'Häufige Fragen', en: 'FAQ', nl: 'Veelgestelde vragen' },
   'foot.lang': { de: 'Sprache', en: 'Language', nl: 'Taal' },
   'foot.legal': { de: 'Rechtliches', en: 'Legal', nl: 'Juridisch' },
-  'foot.imprint': { de: 'Impressum', en: 'Imprint', nl: 'Colofon' },
-  'foot.privacy': { de: 'Datenschutz', en: 'Privacy', nl: 'Privacy' },
+  'foot.imprint': { de: 'Impressum', en: 'Legal notice', nl: 'Colofon' },
+  'foot.privacy': { de: 'Datenschutz', en: 'Privacy policy', nl: 'Privacy' },
   'foot.terms': { de: 'Nutzungsbedingungen', en: 'Terms of use', nl: 'Gebruiksvoorwaarden' },
   'foot.contact': { de: 'Kontakt', en: 'Contact', nl: 'Contact' },
   'foot.rights': { de: '© 2026 Dartvader. Alle Rechte vorbehalten.', en: '© 2026 Dartvader. All rights reserved.', nl: '© 2026 Dartvader. Alle rechten voorbehouden.' },
@@ -213,9 +219,103 @@ function langFlags(lang) {
   return ['de', 'en'].map((l) => `<a class="ap-flag${l === lang ? ' on' : ''}" href="/${l}/" hreflang="${l}" lang="${l}" data-act="lang" data-v="${l}" aria-label="${LANG_NAME[l]}"${l === lang ? ' aria-current="true"' : ''}>${FLAG[l]}</a>`).join('');
 }
 
-/** Vorlage füllen: {{schlüssel}} → Text (maskiert), dazu {{lang}}, {{url}}, {{head}}, {{langs}}, {{flags}}. Unbekannte Schlüssel werfen. */
+function contactLink(lang) {
+  const label = esc(t('foot.contact', lang));
+  if (hasOperatorMail()) return `<a href="${esc(contactHref(lang))}">${label}</a>`;
+  return `<a href="${esc(legalHref('imprint', lang))}" data-act="legal" data-v="imprint">${label}</a>`;
+}
+
+/** Vorlage füllen: {{schlüssel}} → Text (maskiert), dazu Spezialwerte. Unbekannte Schlüssel werfen. */
 export function renderSite(template, lang) {
   if (!SITE_LANGS.includes(lang)) lang = SITE_DEFAULT;
-  const special = { lang, url: pageUrl(lang), head: headExtras(lang), langs: langLinks(lang), flags: langFlags(lang) };
+  const special = {
+    lang,
+    url: pageUrl(lang),
+    head: headExtras(lang),
+    langs: langLinks(lang),
+    flags: langFlags(lang),
+    'legal.imprint.href': esc(legalHref('imprint', lang)),
+    'legal.privacy.href': esc(legalHref('privacy', lang)),
+    'legal.terms.href': esc(legalHref('terms', lang)),
+    'foot.contact.link': contactLink(lang),
+  };
   return template.replace(/\{\{([a-z0-9.]+)\}\}/gi, (_, key) => (key in special ? special[key] : esc(t(key, lang))));
+}
+
+/** Eigenständige, ohne JavaScript nutzbare Rechtstext-Seite (/impressum, /datenschutz, /nutzungsbedingungen bzw. EN).
+    Bewusst mit noindex, nofollow versehen, damit private Betreiberangaben nicht in Suchmaschinen auftauchen. */
+export function renderLegalPage(kind, lang = 'de') {
+  const l = lang === 'de' ? 'de' : 'en';
+  const k = kind === 'privacy' ? 'privacy' : kind === 'terms' ? 'terms' : 'imprint';
+  const L = legalContent(k, l);
+  const path = legalHref(k, l);
+  const home = `/${l}/`;
+  const backLabel = l === 'de' ? 'Zurück zur Startseite' : 'Back to home';
+  const tabsAria = l === 'de' ? 'Rechtliche Hinweise' : 'Legal information';
+  const tabs = ['imprint', 'privacy', 'terms'].map((item) => {
+    const label = t(`foot.${item}`, l);
+    const active = item === k ? ' aria-current="page"' : '';
+    return `<a href="${esc(legalHref(item, l))}"${active}>${esc(label)}</a>`;
+  }).join('');
+  const switchFlags = ['de', 'en'].map((code) => {
+    const href = legalHref(k, code);
+    const on = code === l;
+    return `<a class="ap-flag${on ? ' on' : ''}" href="${esc(href)}" hreflang="${code}" lang="${code}" aria-label="${LANG_NAME[code]}"${on ? ' aria-current="true"' : ''}>${FLAG[code]}</a>`;
+  }).join('');
+
+  return `<!doctype html>
+<html lang="${l}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="${SITE_URL}${esc(path)}">
+<link rel="apple-touch-icon" href="/dartvader-180.png?v=t7">
+<link rel="icon" type="image/png" sizes="180x180" href="/dartvader-180.png?v=t7">
+<link rel="icon" href="/dartvader.svg?v=t7" type="image/svg+xml">
+<link rel="shortcut icon" href="/favicon.ico?v=t7">
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/site/site.css">
+<title>${esc(L.title)} – Dartvader</title>
+<meta name="description" content="${esc(L.desc)}">
+</head>
+<body>
+<div class="stage promo ap dv-legal-page">
+  <header class="ap-nav">
+    <div class="ap-wrap ap-nav-in">
+      <a class="ap-brand" href="${home}">
+        <svg class="ap-brand-ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1C12.48 9.28 14.72 11.52 23 12C14.72 12.48 12.48 14.72 12 23C11.52 14.72 9.28 12.48 1 12C9.28 11.52 11.52 9.28 12 1Z" fill="currentColor"/></svg>
+        <span>Dartvader</span>
+      </a>
+      <nav class="ap-nav-act" aria-label="${esc(t('nav.aria', l))}">
+        <span class="ap-flags" role="group" aria-label="${esc(t('foot.lang', l))}">${switchFlags}</span>
+        <a class="ap-nav-cta" href="/play/">${esc(t('nav.play', l))}</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="dv-legal-main">
+    <div class="dv-legal-wrap">
+      <a class="dv-legal-back" href="${home}">← ${esc(backLabel)}</a>
+      <nav class="dv-legal-tabs" aria-label="${esc(tabsAria)}">${tabs}</nav>
+      <h1 class="dv-legal-h">${esc(L.title)}</h1>
+      <article class="dv-legal-body">${L.body}</article>
+    </div>
+  </main>
+
+  <footer class="ap-foot dv-legal-foot">
+    <div class="ap-wrap">
+      <div class="ap-foot-bot">
+        <span>${esc(t('foot.rights', l))}</span>
+        <div class="ap-foot-lang" role="group" aria-label="${esc(t('foot.lang', l))}">
+          <a href="${esc(legalHref(k, 'de'))}" hreflang="de" lang="de"${l === 'de' ? ' aria-current="true"' : ''}>Deutsch</a>
+          <a href="${esc(legalHref(k, 'en'))}" hreflang="en" lang="en"${l === 'en' ? ' aria-current="true"' : ''}>English</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>
+</body>
+</html>`;
 }

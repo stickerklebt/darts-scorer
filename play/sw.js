@@ -1,12 +1,12 @@
 // Offline-Cache für die App unter /play/: startet ohne Internet, Updates werden im Hintergrund geladen.
-const CACHE = 'dartvader-play-v644';
+const CACHE = 'dartvader-play-v645';
 const ASSETS = [
   '/play/', '/play/index.html', '/play/manifest.webmanifest',
   '/dartvader-180.png', '/dartvader-512.png', '/dartvader.svg', '/favicon.ico',
   '/css/tokens.css', '/css/base.css', '/css/screens.css',
   '/fonts/league-gothic.woff2', '/fonts/cinzel.woff2', '/fonts/fell.woff2', '/fonts/fell-i.woff2',
   '/fonts/bodoni-moda.woff2', '/fonts/playfair.woff2',
-  '/shared/bots.js', '/shared/checkout.js', '/shared/dartspec.js', '/shared/limits.js', '/shared/site-i18n.js', '/shared/stats.js',
+  '/shared/bots.js', '/shared/checkout.js', '/shared/dartspec.js', '/shared/legal-data.js', '/shared/limits.js', '/shared/site-i18n.js', '/shared/stats.js',
   '/js/api.js', '/js/board-geometry.js', '/js/bot-ctrl.js', '/js/botsim.js', '/js/bruch.js', '/js/bulloff.js',
   '/js/calib-refine.js', '/js/calibration.js', '/js/caller-worklet.js', '/js/caller.js', '/js/cam-lazy.js', '/js/camera-link.js', '/js/camera.js', '/js/camfuse.js',
   '/js/cricket.js', '/js/dartscan.js', '/js/demo.js', '/js/demofriends.js',

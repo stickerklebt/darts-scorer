@@ -138,6 +138,11 @@ export function createApp({ config, db, log }) {
         res.end();
         return;
       }
+      if (/^\/(impressum|datenschutz|nutzungsbedingungen|imprint|privacy|terms)\/$/.test(url.pathname)) { // Rechtstext-Seiten kanonisch ohne Schrägstrich
+        res.writeHead(301, { Location: `${url.pathname.slice(0, -1)}${url.search}`, 'Cache-Control': 'no-cache' });
+        res.end();
+        return;
+      }
       if (url.pathname === '/play') {
         res.writeHead(301, { Location: `/play/${url.search}`, 'Cache-Control': 'no-cache' });
         res.end();

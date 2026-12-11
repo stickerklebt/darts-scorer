@@ -4495,6 +4495,11 @@ html.theme-light .auth-min .auth-sublink, html.theme-light .auth-min .auth-eye {
 .sheet .legal-body { text-align: left; max-height: min(62vh, 640px); overflow-y: auto; padding-right: 6px; overscroll-behavior: contain; }
 .sheet .legal-body h4 { margin: 18px 0 6px; font-family: var(--f-num); font-weight: 400; font-size: 14px; letter-spacing: .16em; text-transform: uppercase; color: #e6e9ee; }
 .sheet .legal-body p { margin: 0 0 8px !important; font-size: 15px !important; line-height: 1.55; color: #c9ced5 !important; text-align: left !important; }
+.sheet .legal-body ul { margin: 0 0 10px; padding-left: 18px; color: #c9ced5; font-size: 14.5px; line-height: 1.55; }
+.sheet .legal-body li { margin: 0 0 6px; }
+.sheet .legal-body strong { color: #eef0f3; font-weight: 600; }
+.sheet .legal-body a { color: #f5f5f7; text-decoration: underline; text-underline-offset: 3px; }
+.sheet .legal-body .legal-meta { margin-top: 16px !important; font-size: 13px !important; color: rgba(201, 206, 213, .6) !important; }
 
 /* ================= Partyspiele: Pfeile (Desktop) und „Alle Spiele“ mit Suche ================= */
 .pcar-wrap { position: relative; }

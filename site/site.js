@@ -345,12 +345,16 @@ function boot() {
     if (act === 'closeModal' && btn.tagName === 'BUTTON') {
       closeLegal(modalHost);
     } else if (act === 'legal') {
+      // Mit Modifier-Taste oder Mittelklick öffnet der echte Link (/impressum, /datenschutz, …) direkt im neuen Tab
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      e.preventDefault();
       openLegal(modalHost, btn.getAttribute('data-v') || 'imprint', currentLang);
     } else if (act === 'lang') {
       // echter Link auf /de/ /en/ /nl/ – nur die Wahl merken (Cookie für /), der Browser lädt die Seite
       const next = btn.getAttribute('data-v');
       if (['de', 'en', 'nl'].includes(next)) rememberLang(next, true);
     } else if (act === 'promoJump') {
+      e.preventDefault();
       window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
     }
   });

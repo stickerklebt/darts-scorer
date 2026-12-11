@@ -64,6 +64,43 @@ test('Startseite: Server liefert je Sprache fertiges HTML, / verhandelt, /de →
     assert.equal(r.headers.get('location'), '/en/');
     assert.equal((await fetch(`${base}/site/index.html`)).status, 404);
     assert.equal((await fetch(`${base}/fr/`)).status, 404);
+
+    // Footer hat keine Doppelungen mehr (Instagram 1×, Datenschutz/Nutzungsbedingungen je 1×) & echte Rechtstext-Links
+    const deHtml = await (await fetch(`${base}/de/`)).text();
+    const deFoot = /<footer[\s\S]*?<\/footer>/.exec(deHtml)?.[0] || '';
+    assert.equal((deFoot.match(/instagram\.com\/dartvader\.pro/g) || []).length, 1);
+    assert.equal((deFoot.match(/href="\/datenschutz"/g) || []).length, 1);
+    assert.equal((deFoot.match(/href="\/nutzungsbedingungen"/g) || []).length, 1);
+    assert.ok(!/\[[A-ZÄÖÜß .-]{3,}\]/.test(deFoot));
+
+    // Niederländisch verlinkt bewusst auf die englischen Rechtstext-Seiten
+    const nlHtml = await (await fetch(`${base}/nl/`)).text();
+    assert.match(nlHtml, /href="\/imprint"/);
+    assert.match(nlHtml, /href="\/privacy"/);
+    assert.match(nlHtml, /href="\/terms"/);
+
+    // Eigenständige Rechtstext-Seiten (DE & EN): noindex, nofollow, kein Platzhalter, Trailing-Slash → 301
+    for (const [path, lang, titleRe] of [
+      ['/impressum', 'de', /<h1>|<h1 class="dv-legal-h">Impressum<\/h1>/],
+      ['/datenschutz', 'de', /<h1 class="dv-legal-h">Datenschutz<\/h1>/],
+      ['/nutzungsbedingungen', 'de', /<h1 class="dv-legal-h">Nutzungsbedingungen<\/h1>/],
+      ['/imprint', 'en', /<h1 class="dv-legal-h">Legal notice<\/h1>/],
+      ['/privacy', 'en', /<h1 class="dv-legal-h">Privacy policy<\/h1>/],
+      ['/terms', 'en', /<h1 class="dv-legal-h">Terms of use<\/h1>/],
+    ]) {
+      const res = await fetch(`${base}${path}`);
+      assert.equal(res.status, 200, path);
+      assert.equal(res.headers.get('content-language'), lang, path);
+      assert.equal(res.headers.get('x-robots-tag'), 'noindex, nofollow', path);
+      const body = await res.text();
+      assert.match(body, /<meta name="robots" content="noindex, nofollow">/);
+      assert.match(body, titleRe);
+      assert.ok(!/\[VORNAME|\[STRASSE|\[PLZ|\[E-MAIL/.test(body), `Platzhalter in ${path}`);
+
+      const redir = await fetch(`${base}${path}/`, { redirect: 'manual' });
+      assert.equal(redir.status, 301, `${path}/`);
+      assert.equal(redir.headers.get('location'), path, `${path}/`);
+    }
   } finally {
     await new Promise((ok) => { app.close(); srv.close(() => { db.close(); ok(); }); });
   }

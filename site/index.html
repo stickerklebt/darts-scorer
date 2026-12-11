@@ -155,8 +155,8 @@
       </div>
     </section>
 
-    <section class="ap-tile ap-t-close">
-      <h2 class="ap-t-h">{{close.h}}</h2>
+    <section class="ap-tile ap-t-close" aria-labelledby="close-h">
+      <h2 class="ap-t-h" id="close-h">{{close.h}}</h2>
       <p class="ap-t-sub">{{close.sub}}</p>
       <div class="ap-t-links"><a class="ap-pill" href="/play/">{{cta.play}}</a></div>
     </section>
@@ -166,42 +166,35 @@
     <div class="ap-wrap">
       <div class="ap-foot-grid">
         <div class="ap-foot-brand">
-          <span class="ap-foot-logo">
+          <a class="ap-foot-logo" href="#pr-top" data-act="promoJump" aria-label="Dartvader – {{foot.top}}">
             <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1C12.48 9.28 14.72 11.52 23 12C14.72 12.48 12.48 14.72 12 23C11.52 14.72 9.28 12.48 1 12C9.28 11.52 11.52 9.28 12 1Z" fill="currentColor"/></svg>
             <b>Dartvader</b>
-          </span>
+          </a>
           <p class="ap-foot-desc">{{foot.desc}}</p>
-          <a class="ap-insta" href="https://www.instagram.com/dartvader.pro" target="_blank" rel="noopener noreferrer">
+          <a class="ap-insta" href="https://www.instagram.com/dartvader.pro" target="_blank" rel="noopener noreferrer" aria-label="{{foot.insta.aria}} (@dartvader.pro)">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".9" fill="currentColor" stroke="none"/></svg>
             <span>@dartvader.pro</span>
           </a>
         </div>
-        <div class="ap-foot-col">
-          <h4>{{foot.product}}</h4>
+        <nav class="ap-foot-col" aria-labelledby="foot-product-h">
+          <h3 id="foot-product-h">{{foot.product}}</h3>
           <a href="/play/">{{cta.play}}</a>
-          <a href="/play/">{{foot.account}}</a>
-          <div class="ap-foot-lang" role="group" aria-label="{{foot.lang}}">{{langs}}</div>
-        </div>
-        <div class="ap-foot-col">
-          <h4>{{foot.legal}}</h4>
-          <button type="button" data-act="legal" data-v="imprint">{{foot.imprint}}</button>
-          <button type="button" data-act="legal" data-v="privacy">{{foot.privacy}}</button>
-          <button type="button" data-act="legal" data-v="terms">{{foot.terms}}</button>
-        </div>
-        <div class="ap-foot-col">
-          <h4>Community</h4>
-          <a href="https://www.instagram.com/dartvader.pro" target="_blank" rel="noopener noreferrer">Instagram (@dartvader.pro)</a>
-          <button type="button" data-act="legal" data-v="imprint">{{foot.contact}}</button>
-        </div>
+          <a href="#pr-modes">{{foot.modes}}</a>
+          <a href="#pr-stats">{{foot.stats}}</a>
+          <a href="#pr-features">{{foot.features}}</a>
+          <a href="#pr-faq">{{foot.faq}}</a>
+        </nav>
+        <nav class="ap-foot-col" aria-labelledby="foot-legal-h">
+          <h3 id="foot-legal-h">{{foot.legal}}</h3>
+          <a href="{{legal.imprint.href}}" data-act="legal" data-v="imprint">{{foot.imprint}}</a>
+          <a href="{{legal.privacy.href}}" data-act="legal" data-v="privacy">{{foot.privacy}}</a>
+          <a href="{{legal.terms.href}}" data-act="legal" data-v="terms">{{foot.terms}}</a>
+          {{foot.contact.link}}
+        </nav>
       </div>
       <div class="ap-foot-bot">
         <span>{{foot.rights}}</span>
-        <div class="ap-foot-mini">
-          <button type="button" data-act="legal" data-v="imprint">{{foot.imprint}}</button>
-          <button type="button" data-act="legal" data-v="privacy">{{foot.privacy}}</button>
-          <button type="button" data-act="legal" data-v="terms">{{foot.terms}}</button>
-          <a href="https://www.instagram.com/dartvader.pro" target="_blank" rel="noopener noreferrer">Instagram</a>
-        </div>
+        <div class="ap-foot-lang" role="group" aria-label="{{foot.lang}}">{{langs}}</div>
       </div>
     </div>
   </footer>

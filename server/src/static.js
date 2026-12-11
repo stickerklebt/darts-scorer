@@ -2,8 +2,10 @@
    server/, tests/, tools/, .git usw. werden nie ausgeliefert, auch wenn sie im Ordner liegen. */
 import { stat, access, readFile } from 'node:fs/promises';
 import { createReadStream, constants as FS } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { join, normalize, extname, sep } from 'node:path';
-import { renderSite, pickLang, cookieLang, SITE_LANGS } from '../../shared/site-i18n.js';
+import { renderSite, renderLegalPage, pickLang, cookieLang, SITE_LANGS } from '../../shared/site-i18n.js';
+import { LEGAL_ROUTES } from '../../shared/legal-data.js';
 
 /** Explizit gemappte Einzelrouten (Website unter /, PWA-App unter /play/, SEO-Dateien und Service Worker) */
 const EXACT = new Map([
@@ -58,6 +60,22 @@ export function createStatic(appDir) {
     if (rel.includes('\0') || rel.split('/').some((p) => p === '..' || p.startsWith('.'))) return false;
 
     if (SITE_PAGES.has(rel)) return serveSite(req, res, rel);
+    if (Object.hasOwn(LEGAL_ROUTES, rel)) {
+      const { kind, lang } = LEGAL_ROUTES[rel];
+      const body = Buffer.from(renderLegalPage(kind, lang));
+      const etag = `W/"${createHash('sha1').update(body).digest('hex').slice(0, 16)}"`;
+      const headers = {
+        'Content-Type': 'text/html; charset=utf-8',
+        'Cache-Control': 'no-cache',
+        'Content-Language': lang,
+        'X-Robots-Tag': 'noindex, nofollow',
+        ETag: etag,
+      };
+      if (req.headers['if-none-match'] === etag) { res.writeHead(304, headers); res.end(); return true; }
+      res.writeHead(200, { ...headers, 'Content-Length': body.length });
+      res.end(req.method === 'HEAD' ? undefined : body);
+      return true;
+    }
     if (rel === 'site/index.html') return false; // nur die Vorlage mit {{…}} – nie roh ausliefern
 
     let target, type, cache, swScope;
