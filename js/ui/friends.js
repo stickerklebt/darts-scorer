@@ -99,8 +99,10 @@ export function friendsView() {
     ${out.length ? `<h2 class="mc-h">Gesendete Anfragen</h2>
       <div class="slist">${out.map((x) => `<div class="srow">${chip(x.username)}<span class="lbl">${esc(x.username)}<small>wartet auf Antwort</small></span>
         <button class="btn line sm-btn" data-act="friendCancel" data-v="${esc(x.id)}">Zurückziehen</button></div>`).join('')}</div>` : ''}`;
-  const search = me?.demo ? '' : `<h2 class="mc-h">Freund hinzufügen</h2>
-    <input id="friendSearch" class="field search" value="${esc(ui.fsearch?.q || '')}" placeholder="Namen suchen …" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search">
+  const addFriend = `<div class="mc-add">
+      <span class="mc-add-ic" aria-hidden="true">${icon('plus', 2.4, 18)}</span>
+      <input id="friendSearch" class="mc-add-in" value="${esc(ui.fsearch?.q || '')}" placeholder="Freund hinzufügen …" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search">
+    </div>
     ${searchRows()}`;
   return `<main class="page friends backstage more-clean">
     ${myBanner(me?.username || '')}
@@ -109,11 +111,14 @@ export function friendsView() {
       <button class="btn line sm-btn" data-act="inviteNo" data-v="${esc(v.id)}">Ablehnen</button><button class="btn red sm-btn" data-act="inviteYes" data-v="${esc(v.id)}">Spielen</button></div>`).join('')}</div>` : ''}
     <h2 class="mc-h">Deine Freunde</h2>
     ${list}
+    ${addFriend}
     ${reqs}
-    ${search}
     ${confirmBlock()}
     ${camBlock()}
-    <button class="mc-settings" data-act="settings">${icon('gear', 1.8, 24)}<span>Einstellungen</span></button>
+    <div class="mc-grid">
+      <button class="mc-tile" data-act="callerOpen"><span class="mc-tile-ic" aria-hidden="true">${icon('mic', 1.9, 24)}</span><span class="mc-tile-l">Eigener Caller</span></button>
+      <button class="mc-tile" data-act="settings"><span class="mc-tile-ic" aria-hidden="true">${icon('gear', 1.8, 24)}</span><span class="mc-tile-l">Einstellungen</span></button>
+    </div>
     ${legalFoot()}
   </main>`;
 }

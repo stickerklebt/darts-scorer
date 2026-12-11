@@ -717,3 +717,6 @@ Offen: E-Mail-Bestätigung.
   Statistik-Abschnitt nur noch die Heatmap-Scheibe (mittig, stärker nach hinten gekippt, Chromring `.dvs-bezel`, Glanz) – ohne „Deine Quote …“/„Und viele mehr“.
   Statt Viererpack mit Handys: `.dvf` im Apple-Stil – „30+ Partyspiele.“, Metall-Mikrofon (`micArt`) „Sei dein eigener Caller. / Nimm deine eigene 180 auf.“, „Spiele gegen Freunde.“.
   Danach Kurz gefragt · Kostenlos. Werbefrei. · Fußzeile gedämpft (wenig Kontrast). Keine Leuchtstriche zwischen den Abschnitten.
+- **Antigravity-Stand übernommen (11.12.2026, 8 Commits, gilt für Startseite/More/Turniere vor älteren Notizen)**: Startseite in Antigravitys Fassung (Rauchglas-Karten Cricket/501/Turnierbaum + Satz,
+  Heatmap mit „Deine Quote für jedes Doppel“, Feature-Bereich 30+ Partyspiele · Eigener Caller · Spiel gegen Freunde, kein FAQ), Fußzeile gedämpft; More mit „Freund hinzufügen“ unter den Freunden
+  und zwei Bordeaux-Kästen Eigener Caller · Einstellungen; Turniere mit 3D-Zahlenrad (Average-Klassen) und Rauchglas-Modus-Walze; Spielende GEWONNEN/VERLOREN; Handy-Feinschliff.

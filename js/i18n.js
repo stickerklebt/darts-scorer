@@ -421,8 +421,14 @@ export const DICT = {
   'Wähl dein Spiel.': 'Pick your game.', '30+ Modi · Cricket · Killer': '30+ modes · Cricket · Killer', 'K.-o. gegen Bots': 'Knockout vs bots', 'spiele': 'games', 'Tur': 'Tourna', 'niere': 'ments', 'Partyspiele in der Demo ansehen': 'See party games in the demo', '501 in der Demo ansehen': 'See 501 in the demo', 'Turniere in der Demo ansehen': 'See tournaments in the demo',
   'Hier wählst du deinen Spielmodus.': 'Pick your game mode here.', 'Hier siehst du deine Statistiken.': 'Your stats live here.', 'Hier findest du Freunde und Einstellungen.': 'Friends and settings are here.', 'Tippen zum Weiter': 'Tap to continue', 'Kurze Einführung': 'Quick tour',
   'Tippe zum Weiterfahren': 'Tap to continue',
-  'Deine Quote': 'Your rate', 'für jedes': 'on every', 'Doppel.': 'double.', 'Und viele mehr.': 'And much more.',
-  'Partyspiele.': 'Party games.', 'Sei dein eigener Caller.': 'Be your own caller.', 'Nimm deine eigene 180 auf.': 'Record your own 180.', 'Spiele gegen Freunde.': 'Play against friends.', 'Doppel-Heatmap: für jedes Doppel deine Quote': 'Doubles heatmap: your rate on every double',
+  'Deine Quote': 'Your rate', 'für': 'for', 'jedes': 'every', 'Doppel.': 'double.', 'Und viele mehr.': 'And much more.',
+  'Sei dein eigener Caller.': 'Be your own caller.', 'Nimm deine 180 auf – deine eigene Stimme ruft jeden Wurf an.': 'Record your 180 – your own voice calls every throw.',
+  'Wähle dein Spiel.': 'Pick your game.', 'Von schnellen Partyspielen über klassisches 501 bis hin zu kompletten 32er-Turnieren – jeder Modus, ein Board.': 'From quick party games and classic 501 to full 32-player tournaments – every mode, one board.',
+  'Spiel gegen Freunde.': 'Play against friends.', 'Fordere deine Freunde live online heraus – jeder wirft an seinem eigenen Board, die App zählt in Echtzeit mit. Vergleicht eure Averages, Doppelquoten und Bestleistungen direkt im Profil.': 'Challenge your friends live online – everyone throws at their own board while the app scores in real time. Compare averages, checkout rates and personal bests right in your profile.',
+  'Cricket, Shanghai, Killer, Fußball, Bob’s 27 und mehr – alles direkt spielbar.': 'Cricket, Shanghai, Killer, Football, Bob’s 27 and more – ready to play.',
+  'Cricket in der Demo ansehen': 'See Cricket in the demo',
+  'Freund hinzufügen …': 'Add friend …', 'In der Demo nicht verfügbar – melde dich an, um Freunde zu suchen.': 'Not available in the demo – sign in to search for friends.',
+  'Geschafft': 'Finished', 'Sieger:': 'Winner:',
 };
 
 /** Texte mit Zahlen/Namen */

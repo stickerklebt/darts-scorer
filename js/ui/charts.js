@@ -133,7 +133,7 @@ export function legCurveChart(points) {
       <text x="${x(i)}" y="${r1(y(p.avg) - (top ? 11 : 8))}" class="bv pc${top ? ' top' : ''}" text-anchor="middle">${Math.round(p.avg)}</text>
       <text x="${x(i)}" y="${H2 - pad.b + 14}" class="ax" text-anchor="middle">${p.n}.</text>`;
   }).join('');
-  const crop = `${pad.l - 8} ${pad.t - 20} ${iw + 16} ${ih + 26}`;
+  const crop = `${pad.l - 14} ${pad.t - 20} ${iw + 28} ${ih + 26}`;
   return `<svg class="chart" viewBox="${crop}" data-crop="${crop}" data-full="12 0 ${W - 12} ${H2}" role="img">
     ${g}
     <defs><linearGradient id="avgInk${++gid}" x1="0" x2="1" y1="0" y2="0">${AVG_INK}</linearGradient></defs>
