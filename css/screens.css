@@ -5648,3 +5648,44 @@ body .lgbar .lgt.hot .lgi, body .lgbar .lgt.hot .ic { transform: scale(1.12); }
 body .lgbar .lgt:active:not(.on) :is(.lgi, .ic) { transform: scale(.92); }
 @media (hover: hover) and (pointer: fine) { body .lgbar .lgt:not(.on):hover :is(.lgi, .ic) { transform: scale(1.06); } body nav.tabs.lg .tab:not(.on):hover > span { color: #e9ecf0 !important; -webkit-text-fill-color: #e9ecf0 !important; } body .subpop.lg nav.lgbar button.lgt:not(.on):hover { color: #e9ecf0 !important; } }
 @media (prefers-reduced-motion: reduce) { body .lgbar > i.lg-lens.lg-lens { transition: none; } }
+
+/* ================= Spiel-Karten & Handy-Checkout ruhig, groß und ohne Springen =================
+   - Beide oberen Karten am Handy IMMER exakt gleich hoch (kein Springen zwischen Modi/Checkout/Zügen)
+   - Kopfzeile einzeilig (Name links, Leg-Rauten rechts exakt auf gleicher Höhe, kein Bot-Mini-Board)
+   - Restzahl größer; Checkout-Weg kompakt einzeilig in Obsidian & Bordeaux (kein Grün)
+   - Bot-Zug: eigene Karte bleibt hell und „geht nicht aus“, Bot-Karte ohne grellen Leuchtrand;
+     Gegner-Zahl nur leicht dunkler, wenn man selbst dran ist */
+body .game .duo .sbp-head { flex-wrap: nowrap !important; align-items: center !important; min-height: 26px; gap: 6px; }
+body .game .duo .sbp-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+body .game .duo .sbp.off { filter: none !important; }
+body .game .duo .sbp.is-bot::before, body .game .duo .sbp.is-bot::after { display: none !important; content: none !important; }
+body .game .duo .sbp.is-bot.on { border-color: rgba(222,226,231,.24) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 8px 20px rgba(0,0,0,.45) !important; }
+body .game .duo .sbp.is-bot.off .sbp-rem > span { color: rgba(245,245,247,.46) !important; -webkit-text-fill-color: rgba(245,245,247,.46) !important; filter: none !important; }
+body .game .duo .sbp.is-bot.on .sbp-rem > span { color: #e8ecf0 !important; -webkit-text-fill-color: #e8ecf0 !important; filter: none !important; }
+body .game.botturn .duo .sbp:not(.is-bot) { opacity: 1 !important; filter: none !important; }
+body .game.botturn .duo .sbp:not(.is-bot) .sbp-rem > span { color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; opacity: 1 !important; }
+body .game.botturn :is(.keys.locked, .entry.locked, .dgrid.locked) { opacity: 1 !important; filter: none !important; }
+
+/* Checkout-Weg: einzeilig, kompakt, clean in Obsidian & Bordeaux (kein Grün) */
+body .game .sbp-co { flex-wrap: nowrap !important; gap: 5px !important; height: 28px; min-height: 28px; margin-top: 6px !important; padding: 0 4px !important; overflow: hidden; }
+body .game .sbp-co .co-c { flex: 0 1 auto; min-width: 0 !important; padding: 4px 8px !important; border-radius: 7px !important;
+  font-family: var(--f-num) !important; font-weight: 400 !important; font-size: 16px !important; line-height: 1 !important; letter-spacing: .08em;
+  background: rgba(255,255,255,.09) !important; color: #f4f6f9 !important; border: 1px solid rgba(255,255,255,.22) !important; box-shadow: none !important; }
+body .game .sbp-co .co-c.d, body .game .sbp-co .co-c.b {
+  background: hsl(calc(347.14deg + var(--acc-dh)) 64.71% 46.67% / .32) !important;
+  border-color: hsl(calc(346.57deg + var(--acc-dh)) 68.37% 58% / .72) !important; color: #ffffff !important; }
+body .game .sbp-co .co-l { font-size: 12px; letter-spacing: .08em; color: #9da3ab; white-space: nowrap; }
+
+/* Handy Hochformat: feste identische Höhe für beide Karten, Restzahl größer, kein Springen */
+@media (orientation: portrait) and (max-width: 767px) {
+  body .game .duo { flex: none !important; align-items: stretch !important; }
+  body .game .duo .sbp { height: 168px !important; min-height: 168px !important; max-height: 168px !important; padding: 10px 10px 8px !important;
+    display: flex !important; flex-direction: column !important; justify-content: space-between !important; box-sizing: border-box !important; }
+  body .game .duo .sbp-head { height: 24px !important; min-height: 24px !important; padding: 0 2px !important; }
+  body .game .duo .sbp-rem { flex: 1 1 auto !important; display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important;
+    padding: 0 !important; font-size: clamp(68px, 19.5vw, 90px) !important; line-height: .9 !important; }
+  body .game .duo .sbp-rem > span { font-size: min(1em, 48cqw) !important; }
+  body .game .duo .sbp-co { height: 26px !important; min-height: 26px !important; margin-top: 4px !important; gap: 4px !important; }
+  body .game .duo .sbp-co .co-c { font-size: 14.5px !important; padding: 3px 7px !important; }
+  body .game .duo .sbp-stats { padding: 2px 0 0 !important; }
+}

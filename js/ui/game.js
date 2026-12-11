@@ -66,7 +66,7 @@ function scoreboard(items, cur, swap) {
   const anim = (s) => (s === cur && swap ? 'swap' : '');
   const mid = S.current?.id || 'g';
   if (items.length <= 2) {
-    return `<div class="duo ${items.length === 1 ? 'solo' : ''}">${items.map((it, s) => `<div class="sbp ${s === cur ? 'on' : 'off'} ${anim(s)}" style="${pcVars(s)}">
+    return `<div class="duo ${items.length === 1 ? 'solo' : ''}">${items.map((it, s) => `<div class="sbp ${s === cur ? 'on' : 'off'} ${it.bot ? 'is-bot' : ''} ${anim(s)}" style="${pcVars(s)}">
       <div class="sbp-head"><span class="sbp-name">${esc(it.name)}</span>${it.extra || ''}<span class="sbp-gap"></span>${it.right}</div>
       ${it.team ? `<div class="sbp-team">${it.team}</div>` : ''}
       <div class="sbp-rem">${odoScore(it.big, `${mid}:${s}`)}<div class="sbp-co ${it.co ? '' : 'empty'}">${it.co || '&nbsp;'}</div></div>
@@ -82,14 +82,12 @@ function scoreboard(items, cur, swap) {
   </div>`).join('')}</div>`;
 }
 
-/** Bot-Bereich in der Karte: (kein Bild mehr) kleine Scheibe mit den Darts der Aufnahme, Sprechblase, Andeutung bei starken Würfen. */
+/** Bot-Bereich in der Karte: kein Mini-Dartboard neben dem Namen mehr – nur ggf. die kurze Sprechblase */
 function botBox(m, s, next) {
   const side = m.sides[s], botId = isBot(next) ? next : side.find(isBot);
   if (!botId) return '';
-  const marks = (ui.botMarks?.[s] || []).map((d) => ({ x: d.x, y: d.y, color: PLAYER_COLORS[s % 6], fly: Date.now() - d.at < 450 }));
   const sp = ui.speech?.[botId];
-  return `<div class="botbox"><div class="minib">${realBoard(marks, 17)}</div>
-    ${sp && sp.until > Date.now() ? `<div class="speech">${esc(sp.text)}</div>` : ''}</div>`;
+  return sp && sp.until > Date.now() ? `<div class="botbox"><div class="speech">${esc(sp.text)}</div></div>` : '';
 }
 
 /** Teamzeile: alle Mitglieder, der nächste Werfer hervorgehoben. */
@@ -188,7 +186,7 @@ export function gameView() {
       const mine = l.turns.filter((t) => t.s === s), last = mine[mine.length - 1];
       const next = throwerOf(m, s, X.sideTurnCount(m, s));
       return {
-        name: nameOf(next), team: isTeam(side) ? teamLine(side, next) : '', starter: s === l.starter, extra: botBox(m, s, next),
+        name: nameOf(next), bot: isBot(next), team: isTeam(side) ? teamLine(side, next) : '', starter: s === l.starter, extra: botBox(m, s, next),
         big: X.rem(m, l, s) - (s === cur ? ps : 0), co: s === cur ? co : '',
         right: sets ? (m.opts.target <= 7 ? setPips(m, s, m.opts.target, l.set) : `<span class="setlbl">S${X.setsWon(m, s)} · L${X.legsInSet(m, s, l.set)}</span>`) : pips(m, s, m.opts.target),
         rowInfo: sets ? `S <b>${X.setsWon(m, s)}</b> L <b>${X.legsInSet(m, s, l.set)}</b>` : `Legs <b>${X.legsWon(m, s)}</b>`,
