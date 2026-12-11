@@ -5841,3 +5841,63 @@ html.no-motion .promo :is(.dvs-float, .dvs-shadow) { animation: none !important;
 .more-clean .mc-tile-ic { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
   background: hsl(calc(347.14deg + var(--acc-dh)) 64.71% 46.67% / 0.16); border: 1px solid hsl(calc(347.14deg + var(--acc-dh)) 64.71% 46.67% / 0.45); color: var(--accent-l); }
 .more-clean .mc-tile-l { font-family: var(--f-num); font-size: 19px; letter-spacing: .14em; text-transform: uppercase; color: #f2f4f7; line-height: 1.1; }
+
+/* ================= Spielende: GEWONNEN (prismatisches Kristall-Licht & Diamant-Strahlen) · VERLOREN (metallisches Bordeaux-Rot) ================= */
+@property --vhA { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.vic-hero { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  margin: 8px 0 22px; padding: clamp(36px, 8vw, 56px) 20px clamp(28px, 6vw, 42px); border-radius: 18px; overflow: hidden; isolation: isolate; text-align: center;
+  background: #050507; border: 1px solid rgba(255,255,255,.16); box-shadow: 0 20px 52px rgba(0,0,0,.78); }
+.vic-hero.is-win { border-color: transparent;
+  background: radial-gradient(80% 70% at 50% 44%, rgba(235,244,255,.16), rgba(210,196,255,.06) 45%, transparent 74%), #050507;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.32), 0 0 34px rgba(220,236,255,.16), 0 22px 56px rgba(0,0,0,.85); }
+/* Umlaufender prismatischer Kristall-Lichtring um den Sieger-Kasten */
+.vh-ring { position: absolute; inset: 0; border-radius: inherit; padding: 1.8px; pointer-events: none; z-index: 2;
+  background: conic-gradient(from var(--vhA),
+    rgba(255,255,255,.95) 0deg, #cfe8ff 42deg, #f3d4ff 86deg, rgba(255,255,255,.16) 140deg,
+    rgba(255,255,255,.98) 195deg, #ffe8c8 238deg, #d0f4ff 282deg, rgba(255,255,255,.18) 330deg, rgba(255,255,255,.95) 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  filter: drop-shadow(0 0 8px rgba(230,242,255,.55)); animation: vhSpin 5.5s linear infinite; }
+@keyframes vhSpin { to { --vhA: 360deg; } }
+/* Zarte prismatische Lichtbrechung im Glas (wie Licht durch Kristall) */
+.vh-prism { position: absolute; inset: -20%; pointer-events: none; z-index: 0; opacity: .55; mix-blend-mode: screen;
+  background:
+    linear-gradient(122deg, transparent 28%, rgba(190,232,255,.18) 42%, rgba(255,255,255,.26) 48%, rgba(244,196,255,.18) 54%, rgba(255,236,196,.12) 60%, transparent 72%) 200% 0 / 260% 100% no-repeat;
+  animation: vhPrism 5.2s ease-in-out infinite; }
+@keyframes vhPrism { 0%, 25% { background-position: 200% 0; } 100% { background-position: -110% 0; } }
+.vh-burst { position: absolute; left: 50%; top: 46%; width: min(340px, 92%); height: auto; transform: translate(-50%, -50%); pointer-events: none; z-index: 0;
+  opacity: .88; animation: vhPulse 3.6s ease-in-out infinite; }
+@keyframes vhPulse { 0%, 100% { opacity: .72; transform: translate(-50%, -50%) scale(.96); } 50% { opacity: 1; transform: translate(-50%, -50%) scale(1.04); } }
+.vh-sp { position: absolute; pointer-events: none; z-index: 2; color: #ffffff; filter: drop-shadow(0 0 6px #fff) drop-shadow(0 0 14px rgba(210,232,255,.85));
+  animation: vhTwinkle 2.8s ease-in-out infinite; }
+.vh-sp svg { display: block; width: 100%; height: 100%; }
+.vh-sp.s1 { width: 18px; height: 18px; left: 14%; top: 24%; animation-delay: 0s; }
+.vh-sp.s2 { width: 14px; height: 14px; right: 15%; top: 22%; animation-delay: -.9s; }
+.vh-sp.s3 { width: 12px; height: 12px; right: 22%; bottom: 26%; animation-delay: -1.7s; }
+@keyframes vhTwinkle { 0%, 100% { opacity: .25; transform: scale(.7); } 50% { opacity: 1; transform: scale(1.18); } }
+
+.vh-word { position: relative; z-index: 3; margin: 0; font-family: 'Bodoni Moda', 'Bodoni 72', Didot, serif; font-weight: 600; font-variation-settings: 'opsz' 96;
+  font-size: clamp(42px, 11.5vw, 72px); line-height: 1; letter-spacing: .08em; text-transform: uppercase; }
+.vic-hero.is-win .vh-word {
+  background: linear-gradient(108deg, transparent 36%, rgba(255,255,255,.98) 49%, rgba(214,238,255,.9) 54%, transparent 64%) 210% 0 / 250% 100% no-repeat,
+    linear-gradient(180deg, #ffffff 0%, #f4f7fc 24%, #dce4f2 48%, #a6b0c0 68%, #f7f2ff 86%, #ffffff 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 18px rgba(235,244,255,.65)) drop-shadow(0 0 40px rgba(210,226,255,.32)) drop-shadow(0 6px 14px rgba(0,0,0,.9));
+  animation: vhWordIn .65s cubic-bezier(.16, 1, .3, 1) both, vhWordSweep 4.8s ease-in-out .6s infinite; }
+@keyframes vhWordIn { from { opacity: 0; transform: scale(.88); } }
+@keyframes vhWordSweep { 0%, 45% { background-position: 210% 0, 0 0; } 100% { background-position: -110% 0, 0 0; } }
+
+/* VERLOREN: ruhig, nur gebürstetes metallisches Bordeaux-Rot auf tiefem Schwarz */
+.vic-hero.is-loss { background: #050505; border: 1px solid hsl(calc(347.14deg + var(--acc-dh)) 64.71% 46.67% / 0.3); box-shadow: 0 16px 40px rgba(0,0,0,.72); }
+.vic-hero.is-loss .vh-word {
+  background: linear-gradient(180deg, hsl(calc(348deg + var(--acc-dh)) 90% 76%) 0%, var(--accent-l) 26%, var(--accent) 56%, var(--accent-d) 86%, hsl(calc(347deg + var(--acc-dh)) 68% 44%) 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 6px 14px rgba(0,0,0,.9)) drop-shadow(0 0 14px hsl(calc(347.14deg + var(--acc-dh)) 64.71% 46.67% / 0.28)); }
+
+.vic-hero.is-solo .vh-word, .vic-hero.is-draw .vh-word {
+  background: linear-gradient(180deg, #ffffff 0%, #d5d9df 50%, #8d939b 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent; }
+.vh-who { position: relative; z-index: 3; margin: 2px 0 0; font-family: system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif; font-size: 14px; color: #9da3ab; }
+.vh-who b { color: #eef0f3; font-weight: 600; }
+.vh-score { position: relative; z-index: 3; margin-top: 4px; font-family: var(--f-num); font-size: 24px; letter-spacing: .16em; text-transform: uppercase; color: #d5d9df; }
+@media (prefers-reduced-motion: reduce) { .vh-ring, .vh-prism, .vh-burst, .vh-sp, .vic-hero.is-win .vh-word { animation: none !important; } }
+html.no-motion :is(.vh-ring, .vh-prism, .vh-burst, .vh-sp, .vic-hero.is-win .vh-word) { animation: none !important; }
