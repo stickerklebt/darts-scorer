@@ -260,7 +260,7 @@ export function renderLegalPage(kind, lang = 'de') {
   const L = legalContent(k, l);
   const path = legalHref(k, l);
   const home = `/${l}/`;
-  const backLabel = l === 'de' ? 'Zurück zur Startseite' : 'Back to home';
+  const backLabel = l === 'de' ? 'Startseite' : 'Home';
   const tabsAria = l === 'de' ? 'Rechtliche Hinweise' : 'Legal information';
   const tabs = ['imprint', 'privacy', 'terms'].map((item) => {
     const label = t(`foot.${item}`, l);
@@ -307,8 +307,10 @@ export function renderLegalPage(kind, lang = 'de') {
 
   <main class="dv-legal-main">
     <div class="dv-legal-wrap">
-      <a class="dv-legal-back" href="${home}">← ${esc(backLabel)}</a>
-      <nav class="dv-legal-tabs" aria-label="${esc(tabsAria)}">${tabs}</nav>
+      <div class="dv-legal-bar">
+        <a class="dv-legal-back" href="${home}"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5L5.5 8 10 12.5"/></svg><span>${esc(backLabel)}</span></a>
+        <nav class="dv-legal-tabs" aria-label="${esc(tabsAria)}">${tabs}</nav>
+      </div>
       <h1 class="dv-legal-h">${esc(L.title)}</h1>
       <article class="dv-legal-body">${L.body}</article>
     </div>

@@ -732,52 +732,68 @@ html.no-motion .promo .mic-body, html.no-motion .promo .mic-sh { animation: none
 
 /* ---------- Eigenständige Rechtstext-Seiten (/impressum, /datenschutz, /nutzungsbedingungen, EN) ---------- */
 .dv-legal-page { min-height: 100svh; display: flex; flex-direction: column; background: #000000; }
-.dv-legal-main { flex: 1 0 auto; padding: clamp(82px, 10vw, 112px) 20px clamp(48px, 7vw, 80px); }
-.dv-legal-wrap { max-width: 720px; margin: 0 auto; }
+.dv-legal-main { flex: 1 0 auto; padding: clamp(28px, 4.5vw, 48px) 20px clamp(56px, 8vw, 88px); }
+.dv-legal-wrap { max-width: 760px; margin: 0 auto; }
+.dv-legal-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px 24px;
+  flex-wrap: wrap; border-bottom: 1px solid rgba(255, 255, 255, .1);
+  margin-bottom: clamp(32px, 5vw, 48px);
+}
 .dv-legal-back {
-  display: inline-flex; align-items: center; gap: 6px; margin-bottom: 20px;
-  font-size: 14px; color: rgba(245, 245, 247, .64); transition: color .2s;
+  display: inline-flex; align-items: center; gap: 5px; padding: 12px 0;
+  font-size: 13.5px; font-weight: 500; color: rgba(245, 245, 247, .54); transition: color .2s;
 }
+.dv-legal-back svg { opacity: .8; transition: transform .2s; }
 .dv-legal-back:hover { color: #ffffff; }
-.dv-legal-tabs {
-  display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px;
-  padding-bottom: 20px; border-bottom: 1px solid rgba(255, 255, 255, .1);
-}
+.dv-legal-back:hover svg { transform: translateX(-2px); }
+.dv-legal-tabs { display: flex; align-items: center; gap: 24px; }
 .dv-legal-tabs a {
-  padding: 7px 14px; border-radius: 999px; font-size: 13.5px; font-weight: 500;
-  color: rgba(245, 245, 247, .68); background: rgba(255, 255, 255, .04);
-  border: 1px solid rgba(255, 255, 255, .1); transition: color .2s, border-color .2s, background .2s;
+  position: relative; padding: 12px 0; font-size: 14px; font-weight: 500;
+  color: rgba(245, 245, 247, .54); transition: color .2s; white-space: nowrap;
 }
-.dv-legal-tabs a:hover { color: #ffffff; border-color: rgba(255, 255, 255, .26); }
-.dv-legal-tabs a[aria-current="page"] {
-  color: #ffffff; background: rgba(179, 36, 63, .22); border-color: rgba(226, 88, 116, .62);
+.dv-legal-tabs a:hover { color: rgba(245, 245, 247, .9); }
+.dv-legal-tabs a[aria-current="page"] { color: #ffffff; }
+.dv-legal-tabs a[aria-current="page"]::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
+  background: linear-gradient(90deg, hsl(calc(348deg + var(--acc-dh)) 62% 52%), hsl(calc(348deg + var(--acc-dh)) 55% 64%));
+  border-radius: 2px;
 }
 .dv-legal-h {
-  margin: 0 0 24px; font-family: var(--ap-hd); font-weight: 700;
-  font-size: clamp(30px, 4.5vw, 44px); line-height: 1.08; letter-spacing: -.03em; color: #f5f5f7;
+  margin: 0 0 clamp(24px, 4vw, 36px); font-family: var(--ap-hd); font-weight: 700;
+  font-size: clamp(34px, 5vw, 52px); line-height: 1.06; letter-spacing: -.035em;
+  background: var(--ap-ti); -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .dv-legal-body {
   font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif;
-  font-size: 15.5px; line-height: 1.65; color: #cfd4dc;
+  font-size: 15.5px; line-height: 1.68; color: rgba(245, 245, 247, .74);
 }
 .dv-legal-body h4 {
-  margin: 28px 0 10px; font-family: var(--ap-hd); font-weight: 600;
-  font-size: 17px; letter-spacing: -.01em; color: #f5f5f7;
+  margin: 28px 0 10px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, .08);
+  font-family: var(--ap-hd); font-weight: 600;
+  font-size: 17.5px; letter-spacing: -.015em; color: #f5f5f7;
 }
-.dv-legal-body h4:first-child { margin-top: 0; }
-.dv-legal-body p { margin: 0 0 12px; }
-.dv-legal-body ul { margin: 0 0 14px; padding-left: 20px; }
+.dv-legal-body h4:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.dv-legal-body p { margin: 0 0 12px; max-width: 68ch; }
+.dv-legal-body ul { margin: 4px 0 16px; padding-left: 20px; max-width: 68ch; }
 .dv-legal-body li { margin: 0 0 8px; }
 .dv-legal-body strong { color: #f5f5f7; font-weight: 600; }
-.dv-legal-body a { color: #ffffff; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255, 255, 255, .45); }
+.dv-legal-body a { color: #ffffff; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255, 255, 255, .42); }
 .dv-legal-body a:hover { text-decoration-color: #ffffff; }
-.dv-legal-body .legal-meta { margin-top: 28px; font-size: 13.5px; color: rgba(245, 245, 247, .52); }
+.dv-legal-body .legal-meta {
+  margin-top: 32px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, .08);
+  font-size: 13.5px; color: rgba(245, 245, 247, .48);
+}
 .dv-legal-page :is(.dv-legal-back, .dv-legal-tabs a, .dv-legal-body a):focus-visible {
   outline: 2px solid rgba(245, 245, 247, .75); outline-offset: 3px; border-radius: 4px;
 }
 .promo.dv-legal-page .dv-legal-foot { padding: 0 0 calc(env(safe-area-inset-bottom, 0px) + 28px); }
 .promo.dv-legal-page .dv-legal-foot .ap-foot-bot { padding-top: 24px; }
 .promo.dv-legal-page .ap-nav-cta { display: inline-flex; }
+@media (max-width: 560px) {
+  .dv-legal-bar { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .dv-legal-back { padding: 4px 0 2px; }
+  .dv-legal-tabs { gap: 18px; width: 100%; overflow-x: auto; }
+}
 
 /* ---------- Dezentes Cookie-Banner unten rechts (.dv-ck) ---------- */
 .dv-ck {
