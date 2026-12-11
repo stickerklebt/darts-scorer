@@ -267,14 +267,15 @@ export function promoView() {
       <i class="dvh-scroll" aria-hidden="true"></i>
     </section>
 
-    <!-- Drei Spielarten als schwebende Karten im Raum (links Cricket, Mitte 501, rechts Turnierbaum – ohne Text darunter) -->
+    <!-- Drei Spielarten als dunkle Glas-Karten mit Metall-Zeichen (links Cricket, Mitte 501, rechts Turnierbaum) -->
     <section id="pr-modes" class="dvm ap-rev">
-      <h2 class="dvm-h">Wähl dein Spiel.</h2>
+      <h2 class="dvm-h">Wähle dein Spiel.</h2>
       <div class="dvm-stage">
         <button class="dvm-p dvm-l" data-act="simUser" aria-label="Cricket in der Demo ansehen"><span class="dvm-float"><span class="dvm-slab" aria-hidden="true">${SLAB}</span><span class="dvm-card"><span class="dvm-art dvm-cricket">${metalBadge('cricket', 120)}</span></span></span></button>
         <button class="dvm-p dvm-c" data-act="simUser" aria-label="501 in der Demo ansehen"><span class="dvm-float"><span class="dvm-slab" aria-hidden="true">${SLAB}</span><span class="dvm-card dvm-501">${metal501('')}</span></span></button>
         <button class="dvm-p dvm-r" data-act="simUser" aria-label="Turniere in der Demo ansehen"><span class="dvm-float"><span class="dvm-slab" aria-hidden="true">${SLAB}</span><span class="dvm-card"><span class="dvm-art">${bracketArt()}</span></span></span></button>
       </div>
+      <p class="dvm-sub">Von schnellen Partyspielen über klassisches 501 bis hin zu kompletten 32er-Turnieren – jeder Modus, ein Board.</p>
     </section>
 
     <!-- Statistik: links die Doppel-Heatmap frontal leicht nach rechts gedreht; rechts groß „Deine Quote für jedes Doppel.“ -->
@@ -313,7 +314,7 @@ export function promoView() {
       <div class="dvf-row">
         <div class="dvf-copy">
           <h3 class="dvf-h">Spiel gegen Freunde.</h3>
-          <p class="dvf-p">Online gegeneinander spielen, Statistiken vergleichen und live mitfiebern.</p>
+          <p class="dvf-p">Fordere deine Freunde live online heraus – jeder wirft an seinem eigenen Board, die App zählt in Echtzeit mit. Vergleicht eure Averages, Doppelquoten und Bestleistungen direkt im Profil.</p>
         </div>
         <div class="dvf-vis dvf-friends" aria-hidden="true">
           <div class="dvf-vs"><span>DU</span><b class="dvf-sc">2 : 1</b><span>MAX</span></div>

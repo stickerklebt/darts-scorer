@@ -5545,8 +5545,8 @@ body .stage.promo .dvm-h { margin: 0 0 clamp(32px, 5vw, 60px) !important; text-a
   -webkit-background-clip: text; background-clip: text; color: transparent; }
 .promo .dvm-stage { --mx: 0; --my: 0; position: relative; width: min(1120px, 100%); margin: 0 auto; padding: 0 16px; display: flex; justify-content: center; align-items: center;
   gap: clamp(12px, 3vw, 44px); perspective: 1400px; }
-.promo .dvm-stage::before { content: ""; position: absolute; left: 50%; top: 50%; width: 70%; height: 120%; translate: -50% -50%; z-index: 0; border-radius: 50%;
-  background: radial-gradient(ellipse, hsl(calc(348.67deg + var(--acc-dh)) 66.51% 42.16% / .22), transparent 65%); filter: blur(30px); pointer-events: none; }
+.promo .dvm-stage::before { content: ""; position: absolute; left: 50%; top: 50%; width: 68%; height: 110%; translate: -50% -50%; z-index: 0; border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(255,255,255,.07), transparent 64%); filter: blur(34px); pointer-events: none; }
 .promo .dvm-p { all: unset; box-sizing: border-box; position: relative; z-index: 2; display: block; width: clamp(100px, 26vw, 300px); cursor: pointer;
   transform-style: preserve-3d; -webkit-tap-highlight-color: transparent;
   transform: rotateY(calc(var(--ry, 0deg) + var(--mx) * 14deg)) rotateX(calc(var(--my) * -10deg)); transition: transform .5s cubic-bezier(.16, 1, .3, 1); }
@@ -5556,26 +5556,32 @@ body .stage.promo .dvm-h { margin: 0 0 clamp(32px, 5vw, 60px) !important; text-a
 .promo .dvm-c .dvm-float { animation-duration: 11s; animation-delay: -4s; } .promo .dvm-r .dvm-float { animation-duration: 10s; animation-delay: -2s; }
 .promo .dvm-slab, .promo .dvm-slab i { position: absolute; inset: 0; border-radius: 18px; }
 .promo .dvm-slab { transform-style: preserve-3d; }
-.promo .dvm-slab i { transform: translateZ(calc(var(--z) * -2.4px)); background: linear-gradient(90deg, #26282c, #c9ced5 18%, #6b7076 50%, #dfe3e8 82%, #26282c); }
-.promo .dvm-slab i:last-child { box-shadow: 0 40px 80px rgba(0,0,0,.75); }
+.promo .dvm-slab i { transform: translateZ(calc(var(--z) * -2.2px)); background: linear-gradient(120deg, rgba(255,255,255,.16), #0d0e11 28%, #1d2026 52%, #090a0c 78%, rgba(255,255,255,.12)); }
+.promo .dvm-slab i:last-child { box-shadow: 0 36px 76px rgba(0,0,0,.88); }
 .promo .dvm-p:focus-visible .dvm-card { outline: 2px solid rgba(238,240,243,.8); outline-offset: 4px; }
+/* Dunkles Rauchglas mit harter Glas-Kante, diagonalem Glas-Reflex und ruhigem Lichtschimmer; darin gebürstete Metall-Zeichen */
 .promo .dvm-card { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; aspect-ratio: 1; border-radius: 18px; container-type: inline-size;
-  border: 1.6px solid transparent; isolation: isolate;
-  background: radial-gradient(90% 70% at 50% 0%, rgba(255,255,255,.07), transparent 60%) padding-box, linear-gradient(#060607, #060607) padding-box,
-    conic-gradient(from var(--bmA, 0deg), #ffffff 0deg, #9aa0a8 40deg, #e9ecf0 80deg, #6b1226 130deg, #e05a78 165deg, #3d0714 195deg, #c42a4b 225deg, #f2f4f7 270deg, #7d838d 310deg, #dfe3e8 360deg) border-box;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.14); animation: bmSpin 8s linear infinite; }
-.promo .dvm-c .dvm-card { animation-delay: -3s; } .promo .dvm-r .dvm-card { animation-delay: -5s; }
+  border: 1px solid rgba(255,255,255,.22); isolation: isolate; overflow: hidden;
+  -webkit-backdrop-filter: blur(18px) saturate(110%); backdrop-filter: blur(18px) saturate(110%);
+  background:
+    linear-gradient(138deg, rgba(255,255,255,.11) 0%, rgba(255,255,255,.035) 33%, transparent 35%, transparent 74%, rgba(255,255,255,.045) 100%),
+    radial-gradient(85% 60% at 24% 8%, rgba(255,255,255,.1), transparent 60%),
+    rgba(3, 3, 5, .92);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.34), inset 1px 0 0 rgba(255,255,255,.14), inset 0 -1px 0 rgba(0,0,0,.9), 0 26px 60px rgba(0,0,0,.85); }
 /* Schweben im Raum: heben/senken + leichte Eigenneigung (wie Tafeln, die im Raum hängen) */
 @keyframes dvmSway { 0%, 100% { translate: 0 0; rotate: 0deg; } 25% { translate: 0 -14px; rotate: .8deg; } 50% { translate: 0 -6px; rotate: 0deg; } 75% { translate: 0 -16px; rotate: -.8deg; } }
-/* Glanz wandert ab und zu über die Karte */
+/* Glanz wandert weich über die Glasfläche */
 .promo .dvm-card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 3;
-  background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.13) 48%, transparent 60%) 200% 0 / 250% 100% no-repeat; animation: dvmGloss 8s ease-in-out infinite; }
-.promo .dvm-c .dvm-card::after { animation-delay: 2.6s; } .promo .dvm-r .dvm-card::after { animation-delay: 5.2s; }
-@keyframes dvmGloss { 0%, 65% { background-position: 200% 0; } 100% { background-position: -100% 0; } }
+  background: linear-gradient(118deg, transparent 32%, rgba(255,255,255,.18) 47%, rgba(255,255,255,.06) 54%, transparent 64%) 220% 0 / 260% 100% no-repeat; animation: dvmGloss 7.5s ease-in-out infinite; }
+.promo .dvm-c .dvm-card::after { animation-delay: 2.5s; } .promo .dvm-r .dvm-card::after { animation-delay: 5s; }
+@keyframes dvmGloss { 0%, 60% { background-position: 220% 0; } 100% { background-position: -110% 0; } }
 .promo .dvm-501 .m501 { width: 86%; }
 .promo .dvm-501 .m501-sub { display: none; }
-.promo .dvm-art { display: block; width: 64cqw; margin: 0; filter: drop-shadow(0 0 10px rgba(255,255,255,.25)); }
-.promo .dvm-art.dvm-cricket { width: 68cqw; }
+.promo .dvm-art { display: block; width: 64cqw; margin: 0; filter: drop-shadow(0 8px 14px rgba(0,0,0,.85)) drop-shadow(0 0 10px rgba(255,255,255,.18)); }
+.promo .dvm-art.dvm-cricket { width: 68cqw; filter: saturate(0) brightness(1.18) contrast(1.12) drop-shadow(0 8px 14px rgba(0,0,0,.85)) drop-shadow(0 0 10px rgba(255,255,255,.18)); }
+body .stage.promo .dvm-sub { margin: clamp(28px, 4.5vw, 48px) auto 0 !important; padding: 0 24px; max-width: 54ch; text-align: center !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif !important;
+  font-size: clamp(15px, 1.6vw, 19px) !important; line-height: 1.5 !important; color: #a7adb5 !important; }
 .promo .dvm-art svg { display: block; width: 100%; height: auto; }
 body .stage.promo .dvm-name { position: absolute; left: 0; right: 0; bottom: 9cqw; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif !important; font-weight: 400;
   font-size: 8.4cqw; line-height: 1.1; text-align: center; text-transform: uppercase; letter-spacing: .2em;
