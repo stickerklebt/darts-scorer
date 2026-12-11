@@ -2,7 +2,7 @@
    loslassen setzt den Dart. Getroffene Felder der laufenden Aufnahme leuchten. Stil wie die App
    (dunkle, warme Felder, leichte Grün-/Rottöne, goldene Drähte) – kein Nachbau einer echten Scheibe.
    Koordinaten in Scheiben-Einheiten: Mitte (0,0), 20 oben. Ringe für Finger breiter als echt. */
-import { label } from '../checkout.js';
+import { label } from '../../shared/checkout.js';
 
 export const ORDER = [20, 1, 18, 4, 13, 6, 10, 15, 2, 17, 3, 19, 7, 16, 8, 11, 14, 9, 12, 5];
 /** Radien: Bull, 25er, Triple innen/außen, Double innen/außen (= Rand des Spielfelds), Zahlenring, Rand */

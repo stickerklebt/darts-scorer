@@ -49,6 +49,8 @@ Fehler aus dem Browser erscheinen als `client_error`. E-Mail-Adressen, Passwört
 `Darts starten.command` doppelklicken – oder `cd server && npm run dev` (Port 8787, Daten in `.data/`).
 Tests: `node tests/run.mjs`
 
-## Noch offen
+## Architektur & Sicherheit (KISS, 0 npm-Abhängigkeiten)
 
-Zusammen spielen (Online-Match gegen Freunde) · Passwort vergessen / E-Mail-Bestätigung (braucht Mailversand)
+- **Trennung:** Marketing-Website unter `/` (`site/`), PWA-App unter `/play/` (`play/`), gemeinsame DOM-freie Logik in `shared/`, Backend in `server/`.
+- **Offline-First:** Einstellungen in `localStorage`, abgeschlossene Matches inkrementell in **IndexedDB** (`js/matchdb.js`), Delta-Sync über `POST /api/sync`.
+- **Konto-Sicherheit:** `scrypt`-Passworthashes + NIST-Passwortprüfung, SHA-256-gehashte `HttpOnly`-Session-Cookies mit gleitendem + absolutem Ablauf (90/365 Tage), Geräte-Obergrenze (20), Session-Rotation bei Passwortänderung, „Andere Geräte abmelden“ (`/api/me/logout-all`), Schutz vor Account-Enumeration & XFF-Rate-Limit-Spoofing, strikte Owner-Prüfung in `/api/camlink`, vorberechnete `friend_summary` in SQLite.

@@ -14,7 +14,7 @@
         kind: kind, msg: msg, src: src ? String(src).replace(location.origin, '') : undefined, line: line || undefined,
         stack: stack ? String(stack).slice(0, 1500) : undefined,
       });
-      fetch('api/client-log', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body, keepalive: true, credentials: 'same-origin' }).catch(function () {});
+      fetch('/api/client-log', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body, keepalive: true, credentials: 'same-origin' }).catch(function () {});
     } catch (e) { /* Melden darf nie selbst stören */ }
   }
   window.addEventListener('error', function (e) {

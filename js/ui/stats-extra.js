@@ -1,7 +1,7 @@
 /* Statistik-Erweiterungen: Verlaufsdiagramme und aufklappbare Matchliste */
 import { S, ui, nameOf } from '../store.js';
-import { movingAvg, BUCKETS } from '../stats.js';
-import { label } from '../checkout.js';
+import { movingAvg, BUCKETS } from '../../shared/stats.js';
+import { label } from '../../shared/checkout.js';
 import { lineChart, barChart, chartBox } from './charts.js';
 import { x01Table } from './result.js';
 import { esc, fmt, pcVars } from './common.js';

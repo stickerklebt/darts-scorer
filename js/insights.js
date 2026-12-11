@@ -1,6 +1,6 @@
 /* „Auffällig“ (Statistik › Zahlen): kleine Auswertungen aus den 501-Matches. Reine Funktionen ohne DOM.
    Matchdart-Nerven · Entscheidungsleg · Bust-Schock · Erster Versuch oder Nachwerfen · Doppelquote bei High Finish · Wochentag (Tageszeit wird berechnet, aber nicht mehr angezeigt) */
-import { isDoubleAttempt, attemptField, hitsField } from './checkout.js';
+import { isDoubleAttempt, attemptField, hitsField } from '../shared/checkout.js';
 
 const LEGS_PER_SET = 3;
 const acc = () => ({ pts: 0, darts: 0, n: 0 });

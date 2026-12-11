@@ -6,6 +6,7 @@
 import { bad } from '../http.js';
 import { tx } from '../db.js';
 import { isId, isPlainObject } from '../validate.js';
+import { refreshFriendSummary, friendStateChanged, keepFriendSummary } from '../friend-stats.js';
 
 const MAX_MATCH = 512 * 1024, MAX_STATE = 4 * 1024 * 1024, MAX_UPSERT = 500, MAX_REMOVE = 10000;
 
@@ -23,8 +24,12 @@ export function syncRoutes(r, { db, limits }) {
   r.post('/api/sync', async (c) => {
     limits.sync.hit(c.user.id);
     const b = await c.json();
-    const upsert = b.upsert ?? [], remove = b.remove ?? [];
+    let upsert = b.upsert ?? [];
+    const remove = b.remove ?? [];
     if (!Array.isArray(upsert) || !Array.isArray(remove)) throw bad('sync_invalid', 'Ungültige Sync-Daten.');
+    // Spiele des Demo-Spielers (m_sim_…) gehören nie in ein Konto – still übergehen (Altlast: Demo-Daten liefen am 10.12.2026 in ein Konto)
+    const demo = upsert.filter((m) => typeof m?.id === 'string' && m.id.startsWith('m_sim_')).length;
+    if (demo) { upsert = upsert.filter((m) => !(typeof m?.id === 'string' && m.id.startsWith('m_sim_'))); c.log.info('sync_demo_skipped', { n: demo }); }
     if (upsert.length > MAX_UPSERT || remove.length > MAX_REMOVE) throw bad('sync_too_many', 'Zu viele Änderungen auf einmal.');
     const rows = upsert.map((m) => {
       if (!isPlainObject(m) || !isId(m.id)) throw bad('sync_invalid', 'Ungültiges Match.');
@@ -42,7 +47,8 @@ export function syncRoutes(r, { db, limits }) {
     }
     const uid = c.user.id, now = Date.now();
 
-    return tx(db, () => {
+    let needSummary = false;
+    const out = tx(db, () => {
       const cur = q.state.get(uid);
       let since = Number.isSafeInteger(b.since) && b.since >= 0 ? b.since : 0;
       const resync = since > cur.rev; // Server kennt den Stand des Geräts nicht (z. B. Backup zurückgespielt)
@@ -55,20 +61,27 @@ export function syncRoutes(r, { db, limits }) {
       for (const id of remove) q.remove.run(rev, uid, id);
       if (writeState) q.setState.run(stateJson, rev, rev, now, uid);
       else if (changed) q.bump.run(rev, now, uid);
-
-      const out = { rev, matches: [], removed: [] };
-      for (const o of q.changes.all(uid, since, changed ? rev : -1)) {
-        if (o.deleted) out.removed.push(o.id); else out.matches.push(JSON.parse(o.data));
+      if (changed) {
+        needSummary = rows.length > 0 || remove.length > 0 || (writeState && friendStateChanged(cur.state, stateJson));
+        if (!needSummary) keepFriendSummary(db, uid, cur.rev, rev);
       }
-      if (!writeState && cur.state && cur.state_rev > since) out.state = JSON.parse(cur.state);
-      if (conflict) out.stateConflict = true;
-      if (resync) out.resync = true;
+
+      const res = { rev, matches: [], removed: [] };
+      for (const o of q.changes.all(uid, since, changed ? rev : -1)) {
+        if (o.deleted) res.removed.push(o.id); else res.matches.push(JSON.parse(o.data));
+      }
+      if (!writeState && cur.state && cur.state_rev > since) res.state = JSON.parse(cur.state);
+      if (conflict) res.stateConflict = true;
+      if (resync) res.resync = true;
       // Nur Abgleiche mit Änderungen als info – die regelmäßigen Leer-Abgleiche (jede Minute je Gerät) nur als debug
-      c.log[changed || conflict || resync || out.matches.length || out.removed.length ? 'info' : 'debug']('sync', {
+      c.log[changed || conflict || resync || res.matches.length || res.removed.length ? 'info' : 'debug']('sync', {
         since: b.since ?? 0, rev, up: rows.length, rm: remove.length, state: writeState || undefined,
-        down: out.matches.length || undefined, gone: out.removed.length || undefined, conflict: conflict || undefined, resync: resync || undefined,
+        down: res.matches.length || undefined, gone: res.removed.length || undefined, conflict: conflict || undefined, resync: resync || undefined,
       });
-      return out;
+      return res;
     });
+    // Außerhalb der Schreibsperre neu berechnen (blockiert niemals andere Schreib-Anfragen)
+    if (needSummary) refreshFriendSummary(db, uid);
+    return out;
   });
 }

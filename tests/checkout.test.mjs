@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { route, label, val, isDouble, BOGEYS, ALL_DARTS, setupFor, targetFor, isDoubleAttempt } from '../js/checkout.js';
+import { route, label, val, isDouble, BOGEYS, ALL_DARTS, setupFor, targetFor, isDoubleAttempt } from '../shared/checkout.js';
 
 const show = (r) => (r ? r.map(label).join(' ') : null);
 
@@ -60,7 +60,7 @@ test('Ziel eines Darts', () => {
 });
 
 test('Summen-Eingabe: ohne OK übernehmen, wenn keine Ziffer mehr folgen kann', async () => {
-  const { entryDone, entryPossible } = await import('../js/checkout.js');
+  const { entryDone, entryPossible } = await import('../shared/checkout.js');
   for (const s of ['43', '19', '100', '140', '180', '26', '0', '99']) assert.equal(entryDone(s), true, s);
   for (const s of ['', '1', '4', '9', '18', '17', '16', '10', '12']) assert.equal(entryDone(s), false, s);
   assert.equal(entryPossible('179'), false);

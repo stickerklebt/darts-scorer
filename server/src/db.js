@@ -92,6 +92,9 @@ const MIGRATIONS = [
      expires_at  INTEGER NOT NULL
    );
    CREATE INDEX password_resets_user ON password_resets(user_id);`,
+  /* 5: Vorberechnete Freundes-Zusammenfassung (kein 500-Nutzer-RAM-Cache, kein Massen-JSON.parse beim Abruf) */
+  `ALTER TABLE user_state ADD COLUMN friend_summary TEXT;
+   ALTER TABLE user_state ADD COLUMN friend_summary_rev INTEGER NOT NULL DEFAULT -1;`,
 ];
 
 export function openDb(file, log = null) {

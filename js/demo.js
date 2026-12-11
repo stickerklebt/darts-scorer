@@ -6,7 +6,7 @@ import { createMatch } from './match.js';
 import * as X from './x01.js';
 import * as G from './party.js';
 import { rng, throwAt, x01Aim, partyBotDart, partyValue, partyTurnDone } from './botsim.js';
-import { val } from './checkout.js';
+import { val } from '../shared/checkout.js';
 
 export const DEMO_SEED = 502;
 const DAY = 864e5;

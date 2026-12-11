@@ -63,7 +63,7 @@ export async function loadCalls(userId) {
     const have = clips.get(c.score);
     if (have && have.updatedAt === c.updatedAt) continue;
     try {
-      const res = await fetch(`api/calls/${c.score}`, { credentials: 'same-origin', cache: 'no-store' });
+      const res = await fetch(`/api/calls/${c.score}`, { credentials: 'same-origin', cache: 'no-store' });
       if (!res.ok) continue;
       const wav = await res.arrayBuffer();
       clips.set(c.score, { updatedAt: c.updatedAt, wav });
@@ -106,7 +106,7 @@ export function playBuffer(buf) {
 
 /* ---------------- Speichern / Löschen ---------------- */
 export async function saveCall(score, wav, buffer) {
-  const res = await fetch(`api/calls/${score}`, { method: 'PUT', headers: { 'Content-Type': 'audio/wav' }, body: wav, credentials: 'same-origin' });
+  const res = await fetch(`/api/calls/${score}`, { method: 'PUT', headers: { 'Content-Type': 'audio/wav' }, body: wav, credentials: 'same-origin' });
   const data = await res.json().catch(() => null);
   if (!res.ok) throw new Error(data?.message || `Fehler ${res.status}`);
   clips.set(score, { updatedAt: data.updatedAt, wav, buffer });
@@ -135,15 +135,26 @@ export async function startRecording(onLevel) {
     try { rc = sr ? new AC({ sampleRate: sr }) : new AC(); } catch (e) { rc = new AC(); }
     if (rc.state === 'suspended') await rc.resume().catch(() => {});
     const src = rc.createMediaStreamSource(stream);
-    const proc = rc.createScriptProcessor(4096, 1, 1);
-    const mute = rc.createGain(); mute.gain.value = 0; // Prozessor muss angeschlossen sein, damit er läuft – aber stumm
+    const mute = rc.createGain(); mute.gain.value = 0; // Knoten muss angeschlossen sein, damit er läuft – aber stumm
     const chunks = [], max = rc.sampleRate * MAX_SEC;
     let n = 0;
-    proc.onaudioprocess = (e) => {
-      const d = e.inputBuffer.getChannelData(0);
-      if (n < max) { chunks.push(new Float32Array(d)); n += d.length; }
+    const onSamples = (d) => {
+      if (n < max) { chunks.push(d); n += d.length; }
       if (onLevel) { let m = 0; for (let i = 0; i < d.length; i += 4) m = Math.max(m, Math.abs(d[i])); onLevel(Math.min(1, m * 1.6)); }
     };
+    let proc;
+    if (rc.audioWorklet && typeof AudioWorkletNode === 'function') {
+      try {
+        await rc.audioWorklet.addModule('/js/caller-worklet.js');
+        proc = new AudioWorkletNode(rc, 'caller-capture', { numberOfInputs: 1, numberOfOutputs: 1, channelCount: 1 });
+        proc.port.onmessage = (e) => onSamples(e.data);
+      } catch { proc = null; }
+    }
+    if (!proc) {
+      // Fallback für ältere Browser ohne AudioWorklet
+      proc = rc.createScriptProcessor(4096, 1, 1);
+      proc.onaudioprocess = (e) => onSamples(new Float32Array(e.inputBuffer.getChannelData(0)));
+    }
     src.connect(proc); proc.connect(mute); mute.connect(rc.destination);
     rec = { stream, rc, src, proc, chunks, rate: rc.sampleRate };
     return rec;
@@ -155,7 +166,11 @@ export async function startRecording(onLevel) {
   }
 }
 function release(r) {
-  try { r.proc.onaudioprocess = null; r.src.disconnect(); r.proc.disconnect(); } catch (e) { /* */ }
+  try {
+    if (r.proc.port) r.proc.port.onmessage = null;
+    if ('onaudioprocess' in r.proc) r.proc.onaudioprocess = null;
+    r.src.disconnect(); r.proc.disconnect();
+  } catch (e) { /* */ }
   r.stream.getTracks().forEach((t) => t.stop());
   try { r.rc.close(); } catch (e) { /* */ }
 }

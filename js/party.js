@@ -1,7 +1,7 @@
 /* Partyspiele: Highscore, Shanghai, Halbieren, Around the Clock, Bob's 27, Baseball, Golf, Gotcha, 121, Nine Lives,
    Bermuda-Dreieck, Hase & Jäger, Englisches Cricket, Fünfer, K.-o.-Runde, Überbieten, Drachenjagd, Century, Pferderennen. Reine Logik ohne DOM.
    Eine Aufnahme ist immer EIN Wert v (Punkte, Treffer, Schläge …), siehe validate(). */
-import { POSS, upTo3, ALL_DARTS, val } from './checkout.js';
+import { POSS, upTo3, ALL_DARTS, val } from '../shared/checkout.js';
 import { throwerOf } from './match.js';
 import { nums as horseNums } from './killer.js';
 

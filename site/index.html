@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="{{url}}">
+<link rel="apple-touch-icon" href="/dartvader-180.png?v=t7">
+<link rel="icon" type="image/png" sizes="180x180" href="/dartvader-180.png?v=t7">
+<link rel="icon" href="/dartvader.svg?v=t7" type="image/svg+xml">
+<link rel="shortcut icon" href="/favicon.ico?v=t7">
+<link rel="preload" href="/fonts/league-gothic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/site/site.css">
+<title>{{meta.title}}</title>
+<meta name="description" content="{{meta.desc}}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dartvader">
+<meta property="og:url" content="{{url}}">
+<meta property="og:title" content="{{og.title}}">
+<meta property="og:description" content="{{og.desc}}">
+<meta property="og:image" content="https://dartvader.pro/dartvader-512.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="{{og.title}}">
+<meta name="twitter:description" content="{{og.desc}}">
+{{head}}
+<meta name="twitter:image" content="https://dartvader.pro/dartvader-512.png">
+</head>
+<body>
+<div class="stage promo ap" id="site-root">
+  <header class="ap-nav">
+    <div class="ap-wrap ap-nav-in">
+      <button type="button" class="ap-brand" data-act="promoJump" data-v="pr-top">
+        <svg class="ap-brand-ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1C12.48 9.28 14.72 11.52 23 12C14.72 12.48 12.48 14.72 12 23C11.52 14.72 9.28 12.48 1 12C9.28 11.52 11.52 9.28 12 1Z" fill="currentColor"/></svg>
+        <span>Dartvader</span>
+      </button>
+      <nav class="ap-nav-act" aria-label="{{nav.aria}}">
+        <span class="ap-flags" role="group" aria-label="{{foot.lang}}">{{flags}}</span>
+        <a class="ap-nav-cta" href="/play/" data-role="nav-login">{{nav.play}}</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="pr-top" class="dvh">
+      <div class="dvh-mid ap-out">
+        <h1 class="dvh-word" data-big="{{hero.big}}" aria-label="{{hero.full}}"><span class="dvh-ln" style="--i:0" aria-hidden="true"><span class="dvh-t"><span class="dvh-w">{{hero.w1}}</span> <span class="dvh-w">{{hero.w2}}</span></span></span><span class="dvh-ln" style="--i:1" aria-hidden="true"><span class="dvh-t"><span class="dvh-w">{{hero.w3}}</span>{{hero.sep}}<span class="dvh-w">{{hero.w4}}</span></span></span></h1>
+        <div class="dvh-icon" aria-hidden="true">
+          <div class="dvh-bob" data-slot="star3d">
+            <div class="st3" role="img" aria-label="{{star.aria}}">
+              <svg class="st3-l front" viewBox="0 0 200 200" aria-hidden="true"><path d="M100 8 C103 70 130 97 192 100 C130 103 103 130 100 192 C97 130 70 103 8 100 C70 97 97 70 100 8Z" fill="#e6e9ee"/></svg>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      <div class="dvh-foot"><a class="ap-pill dvh-cta" href="/play/">{{cta.play}}</a></div>
+    </section>
+
+    <section id="pr-modes" class="dvm ap-rev">
+      <p class="ap-kick">{{kick.club}}</p>
+      <h2 class="dvm-h" aria-label="{{modes.h1}} {{modes.h2}}"><span aria-hidden="true">{{modes.h1}}</span> <span aria-hidden="true">{{modes.h2}}</span></h2>
+      <div class="dvm-stage">
+        <a class="dvm-p dvm-l" href="/play/" aria-label="{{modes.cricket}}">
+          <span class="dvm-float">
+            <span class="dvm-slab" aria-hidden="true"><i style="--z:1"></i><i style="--z:2"></i><i style="--z:3"></i><i style="--z:4"></i><i style="--z:5"></i><i style="--z:6"></i><i style="--z:7"></i><i style="--z:8"></i><i style="--z:9"></i></span>
+            <span class="dvm-card"><span class="dvm-art dvm-cricket" data-slot="mode-cricket"></span></span>
+          </span>
+        </a>
+        <a class="dvm-p dvm-c" href="/play/" aria-label="{{modes.501}}">
+          <span class="dvm-float">
+            <span class="dvm-slab" aria-hidden="true"><i style="--z:1"></i><i style="--z:2"></i><i style="--z:3"></i><i style="--z:4"></i><i style="--z:5"></i><i style="--z:6"></i><i style="--z:7"></i><i style="--z:8"></i><i style="--z:9"></i></span>
+            <span class="dvm-card dvm-501" data-slot="mode-501"></span>
+          </span>
+        </a>
+        <a class="dvm-p dvm-r" href="/play/" aria-label="{{modes.tour}}">
+          <span class="dvm-float">
+            <span class="dvm-slab" aria-hidden="true"><i style="--z:1"></i><i style="--z:2"></i><i style="--z:3"></i><i style="--z:4"></i><i style="--z:5"></i><i style="--z:6"></i><i style="--z:7"></i><i style="--z:8"></i><i style="--z:9"></i></span>
+            <span class="dvm-card"><span class="dvm-art" data-slot="mode-bracket"></span></span>
+          </span>
+        </a>
+      </div>
+      <p class="dvm-sub">{{modes.sub}}</p>
+    </section>
+
+    <section id="pr-stats" class="dvs ap-rev">
+      <div class="dvs-stage">
+        <div class="dvs-board" aria-hidden="true">
+          <div class="dvs-float">
+            <span class="dvs-slab"><i style="--z:1"></i><i style="--z:2"></i><i style="--z:3"></i><i style="--z:4"></i><i style="--z:5"></i><i style="--z:6"></i><i style="--z:7"></i><i style="--z:8"></i><i style="--z:9"></i><i style="--z:10"></i></span>
+            <span class="dvs-face" data-slot="heatmap"></span>
+          </div>
+          <i class="dvs-shadow"></i>
+        </div>
+        <div class="dvs-copy">
+          <h2 class="dvs-h"><span>{{stats.a}}</span><span>{{stats.b1}} <em class="dvs-red">{{stats.b2}}</em></span><span class="dvs-red">{{stats.c}}</span></h2>
+          <p class="dvs-more">{{stats.more}}</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="pr-features" class="dvf">
+      <div class="dvf-row stage ap-rev">
+        <div class="dvf-copy">
+          <p class="ap-kick">{{kick.party}}</p>
+          <h3 class="dvf-h">{{f.party.h}}</h3>
+          <p class="dvf-p">{{f.party.p}}</p>
+        </div>
+        <div class="dvf-vis dvf-party" aria-hidden="true" data-slot="party-badges">
+          <div class="dvf-car">
+            <div class="dvf-pt" data-o="0"><span class="dvf-pt-tile"><span class="dvf-pt-ic"></span></span><span class="dvf-pt-n">Cricket</span></div>
+            <div class="dvf-pt" data-o="1"><span class="dvf-pt-tile"><span class="dvf-pt-ic"></span></span><span class="dvf-pt-n">Shanghai</span></div>
+            <div class="dvf-pt" data-o="2"><span class="dvf-pt-tile"><span class="dvf-pt-ic"></span></span><span class="dvf-pt-n">Killer</span></div>
+            <div class="dvf-pt" data-o="3"><span class="dvf-pt-tile"><span class="dvf-pt-ic"></span></span><span class="dvf-pt-n">{{f.party.football}}</span></div>
+            <div class="dvf-pt" data-o="-2"><span class="dvf-pt-tile"><span class="dvf-pt-ic"></span></span><span class="dvf-pt-n">Bob’s 27</span></div>
+            <div class="dvf-pt" data-o="-1"><span class="dvf-pt-tile"><span class="dvf-pt-ic"></span></span><span class="dvf-pt-n">Around the Clock</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dvf-row rev ap-rev">
+        <div class="dvf-copy">
+          <h3 class="dvf-h" data-red="last">{{f.caller.h}}</h3>
+          <p class="dvf-p">{{f.caller.p}}</p>
+        </div>
+        <div class="dvf-vis dvf-caller" aria-hidden="true">
+          <span class="dvf-micbig" data-slot="mic"></span>
+        </div>
+      </div>
+
+      <div class="dvf-row duel ap-rev">
+        <div class="dvf-copy">
+          <h3 class="dvf-h" data-red="last">{{f.friends.h}}</h3>
+          <p class="dvf-p">{{f.friends.p}}</p>
+        </div>
+        <div class="dvf-vis dvf-friends" aria-hidden="true">
+          <div class="dvf-board2">
+            <div class="dvf-pl on"><span class="dvf-pn">{{f.friends.you}}</span><span class="dvf-prow"><span class="dvf-av" data-slot="av1"></span><b class="dvf-pr rn" data-n="501">501</b></span><span class="dvf-plg">{{f.friends.l1}}</span></div>
+            <div class="dvf-pl"><span class="dvf-pn">MAX</span><span class="dvf-prow"><span class="dvf-av" data-slot="av2"></span><b class="dvf-pr rn" data-n="501">501</b></span><span class="dvf-plg">{{f.friends.l2}}</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pr-faq" class="dvq ap-rev" aria-labelledby="dvq-h">
+      <h2 class="dvq-h" id="dvq-h">{{faq.h}}</h2>
+      <div class="dvq-list">
+        <div class="dvq-i"><h3>{{faq.1.q}}</h3><p>{{faq.1.a}}</p></div>
+        <div class="dvq-i"><h3>{{faq.2.q}}</h3><p>{{faq.2.a}}</p></div>
+        <div class="dvq-i"><h3>{{faq.3.q}}</h3><p>{{faq.3.a}}</p></div>
+        <div class="dvq-i"><h3>{{faq.4.q}}</h3><p>{{faq.4.a}}</p></div>
+      </div>
+    </section>
+
+    <section class="ap-tile ap-t-close">
+      <h2 class="ap-t-h">{{close.h}}</h2>
+      <p class="ap-t-sub">{{close.sub}}</p>
+      <div class="ap-t-links"><a class="ap-pill" href="/play/">{{cta.play}}</a></div>
+    </section>
+  </main>
+
+  <footer class="ap-foot">
+    <div class="ap-wrap">
+      <div class="ap-foot-grid">
+        <div class="ap-foot-brand">
+          <span class="ap-foot-logo">
+            <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1C12.48 9.28 14.72 11.52 23 12C14.72 12.48 12.48 14.72 12 23C11.52 14.72 9.28 12.48 1 12C9.28 11.52 11.52 9.28 12 1Z" fill="currentColor"/></svg>
+            <b>Dartvader</b>
+          </span>
+          <p class="ap-foot-desc">{{foot.desc}}</p>
+          <a class="ap-insta" href="https://www.instagram.com/dartvader.pro" target="_blank" rel="noopener noreferrer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".9" fill="currentColor" stroke="none"/></svg>
+            <span>@dartvader.pro</span>
+          </a>
+        </div>
+        <div class="ap-foot-col">
+          <h4>{{foot.product}}</h4>
+          <a href="/play/">{{cta.play}}</a>
+          <a href="/play/">{{foot.account}}</a>
+          <div class="ap-foot-lang" role="group" aria-label="{{foot.lang}}">{{langs}}</div>
+        </div>
+        <div class="ap-foot-col">
+          <h4>{{foot.legal}}</h4>
+          <button type="button" data-act="legal" data-v="imprint">{{foot.imprint}}</button>
+          <button type="button" data-act="legal" data-v="privacy">{{foot.privacy}}</button>
+          <button type="button" data-act="legal" data-v="terms">{{foot.terms}}</button>
+        </div>
+        <div class="ap-foot-col">
+          <h4>Community</h4>
+          <a href="https://www.instagram.com/dartvader.pro" target="_blank" rel="noopener noreferrer">Instagram (@dartvader.pro)</a>
+          <button type="button" data-act="legal" data-v="imprint">{{foot.contact}}</button>
+        </div>
+      </div>
+      <div class="ap-foot-bot">
+        <span>{{foot.rights}}</span>
+        <div class="ap-foot-mini">
+          <button type="button" data-act="legal" data-v="imprint">{{foot.imprint}}</button>
+          <button type="button" data-act="legal" data-v="privacy">{{foot.privacy}}</button>
+          <button type="button" data-act="legal" data-v="terms">{{foot.terms}}</button>
+          <a href="https://www.instagram.com/dartvader.pro" target="_blank" rel="noopener noreferrer">Instagram</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<div id="legal-modal"></div>
+<script type="module" src="/site/site.js"></script>
+</body>
+</html>

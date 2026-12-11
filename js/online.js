@@ -6,7 +6,7 @@
 import { S, ui } from './store.js';
 import { api } from './api.js';
 
-const POLL_MS = 1200, INBOX_MS = 6000;
+const POLL_MS = 1500, INBOX_MS = 20000;
 let hooks = { render() {}, finished() {}, ended() {}, toast() {} };
 let pushing = false, again = false, lastSent = '';
 
@@ -92,6 +92,8 @@ export async function abortOnline() {
 export async function pollInbox() {
   if (!hooks.loggedIn?.() || document.hidden) return;
   if (S.current?.online && !S.current.done && ['invited', 'active'].includes(S.current.online.status)) return;
+  // Ohne Freunde gibt es keine Einladungen → kein unnötiges Leerlauf-Polling
+  if (ui.friends?.data && !ui.friends.data.friends?.length) return;
   try {
     const r = await api('GET', 'api/games/inbox');
     const fresh = (r.invites || []).filter((x) => !ui.inviteSeen?.has(x.id));

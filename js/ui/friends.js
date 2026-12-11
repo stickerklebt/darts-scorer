@@ -3,17 +3,18 @@
 import { S, ui, profile } from '../store.js';
 import { rv } from './reveal.js';
 import { auth } from '../sync.js';
-import { movingAvg, overview } from '../stats.js';
+import { movingAvg } from '../../shared/stats.js';
 import { camBlock } from './play.js';
 import { resultText } from '../history.js';
 import { GAMES } from '../games.js';
 import { legalFoot } from './legal.js';
 import { esc, fmt, pcVars } from './common.js';
+import { html, raw, noTr } from './html.js';
 import { icon, fuse, stars, sparkles, goldSmoke, numRing, COLORS } from './svg.js';
 import { lineChart } from './charts.js';
 import { pct, dateStr } from './stats-view.js';
 import { renderDart } from './dartart.js';
-import { DEFAULT_SPEC } from '../dartspec.js';
+import { DEFAULT_SPEC } from '../../shared/dartspec.js';
 
 /** Keine Profilbilder bei Freunden: statt Initialen-Kreis steht nur der Name (chip bleibt als leerer Platzhalter) */
 const chip = () => '';
@@ -35,45 +36,38 @@ function searchRows() {
   const fs = ui.fsearch;
   if (!fs || fs.q.length < 2) return '';
   if (fs.busy && !fs.users) return '<p class="foot">Suche …</p>';
-  if (fs.error) return `<p class="foot">${esc(fs.error)}</p>`;
-  if (!fs.users?.length) return `<p class="foot">Niemand gefunden, dessen Name mit „${esc(fs.q)}“ beginnt.</p>`;
-  return `<div class="slist fsearch">${fs.users.map((u) => {
-    const btn = u.relation === 'friend' ? `<button class="btn line sm-btn" data-act="friendOpen" data-v="${esc(u.id)}">Profil</button>`
-      : u.relation === 'outgoing' ? '<span class="val">Angefragt</span>'
-      : u.relation === 'incoming' ? `<button class="btn red sm-btn" data-act="friendAccept" data-v="${esc(u.id)}">Annehmen</button>`
-      : `<button class="btn red sm-btn" data-act="friendAdd" data-v="${esc(u.username)}">${icon('plus', 2.6, 16)}Anfragen</button>`;
-    return `<div class="srow">${chip(u.username)}<span class="lbl">${esc(u.username)}</span>${btn}</div>`;
-  }).join('')}</div>`;
+  if (fs.error) return String(html`<p class="foot">${fs.error}</p>`);
+  if (!fs.users?.length) return String(html`<p class="foot">Niemand gefunden, dessen Name mit „${noTr(fs.q)}“ beginnt.</p>`);
+  return String(html`<div class="slist fsearch">${fs.users.map((u) => {
+    const btn = u.relation === 'friend' ? html`<button class="btn line sm-btn" data-act="friendOpen" data-v="${u.id}">Profil</button>`
+      : u.relation === 'outgoing' ? raw('<span class="val">Angefragt</span>')
+      : u.relation === 'incoming' ? html`<button class="btn red sm-btn" data-act="friendAccept" data-v="${u.id}">Annehmen</button>`
+      : html`<button class="btn red sm-btn" data-act="friendAdd" data-v="${u.username}">${raw(icon('plus', 2.6, 16))}Anfragen</button>`;
+    return html`<div class="srow">${raw(chip(u.username))}<span class="lbl">${noTr(u.username)}</span>${btn}</div>`;
+  })}</div>`);
 }
-
-/** Banner-Daten des Hauptspielers (Name, Ø) – fürs VS-Intro im Match */
-export function myBannerData() {
-  return { name: nameOfMain(), avg: S.mainId ? overview(S.matches, S.mainId).avg : null };
-}
-const nameOfMain = () => auth.user?.username || S.profiles.find((p) => p.id === S.mainId)?.name || '';
 
 /** Backstage ganz unten: Spiele, die auf dem Gerät eines Freundes gespielt wurden – Haken = zählt in meiner Statistik */
 function confirmBlock() {
   const list = ui.confirms || [];
   if (!list.length) return '';
-  return `<h2 class="label">Hast du diese Spiele gespielt? <span class="badge-n">${list.length}</span></h2>
+  return String(html`<h2 class="label">Hast du diese Spiele gespielt? <span class="badge-n">${list.length}</span></h2>
     <p class="foot">Gespielt auf dem Gerät eines Freundes. Erst mit deinem Haken zählen sie für deine Statistik.</p>
     <div class="slist cf-list">${list.map((x) => {
       const m = x.match, me = S.mainId, s = m.sides.findIndex((sd) => sd.includes(me));
       const res = m.sides.length > 1 ? (m.winners?.includes(s) ? 'Sieg' : 'Niederlage') : 'Training';
       const what = m.game === 'x01' ? `${m.opts.start}` : (GAMES[m.game]?.title || m.game);
-      return `<div class="srow cf-row"><span class="lbl">${esc(what)} gegen ${esc(x.sender)}<small>${dateStr(m.endedAt ?? x.at)} · ${res} · ${esc(resultText(m))}</small></span>
-        <button class="cf-btn no" data-act="confirmAns" data-v="${esc(x.id)}" data-ok="0" aria-label="Nicht gespielt">✕</button>
-        <button class="cf-btn yes" data-act="confirmAns" data-v="${esc(x.id)}" data-ok="1" aria-label="Ja, gespielt">✓</button></div>`;
-    }).join('')}</div>`;
+      return html`<div class="srow cf-row"><span class="lbl">${what} gegen ${noTr(x.sender)}<small>${dateStr(m.endedAt ?? x.at)} · ${res} · ${resultText(m)}</small></span>
+        <button class="cf-btn no" data-act="confirmAns" data-v="${x.id}" data-ok="0" aria-label="Nicht gespielt">✕</button>
+        <button class="cf-btn yes" data-act="confirmAns" data-v="${x.id}" data-ok="1" aria-label="Ja, gespielt">✓</button></div>`;
+    })}</div>`);
 }
 
-/** VIP oben: Name mit Stift direkt daneben, darunter waagerecht der eigene Dart (Foto, im App-Stil nachgezeichnet) oder ein schlichter Platzhalter */
+/** VIP oben: Name mit Stift direkt daneben */
 function myBanner(name) {
-  const mine = S.prefs.myDart;
-  return `<div class="vip-head">
-    <button class="bs-namebox" data-act="profileOpen" aria-label="Profil bearbeiten"><span class="bs-name">${esc(name)}</span><span class="bs-pen">${icon('pen', 1.8, 20)}</span></button>
-  </div>`;
+  return String(html`<div class="vip-head">
+    <button class="bs-namebox" data-act="profileOpen" aria-label="Profil bearbeiten"><span class="bs-name">${noTr(name)}</span><span class="bs-pen">${raw(icon('pen', 1.8, 20))}</span></button>
+  </div>`);
 }
 /** Schlichter Dart (Flight links, Spitze rechts) – bewusst etwas leer, bis man seinen eigenen fotografiert */
 const plainDart = () => `<svg viewBox="0 0 600 70" aria-label="Dart (Platzhalter)">
@@ -84,34 +78,31 @@ const plainDart = () => `<svg viewBox="0 0 600 70" aria-label="Dart (Platzhalter
 </svg>`;
 
 
-/** Strich-Symbol (Mikrofon, Zahnrad) in Chrom wie die Symbole der Partyspiele: Verlauf, Glanzlicht, feiner Schatten */
-const metalIcon = (name) => icon(name, 1.7, 48).replace('<svg ', `<svg class="mc-metal" `).replace(/currentColor/g, `url(#mcG-${name})`)
-  .replace(/(<svg[^>]*>)/, `$1<defs><linearGradient id="mcG-${name}" gradientUnits="userSpaceOnUse" x1="3" y1="2" x2="21" y2="22"><stop offset="0" stop-color="#ffffff"/><stop offset=".3" stop-color="#d5d9df"/><stop offset=".48" stop-color="#7f858e"/><stop offset=".56" stop-color="#ffffff"/><stop offset=".78" stop-color="#a9aeb6"/><stop offset="1" stop-color="#eef0f3"/></linearGradient></defs>`);
 export function friendsView() {
   const me = auth.user, f = ui.friends?.data, err = ui.friends?.error;
   const friends = f?.friends || [], inc = f?.incoming || [], out = f?.outgoing || [];
   const list = !f
-    ? `<p class="foot">${err ? esc(err) : 'Lade Freunde …'}</p>${err ? '<button class="btn dark" data-act="friendsReload">Erneut versuchen</button>' : ''}`
+    ? String(html`<p class="foot">${err || 'Lade Freunde …'}</p>${err ? raw('<button class="btn dark" data-act="friendsReload">Erneut versuchen</button>') : ''}`)
     : friends.length
-      ? `<div class="mc-list">${friends.map((x) => `<button class="mc-row" data-act="friendOpen" data-v="${esc(x.id)}"><span class="mc-n">${esc(x.username)}</span><i class="mc-go" aria-hidden="true">›</i></button>`).join('')}</div>`
+      ? String(html`<div class="mc-list">${friends.map((x) => html`<button class="mc-row" data-act="friendOpen" data-v="${x.id}"><span class="mc-n">${noTr(x.username)}</span><i class="mc-go" aria-hidden="true">›</i></button>`)}</div>`)
       : `<p class="mc-empty">Noch keine Freunde. Such unten nach ihrem Namen und schick eine Anfrage.</p>`;
-  // More: oben nur der Name, dann die Freunde (nur Namen), Anfragen, Freund hinzufügen – unten ein großer Knopf Einstellungen (Kamera-Gerät steht in den Einstellungen)
-  const reqs = `${inc.length ? `<h2 class="mc-h">Anfragen <span class="badge-n">${inc.length}</span></h2>
-      <div class="slist">${inc.map((x) => `<div class="srow">${chip(x.username)}<span class="lbl">${esc(x.username)}<small>möchte dein Freund sein</small></span>
-        <button class="btn line sm-btn" data-act="friendDecline" data-v="${esc(x.id)}">Ablehnen</button><button class="btn red sm-btn" data-act="friendAccept" data-v="${esc(x.id)}">Annehmen</button></div>`).join('')}</div>` : ''}
-    ${out.length ? `<h2 class="mc-h">Gesendete Anfragen</h2>
-      <div class="slist">${out.map((x) => `<div class="srow">${chip(x.username)}<span class="lbl">${esc(x.username)}<small>wartet auf Antwort</small></span>
-        <button class="btn line sm-btn" data-act="friendCancel" data-v="${esc(x.id)}">Zurückziehen</button></div>`).join('')}</div>` : ''}`;
-  const addFriend = `<div class="mc-add">
-      <span class="mc-add-ic" aria-hidden="true">${icon('plus', 2.4, 18)}</span>
-      <input id="friendSearch" class="mc-add-in" value="${esc(ui.fsearch?.q || '')}" placeholder="Freund hinzufügen …" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search">
-    </div>
-    ${searchRows()}`;
+  const reqs = String(html`${inc.length ? html`<h2 class="mc-h">Anfragen <span class="badge-n">${inc.length}</span></h2>
+      <div class="slist">${inc.map((x) => html`<div class="srow">${raw(chip(x.username))}<span class="lbl">${noTr(x.username)}<small>möchte dein Freund sein</small></span>
+        <button class="btn line sm-btn" data-act="friendDecline" data-v="${x.id}">Ablehnen</button><button class="btn red sm-btn" data-act="friendAccept" data-v="${x.id}">Annehmen</button></div>`)}</div>` : ''}
+    ${out.length ? html`<h2 class="mc-h">Gesendete Anfragen</h2>
+      <div class="slist">${out.map((x) => html`<div class="srow">${raw(chip(x.username))}<span class="lbl">${noTr(x.username)}<small>wartet auf Antwort</small></span>
+        <button class="btn line sm-btn" data-act="friendCancel" data-v="${x.id}">Zurückziehen</button></div>`)}</div>` : ''}`);
+  const addFriend = String(html`<label class="mc-add" for="friendSearch">
+      <span class="mc-add-ic" aria-hidden="true">${raw(icon('plus', 2.4, 18))}</span>
+      <input id="friendSearch" class="mc-add-in" value="${ui.fsearch?.q || ''}" placeholder="Freund hinzufügen …" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search">
+    </label>
+    ${raw(searchRows())}`);
+  const invites = (ui.invites || []).length ? String(html`<h2 class="mc-h">Einladungen zum Spiel</h2><div class="slist">${ui.invites.map((v) => html`<div class="srow">${raw(chip(v.host))}
+      <span class="lbl">${noTr(v.host)} möchte gegen dich spielen<small>${v.game === 'x01' ? `${v.opts?.start} · First to ${v.opts?.target}` : (GAMES[v.game]?.title || '')}</small></span>
+      <button class="btn line sm-btn" data-act="inviteNo" data-v="${v.id}">Ablehnen</button><button class="btn red sm-btn" data-act="inviteYes" data-v="${v.id}">Spielen</button></div>`)}</div>`) : '';
   return `<main class="page friends backstage more-clean">
     ${myBanner(me?.username || '')}
-    ${(ui.invites || []).length ? `<h2 class="mc-h">Einladungen zum Spiel</h2><div class="slist">${ui.invites.map((v) => `<div class="srow">${chip(v.host)}
-      <span class="lbl">${esc(v.host)} möchte gegen dich spielen<small>${v.game === 'x01' ? `${v.opts?.start} · First to ${v.opts?.target}` : esc(GAMES[v.game]?.title || '')}</small></span>
-      <button class="btn line sm-btn" data-act="inviteNo" data-v="${esc(v.id)}">Ablehnen</button><button class="btn red sm-btn" data-act="inviteYes" data-v="${esc(v.id)}">Spielen</button></div>`).join('')}</div>` : ''}
+    ${invites}
     <h2 class="mc-h">Deine Freunde</h2>
     ${list}
     ${addFriend}
@@ -119,8 +110,8 @@ export function friendsView() {
     ${confirmBlock()}
     ${camBlock()}
     <div class="mc-actions">
-      <button class="mc-playbtn mc-caller" data-act="callerOpen"><span class="mc-ic">${metalIcon('mic')}</span><span class="mc-playbtn-t">Eigener Caller</span></button>
-      <button class="mc-playbtn mc-set" data-act="settings"><span class="mc-ic">${metalIcon('gear')}</span><span class="mc-playbtn-t">Einstellungen</span></button>
+      <button class="mc-playbtn mc-caller" data-act="callerOpen"><span class="mc-ic">${icon('mic', 1.7, 48)}</span><span class="mc-playbtn-t">Eigener Caller</span></button>
+      <button class="mc-playbtn mc-set" data-act="settings"><span class="mc-ic">${icon('gear', 1.7, 48)}</span><span class="mc-playbtn-t">Einstellungen</span></button>
     </div>
     ${legalFoot()}
   </main>`;
@@ -133,9 +124,9 @@ export function friendView() {
   const fr = ui.friend, d = fr?.data, name = d?.user?.username || fr?.name || '';
   const head = `<header class="bar"><button class="sq" data-act="backFriends" aria-label="Zurück">${icon('chevL', 2.6)}</button><span class="bar-title">Freund</span><span class="sq ghost"></span></header>`;
   // Kein Banner mehr: Name groß, darunter sein Dart (eingescannt oder Standard)
-  const top = `<div class="fr-head"><h1 class="fr-name">${esc(name)}</h1>
-    ${d ? `<div class="fr-dart ${d.user?.dart || d.user?.dartSpec ? 'mine' : 'plain'}">${friendDart(d.user)}</div>` : ''}</div>
-    ${d?.user?.friendsSince ? `<p class="foot pb-since">Freunde seit ${dateStr(d.user.friendsSince)}</p>` : ''}`;
+  const top = String(html`<div class="fr-head"><h1 class="fr-name">${noTr(name)}</h1>
+    ${d ? html`<div class="fr-dart ${d.user?.dart || d.user?.dartSpec ? 'mine' : 'plain'}">${raw(friendDart(d.user))}</div>` : ''}</div>
+    ${d?.user?.friendsSince ? html`<p class="foot pb-since">Freunde seit ${dateStr(d.user.friendsSince)}</p>` : ''}`);
   if (!d) return `${head}<main class="page">${top}<p class="foot">${fr?.error ? esc(fr.error) : 'Lade Statistik …'}</p></main>`;
   const st = d.stats || { total: 0, games: {} }, x = st.x501;
   const games = Object.entries(st.games || {}).sort((a, b) => b[1] - a[1]);

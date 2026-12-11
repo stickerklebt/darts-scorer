@@ -1,7 +1,7 @@
 /* Bot-Wurfmodell: zielt wie ein echter Spieler, jeder Dart streut 2D-normalverteilt um den Zielpunkt
    (echte Scheibengeometrie in mm). Reine Logik ohne DOM. */
 import { segmentAt, aimPoint } from './bulloff.js';
-import { targetFor, val } from './checkout.js';
+import { targetFor, val } from '../shared/checkout.js';
 import * as X from './x01.js';
 import * as G from './party.js';
 

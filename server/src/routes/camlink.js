@@ -16,17 +16,23 @@ export function camlinkRoutes(r, { limits }) {
   const room = (c) => {
     const code = String(c.params.code || '');
     const x = /^\d{6}$/.test(code) ? rooms.get(code) : null;
-    if (!x) throw new HttpError(404, 'no_room', 'Kein Kamera-Gerät mit diesem Code. Code am Kamera-Gerät prüfen.');
+    if (!x || x.owner !== c.user.id) {
+      if (x) c.log.warn('camlink_forbidden', { code });
+      throw new HttpError(404, 'no_room', 'Kein Kamera-Gerät mit diesem Code. Code am Kamera-Gerät prüfen.');
+    }
     x.touched = Date.now();
     return x;
   };
   const side = (v) => { if (!SIDES.includes(v)) throw bad('bad_side', 'Unbekannte Rolle.'); return v; };
 
-  /** Kamera-Gerät: neuen Raum öffnen (oder einen bestehenden eigenen Code weiterverwenden) */
+  /** Kamera-Gerät: neuen Raum öffnen (oder einen bestehenden EIGENEN Code weiterverwenden) */
   r.post('/api/camlink', async (c) => {
     limits.camlink.hit(c.user.id);
     const b = await c.json();
-    if (/^\d{6}$/.test(String(b.code || '')) && rooms.has(b.code)) { const x = rooms.get(b.code); x.touched = Date.now(); x.owner = c.user.id; return { code: b.code }; }
+    if (/^\d{6}$/.test(String(b.code || '')) && rooms.has(b.code)) {
+      const x = rooms.get(b.code);
+      if (x.owner === c.user.id) { x.touched = Date.now(); return { code: b.code }; }
+    }
     if (rooms.size >= MAX_ROOMS) sweep();
     if (rooms.size >= MAX_ROOMS) throw new HttpError(503, 'busy', 'Gerade zu viele Kamera-Verbindungen. Bitte gleich nochmal.');
     let code; do code = String(randomInt(0, 1e6)).padStart(6, '0'); while (rooms.has(code));
@@ -38,6 +44,7 @@ export function camlinkRoutes(r, { limits }) {
   /** Steuer-Gerät: läuft gerade ein Kamera-Gerät im selben Konto? (Startbildschirm zeigt dann die Kamera) */
   r.get('/api/camlink/mine', (c) => {
     c.res.locals.quiet = true;
+    if (!rooms.size) return { code: null, codes: [] };
     const now = Date.now(), list = [];
     for (const [code, x] of rooms) if (x.owner === c.user.id && now - x.seen.cam < 20e3) list.push({ code, since: x.created || 0 });
     list.sort((a, b) => a.since - b.since);
@@ -80,4 +87,9 @@ export function camlinkRoutes(r, { limits }) {
   });
 
   r.delete('/api/camlink/:code', (c) => { const x = room(c); rooms.delete(c.params.code); void x; return { ok: true }; });
+
+  return {
+    stop() { clearInterval(timer); },
+    dropUser(uid) { for (const [k, v] of rooms) if (v.owner === uid) rooms.delete(k); },
+  };
 }

@@ -127,6 +127,13 @@ const SCREENS = [
   ['killer', async (p) => { await startVs(p, 'killer', ['shrek']); }],
   ['tictactoe', async (p) => { await startVs(p, 'tictactoe', ['shrek']); }],
   ['scram', async (p) => { await startVs(p, 'scram', ['shrek']); }],
+  ['tourney', async (p) => { await home(p); await act(p, 'tourney'); }],
+  ['tourney-run', async (p) => { await home(p); await act(p, 'tourney'); await clickSel(p, '.tmode-i.on'); }],
+  ['tourney-run-r2', async (p) => {
+    await home(p); await act(p, 'tourney'); await clickSel(p, '.tmode-i.on');
+    await p.evaluate(async () => { const st = await import('/js/store.js'); const T = await import('/js/tourney.js'); T.recordMyMatch(st.S.tourney, { my: 2, their: 1, won: true }, () => 0.3); });
+    await act(p, 'tourneyRun');
+  }],
   ['result', async (p) => {
     await home(p);
     await state(p, (st) => { const m = [...st.S.matches].reverse().find((x) => x.game === 'x01' && x.done && x.winners); st.S.current = JSON.parse(JSON.stringify(m)); st.S.screen = 'result'; });
@@ -172,7 +179,7 @@ const compareStyles = () => {
 async function cssSwap(page, which) {
   await page.evaluate(async (which) => {
     const l = document.querySelector('link[href*="screens.css"]');
-    const href = `css/screens.css?${which}`;
+    const href = `/css/screens.css?${which}`;
     if (l.getAttribute('href') === href) return;
     await new Promise((ok) => { const n = l.cloneNode(); n.href = href; n.onload = ok; n.onerror = ok; l.after(n); setTimeout(() => { l.remove(); ok(); }, 1500); n.addEventListener('load', () => l.remove()); });
   }, which);
@@ -217,7 +224,7 @@ async function main() {
       const page = await ctx.newPage();
       const errs = []; page.on('pageerror', (e) => errs.push(String(e)));
       await page.clock.install({ time: T0 }); page.fake = true;
-      await page.goto(`${srv.url}?intro=off`);
+      await page.goto(`${srv.url}play/?intro=off`);
       await tick(page, 1500);
       await page.evaluate(() => document.fonts.ready);
       // Anmeldung (vor dem Simulieren fotografieren)
@@ -266,7 +273,7 @@ async function main() {
       await ctx.addInitScript(() => { try { localStorage.setItem('darts.demoTour', '1'); } catch (e) { /* */ } }); // Demo-Tour (erster Demo-Start) überspringen
       await ctx.addInitScript(INIT);
       const page = await ctx.newPage();
-      await page.goto(`${srv.url}?intro=off`); await tick(page, 1500);
+      await page.goto(`${srv.url}play/?intro=off`); await tick(page, 1500);
       await clickSel(page, '[data-act="simUser"]'); await tick(page, 1500);
       for (const [name, run] of SCREENS) {
         if (!PERF_SET.includes(name)) continue;

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { segment, straighten } from '../js/dartscan.js';
-import { features, cleanSpec, flightTexture, shadingOnly, matchFlight } from '../js/dartspec.js';
+import { features, cleanSpec, flightTexture, shadingOnly, matchFlight } from '../shared/dartspec.js';
 import { renderDart } from '../js/ui/dartart.js';
 
 /* Synthetischer Dart auf hellem Tisch, schräg: Spitze · Barrel mit 6 dunklen Rillen · Schaft · rote Standard-Flight (hinten gerade) */

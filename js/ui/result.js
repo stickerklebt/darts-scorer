@@ -60,36 +60,6 @@ export function partyRanks(m) {
     <span class="rk-pos">${i + 1}</span><span class="rk-name">${esc(sideName(o.side))}</span><span class="rk-val">${o.v}${unit}</span></div>`).join('')}</div>`;
 }
 
-/** Kristall-Diamant-Strahlenstern hinter „GEWONNEN“ (feine Lichtstrahlen + prismatischer Kern) */
-const WIN_BURST = `<svg class="vh-burst" viewBox="0 0 320 220" aria-hidden="true">
-  <defs>
-    <radialGradient id="vhCore" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity=".95"/>
-      <stop offset="22%" stop-color="#f2f6ff" stop-opacity=".55"/>
-      <stop offset="48%" stop-color="#d8e4ff" stop-opacity=".18"/>
-      <stop offset="72%" stop-color="#f6d8ff" stop-opacity=".06"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="vhRay" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#fff" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#fff" stop-opacity=".85"/>
-      <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="vhRayV" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#fff" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#fff" stop-opacity=".85"/>
-      <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
-    </linearGradient>
-  </defs>
-  <ellipse cx="160" cy="110" rx="145" ry="92" fill="url(#vhCore)"/>
-  <polygon points="160,12 232,110 160,208 88,110" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1"/>
-  <polygon points="160,34 214,110 160,186 106,110" fill="none" stroke="rgba(220,238,255,.18)" stroke-width=".8"/>
-  <line x1="18" y1="110" x2="302" y2="110" stroke="url(#vhRay)" stroke-width="1.3"/>
-  <line x1="160" y1="8" x2="160" y2="212" stroke="url(#vhRayV)" stroke-width="1.3"/>
-  <line x1="62" y1="36" x2="258" y2="184" stroke="url(#vhRay)" stroke-width=".9" opacity=".65"/>
-  <line x1="258" y1="36" x2="62" y2="184" stroke="url(#vhRay)" stroke-width=".9" opacity=".65"/>
-</svg>`;
-const STAR_SPARK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1C12.5 9.2 14.8 11.5 23 12C14.8 12.5 12.5 14.8 12 23C11.5 14.8 9.2 12.5 1 12C9.2 11.5 11.5 9.2 12 1Z" fill="currentColor"/></svg>';
 
 export function resultView() {
   const m = S.current, w = m.winners || [];
@@ -114,7 +84,7 @@ export function resultView() {
   const whoLine = state === 'loss' ? `<span>Sieger:</span> <b>${esc(name)}</b>` : state === 'win' && mySide < 0 ? `<b>${esc(name)}</b>` : '';
   return `<main class="page">
     <section class="vic-hero is-${state}">
-      ${state === 'win' ? `<i class="vh-ring" aria-hidden="true"></i><i class="vh-prism" aria-hidden="true"></i>${WIN_BURST}<span class="vh-sp s1">${STAR_SPARK}</span><span class="vh-sp s2">${STAR_SPARK}</span><span class="vh-sp s3">${STAR_SPARK}</span>` : ''}
+      <i class="vh-ring" aria-hidden="true"></i>
       <h1 class="vh-word" data-t="${esc(headline)}">${headline}</h1>
       ${whoLine ? `<p class="vh-who">${whoLine}</p>` : ''}
       <div class="vh-score num">${sub}</div>

@@ -5,6 +5,7 @@
 set -euo pipefail
 
 APP_DIR="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$APP_DIR"
 [ "$(id -u)" -eq 0 ] || exec sudo bash "$0" "$@"   # holt sich root-Rechte selbst (fragt ggf. nach dem Passwort)
 
 NODE="$(command -v node || true)"
@@ -19,6 +20,22 @@ fi
 echo "→ Nutzer darts"
 id darts >/dev/null 2>&1 || useradd --system --home-dir /var/lib/darts --no-create-home --shell /usr/sbin/nologin darts
 
+echo "→ Mail-Umgebung ($APP_DIR/.env)"
+OWNER="$(stat -c %U "$APP_DIR")"
+if [ ! -f "$APP_DIR/.env" ]; then
+  cat > "$APP_DIR/.env" <<'EOF'
+# Dartvader Mailversand über Gmail (SMTPS, Port 465) – liegt in .gitignore und wird von nginx (404) gesperrt.
+# 16-stelliges Google App-Passwort hier eintragen (Leerzeichen sind egal) und danach:
+#   sudo systemctl restart darts
+# Testmail senden:
+#   bash /opt/darts-scorer/deploy/test-mail.sh mail.jmahler@gmail.com
+SMTP_USER=mail.jmahler@gmail.com
+GMAIL_APP_PASSWORD=
+EOF
+fi
+chown "$OWNER:darts" "$APP_DIR/.env"
+chmod 640 "$APP_DIR/.env"
+
 echo "→ Tests"
 "$NODE" --disable-warning=ExperimentalWarning "$APP_DIR/tests/run.mjs" >/dev/null || { echo "Tests schlagen fehl – Abbruch."; exit 1; }
 
@@ -29,9 +46,14 @@ systemctl enable --now darts
 systemctl restart darts
 
 echo "→ nginx"
-install -m 644 "$APP_DIR/deploy/nginx.conf" /etc/nginx/conf.d/darts.conf
+install -d -m 755 /etc/nginx/snippets
+install -m 644 "$APP_DIR/deploy/nginx-security.conf" /etc/nginx/snippets/darts-security.conf
+sed -e "s#@APP_DIR@#$APP_DIR#g" "$APP_DIR/deploy/nginx.conf" > /etc/nginx/conf.d/darts.conf
+chmod 644 /etc/nginx/conf.d/darts.conf
 # Die Standardseite belegt ebenfalls Port 80 als default_server → abschalten
 if [ -L /etc/nginx/sites-enabled/default ]; then rm /etc/nginx/sites-enabled/default; echo "  (Standardseite /etc/nginx/sites-enabled/default deaktiviert)"; fi
+# Veraltete Altlast entfernen, falls vorhanden
+if [ -f /etc/nginx/sites-available/darts-scorer ]; then rm -f /etc/nginx/sites-available/darts-scorer; echo "  (Veraltete /etc/nginx/sites-available/darts-scorer entfernt)"; fi
 nginx -t
 systemctl enable nginx >/dev/null 2>&1 || true
 systemctl reload nginx || systemctl start nginx

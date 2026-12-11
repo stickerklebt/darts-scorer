@@ -1,7 +1,7 @@
 /* Demo-Spieler: vier erfundene Freunde mit echten, berechneten Statistiken (simulierte 501-Spiele, verschiedene Niveaus).
    Ersetzt im Demo-Modus die Server-Aufrufe für Freundesliste und Freundesprofil (gleiche Datenform wie api/friends). Nur lokal. */
 import { generateSimUser } from './demo.js';
-import { fullStats } from './stats.js';
+import { fullStats } from '../shared/stats.js';
 
 // [id, Name, Streuung zu Beginn (kleiner = besser), Startwert]
 const LIST = [['df-lea', 'Lea_T20', 10.4, 11], ['df-jonas', 'Jonas180', 12.2, 12], ['df-mats', 'MatsAmOche', 14.4, 13], ['df-nora', 'Nora', 16.6, 14]];

@@ -1,27 +1,25 @@
 /* Dialoge: Zahnrad, Einstellungen, Daten löschen, Name, Bestätigungen */
 import { renderDart } from './dartart.js';
-import { availableModes, statsModes, modeLabel } from '../stats.js';
+import { availableModes, statsModes, modeLabel } from '../../shared/stats.js';
 import { S, ui, nameOf } from '../store.js';
 import { classOf, roundName } from '../tourney.js';
-import { BOTS } from '../bots.js';
+import { BOTS } from '../../shared/bots.js';
 import { avatar } from './avatar.js';
 import { icon, divider } from './svg.js';
 import { pcVars } from './common.js';
 import * as G from '../party.js';
 import * as F from '../football.js';
 import { GAMES } from '../games.js';
-import { esc, seg, matchSummary, DESIGNS, designOf } from './common.js';
-import { profilePicker } from './stats-view.js';
-import { comparePicker } from './compare.js';
+import { esc, seg, matchSummary } from './common.js';
 import { auth, sync } from '../sync.js';
-import { USERNAME_MIN, USERNAME_MAX } from '../limits.js';
+import { USERNAME_MIN, USERNAME_MAX } from '../../shared/limits.js';
 import { dateStr } from './stats-view.js';
 import { legSheet } from './legdetail.js';
 import { bruchResult } from './bruch.js';
 import { histSheet, trashSheet } from './history.js';
 import { legalSheet } from './legal.js';
 import { link } from '../camera-link.js';
-import { stationMode } from './camstation.js';
+import { stationMode } from '../cam-lazy.js';
 import { camBigView } from './camview.js';
 import { voiceOn } from '../voice.js';
 
@@ -75,23 +73,19 @@ export function sheetView() {
     // Profil (VIP › Name antippen): Name, E-Mail, Daten-Stand, Passwort, Abmelden, Konto löschen
     const u = auth.user;
     inner = `<h3>Dein Profil</h3>
-      ${u ? `<div class="slist acct">
+      ${u ? `<div class="slist sets acct">
         <button class="srow" data-act="rename"><span class="lbl">Name<small>Freunde finden dich darüber</small></span><span class="val">${esc(u.username)}</span>${icon('chevR', 2.4, 16)}</button>
-        <div class="srow"><span class="lbl">E-Mail<small>Konto seit ${dateStr(u.createdAt)}</small></span><span class="val mail">${esc(u.email)}</span></div>
+        ${u.email ? `<div class="srow"><span class="lbl">E-Mail${u.createdAt ? `<small>Konto seit ${dateStr(u.createdAt)}</small>` : ''}</span><span class="val mail">${esc(u.email)}</span></div>` : ''}
         <div class="srow"><span class="lbl">Daten</span><span class="val sync-${sync.state}">${syncText()}</span></div>
       </div>
-      <div class="sbtns acct-btns"><button class="btn dark" data-act="pwOpen">Passwort ändern</button><button class="btn dark" data-act="logout">Abmelden</button></div>` : ''}
-      <div class="slist dart-edit"><div class="srow col"><span class="lbl">Dein Dart<small>Leg ihn flach auf einen ruhigen, einfarbigen Tisch und fotografiere ihn von oben – die App misst Form, Rillen und Farben und zeichnet ihn im Stil der App. Das Foto wird zur Verbesserung der Erkennung gespeichert.</small></span>
-        <div class="dart-btns"><label class="btn dark dart-cam" ${ui.dartBusy ? 'aria-disabled="true"' : ''}>${ui.dartBusy ? 'Erkenne Dart …' : S.prefs.myDart ? 'Neues Foto' : 'Dart fotografieren'}<input id="dartFile" type="file" accept="image/*" capture="environment" hidden></label>
-        ${S.prefs.myDart ? '<button class="btn line" data-act="dartRemove">Entfernen</button>' : ''}</div></div>
-        ${dartTune(S.prefs.myDart)}</div>
+      <div class="sbtns acct-btns"><button class="btn dark" data-act="pwOpen">Passwort ändern</button><button class="btn dark" data-act="logout">Abmelden</button></div>
+      ${u && !u.demo ? '<button class="btn textonly" data-act="logoutOthers">Andere Geräte abmelden</button>' : ''}` : ''}
       <div class="sbtns"><button class="btn red" data-act="closeModal">Fertig</button></div>
       ${u ? '<button class="btn textonly del-acct" data-act="delAcct">Konto löschen</button>' : ''}`;
   } else if (md.type === 'settings') {
     const u = auth.user;
     inner = `<h3>Einstellungen</h3><p>${S.profiles.length} Spieler · ${S.matches.length} gespeicherte Spiele</p>
-      <div class="slist">${tog('voice', 'Ansage')}${tog('botTalk', 'Bot-Sprüche', 'Bots sagen ab und zu etwas im Spiel')}${tog('hints', 'Checkout-Hilfe')}${tog('showAvg', 'Average im Spiel anzeigen')}${tog('showDbl', 'Doppelquote im Spiel anzeigen')}${tog('quick', 'Zahl-Vorschläge im Spiel', 'deine häufigsten Aufnahmen über der Tastatur')}${tog('motion', 'Bewegung in den Kästen', 'Lichter, Glanz und Funkeln an Karten, Kacheln und Leisten')}
-        <div class="srow col"><span class="lbl">Design</span><div class="design-pick">${DESIGNS.map(([k, l, c]) => `<button class="${designOf(S.prefs) === k ? 'on' : ''}" data-act="theme" data-v="${k}"><i style="background:${c}"></i>${l}</button>`).join('')}</div></div>
+      <div class="slist sets">${tog('voice', 'Ansage')}${tog('botTalk', 'Bot-Sprüche', 'Bots sagen ab und zu etwas im Spiel')}${tog('hints', 'Checkout-Hilfe')}${tog('showAvg', 'Average im Spiel anzeigen')}${tog('showDbl', 'Doppelquote im Spiel anzeigen')}${tog('quick', 'Zahl-Vorschläge im Spiel', 'deine häufigsten Aufnahmen über der Tastatur')}
         <div class="srow col"><span class="lbl">Sprache</span>${seg('lang', 'v', [['de', 'Deutsch'], ['en', 'English']], S.prefs.lang === 'en' ? 'en' : 'de')}</div>
         <div class="srow col"><span class="lbl">Lieblingsdoppel<small>Checkout-Vorschläge enden, wenn möglich, auf diesem Doppel</small></span>${seg('favDbl', 'v', [[16, 'D16'], [18, 'D18'], [20, 'D20']], S.prefs.favDbl || 20)}</div>
         <div class="srow col"><span class="lbl">Einzeldart-Eingabe</span>${seg('dartInput', 'v', [['keys', 'Tastatur'], ['board', 'Dartscheibe']], S.prefs.dartInput)}</div></div>
@@ -100,12 +94,8 @@ export function sheetView() {
 `;
   } else if (md.type === 'addPlayer') {
     inner = addPlayerSheet();
-  } else if (md.type === 'pickCmp') {
-    inner = comparePicker(md.k);
   } else if (md.type === 'leg') {
     inner = legSheet(md);
-  } else if (md.type === 'pickStats') {
-    inner = profilePicker();
   } else if (md.type === 'wipe') {
     inner = `<h3>Alle Daten löschen?</h3><p>Alle Spieler, Spiele und Statistiken werden endgültig gelöscht – auch in deinem Konto auf allen Geräten. Dein Konto und deine Freunde bleiben. Das lässt sich nicht rückgängig machen.</p>
       <div class="sbtns"><button class="btn line" data-act="settings">Abbrechen</button><button class="btn red" data-act="wipeForce">Löschen</button></div>`;

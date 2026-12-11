@@ -1,0 +1,221 @@
+/* Startseite (dartvader.pro) in mehreren Sprachen – der Server füllt die Vorlage site/index.html damit, bevor er sie ausliefert.
+   So sehen Besucher, Google und Social-Crawler sofort fertigen Text in ihrer Sprache (kein Umschalten im Browser, kein Flackern).
+   Neue Texte auf der Startseite: Platzhalter {{schlüssel}} in site/index.html + Eintrag hier in ALLEN Sprachen (Test prüft das).
+   Rein, ohne DOM – wird vom Server (server/src/static.js) und von Tests benutzt. */
+
+export const SITE_LANGS = ['de', 'en', 'nl'];
+export const SITE_DEFAULT = 'en';
+export const SITE_URL = 'https://dartvader.pro';
+const LOCALE = { de: 'de_DE', en: 'en_US', nl: 'nl_NL' };
+
+/** Sprache aus dem Accept-Language-Header (q-Werte beachtet, nur die Hauptsprache zählt). Unbekannt → Englisch. */
+export function pickLang(header) {
+  if (typeof header !== 'string' || !header) return SITE_DEFAULT;
+  const opts = header.split(',').map((part, i) => {
+    const [tag, ...params] = part.trim().toLowerCase().split(';');
+    const q = params.map((p) => p.trim()).find((p) => p.startsWith('q='));
+    const qv = q ? Number(q.slice(2)) : 1;
+    return { lang: tag.split('-')[0], q: Number.isFinite(qv) ? qv : 0, i };
+  }).filter((o) => o.lang && o.q > 0).sort((a, b) => b.q - a.q || a.i - b.i);
+  return opts.find((o) => SITE_LANGS.includes(o.lang))?.lang || SITE_DEFAULT;
+}
+
+/** Sprache aus dem Cookie dv_lang (gesetzt beim Sprachwechsel in der Fußzeile), sonst null */
+export function cookieLang(cookie) {
+  const m = /(?:^|;\s*)dv_lang=([a-z]{2})/.exec(cookie || '');
+  return m && SITE_LANGS.includes(m[1]) ? m[1] : null;
+}
+
+/* Die Texte. Je Schlüssel alle Sprachen. */
+export const T = {
+  'meta.title': {
+    de: 'Dartvader – kostenloser Darts-Scorer mit Statistiken & Checkout-Wegen',
+    en: 'Dartvader – Free Darts Scorer App with Stats & Checkout Suggestions',
+    nl: 'Dartvader – gratis darts scorer met statistieken & uitgooiroutes',
+  },
+  'meta.desc': {
+    de: 'Kostenloser Darts-Scorer im Browser: 501 mit Checkout-Wegen, Quote für jedes Doppel, Average und First 9, Bots, Turniere und 30+ Partyspiele. Werbefrei, ohne Installation.',
+    en: 'Free darts scorer app in your browser: 501 with checkout suggestions, your hit rate on every double, 3-dart and first-9 averages, bots, tournaments and 30+ party games. No ads, nothing to install.',
+    nl: 'Gratis darts scorer in je browser: 501 met uitgooiroutes, je percentage op elke dubbel, gemiddelde en first 9, bots, toernooien en 30+ partyspellen. Zonder reclame, zonder installatie.',
+  },
+  'og.title': {
+    de: 'Dartvader – Darts auf Profi-Niveau. Kostenlos im Browser.',
+    en: 'Dartvader – Throw like a pro. Free in your browser.',
+    nl: 'Dartvader – Darts op profniveau. Gratis in je browser.',
+  },
+  'og.desc': {
+    de: 'Darts-Scorer mit Profi-Statistiken, 501, Bots, Turnieren und 30+ Partyspielen. Kostenlos und werbefrei.',
+    en: 'Darts scorer with pro-level stats, 501, bots, tournaments and 30+ party games. Free, with no ads.',
+    nl: 'Darts scorer met profstatistieken, 501, bots, toernooien en 30+ partyspellen. Gratis en zonder reclame.',
+  },
+  'app.name': { de: 'Dartvader – Darts-Scorer', en: 'Dartvader – Darts Scorer', nl: 'Dartvader – darts scorer' },
+
+  'nav.aria': { de: 'Hauptnavigation', en: 'Main navigation', nl: 'Hoofdnavigatie' },
+  'nav.play': { de: 'Spielen', en: 'Play', nl: 'Spelen' },
+  'cta.play': { de: 'Jetzt spielen', en: 'Play now', nl: 'Nu spelen' },
+  'star.aria': { de: 'Dartvader-Stern', en: 'Dartvader star', nl: 'Dartvader-ster' },
+
+  // Hero: vier Wörter (Handy je Zeile eins, breit zwei Zeilen). sep = Leerzeichen zwischen w3 und w4 (bei „Profi-Niveau“ keins).
+  'hero.full': { de: 'Darts auf Profi-Niveau.', en: 'Throw like a pro.', nl: 'Darts op profniveau.' },
+  'hero.w1': { de: 'Darts', en: 'Throw', nl: 'Darts' },
+  'hero.w2': { de: 'auf', en: 'like a', nl: 'op' },
+  'hero.w3': { de: 'Profi-', en: 'pro.', nl: 'prof-' },
+  'hero.sep': { de: '', en: '', nl: '' },
+  'hero.w4': { de: 'Niveau.', en: '', nl: 'niveau.' },
+  // Englisch: „Throw like a pro.“ – „pro.“ allein in der letzten Zeile und so groß, wie die Fläche erlaubt (data-big, fitHero in site.js)
+  'hero.big': { de: '', en: '1', nl: '' },
+
+  // Kleine Zeile über Überschriften: für wen der Abschnitt ist
+  'kick.party': { de: 'Zuhause & Party', en: 'Home & parties', nl: 'Thuis & feest' },
+  'kick.club': { de: 'Vereine & Turniere', en: 'Clubs & tournaments', nl: 'Clubs & toernooien' },
+
+  'modes.h1': { de: 'Alle Modi.', en: 'Every game.', nl: 'Alle spellen.' },
+  'modes.h2': { de: 'Sofort spielbar.', en: 'Ready to play.', nl: 'Direct speelbaar.' },
+  'modes.cricket': { de: 'Cricket spielen', en: 'Play Cricket', nl: 'Cricket spelen' },
+  'modes.501': { de: '501 spielen', en: 'Play 501', nl: '501 spelen' },
+  'modes.tour': { de: 'Turniere spielen', en: 'Play tournaments', nl: 'Toernooien spelen' },
+  'modes.sub': {
+    de: 'Von schnellen Partyspielen über klassisches 501 bis zu kompletten 32er-Turnieren für Vereine – der kostenlose Darts-Scorer für jedes Board.',
+    en: 'From quick party games to classic 501 and full 32-player knockout tournaments – the free darts scorer for every board.',
+    nl: 'Van snelle partyspellen via klassiek 501 tot complete clubtoernooien met 32 spelers – de gratis darts scorer voor elk bord.',
+  },
+
+  // Statistik-Überschrift in drei Zeilen: „Deine Quote / für jedes / Doppel“ – b2 und c sind bordeaux.
+  'stats.a': { de: 'Deine Quote', en: 'Your hit rate', nl: 'Jouw score' },
+  'stats.b1': { de: 'für', en: 'on', nl: 'op' },
+  'stats.b2': { de: 'jedes', en: 'every', nl: 'elke' },
+  'stats.c': { de: 'Doppel', en: 'double', nl: 'dubbel' },
+  'stats.more': {
+    de: 'Dazu Average, First 9, Checkout-Quote und viele weitere Statistiken.',
+    en: 'Plus 3-dart average, first 9, checkout percentage and more.',
+    nl: 'Plus gemiddelde, first 9, uitgooipercentage en nog veel meer statistieken.',
+  },
+
+  'f.party.h': { de: '30+ Partyspiele.', en: '30+ party games.', nl: '30+ partyspellen.' },
+  'f.party.p': {
+    de: 'Cricket, Shanghai, Killer, Fußball, Bob’s 27 und mehr – alles direkt spielbar.',
+    en: 'Cricket, Shanghai, Killer, Football, Bob’s 27 and more – all ready to play.',
+    nl: 'Cricket, Shanghai, Killer, Voetbal, Bob’s 27 en meer – allemaal direct speelbaar.',
+  },
+  'f.party.football': { de: 'Fußball', en: 'Football', nl: 'Voetbal' },
+  'f.caller.h': { de: 'Sei dein eigener Caller.', en: 'Be your own caller.', nl: 'Wees je eigen caller.' },
+  'f.caller.p': {
+    de: 'Nimm deine eigenen Ansagen auf – deine Stimme ruft deine Aufnahmen an, bis hin zur 180.',
+    en: 'Record your own calls – hear your voice announce your scores, right up to the 180.',
+    nl: 'Neem je eigen calls op – jouw stem roept je scores om, tot en met de 180.',
+  },
+  'f.friends.h': { de: 'Spiel gegen Freunde.', en: 'Take on your friends.', nl: 'Speel tegen vrienden.' },
+  'f.friends.p': {
+    de: 'Fordere Freunde online heraus – jeder an seinem Board, die App zählt live mit.',
+    en: 'Play your friends online – each at your own board, scored live.',
+    nl: 'Daag vrienden online uit – ieder aan zijn eigen bord, de app telt live mee.',
+  },
+  'f.friends.you': { de: 'DU', en: 'YOU', nl: 'JIJ' },
+  'f.friends.l1': { de: '2 Legs · Ø 74,2', en: '2 legs · avg 74.2', nl: '2 legs · gem. 74,2' },
+  'f.friends.l2': { de: '1 Leg · Ø 68,5', en: '1 leg · avg 68.5', nl: '1 leg · gem. 68,5' },
+
+  'faq.h': { de: 'Kurz gefragt.', en: 'Good to know.', nl: 'Kort gevraagd.' },
+  'faq.1.q': { de: 'Ist Dartvader kostenlos?', en: 'Is Dartvader free?', nl: 'Is Dartvader gratis?' },
+  'faq.1.a': {
+    de: 'Ja. Alle Spielmodi und Statistiken sind kostenlos und werbefrei.',
+    en: 'Yes. Every game mode and every stat is free, with no ads.',
+    nl: 'Ja. Alle spellen en statistieken zijn gratis en zonder reclame.',
+  },
+  'faq.2.q': { de: 'Wie trage ich meine Würfe ein?', en: 'How do I enter my scores?', nl: 'Hoe voer ik mijn worpen in?' },
+  'faq.2.a': {
+    de: 'Die Summe der Aufnahme über das Zahlenfeld, jeden Dart einzeln auf der Dartscheibe oder einfach per Sprache.',
+    en: 'Type in the total for each visit, tap every dart on the board, or simply call your score out loud.',
+    nl: 'Tik de score van je beurt in, tik elke pijl aan op het bord of spreek je score gewoon uit.',
+  },
+  'faq.3.q': { de: 'Auf welchen Geräten läuft es?', en: 'Which devices does it run on?', nl: 'Op welke apparaten werkt het?' },
+  'faq.3.a': {
+    de: 'Im Browser auf iPhone, iPad, Android, Mac und PC – ohne Installation. Auf dem Home-Bildschirm läuft es wie eine App.',
+    en: 'In the browser on iPhone, iPad, Android, Mac and PC – nothing to install. Add it to your home screen and it works like an app.',
+    nl: 'In de browser op iPhone, iPad, Android, Mac en pc – zonder installatie. Op je beginscherm werkt het als een app.',
+  },
+  'faq.4.q': { de: 'Was kann der Darts-Scorer?', en: 'What does the darts scorer do?', nl: 'Wat kan de darts scorer?' },
+  'faq.4.a': {
+    de: '501 und X01 mit Checkout-Hilfe, Cricket, über 30 Partyspiele, Bots als Gegner, Turniere mit 32 Spielern und Spiele gegen Freunde.',
+    en: '501 and other X01 games with checkout suggestions, Cricket, over 30 party games, bots to play against, 32-player tournaments and matches against your friends.',
+    nl: '501 en X01 met uitgooi-hulp, Cricket, meer dan 30 partyspellen, bots als tegenstander, toernooien met 32 spelers en potjes tegen vrienden.',
+  },
+
+  'close.h': { de: 'Kostenlos. Werbefrei.', en: 'Free. No ads.', nl: 'Gratis. Zonder reclame.' },
+  'close.sub': { de: 'Ein Konto, alle Geräte.', en: 'One account, every device.', nl: 'Eén account, al je apparaten.' },
+
+  'foot.desc': {
+    de: 'Darts-Scorer im Browser mit Statistiken, Bots, Turnieren und über 30 Partyspielen. Kostenlos & werbefrei.',
+    en: 'Browser-based darts scorer with stats, bots, tournaments and over 30 party games. Free, with no ads.',
+    nl: 'Darts scorer in de browser met statistieken, bots, toernooien en meer dan 30 partyspellen. Gratis & zonder reclame.',
+  },
+  'foot.product': { de: 'Produkt', en: 'Product', nl: 'Product' },
+  'foot.account': { de: 'Anmelden / Konto anlegen', en: 'Sign in / create account', nl: 'Inloggen / account maken' },
+  'foot.lang': { de: 'Sprache', en: 'Language', nl: 'Taal' },
+  'foot.legal': { de: 'Rechtliches', en: 'Legal', nl: 'Juridisch' },
+  'foot.imprint': { de: 'Impressum', en: 'Imprint', nl: 'Colofon' },
+  'foot.privacy': { de: 'Datenschutz', en: 'Privacy', nl: 'Privacy' },
+  'foot.terms': { de: 'Nutzungsbedingungen', en: 'Terms of use', nl: 'Gebruiksvoorwaarden' },
+  'foot.contact': { de: 'Kontakt', en: 'Contact', nl: 'Contact' },
+  'foot.rights': { de: '© 2026 Dartvader. Alle Rechte vorbehalten.', en: '© 2026 Dartvader. All rights reserved.', nl: '© 2026 Dartvader. Alle rechten voorbehouden.' },
+};
+
+const LANG_NAME = { de: 'Deutsch', en: 'English', nl: 'Nederlands' };
+const FAQ_N = [1, 2, 3, 4];
+
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+export const pageUrl = (lang) => `${SITE_URL}/${lang}/`;
+
+/** Text eines Schlüssels in der Sprache (fehlt er, Englisch) */
+export function t(key, lang) {
+  const e = T[key];
+  if (!e) throw new Error(`site-i18n: unbekannter Schlüssel ${key}`);
+  return e[lang] ?? e[SITE_DEFAULT];
+}
+
+/** Strukturierte Daten für Suchmaschinen (WebApplication + FAQ) – ein JSON-Block, kein ausführbares Skript */
+function jsonLd(lang) {
+  const data = [
+    {
+      '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Dartvader', alternateName: t('app.name', lang),
+      url: pageUrl(lang), inLanguage: lang, applicationCategory: 'GameApplication', operatingSystem: 'iOS, Android, Windows, macOS, Web',
+      browserRequirements: 'HTML5', description: t('meta.desc', lang), image: `${SITE_URL}/dartvader-512.png`,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: lang,
+      mainEntity: FAQ_N.map((n) => ({ '@type': 'Question', name: t(`faq.${n}.q`, lang), acceptedAnswer: { '@type': 'Answer', text: t(`faq.${n}.a`, lang) } })),
+    },
+  ];
+  // „<“ maskieren, damit kein Text den Block beenden kann
+  return JSON.stringify(data).replace(/</g, '\\u003c');
+}
+
+/** Sprachabhängiger Kopf: Sprach-Alternativen (hreflang), Locale, JSON-LD */
+function headExtras(lang) {
+  const alt = SITE_LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${pageUrl(l)}">`).join('\n');
+  const loc = SITE_LANGS.filter((l) => l !== lang).map((l) => `<meta property="og:locale:alternate" content="${LOCALE[l]}">`).join('\n');
+  return `${alt}\n<link rel="alternate" hreflang="x-default" href="${SITE_URL}/">\n<meta property="og:locale" content="${LOCALE[lang]}">\n${loc}\n<script type="application/ld+json">${jsonLd(lang)}</script>`;
+}
+
+/** Sprachwahl in der Fußzeile: echte Links (crawlbar), aktuelle Sprache markiert */
+function langLinks(lang) {
+  return SITE_LANGS.map((l) => `<a href="/${l}/" hreflang="${l}" lang="${l}" data-act="lang" data-v="${l}"${l === lang ? ' aria-current="true"' : ''}>${LANG_NAME[l]}</a>`).join('');
+}
+
+/** Flaggen oben rechts: Deutsch · English (Niederländisch nur in der Fußzeile). Eigene kleine SVGs – Emoji-Flaggen fehlen unter Windows. */
+const FLAG = {
+  de: '<svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#000"/><rect y="6.67" width="30" height="6.67" fill="#dd0000"/><rect y="13.33" width="30" height="6.67" fill="#ffce00"/></svg>',
+  en: '<svg viewBox="0 0 60 40" aria-hidden="true"><clipPath id="fgUk"><rect width="60" height="40"/></clipPath><g clip-path="url(#fgUk)"><rect width="60" height="40" fill="#012169"/>'
+    + '<path d="M0 0L60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0L60 40M60 0L0 40" stroke="#c8102e" stroke-width="3"/>'
+    + '<path d="M30 0V40M0 20H60" stroke="#fff" stroke-width="12"/><path d="M30 0V40M0 20H60" stroke="#c8102e" stroke-width="7"/></g></svg>',
+};
+function langFlags(lang) {
+  return ['de', 'en'].map((l) => `<a class="ap-flag${l === lang ? ' on' : ''}" href="/${l}/" hreflang="${l}" lang="${l}" data-act="lang" data-v="${l}" aria-label="${LANG_NAME[l]}"${l === lang ? ' aria-current="true"' : ''}>${FLAG[l]}</a>`).join('');
+}
+
+/** Vorlage füllen: {{schlüssel}} → Text (maskiert), dazu {{lang}}, {{url}}, {{head}}, {{langs}}, {{flags}}. Unbekannte Schlüssel werfen. */
+export function renderSite(template, lang) {
+  if (!SITE_LANGS.includes(lang)) lang = SITE_DEFAULT;
+  const special = { lang, url: pageUrl(lang), head: headExtras(lang), langs: langLinks(lang), flags: langFlags(lang) };
+  return template.replace(/\{\{([a-z0-9.]+)\}\}/gi, (_, key) => (key in special ? special[key] : esc(t(key, lang))));
+}

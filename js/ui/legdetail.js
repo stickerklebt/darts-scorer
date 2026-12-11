@@ -1,7 +1,7 @@
 /* Leg-Detail (Fenster): öffnet sich beim Antippen einer Rekord-Karte in der Statistik (z. B. Bestes Leg).
    Ruhig und auf das Wesentliche reduziert: 3 Kernzahlen, 3-Spalten-Verlauf ohne „Summe“-Wiederholung, Gegner eingeklappt. */
 import { S, nameOf, sideName } from '../store.js';
-import { legDetail } from '../stats.js';
+import { legDetail } from '../../shared/stats.js';
 import { esc, fmt, pcVars } from './common.js';
 import { matchView } from './matchview.js';
 

@@ -3,7 +3,7 @@
    - Matches einzeln über ihre id (Hash pro Match merkt sich, was der Server schon hat; Löschen wird mitgeschickt)
    - übriger Zustand (SYNC_KEYS) als Ganzes; bei Konflikt gewinnt der Server, eigene Spieler werden ergänzt.
    Meta in localStorage['darts.sync'] = { uid, user, rev, hashes: { matchId: hash }, stateHash } */
-import { S, save, clearLocal, applyState, SYNC_KEYS, profile, uid, setSaveHook } from './store.js';
+import { S, save, flushSave, clearLocal, resetInMemory, applyState, SYNC_KEYS, profile, uid, setSaveHook, setPersistBlocked, hydrateMatches } from './store.js';
 import { api, ApiError, apiGate } from './api.js';
 
 const META = 'darts.sync';
@@ -104,6 +104,19 @@ function applyResponse(r, sent) {
   return touched || !!r.resync;
 }
 
+/** Spiele des Demo-Spielers (ids m_sim_…, nur im Arbeitsspeicher der Demo) haben in einem Konto nichts verloren.
+    Bis 11.12.2026 konnten sie beim Verlassen der Demo auf dem Gerät landen und beim Anmelden ins Konto wandern →
+    hier lokal entfernen und ausdrücklich zum Löschen vormerken (der Server setzt Grabsteine, andere Geräte löschen sie mit). */
+export function dropDemoMatches() {
+  if (auth.user?.demo || !Array.isArray(S.matches)) return false;
+  const ids = S.matches.filter((m) => typeof m?.id === 'string' && m.id.startsWith('m_sim_')).map((m) => m.id);
+  if (!ids.length) return false;
+  const gone = new Set(ids);
+  S.matches.splice(0, S.matches.length, ...S.matches.filter((m) => !gone.has(m.id)));
+  S.pendingRemove = [...new Set([...(S.pendingRemove || []), ...ids])];
+  return true;
+}
+
 /* ---------------- Abgleich ---------------- */
 let running = null, again = false, timer = null, retry = 0;
 
@@ -117,6 +130,7 @@ export function syncNow() {
     sync.state = 'busy';
     try {
       for (let guard = 0; guard < 200; guard++) {
+        if (dropDemoMatches()) changed = true;
         const local = new Map(S.matches.map((m) => [m.id, m]));
         const upsert = [];
         for (const [id, m] of local) { const h = hashMatch(m); if (meta.hashes[id] !== h) upsert.push([id, m, h]); }
@@ -139,6 +153,7 @@ export function syncNow() {
         if (lost.length) { again = true; break; } // danach gleich noch ein normaler Abgleich
         if (upsert.length <= BATCH && !r.stateConflict && !r.resync) break;
       }
+      if (dropDemoMatches()) { changed = true; again = true; } // vom Server zurückgekommene Demo-Spiele gleich mit löschen
       sync.state = 'ok'; sync.at = Date.now(); sync.msg = ''; retry = 0; auth.offline = false;
     } catch (e) {
       handleError(e);
@@ -177,14 +192,16 @@ function sessionLost() {
   onChange();
 }
 
-/** Start der App: gemerkte Anmeldung sofort nutzen (offline spielbar), im Hintergrund beim Server bestätigen. */
+/** Start der App: gemerkte Anmeldung SOFORT synchron setzen (kein Login-Flackern), Matches aus IndexedDB nachladen, beim Server bestätigen. */
 export async function bootAuth() {
-  if (S.simUser) { clearLocal(); save(); } // simulierter Nutzer lebt nur bis zum Neuladen
+  if (auth.user?.demo) return;
+  if (S.simUser) { clearLocal(); save(); } // Altlast einer älteren Demo-Version
   if (meta.uid && meta.user) { auth.user = meta.user; ensureMainProfile(); }
+  const loaded = await hydrateMatches();
+  if (auth.user?.demo) return;
+  if (loaded) onChange();
   try {
     const r = await api('GET', 'api/me');
-    // Demo gestartet, während die Anfrage lief („Demo ansehen“ gleich nach dem Öffnen): Antwort nicht mehr anwenden –
-    // sonst setzt das „nicht angemeldet“ (401) den Demo-Spieler zurück und man landet wieder auf der Startseite
     if (auth.user?.demo) return;
     if (meta.uid && meta.uid !== r.user.id) { await login(r.user); return; }
     if (!meta.uid) { await login(r.user); return; }
@@ -194,7 +211,7 @@ export async function bootAuth() {
     syncNow();
   } catch (e) {
     auth.checked = true;
-    if (auth.user?.demo) return; // siehe oben: Demo läuft schon
+    if (auth.user?.demo) return;
     if (e instanceof ApiError && e.status === 401) { auth.user = null; onChange(); return; }
     auth.offline = true; sync.state = 'offline'; sync.msg = e.message;
     onChange();
@@ -258,33 +275,33 @@ export function setUser(user) {
   ensureMainProfile();
 }
 
-/** „Nutzer simulieren“: Demo-Spieler nur auf diesem Gerät (kein Konto, kein Sync, keine Server-Aufrufe).
-    Beenden über Abmelden oder Neuladen – dann ist alles wieder weg. */
-export const storedAccount = () => !!meta.uid; // abgelaufene Anmeldung mit Daten auf dem Gerät → kein Demo (würde sie löschen)
+/** „Demo-Spieler“: läuft 100 % im Arbeitsspeicher – funktioniert auch bei angemeldetem Konto, ohne je echte Kontodaten
+    in localStorage/IndexedDB anzufassen oder Server-Aufrufe abzusetzen. */
+export const storedAccount = () => !!meta.uid;
 export function startDemo(name, makeMatches) {
-  if (meta.uid) return false;
-  clearLocal();
+  clearTimeout(timer);
+  flushSave(); // offene Änderungen eines echten Kontos vorher sichern
+  setPersistBlocked(true); // ab hier keinerlei Schreibzugriffe auf localStorage / IndexedDB
+  resetInMemory();
   const mainId = uid('p');
   S.mainId = mainId;
   S.profiles = [{ id: mainId, name, createdAt: Date.now() - 366 * 864e5 }];
+  S.lineup = [{ id: mainId, team: 'A' }];
   S.matches = makeMatches(mainId);
-  S.simUser = true;
+  S.statsSub = 'doubles';
   auth.user = { id: 'demo', username: name, demo: true }; auth.checked = true; auth.offline = false;
   apiGate.demo = true;
-  save(); onChange();
+  onChange();
   return true;
 }
-/** Demo-Modus sauber beenden und zurück zur Startseite. */
+/** Demo-Modus beenden – nur unmittelbar vor einem Neuladen/Seitenwechsel aufrufen (echte Kontodaten in localStorage/IndexedDB bleiben unberührt). */
 export function exitDemo() {
   if (!auth.user?.demo) return;
-  clearLocal();
-  auth.user = null; apiGate.demo = false; sync.state = 'idle';
-  onChange();
+  clearTimeout(timer);
+  // Speichern bleibt gesperrt: nach der Demo wird die Seite immer neu geladen (endDemo / demoExit). Vorher wurde hier entsperrt –
+  // dann schrieb das nächste Speichern bzw. pagehide die Demo-Spiele auf das Gerät, und die Anmeldung trug sie ins Konto.
 }
 export function endDemo() {
-  clearTimeout(timer);
-  clearLocal(); save();
-  apiGate.demo = false;
-  auth.user = null; sync.state = 'idle';
-  onChange();
+  exitDemo();
+  if (typeof location !== 'undefined') location.reload();
 }

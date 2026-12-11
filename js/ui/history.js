@@ -4,6 +4,7 @@ import { S, ui, nameOf, sideName } from '../store.js';
 import { historyRows, pruneTrash, resultText } from '../history.js';
 import { GAMES } from '../games.js';
 import { esc, fmt, seg } from './common.js';
+import { html, raw, noTr } from './html.js';
 import { icon, badge } from './svg.js';
 import { matchView } from './matchview.js';
 
@@ -18,24 +19,24 @@ const TOURNEY_IC = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" 
 function row(r) {
   const [cls, mark] = OUT[r.outcome] || ['n', '·'];
   const tLabel = typeof r.tourney === 'object' && r.tourney?.name ? r.tourney.name : 'Turnier';
-  return `<div class="ml hist hist-min">
-    <button class="ml-row" data-act="histOpen" data-v="${esc(r.id)}">
+  return String(html`<div class="ml hist hist-min">
+    <button class="ml-row" data-act="histOpen" data-v="${r.id}">
       <span class="ml-res ${cls}">${mark}</span>
       <span class="ml-mid"><b>${whoText(r)}</b></span>
-      ${r.tourney ? `<span class="hist-tour" title="${esc(tLabel)}" aria-label="Turnier">${TOURNEY_IC}</span>` : ''}
+      ${r.tourney ? html`<span class="hist-tour" title="${tLabel}" aria-label="Turnier">${raw(TOURNEY_IC)}</span>` : ''}
       <span class="hist-day">${day(r.date)}</span>
     </button>
-  </div>`;
+  </div>`);
 }
-const whoText = (r) => (r.side < 0 ? `${esc(r.winners.map(sideName).join(' · '))} gewinnt`
-  : r.opp.length ? `gegen ${esc(r.opp.map(nameOf).join(' · '))}` : 'Training');
+const whoText = (r) => (r.side < 0 ? html`${noTr(r.winners.map(sideName).join(' · '))} gewinnt`
+  : r.opp.length ? html`gegen ${noTr(r.opp.map(nameOf).join(' · '))}` : 'Training');
 
 /** Fenster in der Mitte mit den Details eines Spiels (statt Aufklappen in der Liste) */
 export function histSheet(id) {
   const m = S.matches.find((x) => x.id === id);
   if (!m) return '<h3>Spiel nicht gefunden</h3><div class="sbtns"><button class="btn red" data-act="closeModal">Schließen</button></div>';
-  return `<div class="md">${matchView(m, S.mainId)}</div>
-    <div class="sbtns md-btns"><button class="btn red" data-act="closeModal">Schließen</button><button class="md-del" data-act="histDel" data-v="${esc(m.id)}">Spiel löschen</button></div>`;
+  return String(html`<div class="md">${raw(matchView(m, S.mainId))}</div>
+    <div class="sbtns md-btns"><button class="btn red" data-act="closeModal">Schließen</button><button class="md-del" data-act="histDel" data-v="${m.id}">Spiel löschen</button></div>`);
 }
 
 const TRASH_IC = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v6M14 11v6"/></svg>';
@@ -43,12 +44,14 @@ const TRASH_IC = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" st
 export function trashSheet() {
   const list = pruneTrash(S);
   const day = (t) => new Date(t).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' });
-  const rows = list.map((m) => { const r = historyRows([{ ...m, done: true }], S.mainId)[0];
-    return `<div class="tr-row"><span class="tr-t"><b>${r ? whoText(r) : esc(GAMES[m.game]?.title || m.game)}</b><small>${esc(GAMES[m.game]?.title || m.game)} · ${day(m.endedAt ?? m.startedAt)} · ${esc(resultText(m))}</small></span>
-      <button class="btn line sm-btn" data-act="trashRestore" data-v="${esc(m.id)}">Zurückholen</button><button class="tr-x" data-act="trashPurge" data-v="${esc(m.id)}" aria-label="Endgültig löschen">✕</button></div>`; }).join('');
-  return `<h3>Papierkorb</h3><p>Gelöschte Spiele bleiben 30 Tage hier auf diesem Gerät. Zurückgeholte zählen wieder in der Statistik.</p>
-    ${list.length ? `<div class="tr-list">${rows}</div>` : '<p class="foot">Der Papierkorb ist leer.</p>'}
-    <div class="sbtns"><button class="btn red" data-act="closeModal">Schließen</button></div>`;
+  const rows = list.map((m) => {
+    const r = historyRows([{ ...m, done: true }], S.mainId)[0];
+    return html`<div class="tr-row"><span class="tr-t"><b>${r ? whoText(r) : (GAMES[m.game]?.title || m.game)}</b><small>${GAMES[m.game]?.title || m.game} · ${day(m.endedAt ?? m.startedAt)} · ${resultText(m)}</small></span>
+      <button class="btn line sm-btn" data-act="trashRestore" data-v="${m.id}">Zurückholen</button><button class="tr-x" data-act="trashPurge" data-v="${m.id}" aria-label="Endgültig löschen">✕</button></div>`;
+  });
+  return String(html`<h3>Papierkorb</h3><p>Gelöschte Spiele bleiben 30 Tage hier auf diesem Gerät. Zurückgeholte zählen wieder in der Statistik.</p>
+    ${list.length ? html`<div class="tr-list">${rows}</div>` : raw('<p class="foot">Der Papierkorb ist leer.</p>')}
+    <div class="sbtns"><button class="btn red" data-act="closeModal">Schließen</button></div>`);
 }
 
 export function historyView() {

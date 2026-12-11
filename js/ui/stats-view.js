@@ -1,10 +1,11 @@
 /* Tab „Statistiken“: Spielerwahl, Zeitfilter, Vergleichen – darunter Unter-Reiter
    Überblick · Scoring · Checkout · Doppel · Verlauf. Eine große Zahl pro Karte, Beschriftung klein. */
-import { S, ui, nameOf, profile } from '../store.js';
-import { fullStats, matchesOf, doubleRating, doubleSides, spotsIn, TIERS, MIN_ATTEMPTS, statsModes, modeLabel, finishOdds, finishExtras, doubleTriesToHit } from '../stats.js';
-import { esc, fmt, pcVars } from './common.js';
+import { S, ui, nameOf } from '../store.js';
+import { fullStats, matchesOf, doubleRating, doubleSides, spotsIn, TIERS, MIN_ATTEMPTS, statsModes, modeLabel, finishOdds, finishExtras, doubleTriesToHit } from '../../shared/stats.js';
+import { esc, fmt } from './common.js';
 import { icon, stars, fuse, sparkles, numRing } from './svg.js';
 import { heatBoard, ratingColor } from './board.js';
+import { metalBoard } from './titanart.js';
 import { spotSVG } from './dblspot.js';
 import { historyCharts, distChart, doubleChart, chartCarousel } from './stats-extra.js';
 import { recAttrs } from './legdetail.js';
@@ -55,12 +56,9 @@ function checkoutHow(ref) {
 }
 const rankList = (title, rows, pid = '', scroll = false) => `<div class="rlist ${scroll && rows.length > 5 ? 'rl-scroll' : ''}"><h3>${title}</h3>${rows.length ? rows.map((r, i) => `<${r.mid ? 'button' : 'div'} class="rl ${r.mid ? 'tap' : ''}" ${r.mid ? recAttrs(r, pid) : ''}><span class="rl-i">${i + 1}</span><span class="rl-v">${r.score}</span><span class="rl-s">${dateStr(r.date)}${r.opp.length ? ` · gegen ${esc(oppStr(r.opp))}` : ''}</span></${r.mid ? 'button' : 'div'}>`).join('') : '<p class="rl-empty">Noch nichts eingetragen</p>'}</div>`;
 
-export function statsHeader(pid) {
-  const name = nameOf(pid);
-  const pi = S.profiles.findIndex((p) => p.id === pid);
+export function statsHeader() {
   // Der Zeitraum-Knopf steht jetzt in der oberen Symbol-Leiste (statsView); hier nur noch der Chip bei anderem Zeitraum
-  return `${S.profiles.length > 1 ? `<div class="st-head"><button class="btn line st-cmp" data-act="compare">Vergleichen</button></div>` : ''}
-  ${statsModes().join() !== '501' ? `<button class="period-chip" data-act="statsModesReset">${icon('chart', 2, 15)}<span>${statsModes().map(modeLabel).join(' + ')}</span><b aria-label="Nur 501">×</b></button>` : ''}
+  return `${statsModes().join() !== '501' ? `<button class="period-chip" data-act="statsModesReset">${icon('chart', 2, 15)}<span>${statsModes().map(modeLabel).join(' + ')}</span><b aria-label="Nur 501">×</b></button>` : ''}
   ${S.statsPeriod !== 'all' ? `<button class="period-chip" data-act="period" data-v="all">${icon('clock', 2, 15)}<span>${PERIOD_LONG[S.statsPeriod]}</span><b aria-label="Zurück auf Gesamt">×</b></button>` : ''}`;
 }
 
@@ -169,7 +167,7 @@ export function doublesBlock(st, sel, withList = true) {
     return `<th class="${on ? 'sorted' : ''}" data-act="dblSort" data-v="${k}"><div>${l}${on ? `<i class="sort-ar">${dir < 0 ? '▾' : '▴'}</i>` : ''}</div></th>`; };
   const dot = (k) => { const c = ratingColor(rating[k]); return `<i class="dot ${c ? '' : 'none'}" ${c ? `style="background:${c}"` : ''}></i>`; };
   return `<div class="${withList ? 'dbl-layout' : ''}">${withList ? DBL_SCALE : ''}<div class="heat">
-      <div class="heat-board ${withList && spotOverlay(st, sel) ? 'has-spot' : ''} ${withList && sel && !spotOverlay(st, sel) && !fields[sel] ? 'has-none' : ''}">${heatBoard(fields, sel || null, rating)}${withList ? spotOverlay(st, sel) : ''}${withList && sel && !spotOverlay(st, sel) && !fields[sel] ? `<div class="hb-none">${dblInfo(st, sel)}</div>` : ''}</div>
+      <div class="heat-board ${withList && spotOverlay(st, sel) ? 'has-spot' : ''} ${withList && sel && !spotOverlay(st, sel) && !fields[sel] ? 'has-none' : ''}">${metalBoard(heatBoard(fields, sel || null, rating))}${withList ? spotOverlay(st, sel) : ''}${withList && sel && !spotOverlay(st, sel) && !fields[sel] ? `<div class="hb-none">${dblInfo(st, sel)}</div>` : ''}</div>
       ${withList && sel && !spotOverlay(st, sel) && fields[sel] ? dblInfo(st, sel) : ''}
     </div>
     ${withList ? `<div class="dbl-right">
@@ -236,15 +234,6 @@ export function statsView() {
   return `${head}
     <div class="subbody sub-${sub}">${body}</div>
   </main>${nav}`;
-}
-
-export function profilePicker() {
-  const cur = statsPid();
-  return `<h3>Spieler wählen</h3><p>Wessen Statistik möchtest du sehen?</p>
-    <div class="slist plist-pick">${S.profiles.map((p, i) => `<button class="srow" data-act="statsPick" data-v="${p.id}">
-      <span class="pc sm" style="${pcVars(i)}">${esc(p.name.slice(0, 1).toUpperCase())}</span><span class="lbl">${esc(p.name)}</span>
-      ${p.id === cur ? '<span class="val">✓</span>' : ''}</button>`).join('')}</div>
-    <div class="sbtns"><button class="btn line" data-act="closeModal">Schließen</button></div>`;
 }
 
 /* High Finish: zwei Seiten zum Wischen – 3-Dart-Finishes (ab 101) und 2-Dart-Finishes (ab 61). Je Dart die Quote (getroffen = Finish danach

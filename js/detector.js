@@ -28,7 +28,7 @@ export class CamDetector {
     this.canvas = document.createElement('canvas'); this.canvas.width = this.w; this.canvas.height = this.h;
     this.ctx = this.canvas.getContext('2d', { willReadFrequently: true });
     try {
-      this.worker = new Worker('js/detector-worker.js', { type: 'module' });
+      this.worker = new Worker('/js/detector-worker.js', { type: 'module' });
       this.worker.onmessage = (e) => this.result(e.data);
       this.worker.onerror = () => this.fallback();
       this.worker.postMessage({ type: 'init', w: this.w, h: this.h, H: this.H, debug: this.debug, pp: this.pp, fGuess: this.fGuess });

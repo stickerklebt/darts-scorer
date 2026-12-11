@@ -1,7 +1,7 @@
 /* Eingaben prüfen und normalisieren. Fehlermeldungen auf Deutsch, direkt für die App. */
 import { bad } from './http.js';
-import { BOTS } from '../../js/bots.js';
-import { USERNAME_MIN, USERNAME_MAX } from '../../js/limits.js';
+import { BOTS } from '../../shared/bots.js';
+import { USERNAME_MIN, USERNAME_MAX } from '../../shared/limits.js';
 
 export { USERNAME_MIN, USERNAME_MAX };
 export const PASSWORD_MIN = 8, PASSWORD_MAX = 128;
@@ -27,10 +27,24 @@ export function checkUsername(v) {
   return { name, key };
 }
 
-export function checkPassword(v, email = '') {
+const COMMON_PASSWORDS = new Set([
+  '12345678', '123456789', '1234567890', '87654321', '01234567', '00000000', '11111111',
+  'password', 'password1', 'password123', 'passwort', 'passwort1', 'passwort123',
+  'qwertzui', 'qwertzuiop', 'qwertyui', 'qwertyuiop', 'qwerty123', 'qwertz123', '1234qwer', 'asdfghjk',
+  'abcdefgh', 'abc12345', 'iloveyou', 'admin123', 'administrator', 'welcome1', 'letmein1',
+  'sunshine', 'football', 'fussball', 'princess', 'dartvader', 'darts123', 'darts180', 'darts501',
+  'hallo123', 'schatz123', 'test1234', 'geheim12', 'geheimnis', 'superman', 'baseball',
+]);
+
+export function checkPassword(v, email = '', username = '') {
   if (typeof v !== 'string' || v.length < PASSWORD_MIN) throw bad('password_short', `Das Passwort braucht mindestens ${PASSWORD_MIN} Zeichen.`);
   if (v.length > PASSWORD_MAX) throw bad('password_long', `Das Passwort darf höchstens ${PASSWORD_MAX} Zeichen haben.`);
-  if (email && v.trim().toLowerCase() === email) throw bad('password_email', 'Das Passwort darf nicht die E-Mail-Adresse sein.');
+  const trimmed = v.trim();
+  if (!trimmed) throw bad('password_weak', 'Das Passwort darf nicht nur aus Leerzeichen bestehen.');
+  const low = trimmed.toLowerCase();
+  if (email && low === String(email).trim().toLowerCase()) throw bad('password_email', 'Das Passwort darf nicht die E-Mail-Adresse sein.');
+  if (username && low === String(username).trim().toLowerCase()) throw bad('password_username', 'Das Passwort darf nicht der Benutzername sein.');
+  if (COMMON_PASSWORDS.has(low) || /^(.)\1+$/.test(trimmed)) throw bad('password_weak', 'Dieses Passwort ist zu leicht zu erraten. Bitte wähle ein anderes.');
   return v;
 }
 

@@ -2,7 +2,7 @@
    Erste Ausbaustufe als Dummy: Matches werden ausgewürfelt (Leg für Leg nach Average-Abstand), noch kein echtes 501.
    Reine Logik ohne DOM (Tests: tests/tourney.test.mjs). Der Zustand liegt in S.tourney (nur auf diesem Gerät, kein Sync,
    zählt nicht in der Statistik). Teilnehmer werden über ihren Index in t.players angesprochen. */
-import { BOTS } from './bots.js';
+import { BOTS } from '../shared/bots.js';
 
 /** Average-Stufen: oben hoch (All, 80er …), unten tief (35er, 30er) */
 export const CLASSES = [
@@ -21,11 +21,10 @@ export const CLASSES = [
 ];
 /** Turnier-Modi für die quadratische Modus-Walze (ohne Master Out) */
 export const MODES = [
-  { id: '501', name: '501', sub: 'Double Out' },
+  { id: '501', name: '501 Double Out', sub: 'Double Out', label: 'Double Out' },
   { id: 'cricket', name: 'Cricket', sub: 'Taktik' },
-  { id: 'doublein', name: 'Double In', sub: '501 Double In' },
-  { id: '301', name: '301', sub: 'Double Out' },
-];
+  { id: 'doublein', name: '501 Double In', sub: 'Double In', label: 'Double In' },
+]; // 301 auf Wunsch entfernt (alte Turniere mit mode '301' spielen über modeOf als 501 weiter)
 export const SIZES = [8, 16, 32];
 export const classOf = (id) => CLASSES.find((c) => c.id === id) || CLASSES.find((c) => c.id === 'u40') || CLASSES[0];
 export const modeOf = (id) => MODES.find((m) => m.id === id) || MODES[0];

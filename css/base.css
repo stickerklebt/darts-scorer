@@ -1,4 +1,5 @@
 /* Basis: Reset, Typo, Buttons, Tabs, Listen, Dialoge */
+@layer base {
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body { margin: 0; height: 100%; background: var(--ink); color: var(--cream);
   font-family: var(--f-num); font-weight: 400; font-size: 18px; letter-spacing: .02em; font-synthesis: none;
@@ -113,3 +114,4 @@ input { font: inherit; color: var(--cream); -webkit-user-select: text; user-sele
 /* Platz für den Seiten-Scrollbalken immer reservieren: sonst rutscht alles zur Seite, sobald die Seite länger wird
    (z. B. Doppel-Fenster unter der Scheibe öffnen) */
 html { scrollbar-gutter: stable; }
+}

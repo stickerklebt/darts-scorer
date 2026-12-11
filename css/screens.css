@@ -602,7 +602,7 @@
 .mo-stand { color: var(--yellow); }
 
 /* Spiel: ruhig, kein Leuchten – aktive Karte als Pop-Art-Farbblock, Rest abgedunkelt */
-.turnbar { box-shadow: none; border-bottom: 2px solid var(--gold); background-image: var(--tex-halftone); }
+.turnbar { box-shadow: 0 1px 10px hsl(calc(346.78deg + var(--acc-dh)) 71% 30% / .45); border-bottom: 1px solid hsl(calc(348.67deg + var(--acc-dh)) 66.51% 42.16% / 0.9); background-color: transparent; background-image: linear-gradient(180deg, hsl(calc(346.78deg + var(--acc-dh)) 71.08% 32.55%), var(--accent-d)); } /* Bordeaux wie die OK-Taste, glatt (kein Punktraster) */
 .sbp, .sbr { background-color: var(--coal); border-color: var(--line); }
 .sbp.on, .sbr.on { background-image: var(--tex-halftone); box-shadow: inset 0 0 0 4px rgba(9,9,9,.35), 0 0 0 1px var(--gold); border-color: var(--ink); }
 .sbp.on .sbp-name, .sbr.on .sbr-n > b { font-family: var(--f-display); font-weight: 900; letter-spacing: .04em; }
@@ -2801,16 +2801,9 @@ html.no-motion .glint::before, html.no-motion .hero::before, html.no-motion .mod
 .hero.hero-go .hero-line, .hero.hero-go .hl-txt { color: rgba(242,244,247,.72) !important; text-shadow: none !important; filter: none !important; }
 .hero.hero-go:hover .hero-num { transform: scaleX(var(--num-w, 1.16)) !important; }
 
-/* ================= 501-KACHEL „SEIDE & TITAN“ + INTRO (js/intro.js, js/silkgl.js, js/ui/metal501.js) =================
-   Stoff = nur das echte Bild (assets/intro/silk.*), in der Kachel als cover-Hintergrund – exakt wie der Shader ihn am Ende zeigt.
-   Vignette hier und im Shader identisch (TUNE.vignette: ab 35 % des Ellipsen-Radius bis 72 % Schwarz). */
+/* ================= 501-KACHEL TITAN + INTRO (js/intro.js, js/ui/metal501.js) ================= */
 .silk-hero { position: relative; display: flex; align-items: center; justify-content: center; min-height: clamp(230px, 56vw, 400px); padding: 0 !important; border-radius: 18px !important; overflow: hidden; isolation: isolate; transition: transform .25s cubic-bezier(.2,.8,.2,1); -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 .silk-hero::before, .silk-hero::after { display: none !important; }
-.silk-hero .silk { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; border-radius: inherit; }
-.silk-hero .silk-img { position: absolute; inset: 0; background: url(../assets/intro/silk.webp) center / cover no-repeat; transform-origin: 50% 50%; will-change: transform; }
-.silk-hero.silk-live .silk-img { animation: silkDrift 20s ease-in-out infinite alternate; }
-@keyframes silkDrift { 0% { transform: none; } 50% { transform: scale(1.02) translate(-1.2%, .8%); } 100% { transform: scale(1.03) translate(.8%, -1%); } }
-.silk-hero .silk-vig { position: absolute; inset: 0; background: radial-gradient(farthest-corner at 50% 50%, rgba(0,0,0,0) 35%, rgba(0,0,0,.72) 100%); }
 .silk-hero.pressing { transform: scale(.97); }
 .silk-hero:focus-visible { outline: 2px solid rgba(255,255,255,.6); outline-offset: 3px; }
 
@@ -2830,17 +2823,11 @@ html.no-motion .glint::before, html.no-motion .hero::before, html.no-motion .mod
 .m501-glint::after { transform: rotate(90deg); width: 18px; margin-left: -9px; }
 .m501-glint.g1 { left: 11%; top: 12%; } .m501-glint.g2 { left: 80%; top: 70%; }
 
-/* Intro: Layout ist gezeichnet, aber unsichtbar; Blocker schluckt Taps; Canvas liegt über allem */
+/* Intro: Layout ist gezeichnet, aber unsichtbar; Blocker schluckt Taps */
 html.intro-pre #app { visibility: hidden; }
 html.intro-pre .splash { display: none; }
 .intro-block { position: fixed; inset: 0; z-index: 9998; background: transparent; touch-action: none; }
-.silk-gl { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 9999; pointer-events: none; }
-.silk-gl.leave { pointer-events: auto; }
-.silk-css { position: fixed; inset: 0; z-index: 9999; pointer-events: none; overflow: hidden; }
-.silk-css-l { position: absolute; inset: -10%; background: url(../assets/intro/silk.webp) center / cover no-repeat; mix-blend-mode: screen; }
-.silk-css-l:first-child { mix-blend-mode: normal; }
-@media (prefers-reduced-motion: reduce) { .silk-hero.silk-live .silk-img { animation: none; } .silk-hero { transition: none; } }
-html.no-motion .silk-hero.silk-live .silk-img { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .silk-hero { transition: none; } }
 
 /* Weniger weiße Verläufe: Reiter-Leiste und VIP-Kästen dunkler, Lichtstriche gedämpft (Bewegung bleibt) */
 body .tabs::before, body .subpop::before {
@@ -3028,13 +3015,12 @@ html.no-motion .game .sbp::before { display: none; }
 .game .keys.locked .key:not(.back), .game .dgrid.locked .dk { opacity: .38; }
 .game .key:disabled, .game .dk:disabled { cursor: default; }
 
-/* Eingegebene Zahl: Hintergrund wie dunkles Tuch (feine Webstruktur über der Seide), ruhig */
+/* Eingegebene Zahl: Hintergrund wie dunkles Tuch (feine Webstruktur), ruhig */
 .game .pad .entry.cloth { position: relative; border-radius: 12px; border: 1px solid rgba(206,210,216,.32); padding: 4px 14px; overflow: hidden;
   background:
     repeating-linear-gradient(45deg, rgba(255,255,255,.025) 0 1px, transparent 1px 4px),
     repeating-linear-gradient(-45deg, rgba(0,0,0,.25) 0 1px, transparent 1px 4px),
-    linear-gradient(180deg, rgba(7,7,7,.78), rgba(7,7,7,.88)),
-    url(../assets/intro/silk.webp) center / cover;
+    linear-gradient(180deg, rgba(14,14,16,.92), rgba(7,7,9,.96));
   box-shadow: inset 0 1px 0 rgba(255,255,255,.08), inset 0 0 30px rgba(0,0,0,.6); }
 .game .pad .entry.cloth .val { position: relative; color: #fff; }
 .game .pad .entry.cloth.locked .val { opacity: .35; }
@@ -3671,18 +3657,16 @@ body .tabs .tab.noic { --tic: 0px; --tgap: 0px; gap: 0; --ls: .22em; }
 .silk-hero .silk-lines { display: none !important; }
 .silk-hero .m501-digits, .silk-hero .m501-sub { filter: brightness(1.12) contrast(1.08) drop-shadow(0 0 14px rgba(240,244,250,.28)) drop-shadow(0 0 34px rgba(240,244,250,.14)); }
 .page > .silk-hero:first-child, .resume-list + .silk-hero { margin-top: 14px; }
-/* Play: „Partyspiele“ als ein breiter Kasten, das Wort füllt ihn aus – antippen öffnet die Partyspiele */
-.party-big { all: unset; box-sizing: border-box; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(10px, 2.5vw, 18px);
-  width: 100%; min-height: clamp(230px, 56vw, 400px); margin: 14px 0 0; padding: 24px 22px; cursor: pointer; border-radius: 18px; overflow: hidden; isolation: isolate; -webkit-tap-highlight-color: transparent; background: radial-gradient(90% 70% at 50% 0%, rgba(255,255,255,.05), transparent 60%), #050505; box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 0 16px hsl(calc(347.14deg + var(--acc-dh)) 64.71% 46.67% / 0.22), 0 10px 26px rgba(0,0,0,.55) !important; }
-.party-big .pb-logo { display: flex; align-items: center; justify-content: center; width: clamp(96px, 25vw, 140px); height: clamp(96px, 25vw, 140px); filter: drop-shadow(0 8px 14px rgba(0,0,0,.8)) drop-shadow(0 0 14px rgba(240,244,250,.22)); }
-.party-big .pb-logo svg, .party-big .pb-logo .badge-mode.metal { width: 100% !important; height: 100% !important; max-width: 100%; }
-.party-big .pb-logo.pb-crk { filter: saturate(0) brightness(1.18) contrast(1.12) drop-shadow(0 8px 14px rgba(0,0,0,.8)) drop-shadow(0 0 14px rgba(240,244,250,.22)); }
-.party-big .pb-title { font-family: 'Bodoni Moda', 'Bodoni 72', Didot, serif; font-weight: 500; font-variation-settings: 'opsz' 48; font-size: clamp(26px, 7.2vw, 44px); line-height: 1.05; letter-spacing: .16em; text-transform: uppercase;
-  background: linear-gradient(180deg, #ffffff 0%, #f2f4f7 22%, #c9ced5 48%, #7d838d 68%, #eef0f3 88%, #9aa0a8 100%);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-  filter: drop-shadow(0 6px 10px rgba(0,0,0,.75)) drop-shadow(0 0 14px rgba(240,244,250,.24)); }
+/* Play: „Partyspiele“ und „Turniere“ als flache breite Kästen (wieder so niedrig wie früher): links das Titan-Logo, daneben das Wort im Titan der 501 */
+.party-big { all: unset; box-sizing: border-box; position: relative; display: flex; flex-direction: row; align-items: center; justify-content: center; gap: clamp(14px, 4vw, 26px);
+  width: 100%; min-height: 92px; margin: 14px 0 0; padding: 18px 22px; cursor: pointer; border-radius: 18px; overflow: hidden; isolation: isolate; -webkit-tap-highlight-color: transparent; background: radial-gradient(90% 70% at 50% 0%, rgba(255,255,255,.05), transparent 60%), #050505; box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 0 16px hsl(calc(347.14deg + var(--acc-dh)) 64.71% 46.67% / 0.22), 0 10px 26px rgba(0,0,0,.55) !important; }
+.party-big .pb-logo { flex: none; display: flex; align-items: center; justify-content: center; width: clamp(48px, 13vw, 64px); height: clamp(48px, 13vw, 64px); }
+.party-big .pb-logo svg { width: 100%; height: 100%; filter: drop-shadow(0 8px 10px rgba(0,0,0,.55)); }
+.party-big svg.pb-word { flex: 0 1 auto; width: auto; height: clamp(34px, 9.4vw, 48px); max-width: 68%; }
 .party-big::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); background: var(--bordeaux-metal) !important; padding: 1.6px; background: conic-gradient(from var(--bmA), #ffffff 0deg, #9aa0a8 40deg, #e9ecf0 80deg, var(--accent-d) 130deg, hsl(calc(346.57deg + var(--acc-dh)) 68.37% 61.57%) 165deg, hsl(calc(345.56deg + var(--acc-dh)) 79.41% 13.33%) 195deg, var(--accent-b) 225deg, #f2f4f7 270deg, #7d838d 310deg, #dfe3e8 360deg) !important; animation: bmSpin 7s linear infinite; animation-delay: -3.5s; }
 .party-big svg { display: block; width: 100%; height: auto; overflow: visible; filter: brightness(1.12) contrast(1.08) drop-shadow(0 6px 8px rgba(0,0,0,.55)) drop-shadow(0 0 14px rgba(240,244,250,.28)); }
+/* Wort lesbarer: kein weißer Schleier drumherum, nur ein klarer Schatten */
+.party-big svg.pb-word { filter: brightness(1.18) contrast(1.05) drop-shadow(0 2px 3px rgba(0,0,0,.8)); }
 .party-big:active { transform: translateY(1px) scale(.995); }
 .party-big .pg-ring { position: absolute; inset: 0; z-index: 3; border-radius: inherit; padding: 1.5px; pointer-events: none; opacity: 0;
   background: conic-gradient(from var(--mrA), transparent 0deg 20deg, hsl(calc(345.94deg + var(--acc-dh)) 73.84% 53.53%) 60deg, hsl(calc(347.69deg + var(--acc-dh)) 100% 77.06%) 72deg, transparent 110deg 360deg);
@@ -3696,7 +3680,7 @@ html.no-motion .party-big .pg-ring { animation: none; }
   box-shadow: 0 0 8px rgba(255,255,255,.35); }
 .bar .pb-pen { background: none !important; border: 0 !important; box-shadow: none !important; color: #e4e7ec; }
 /* „Partyspiele“ im selben Titan wie „The Game“: Bodoni Moda, Versalien, gebürstetes Silber (Filter #mtlF der 501) */
-.party-big text { font-family: 'Bodoni Moda', 'Bodoni 72', Didot, serif; font-weight: 500; font-size: 104px; font-variation-settings: 'opsz' 28; text-transform: uppercase;
+.party-big text { font-family: 'Bodoni Moda', 'Bodoni 72', Didot, serif; font-weight: 700; font-size: 104px; font-variation-settings: 'opsz' 11; text-transform: uppercase; /* opsz klein = kräftigere Haarstriche, besser lesbar */
   filter: url(#mtlF); } /* CSS-filter würde sonst das SVG-Attribut überschreiben */
 /* Partyspiele-Kasten: dunkler Grund wie die 501-Kachel (fast schwarz, nur ein Hauch Licht oben) */
 /* Setup-Spielerliste: Nummernfeld wie der Start-Knopf – dunkler Grund, dahinter treibt ein sehr kräftiger Farbverlauf:
@@ -4252,13 +4236,21 @@ body .tabs .tab, body .tabs .tab > span { font-stretch: normal; transform: none;
 .sheet .md .md-leg::after { content: "›"; color: #7d838c; font-size: 18px; line-height: 1; transition: transform .2s; }
 .sheet .md .md-leg.open::after { transform: rotate(90deg); }
 
-/* Ergebnis-Karte: wie vorher mittig, ganze Karte in der Farbe des Ausgangs umrandet, Ausgang als kleiner Kasten */
-.sheet .md .md-card.o-w { border-color: rgba(63,220,138,.6); } .sheet .md .md-card.o-l { border-color: rgba(255,90,100,.55); } .sheet .md .md-card.o-d { border-color: rgba(242,194,75,.55); }
+/* Ergebnis-Karte (11.12.2026) wie die Play-Kästen und der Spielende-Kasten: fast schwarz, drehender Bordeaux/Silber-Metallrand;
+   Ausgang nur als kleines Wort mit farbigem Punkt (kein farbiger Rahmen, kein Kasten), Namen in Bodoni-Titan */
+.sheet .md .md-card { position: relative; isolation: isolate; border: 0; border-radius: 16px; padding: 18px 16px 20px;
+  background: radial-gradient(90% 70% at 50% 0%, rgba(255,255,255,.05), transparent 60%), #050505;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 0 14px hsl(calc(347.14deg + var(--acc-dh)) 64.71% 46.67% / 0.16), 0 10px 26px rgba(0,0,0,.5); }
+.sheet .md .md-card::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; padding: 1.5px; z-index: 2;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  background: conic-gradient(from var(--bmA), #ffffff 0deg, #9aa0a8 40deg, #e9ecf0 80deg, var(--accent-d) 130deg, hsl(calc(346.57deg + var(--acc-dh)) 68.37% 61.57%) 165deg, hsl(calc(345.56deg + var(--acc-dh)) 79.41% 13.33%) 195deg, var(--accent-b) 225deg, #f2f4f7 270deg, #7d838d 310deg, #dfe3e8 360deg); animation: bmSpin 7s linear infinite; animation-delay: -1.2s; }
 .sheet .md .md-top { flex-direction: column; justify-content: center; gap: 8px; }
-.sheet .md .md-res { padding: 5px 12px 4px; border-radius: 6px; border: 1px solid currentColor !important; font-size: 14px; }
-.sheet .md .md-res.w { color: #3fdc8a !important; background: rgba(63,220,138,.1) !important; }
-.sheet .md .md-res.l { color: #ff5a64 !important; background: rgba(255,90,100,.1) !important; }
-.sheet .md .md-res.d { color: #f2c24b !important; background: rgba(242,194,75,.1) !important; }
+.sheet .md .md-res { padding: 0; border: 0 !important; border-radius: 0; background: none !important; font-size: 14px; letter-spacing: .22em; color: #eef0f3 !important; }
+.sheet .md .md-res i { display: inline-block; width: 7px; height: 7px; }
+.sheet .md .md-side span { font-family: 'Bodoni Moda', 'Bodoni 72', Didot, serif; font-weight: 600; font-variation-settings: 'opsz' 11; font-size: 17px; letter-spacing: .01em; padding-top: .06em;
+  color: #f4f5f7; }
+.sheet .md .md-side.lost span { color: #8d939b; }
+@media (prefers-reduced-motion: reduce) { .sheet .md .md-card::before { animation: none; } }
 
 /* Spielhistorie: S/N/=/T als kleiner Kasten wie in den Match-Details (grün Sieg, rot Niederlage) statt Farbblock */
 .history .hist-min .ml-res { align-self: center; width: 30px; height: 30px; margin-left: 12px; border-radius: 6px; font-family: var(--f-num); line-height: 1; }
@@ -4393,264 +4385,9 @@ body .subpop { box-shadow: 0 0 20px 14px rgba(10,10,12,.88), 0 14px 34px rgba(0,
   .game .ahits, .game .aimbox, .game .boardrow, .game .slots, .game .dgrid { max-width: 100%; min-width: 0; }
 }
 
-/* ================= Startseite (vor der Anmeldung) – App-Typografie (Bodoni Moda, League Gothic, IM Fell), Liquid Chrome & Bordeaux ================= */
-.stage.promo.ap {
-  --ap-serif: 'Bodoni Moda', 'Bodoni 72', Didot, 'Cinzel', Georgia, serif;
-  --ap-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif;
-  --ap-bg: #000000; --ap-surf: #111114; --ap-surf2: #18181d; --ap-ink: #f5f5f7; --ap-mut: #9a9ea6; --ap-dim: #767b84; --ap-acc: #b3243f; --ap-acc-hi: #df3b5c;
-  max-width: none !important; width: 100%; margin: 0; padding: 0; gap: 0;
-  display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; text-align: left;
-  min-height: 100svh; background: var(--ap-bg); color: var(--ap-ink);
-  font-family: var(--f-text); -webkit-font-smoothing: antialiased;
-  overflow-x: clip;
-}
-.ap * { box-sizing: border-box; }
-.stage.promo.ap p { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif !important; }
-.ap button, .ap a { font-family: var(--f-num); letter-spacing: .14em; text-transform: uppercase; }
-.ap button:focus:not(:focus-visible) { outline: none; }
-.ap-wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding-inline: clamp(20px, 4vw, 36px); }
-
-/* Sticky Frosted-Glass Sub-Nav (52px) */
-.ap-nav { position: sticky; top: 0; z-index: 40; width: 100%; padding-top: env(safe-area-inset-top, 0px);
-  background: rgba(0,0,0,.74); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
-  border-bottom: 1px solid rgba(255,255,255,.08); }
-.ap-nav-in { height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.ap-brand { display: inline-flex; align-items: center; gap: 9px; background: none; border: 0; padding: 4px 0; cursor: pointer; text-decoration: none; color: var(--ap-ink);
-  font-family: var(--ap-serif) !important; font-weight: 700; font-size: 15px; letter-spacing: .2em !important; text-transform: uppercase !important; }
-.ap-brand-ic { color: #ffffff; filter: drop-shadow(0 0 8px rgba(255,255,255,.45)); }
-.ap-links { display: flex; align-items: center; gap: 28px; }
-.ap-links button { background: none; border: 0; padding: 6px 0; font-size: 14px; font-weight: 400; color: rgba(245,245,247,.72); cursor: pointer; transition: color .2s; }
-.ap-links button:hover { color: #ffffff; }
-.ap-nav-act { display: flex; align-items: center; gap: 18px; }
-.ap-nav-in-btn { background: none; border: 0; padding: 6px 4px; font-size: 15px; letter-spacing: .16em; color: rgba(245,245,247,.84); cursor: pointer; transition: color .2s; }
-.ap-nav-in-btn:hover { color: #ffffff; }
-.ap-nav-cta { height: 32px; padding: 0 16px; border-radius: 999px; border: 0; background: var(--ap-acc); color: #ffffff;
-  font-size: 14px; letter-spacing: .16em; font-weight: 400; cursor: pointer; transition: background .2s, transform .2s; }
-.ap-nav-cta:hover { background: var(--ap-acc-hi); }
-
-/* Scroll-Reveal Choreografie */
-.ap-rev { opacity: 0; transform: translateY(28px); transition: opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1); }
-.ap-rev.in { opacity: 1; transform: none; }
-html.no-motion .ap-rev { opacity: 1; transform: none; transition: none; }
-@media (prefers-reduced-motion: reduce) { .ap-rev { opacity: 1; transform: none; transition: none; } }
-
-/* Akt 1: Kino-Hero + dramatischer Decken-Spot (Bild 1) + Liquid-Chrome Metallschrift (501-Stil) + schwebendes iPad mit Spiegelung (Bilder 2–4) */
-.ap-metal { font-family: 'Bodoni Moda', 'Bodoni 72', Didot, 'Cinzel', Georgia, serif !important; font-style: normal; font-weight: 700 !important;
-  background: linear-gradient(172deg, #8f959f 0%, #e5e8ee 14%, #ffffff 25%, #d6dbe2 38%, #5e636c 51%, #9da3ad 62%, #ffffff 76%, #cfd4dc 88%, #8c929c 100%) !important;
-  -webkit-background-clip: text !important; background-clip: text !important; color: transparent !important;
-  filter: drop-shadow(0 0 18px rgba(255,255,255,.24)) drop-shadow(0 2px 6px rgba(0,0,0,.92)); }
-.ap-hero { position: relative; padding: clamp(58px, 8.5vh, 98px) 0 clamp(64px, 9vh, 110px); text-align: center; overflow: hidden; }
-.ap-room { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
-.ap-room-lamp { position: absolute; left: 50%; top: -14px; width: 120px; height: 28px; transform: translateX(-50%); border-radius: 50%;
-  background: radial-gradient(ellipse at 50% 50%, #ffffff 0%, rgba(255,255,255,.85) 38%, rgba(255,255,255,0) 75%);
-  filter: blur(6px); opacity: .78; }
-.ap-room-cone { position: absolute; left: 50%; top: 0; width: min(980px, 130vw); height: 740px; transform: translateX(-50%);
-  clip-path: polygon(46% 0%, 54% 0%, 100% 100%, 0% 100%);
-  background: linear-gradient(180deg, rgba(255,255,255,.18) 0%, rgba(238,242,248,.075) 24%, rgba(179,36,63,.085) 56%, transparent 92%);
-  filter: blur(22px); }
-.ap-room-spot { position: absolute; left: 50%; top: -60px; width: min(1100px, 140vw); height: 780px; transform: translateX(-50%);
-  background: radial-gradient(46% 52% at 50% 24%, rgba(255,255,255,.06), rgba(179,36,63,.12) 38%, transparent 74%); }
-.ap-room-floor { position: absolute; left: 0; right: 0; bottom: 0; height: 220px;
-  background: linear-gradient(180deg, transparent 0%, rgba(255,255,255,.03) 44%, rgba(10,10,14,.72) 50%, #000000 100%); }
-.ap-room-floor::before { content: ""; position: absolute; left: 8%; right: 8%; top: 45%; height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,.12) 28%, rgba(255,255,255,.22) 50%, rgba(255,255,255,.12) 72%, transparent); }
-.ap-hero-in { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; }
-.ap-h1 { margin: 0; font-size: clamp(46px, 7.6vw, 88px); line-height: 1.04; letter-spacing: -.015em; }
-.stage.promo.ap .ap-sub { margin: 22px auto 0 !important; max-width: 580px !important; font-size: clamp(17px, 2.1vw, 20.5px) !important; line-height: 1.48 !important; font-weight: 400; color: var(--ap-mut) !important; }
-.ap-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 22px; margin-top: 30px; }
-.ap-btn-primary { height: 50px; padding: 0 32px; border-radius: 999px; border: 1px solid rgba(255,255,255,.22);
-  background: linear-gradient(180deg, #c92948 0%, #8e152e 100%); color: #ffffff; font-family: var(--f-num); font-size: 20px; font-weight: 400; letter-spacing: .18em; text-transform: uppercase;
-  box-shadow: 0 1px 0 rgba(255,255,255,.3) inset, 0 14px 36px rgba(179,36,63,.46); cursor: pointer; transition: transform .22s ease, filter .22s ease; }
-.ap-btn-primary:hover { filter: brightness(1.12); transform: translateY(-1px); }
-.ap-link-cta { background: none; border: 0; padding: 8px 4px; font-family: var(--f-num); font-size: 19px; font-weight: 400; letter-spacing: .16em; text-transform: uppercase; color: #f5f5f7; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: color .2s; }
-.ap-link-cta span { display: inline-block; font-size: 20px; line-height: 1; color: #e25874; transition: transform .2s ease; }
-.ap-link-cta:hover { color: #ffffff; }
-.ap-link-cta:hover span { transform: translateX(3px); }
-
-/* Schwebendes Liquid-Chrome iPad mit echtem Play-Screenshot + Boden-Spiegelung (Bild 2 + 4) */
-.ap-ipad-stage { position: relative; width: 100%; max-width: 780px; margin: clamp(46px, 7vh, 74px) auto 0; padding-bottom: 72px; }
-.ap-ipad-float { position: relative; z-index: 3; animation: apFloat 6.5s ease-in-out infinite; }
-@keyframes apFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-10px); } }
-html.no-motion .ap-ipad-float { animation: none; }
-@media (prefers-reduced-motion: reduce) { .ap-ipad-float { animation: none; } }
-.ap-ipad-bezel { padding: 12px; border-radius: 28px;
-  background: linear-gradient(148deg, #747882 0%, #24252b 18%, #101014 48%, #34363e 76%, #0b0b0e 100%);
-  box-shadow: 0 40px 96px rgba(0,0,0,.95), 0 0 0 1px rgba(255,255,255,.26), 0 0 38px rgba(179,36,63,.22), inset 0 1px 0 rgba(255,255,255,.42); }
-.ap-ipad-screen.is-img { border-radius: 18px; overflow: hidden; background: #070709; border: 1px solid rgba(255,255,255,.1); padding: 0; line-height: 0; }
-.ap-ipad-img { display: block; width: 100%; height: auto; aspect-ratio: 1024 / 577; object-fit: cover; }
-.ap-ipad-shadow { position: absolute; left: 12%; right: 12%; bottom: 48px; height: 28px; z-index: 2; pointer-events: none;
-  background: radial-gradient(ellipse at 50% 50%, rgba(0,0,0,.96) 0%, rgba(179,36,63,.24) 50%, transparent 76%); filter: blur(12px); }
-.ap-ipad-reflect { position: absolute; left: 3%; right: 3%; bottom: 0; height: 68px; z-index: 1; overflow: hidden; pointer-events: none; border-radius: 0 0 22px 22px;
-  opacity: .24; filter: blur(2.5px);
-  -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,.75) 0%, transparent 88%); mask-image: linear-gradient(180deg, rgba(0,0,0,.75) 0%, transparent 88%); }
-.ap-ipad-reflect img { display: block; width: 100%; height: auto; transform: scaleY(-1) translateY(72%); }
-
-/* Akt 2: Big Statement + Monumentale Zahlen (zentriert für 2 Kennzahlen) */
-.ap-statement { padding: clamp(72px, 10vw, 132px) 0; background: #000000; }
-.stage.promo.ap .ap-big-quote { margin: 0 auto !important; max-width: 860px !important; text-align: center !important; font-family: var(--ap-serif) !important; font-size: clamp(26px, 3.8vw, 44px) !important; font-weight: 500 !important; line-height: 1.24 !important; letter-spacing: -.01em !important; color: #747882 !important; }
-.ap-big-quote strong { color: #f5f5f7; font-weight: 700; }
-.ap-specs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin-top: clamp(48px, 7vw, 80px);
-  padding-top: clamp(36px, 5vw, 52px); border-top: 1px solid rgba(255,255,255,.1); }
-.ap-specs.two { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 520px; margin-inline: auto; text-align: center; }
-.ap-spec { display: flex; flex-direction: column; gap: 6px; align-items: center; }
-.ap-spec b { font-size: clamp(46px, 5.8vw, 68px); line-height: 1; letter-spacing: .02em; }
-.ap-spec span { font-family: var(--f-num); font-size: 15px; letter-spacing: .16em; text-transform: uppercase; color: var(--ap-mut); line-height: 1.4; }
-
-/* Sektionen & Apple-Bento-Karten */
-.ap-sec { padding: clamp(64px, 9vw, 118px) 0; }
-.ap-sec-head { max-width: 780px; margin-bottom: clamp(28px, 4vw, 44px); }
-.ap-kicker { display: block; margin-bottom: 10px; font-family: var(--f-num); font-size: 14px; font-weight: 400; letter-spacing: .24em; text-transform: uppercase; color: #e25874; }
-.ap-h2 { margin: 0; font-family: var(--ap-serif); font-weight: 600; font-size: clamp(30px, 4.6vw, 52px); line-height: 1.12; letter-spacing: -.01em; color: #f5f5f7; }
-.ap-h2 span { color: var(--ap-mut); font-weight: 400; }
-.ap-h2.center { text-align: center; }
-
-/* Luminous Liquid-Glass Bühnen (inspiriert vom Pryda-Glas-Design, in Obsidian + Chrom + Bordeaux – keine generischen KI-Boxen!) */
-.ap-glass { position: relative; padding: 1px; border-radius: 22px;
-  background: linear-gradient(135deg, rgba(255,255,255,.55) 0%, rgba(255,255,255,.08) 28%, rgba(179,36,63,.45) 56%, rgba(255,255,255,.06) 80%, rgba(255,255,255,.42) 100%);
-  box-shadow: 0 0 42px rgba(179,36,63,.16), 0 0 18px rgba(255,255,255,.08), 0 28px 70px rgba(0,0,0,.85); }
-.ap-glass::before { content: ""; position: absolute; inset: -14px; border-radius: 32px; z-index: 0; pointer-events: none;
-  background: radial-gradient(38% 42% at 10% 10%, rgba(255,255,255,.16), transparent 65%),
-    radial-gradient(40% 44% at 92% 88%, rgba(179,36,63,.24), transparent 68%),
-    radial-gradient(30% 34% at 90% 12%, rgba(255,255,255,.1), transparent 64%);
-  filter: blur(18px); }
-.ap-gl-rail { position: absolute; top: 50%; width: 90px; height: 1.5px; pointer-events: none; z-index: 0; }
-.ap-gl-rail.l { right: calc(100% + 1px); background: linear-gradient(270deg, rgba(255,255,255,.65), rgba(179,36,63,.45) 42%, transparent); box-shadow: 0 0 12px rgba(255,255,255,.35); }
-.ap-gl-rail.r { left: calc(100% + 1px); background: linear-gradient(90deg, rgba(255,255,255,.65), rgba(179,36,63,.45) 42%, transparent); box-shadow: 0 0 12px rgba(255,255,255,.35); }
-.ap-glass-in { position: relative; z-index: 1; border-radius: 21px; padding: clamp(26px, 4vw, 44px); overflow: hidden;
-  background: linear-gradient(155deg, rgba(255,255,255,.065) 0%, rgba(14,14,18,.82) 34%, rgba(8,8,11,.9) 68%, rgba(179,36,63,.09) 100%);
-  -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.32), inset 0 -1px 0 rgba(179,36,63,.28); }
-.ap-glass-in::after { content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(122deg, rgba(255,255,255,.07) 0%, rgba(255,255,255,.015) 26%, transparent 26.5%, transparent 100%); }
-.ap-glass h3 { margin: 0 0 10px; font-family: var(--ap-serif); font-weight: 600; font-size: clamp(22px, 2.4vw, 28px); line-height: 1.2; letter-spacing: .01em; color: #f5f5f7; }
-.stage.promo.ap .ap-glass p { margin: 0 !important; font-size: 16px !important; line-height: 1.58 !important; color: var(--ap-mut) !important; max-width: 48ch !important; text-align: left !important; }
-
-/* Akt 3: Kamera direkt auf dem Rauchglas (ohne innere Boxen) + offene Spalten darunter */
-.ap-cam-simple { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px; }
-.ap-cam-min { width: 100%; max-width: 640px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 20px; padding: 10px 0 4px; }
-.ap-cm-node { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 10px 6px; }
-.ap-cm-ic { width: 66px; height: 66px; filter: drop-shadow(0 0 14px rgba(217,50,86,.35)); }
-.ap-cm-node b { font-size: clamp(36px, 4.6vw, 48px); line-height: 1; }
-.ap-cm-node span { font-family: var(--f-num); font-size: 14px; letter-spacing: .16em; text-transform: uppercase; color: rgba(245,245,247,.72); }
-.ap-cm-arrow { display: flex; align-items: center; gap: 8px; }
-.ap-beam-line { width: 36px; height: 1.5px; background: linear-gradient(90deg, rgba(255,255,255,.2), #e25874, rgba(255,255,255,.2)); box-shadow: 0 0 10px rgba(226,88,116,.55); }
-.ap-beam-pill { padding: 6px 14px; border-radius: 999px; background: rgba(179,36,63,.2); border: 1px solid rgba(255,255,255,.32);
-  font-family: var(--f-num); font-size: 14px; letter-spacing: .16em; text-transform: uppercase; color: #ffffff; box-shadow: 0 0 16px rgba(179,36,63,.35); white-space: nowrap; }
-.stage.promo.ap .ap-cam-note { text-align: center !important; max-width: 56ch !important; margin: 0 auto !important; }
-.ap-open-cols { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 4vw, 48px);
-  margin-top: 12px; padding-top: 28px; border-top: 1px solid rgba(255,255,255,.12); text-align: left; }
-.ap-open-cols.top { margin-top: 0; padding-top: 0; border-top: 0; }
-.ap-open-col { position: relative; display: flex; flex-direction: column; gap: 6px; }
-.ap-open-col + .ap-open-col { padding-left: clamp(20px, 3.5vw, 40px); border-left: 1px solid rgba(255,255,255,.1); }
-.ap-friend-pill { margin-top: 18px; display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; padding: 7px 14px; border-radius: 999px;
-  background: rgba(179,36,63,.16); border: 1px solid rgba(255,255,255,.24); font-family: var(--f-num); font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: #f5d3dc; }
-.ap-friend-pill i { width: 7px; height: 7px; border-radius: 50%; background: #ff4f73; box-shadow: 0 0 8px #ff4f73; }
-.ap-friend-pill.muted { background: rgba(255,255,255,.04); border-color: rgba(255,255,255,.14); color: var(--ap-mut); }
-
-/* Akt 4: Split-Glas-Bühne mit leuchtender linker Seitenleiste (wie im blauen Referenzbild) */
-.ap-split-in { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: clamp(24px, 4vw, 42px); align-items: center; }
-.ap-vtabs { display: flex; flex-direction: column; gap: 8px; padding-right: clamp(16px, 2.5vw, 28px); border-right: 1px solid rgba(255,255,255,.12); }
-.ap-vtabs button { position: relative; display: flex; align-items: center; gap: 12px; width: 100%; padding: 13px 16px; border-radius: 12px; border: 1px solid transparent;
-  background: transparent; color: var(--ap-mut); text-align: left; cursor: pointer; transition: all .22s ease; }
-.ap-vtabs button span { font-family: var(--f-num); font-size: 13px; letter-spacing: .14em; color: rgba(226,88,116,.7); }
-.ap-vtabs button b { font-family: var(--f-num); font-weight: 400; font-size: 18px; letter-spacing: .14em; text-transform: uppercase; color: inherit; }
-.ap-vtabs button:hover { color: #f5f5f7; background: rgba(255,255,255,.04); }
-.ap-vtabs button.on { color: #ffffff;
-  background: linear-gradient(90deg, rgba(179,36,63,.32) 0%, rgba(255,255,255,.08) 100%);
-  border-color: rgba(255,255,255,.32);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 0 22px rgba(179,36,63,.3); }
-.ap-vtabs button.on::before { content: ""; position: absolute; left: 0; top: 20%; bottom: 20%; width: 2.5px; border-radius: 2px; background: #ffffff; box-shadow: 0 0 10px #ffffff; }
-.ap-split-stage { min-width: 0; }
-.ap-stage-grid { display: grid; grid-template-columns: 1.08fr .92fr; gap: clamp(24px, 4vw, 48px); align-items: center; }
-.ap-stage-vis { display: flex; flex-direction: column; align-items: center; justify-content: center; }
-.ap-hm-svg { width: min(280px, 100%); height: auto; filter: drop-shadow(0 18px 40px rgba(0,0,0,.65)); }
-.ap-hm-pill { margin-top: 14px; display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 999px;
-  background: #08080a; border: 1px solid rgba(255,255,255,.12); font-size: 13px; color: var(--ap-mut); }
-.ap-hm-pill span { font-weight: 700; color: #ffffff; }
-.ap-hm-pill b { color: #ff6484; font-weight: 600; }
-.ap-co-svg { width: 100%; max-width: 440px; height: auto; }
-.ap-cb-out { font-family: var(--ap-sans); font-size: 10px; font-weight: 500; fill: rgba(245,245,247,.72); }
-.ap-cb-in { font-family: var(--ap-sans); font-size: 10px; font-weight: 600; fill: #ffffff; }
-.ap-cb-x { font-family: var(--ap-sans); font-size: 9.5px; fill: #86868b; }
-.ap-co-leg { display: flex; gap: 18px; margin-top: 10px; font-size: 12.5px; color: var(--ap-mut); }
-.ap-co-leg span { display: inline-flex; align-items: center; gap: 7px; }
-.ap-co-leg i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; }
-.ap-co-leg i.f { background: #b3243f; }
-.ap-co-leg i.o { border: 1.5px solid rgba(245,245,247,.65); }
-.ap-coach-cards { width: 100%; gap: 10px; align-items: stretch; }
-.ap-cc { padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.1); background: transparent; border-radius: 0; }
-.ap-cc:last-child { border-bottom: 0; }
-.ap-cc small { display: block; font-size: 11px; font-weight: 600; letter-spacing: .1em; color: #e25874; }
-.ap-cc b { display: block; font-family: var(--f-num); font-weight: 400; font-size: 32px; line-height: 1.05; color: #ffffff; margin: 3px 0 4px; }
-.stage.promo.ap .ap-cc p { font-size: 13.5px !important; color: var(--ap-mut) !important; margin: 0 !important; text-align: left !important; }
-.ap-cc p span { color: #f5f5f7; }
-.ap-mini-metrics { display: flex; gap: 28px; margin-top: 24px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.09); }
-.ap-mini-metrics b { display: block; font-family: var(--f-num); font-weight: 400; font-size: 32px; letter-spacing: .04em; color: #ffffff; }
-.ap-mini-metrics small { font-family: var(--f-num); font-size: 12.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--ap-mut); }
-
-/* Akt 5: Bots & Partyspiele */
-.ap-bot-ladder { margin-top: 24px; display: flex; flex-direction: column; gap: 8px; }
-.ap-bot-row { display: flex; align-items: center; gap: 12px; padding: 9px 12px; border-radius: 12px; background: #09090c; border: 1px solid rgba(255,255,255,.07); }
-.ap-bot-av { width: 32px; height: 32px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center;
-  font-family: 'Cinzel', Georgia, serif; font-style: normal; font-weight: 700; font-size: 12px; flex: none; }
-.ap-bot-nm { font-size: 14.5px; font-weight: 500; color: #f5f5f7; }
-.ap-bot-avg { margin-left: auto; font-family: var(--f-num); font-weight: 400; font-size: 18px; letter-spacing: .04em; color: rgba(245,245,247,.75); }
-.ap-mode-grid { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 8px; }
-.ap-mode-grid span { padding: 9px 13px; border-radius: 10px; background: #09090c; border: 1px solid rgba(255,255,255,.09); font-size: 13.5px; font-weight: 500; color: #e5e7ec; }
-.ap-mode-grid span.more { border-color: rgba(226,88,116,.45); color: #f7c7d3; background: rgba(179,36,63,.12); }
-
-/* Akt 6: Finale & Apple-Minimal-Footer */
-.ap-close { padding: clamp(80px, 11vw, 140px) 0 clamp(64px, 9vw, 110px); text-align: center;
-  background: radial-gradient(60% 60% at 50% 100%, rgba(179,36,63,.16), transparent 70%); }
-.ap-close-in { display: flex; flex-direction: column; align-items: center; }
-.ap-close-star { color: #ffffff; margin-bottom: 20px; filter: drop-shadow(0 0 22px rgba(255,255,255,.35)); }
-.stage.promo.ap .ap-close-p { margin: 16px auto 0 !important; max-width: 560px !important; font-size: 17px !important; line-height: 1.55 !important; color: var(--ap-mut) !important; text-align: center !important; }
-
-/* Offizieller Apple-Website-Footer inkl. Instagram @dartvaderpro */
-.ap-foot { border-top: 1px solid rgba(255,255,255,.1); padding: 48px 0 calc(env(safe-area-inset-bottom, 0px) + 32px); background: #050507; }
-.ap-foot-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 32px; padding-bottom: 36px; border-bottom: 1px solid rgba(255,255,255,.08); }
-.ap-foot-logo { display: inline-flex; align-items: center; gap: 8px; color: #f5f5f7; font-family: 'Cinzel', Georgia, serif; font-size: 14px; letter-spacing: .18em; text-transform: uppercase; }
-.stage.promo.ap .ap-foot-desc { margin: 12px 0 16px !important; font-size: 13.5px !important; line-height: 1.55 !important; color: var(--ap-mut) !important; max-width: 32ch !important; text-align: left !important; }
-.ap-insta { display: inline-flex; align-items: center; gap: 8px; padding: 7px 13px; border-radius: 999px; text-decoration: none;
-  background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.14); color: #f5f5f7; font-size: 13px; font-weight: 500; transition: border-color .2s, background .2s; }
-.ap-insta:hover { border-color: rgba(226,88,116,.65); background: rgba(179,36,63,.16); }
-.ap-foot-col { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
-.ap-foot-col h4 { margin: 0 0 4px; font-family: var(--f-num); font-size: 14px; font-weight: 400; letter-spacing: .18em; text-transform: uppercase; color: #f5f5f7; }
-.ap-foot-col button, .ap-foot-col a { background: none; border: 0; padding: 2px 0; text-decoration: none; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif; font-size: 14.5px; letter-spacing: 0; text-transform: none; color: var(--ap-mut); cursor: pointer; text-align: left; transition: color .2s; }
-.ap-foot-col button:hover, .ap-foot-col a:hover { color: #ffffff; }
-.ap-foot-bot { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 22px; font-family: var(--f-num); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--ap-dim); }
-.ap-foot-mini { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
-.ap-foot-mini button, .ap-foot-mini a { background: none; border: 0; padding: 2px 0; text-decoration: none; font-family: var(--f-num); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--ap-mut); cursor: pointer; transition: color .2s; }
-.ap-foot-mini button:hover, .ap-foot-mini a:hover { color: #ffffff; }
-
-/* Responsive (Tablet & iPhone Portrait 390×844) */
-@media (max-width: 860px) {
-  .ap-gl-rail { display: none; }
-  .ap-split-in, .ap-stage-grid, .ap-open-cols { grid-template-columns: minmax(0, 1fr); }
-  .ap-open-col + .ap-open-col { padding-left: 0; border-left: 0; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.1); }
-  .ap-vtabs { flex-direction: row; padding-right: 0; padding-bottom: 14px; border-right: 0; border-bottom: 1px solid rgba(255,255,255,.12); overflow-x: auto; }
-  .ap-vtabs button { width: auto; flex: 1; justify-content: center; padding: 10px 10px; gap: 6px; }
-  .ap-vtabs button span { display: none; }
-  .ap-vtabs button b { font-size: 15px; white-space: nowrap; }
-  .ap-cam-min { grid-template-columns: minmax(0, 1fr); }
-  .ap-cm-arrow { justify-content: center; }
-  .ap-foot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 520px) {
-  .ap-nav-in { height: 50px; }
-  .ap-brand { font-size: 12.5px; letter-spacing: .16em !important; }
-  .ap-nav-act { gap: 10px; }
-  .ap-nav-cta { height: 28px; padding: 0 12px; font-size: 12.5px; }
-  .ap-ipad-bezel { padding: 8px; border-radius: 22px; }
-  .ap-ipad-screen.is-img { border-radius: 15px; }
-  .ap-actions { gap: 14px; }
-  .ap-btn-primary { width: 100%; max-width: 300px; }
-  .ap-foot-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  .ap-foot-bot { flex-direction: column; align-items: flex-start; gap: 10px; }
-}
-
 /* ================= Demo-Modus: immer erreichbarer Zurück-Knopf + episches Apple-Intro ================= */
 .demo-back-pill { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 10px); right: 14px; z-index: 35;
+  display: inline-flex; align-items: center; text-decoration: none;
   height: 34px; padding: 0 15px; border-radius: 999px;
   background: rgba(10,10,14,.78); -webkit-backdrop-filter: saturate(180%) blur(16px); backdrop-filter: saturate(180%) blur(16px);
   border: 1px solid rgba(255,255,255,.22); color: #f5f5f7;
@@ -4725,7 +4462,34 @@ html.no-motion .ap-ipad-float { animation: none; }
 .legal-foot button { color: rgba(222,226,231,.6); padding: 8px 4px; min-height: 36px; }
 .legal-foot button:hover { color: #fff; }
 .legal-foot i { font-style: normal; color: rgba(222,226,231,.3); }
-.auth-back-promo { display: block; margin: 18px auto 0; color: rgba(222,226,231,.6); font-family: var(--f-num); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
+.auth-back-promo { display: block; margin: 18px auto 0; color: rgba(222,226,231,.6); font-family: var(--f-num); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; text-align: center; }
+
+/* Aufgeräumter Auth-Screen (2-Tab Anmelden | Registrieren, Inline-Passwort-Toggle, klare Hierarchie im App-Stil) */
+.auth-min .auth-crest { margin-bottom: 22px; }
+.auth-min .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; margin-bottom: 22px; border-radius: 12px;
+  background: rgba(255,255,255,.04); border: 1px solid rgba(222,226,231,.14); }
+.auth-min .auth-tabs button { height: 38px; border-radius: 9px; font-family: var(--f-num); font-size: 15px; letter-spacing: .14em;
+  text-transform: uppercase; color: rgba(222,226,231,.55); transition: background .18s, color .18s; }
+.auth-min .auth-tabs button.on { background: rgba(255,255,255,.11); color: var(--cream); box-shadow: inset 0 1px 0 rgba(255,255,255,.16); }
+.auth-min .field { height: 48px !important; margin-bottom: 14px !important; padding: 0 4px !important; text-align: left !important;
+  font-size: 17px !important; letter-spacing: .04em !important; text-transform: none !important; }
+.auth-min .auth-pw-wrap { position: relative; display: flex; align-items: center; }
+.auth-min .auth-pw-wrap .field { padding-right: 74px !important; }
+.auth-min .auth-eye { position: absolute; right: 2px; top: 50%; transform: translateY(-60%); padding: 6px 4px;
+  font-family: var(--f-num); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: rgba(222,226,231,.5); }
+.auth-min .auth-eye:hover { color: var(--cream); }
+.auth-min .name-hint { min-height: 0; margin: -8px 2px 10px !important; font-size: 13px !important; text-align: left; }
+.auth-min .name-hint:empty { display: none; }
+.auth-min .btn.red.big { margin-top: 14px !important; }
+.auth-min .auth-sublink { display: block; margin: 14px auto 0; padding: 4px 8px; font-family: var(--f-num); font-size: 13px;
+  letter-spacing: .12em; text-transform: uppercase; color: rgba(222,226,231,.52); text-decoration: none; }
+.auth-min .auth-sublink:hover { color: var(--cream); }
+.auth-min .auth-bottom { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 26px; }
+.auth-min .auth-bottom .legal-foot { margin: 0 !important; padding: 0 !important; display: inline-flex; align-items: center; gap: 10px; }
+html.theme-light .auth-min .auth-tabs { background: rgba(0,0,0,.04); border-color: rgba(0,0,0,.12); }
+html.theme-light .auth-min .auth-tabs button { color: rgba(20,22,26,.55); }
+html.theme-light .auth-min .auth-tabs button.on { background: #fff; color: #111; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+html.theme-light .auth-min .auth-sublink, html.theme-light .auth-min .auth-eye { color: rgba(20,22,26,.55); }
 /* Impressum/Datenschutz im Fenster */
 .sheet .legal h3 { font-family: var(--f-display) !important; }
 .sheet .legal-body { text-align: left; max-height: min(62vh, 640px); overflow-y: auto; padding-right: 6px; overscroll-behavior: contain; }
@@ -4749,8 +4513,6 @@ html.no-motion .ap-ipad-float { animation: none; }
 .pbg-i b { font-family: 'Bodoni Moda', 'Bodoni 72', Didot, serif; font-weight: 650; font-variation-settings: 'opsz' 14; font-size: 14px; line-height: 1.2; text-align: center; }
 @media (hover: hover) and (pointer: fine) { .pbg-i:hover { border-color: rgba(255,255,255,.6); } }
 
-/* 501-Kachel ohne Seide-Hintergrund: ruhiges Obsidian-Schwarz */
-.silk-hero .silk, .silk-gl, .silk-css { display: none !important; }
 /* 501-Kachel genau wie der Partyspiele-Kasten darunter: gleicher Grund, gleicher Rand/Schatten */
 /* 501-Kachel: Rahmen-Animation 1:1 wie beim Partyspiele-Kasten über .hero-ring (inset: 0, nicht von overflow:hidden abgeschnitten) */
 .silk-hero { border: 0 !important; background: radial-gradient(90% 70% at 50% 0%, rgba(255,255,255,.05), transparent 60%), #050505 !important;
@@ -4830,102 +4592,12 @@ html.no-motion .su-how-b::before, html.no-motion .su-how-b .sh-bg { animation: n
 .ld-opp[open] .ld-opp-ar { transform: rotate(90deg); }
 .ld-opp .ld-wrap { border: 0; border-top: 1px solid rgba(222,226,231,.1); border-radius: 0; margin: 0; }
 
-/* Startseite: Metall-Schrift nur noch einmal (Hero-Headline). Sonst schlicht wie bei Apple: Hervorhebung weiß, Rest grau, gleiche Schriftfamilie */
-.ap-h2 em { font-style: normal; color: #f5f5f7; font-weight: 600; }
-.ap-spec b { color: #f5f5f7; font-family: var(--f-num); font-weight: 400; letter-spacing: .02em; }
-/* Startseite: iPad ganz oben, Headline darunter */
-.ap-hero-in > .ap-ipad-stage:first-child { margin-top: 0 !important; margin-bottom: clamp(28px, 5vw, 56px) !important; }
-.ap-hero-in > .ap-ipad-stage:first-child + .ap-h1 { margin-top: 0 !important; }
-
-/* Startseite in Playfair Display (wie „sticker“): ruhig, normal gewichtet, ohne Sperrung */
-.promo, .promo .ap-h1, .promo .ap-h2, .promo .ap-metal, .promo .ap-big-quote { --ap-serif: 'Playfair Display', Georgia, serif; }
-.promo .ap-h1, .promo .ap-h2, .promo .ap-big-quote, .promo .ap-metal { font-family: 'Playfair Display', Georgia, serif !important; font-weight: 400 !important; letter-spacing: -.005em !important; font-variant-numeric: lining-nums; }
-.promo .ap-h2 em { font-weight: 400; }
-.promo, .promo p, .promo li, .promo small, .promo .ap-sub, .promo .ap-big-quote, .promo button, .promo a, .promo nav, .promo h3, .promo h4 { font-family: 'Playfair Display', Georgia, serif !important; font-variant-numeric: lining-nums; }
-.promo button, .promo a { letter-spacing: .01em !important; text-transform: none !important; }
-
-/* Startseite: Mischung – Überschriften in Playfair Display, alles andere (Texte, Knöpfe, Navigation, Kicker) in Apples Systemschrift */
-.promo p, .promo li, .promo small, .promo span, .promo button, .promo a, .promo nav, .promo .ap-kicker, .promo .ap-cam-note, .promo .ap-close-p, .promo .ap-open-col p {
-  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif !important; }
-.promo .ap-h1, .promo .ap-h2, .promo .ap-h2 em, .promo .ap-h2 span, .promo .ap-big-quote, .promo .ap-big-quote strong, .promo h3 { font-family: 'Playfair Display', Georgia, serif !important; }
-.promo .ap-spec b { font-family: var(--f-num) !important; }
-.promo .ap-btn-primary, .promo .ap-link-cta { font-weight: 500 !important; }
-
-/* ================= Startseite wie apple.com: gestapelte Kacheln (Titel · eine Zeile · zwei Knöpfe · Bild), dann Raster ================= */
-.promo .ap-tile { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 56px 20px 0; background: #000; overflow: hidden; margin: 0 0 12px; }
-.promo .ap-tile.ap-t-alt { background: #0e0e11; }
-.promo .ap-tile.ap-t-hero { padding-top: 24px; padding-bottom: 56px; }
-.promo .ap-t-h { margin: 0; font-family: 'Playfair Display', Georgia, serif !important; font-weight: 500 !important; font-size: clamp(36px, 6vw, 56px); line-height: 1.08; letter-spacing: -.01em; color: #f5f5f7; }
-.promo .ap-t-hero .ap-t-h { font-size: clamp(42px, 7.4vw, 80px); }
-.promo .ap-t-sub { margin: 10px 0 0 !important; font-size: clamp(19px, 2.6vw, 26px) !important; line-height: 1.25; color: #c9ccd1 !important; font-weight: 400; max-width: 680px; }
-.promo .ap-t-links { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 22px; }
-.promo .ap-pill { padding: 11px 22px; border-radius: 999px; font-size: 17px !important; font-weight: 500 !important; background: var(--red); color: #fff; border: 1px solid transparent; min-height: 44px; }
-.promo .ap-pill.line { background: transparent; color: #f5f5f7; border-color: rgba(245,245,247,.55); }
-@media (hover: hover) and (pointer: fine) { .promo .ap-pill { transition: filter .2s; } .promo .ap-pill:hover { filter: brightness(1.15); } }
-html.no-motion .promo .ap-pill { transition: none; }
-.promo .ap-t-vis { width: 100%; max-width: 900px; margin: 40px auto 0; padding-bottom: 48px; }
-.promo .ap-t-hero .ap-ipad-stage { margin: 0 auto 36px !important; }
-.promo .ap-t-duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 28px; align-items: center; }
-.promo .ap-t-duo .ap-hm-svg { width: 100%; max-width: 300px; margin: 0 auto; display: block; }
-@media (max-width: 760px) { .promo .ap-t-duo { grid-template-columns: minmax(0, 1fr); } }
-.promo .ap-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0 0 12px; }
-.promo .ap-grid .ap-tile { margin: 0; min-height: 400px; padding: 48px 22px 40px; justify-content: flex-start; }
-.promo .ap-grid .ap-t-h { font-size: clamp(28px, 3.6vw, 40px); }
-.promo .ap-grid .ap-t-sub { font-size: clamp(17px, 2vw, 21px) !important; }
-.promo .ap-t-big { margin-top: auto; padding-top: 28px; font-family: var(--f-num); font-weight: 400; font-size: clamp(96px, 14vw, 150px); line-height: .9; letter-spacing: .02em;
-  background: linear-gradient(180deg, #ffffff, #8f949c); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.promo .ap-t-dots { margin-top: auto; padding-top: 28px; display: flex; align-items: center; gap: 0; }
-.promo .ap-t-dots i { width: 64px; height: 64px; border-radius: 50%; border: 1.5px solid rgba(245,245,247,.6); background: #141418; }
-.promo .ap-t-dots span { width: 90px; height: 1.5px; background: linear-gradient(90deg, rgba(245,245,247,.6), var(--red), rgba(245,245,247,.6)); }
-@media (max-width: 760px) { .promo .ap-grid { grid-template-columns: minmax(0, 1fr); } .promo .ap-grid .ap-tile { min-height: 320px; } }
-.promo .ap-t-close { padding: 64px 20px 64px; }
-.promo .ap-t-close .ap-close-star { color: #f5f5f7; margin-bottom: 14px; }
-
-/* Startseite: große Zahlen im Handy wie bei App-Store-Vorstellungen – klare, fette Systemschrift, weich gespiegelt und unscharf darunter */
-.promo .ap-phone { position: relative; margin-top: auto; width: min(230px, 62%); aspect-ratio: 9 / 18.5; border-radius: 34px; padding: 9px; background: #1a1a1d;
-  box-shadow: 0 0 0 1.5px #3a3a40, 0 24px 60px rgba(0,0,0,.6); transform: translateY(18%); }
-.promo .ap-ph-isl { position: absolute; top: 16px; left: 50%; width: 30%; height: 18px; margin-left: -15%; border-radius: 999px; background: #000; z-index: 2; }
-.promo .ap-ph-scr { height: 100%; border-radius: 26px; background: linear-gradient(180deg, #121215, #0b0b0d); display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding-top: 34%; overflow: hidden; }
-.promo .ap-ph-scr small { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif !important; font-size: 11px; font-weight: 600; letter-spacing: .08em; color: #9a9ea6; }
-.promo .ap-ph-n, .promo .ap-ph-refl { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif !important; font-weight: 800; font-size: clamp(54px, 9vw, 72px); line-height: 1; letter-spacing: -.03em; color: #f5f5f7; margin-top: 10px; white-space: nowrap; }
-.promo .ap-ph-refl { margin-top: 2px; transform: scaleY(-1); opacity: .22; filter: blur(3px); -webkit-mask-image: linear-gradient(to top, #000, transparent 75%); mask-image: linear-gradient(to top, #000, transparent 75%); }
-.promo .ap-ph-foot { margin-top: 14px; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.1);
-  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif !important; font-size: 12px; font-weight: 500; color: #d6d8dc; white-space: nowrap; }
-.promo .ap-grid .ap-tile { padding-bottom: 0; min-height: 460px; }
-@media (max-width: 760px) { .promo .ap-grid .ap-tile { min-height: 430px; } }
-
-/* Startseite: EIN Hauptknopf (Anmelden), die Demo als leiser Link darunter; Instagram immer oben */
-.promo .ap-demo-link { margin-top: 14px; padding: 8px 6px; color: #c9ccd1; font-size: 16px !important; font-weight: 400 !important; }
-.promo .ap-demo-link:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
-.promo .ap-nav-insta { display: inline-flex; align-items: center; gap: 6px; margin-right: 14px; color: #d6d8dc; font-size: 14px; text-decoration: none; }
-.promo .ap-nav-insta:hover { color: #fff; }
-@media (max-width: 520px) { .promo .ap-nav-insta span { display: none; } .promo .ap-nav-insta svg { width: 22px; height: 22px; } }
-
-/* Startseite strategisch: Vertrauenszeile, kurze Antworten auf Einwände, Anmelde-Knopf am Handy immer erreichbar */
-.promo .ap-trust { margin: 18px 0 0 !important; font-size: 13.5px !important; color: #8e939b !important; letter-spacing: .01em; }
-.promo .ap-faq { padding-bottom: 48px; }
-.promo .ap-faq-l { width: 100%; max-width: 640px; margin: 28px auto 0; display: flex; flex-direction: column; gap: 0; text-align: left; }
-.promo .ap-faq-l > div { padding: 16px 4px; border-top: 1px solid rgba(255,255,255,.1); }
-.promo .ap-faq-l dt { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif; font-weight: 600; font-size: 17px; color: #f5f5f7; }
-.promo .ap-faq-l dd { margin: 4px 0 0; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif; font-size: 16px; line-height: 1.45; color: #a9adb4; }
-.promo .ap-sticky { display: none; }
-@media (max-width: 760px) {
-  .promo .ap-sticky { display: block; position: sticky; bottom: calc(env(safe-area-inset-bottom, 0px) + 12px); z-index: 30; text-align: center; margin: -8px 0 12px; pointer-events: none; }
-  .promo .ap-sticky .ap-pill { pointer-events: auto; box-shadow: 0 10px 30px rgba(0,0,0,.6); min-width: 70%; }
-}
-
 /* Spiel: Restzahl wie auf der Startseite – fette, klare Systemschrift in Weiß mit weicher, unscharfer Spiegelung darunter */
 body .game .sbp-rem > span { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif; font-weight: 800;
   letter-spacing: -.03em; transform: none; background: none !important; -webkit-background-clip: border-box !important; background-clip: border-box !important;
   -webkit-text-fill-color: currentColor !important; color: #f5f5f7 !important; text-shadow: none; filter: none !important; position: relative; display: inline-block; line-height: 1; }
 body .game .entry .val { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif; font-weight: 800; letter-spacing: -.03em; }
 
-/* Startseite-Hero aufgeräumt: Headline schlicht weiß (kein Metall), kleiner; Unterzeile in Apples Systemschrift; Knopf + Link eng beieinander */
-.promo .ap-t-hero .ap-t-h { font-size: clamp(38px, 6vw, 64px) !important; background: none !important; -webkit-background-clip: border-box !important; background-clip: border-box !important; color: #f5f5f7 !important; -webkit-text-fill-color: #f5f5f7 !important; filter: none !important; text-shadow: none !important; }
-.promo .ap-t-sub { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif !important; font-weight: 400 !important; color: #a1a1a6 !important; }
-.promo .ap-t-hero .ap-t-sub { font-size: clamp(19px, 2.2vw, 24px) !important; }
-.promo .ap-t-hero .ap-t-links { margin-top: 26px; }
-.promo .ap-t-hero .ap-demo-link { margin-top: 10px; color: #a1a1a6; font-size: 15px !important; }
 /* Fix: Restzahl des Spielers am Zug war unsichtbar (ältere Regel mit höherer Spezifität setzte color: transparent) */
 body .game .sbp.on .sbp-rem > span, body .game:not(.botturn) .sbp.on .sbp-rem > span, body .game.botturn .sbp.on .sbp-rem > span {
   color: #f5f5f7 !important; -webkit-text-fill-color: #f5f5f7 !important; background: none !important; filter: none !important; opacity: 1; }
@@ -5003,279 +4675,12 @@ html.no-motion .pcar-tile, html.no-motion .pbg-i { animation: none !important; }
   color: transparent !important; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 8px rgba(255,255,255,.18)); }
 .pcar-i:not(.on) .pcar-name { opacity: .75; }
 
-/* Startseite: NIE die verschnörkelte Fell-Schrift – alles clean in Apples Systemschrift, nur Überschriften in Playfair, Zahlen in League Gothic */
-body .stage.promo, body .stage.promo * { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif !important; }
-body .stage.promo h1, body .stage.promo h2, body .stage.promo h3, body .stage.promo .ap-t-h, body .stage.promo .ap-big-quote, body .stage.promo .ap-big-quote strong { font-family: 'Playfair Display', Georgia, serif !important; }
-body .stage.promo .ap-t-big, body .stage.promo .ap-spec b, body .stage.promo .ap-co-svg text, body .stage.promo .ap-hm-svg text { font-family: 'League Gothic', 'Arial Narrow', sans-serif !important; }
-body .stage.promo .ap-ph-n, body .stage.promo .ap-ph-refl { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif !important; }
-
 /* Haupt-Reiter: Leiste wie vorher; der gewählte Reiter sehr hell mit weißem Rauch dahinter (wie das gewählte Symbol in der Statistik-Pille) */
 body .tabs .tab.on { background: none !important; box-shadow: none !important; }
 body .tabs .tab { position: relative; isolation: isolate; }
 body .tabs .tabs-in .tab.on::before { content: "" !important; display: block !important; position: absolute; left: 50%; top: 50%; width: 130%; height: 150%; transform: translate(-50%, -50%);
   z-index: -1; pointer-events: none; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(255,255,255,.32) 0%, rgba(255,255,255,.12) 40%, rgba(255,255,255,0) 70%); filter: blur(6px); opacity: 1; animation: none !important; }
 body .tabs .tab.on > span { color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; text-shadow: 0 0 8px rgba(255,255,255,.9), 0 0 22px rgba(255,255,255,.55) !important; }
-
-/* Startseite › Kamera: zwei Geräte und ein Code – auf einen Blick verständlich */
-.promo .ap-steps { list-style: none; margin: 0 auto; padding: 0; display: flex; align-items: center; justify-content: center; gap: clamp(10px, 3vw, 36px); flex-wrap: nowrap; }
-.promo .ap-step { display: flex; flex-direction: column; align-items: center; gap: 18px; }
-.promo .ap-step b { display: flex; align-items: center; gap: 10px; font-size: clamp(15px, 1.8vw, 19px) !important; font-weight: 600; color: #f5f5f7; white-space: nowrap; }
-.promo .ap-step b i { font-style: normal; width: 26px; height: 26px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; background: var(--red); color: #fff; }
-.promo .ap-dev { position: relative; background: #1a1a1d; box-shadow: 0 0 0 1.5px #3a3a40, 0 24px 50px rgba(0,0,0,.6); }
-.promo .ap-dev-phone { width: clamp(120px, 16vw, 170px); aspect-ratio: 9 / 17; border-radius: 26px; padding: 8px; display: flex; align-items: center; justify-content: center; }
-.promo .ap-dev-phone .ap-dev-board { width: 92%; height: auto; }
-.promo .ap-dev-lens { position: absolute; top: 12px; left: 50%; width: 32%; height: 14px; margin-left: -16%; border-radius: 999px; background: #000; }
-.promo .ap-dev-tab { width: clamp(190px, 28vw, 300px); aspect-ratio: 4 / 3; border-radius: 20px; padding: 10px; }
-.promo .ap-dev-scr { height: 100%; border-radius: 12px; background: linear-gradient(180deg, #121215, #0b0b0d); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
-.promo .ap-dev-scr small { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #9a9ea6; }
-.promo .ap-dev-scr strong { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif !important; font-weight: 800; font-size: clamp(54px, 7vw, 84px); line-height: 1; letter-spacing: -.03em; color: #f5f5f7; }
-.promo .ap-dev-scr span { padding: 5px 12px; border-radius: 999px; background: rgba(179,36,63,.22); border: 1px solid rgba(217,50,86,.5); color: #ffd6de; font-size: 13px; font-weight: 600; }
-.promo .ap-step-link { display: flex; align-items: center; gap: 8px; margin-bottom: 44px; }
-.promo .ap-step-link span { width: clamp(16px, 4vw, 48px); height: 1.5px; background: linear-gradient(90deg, transparent, rgba(217,50,86,.9)); }
-.promo .ap-step-link span:last-child { background: linear-gradient(90deg, rgba(217,50,86,.9), transparent); }
-.promo .ap-step-link em { font-style: normal; padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(217,50,86,.6); background: rgba(179,36,63,.12); color: #f5f5f7; font-size: 15px; font-weight: 600; letter-spacing: .12em; white-space: nowrap; }
-.promo .ap-steps-note { margin: 30px auto 0 !important; font-size: 15px !important; color: #8e939b !important; }
-@media (max-width: 640px) {
-  .promo .ap-steps { flex-direction: column; gap: 14px; }
-  .promo .ap-step-link { flex-direction: column; margin: 0; }
-  .promo .ap-step-link span { width: 1.5px; height: 22px; background: linear-gradient(180deg, transparent, rgba(217,50,86,.9)); }
-  .promo .ap-step-link span:last-child { background: linear-gradient(180deg, rgba(217,50,86,.9), transparent); }
-}
-.promo .ap-vis-cap { margin: 18px 0 0 !important; text-align: center; font-size: 17px !important; color: #a1a1a6 !important; }
-/* Startseite: „Demo ansehen“ oben rechts neben Anmelden (leiser Text-Link) */
-.promo .ap-nav-demo { margin-right: 16px; padding: 8px 4px; color: #c9ccd1; font-size: 15px !important; font-weight: 500 !important; }
-.promo .ap-nav-demo:hover { color: #fff; }
-/* Kamera-Schritte: ohne Code-Schritt, nur eine feine rote Verbindung zwischen Handy und Tablet */
-.promo .ap-step-link { gap: 0; }
-.promo .ap-step-link span { width: clamp(30px, 6vw, 90px) !important; }
-
-/* ================= Startseite-Hero: Dartpfeil nach rechts, dahinter eine unscharfe Collage aus App-Teilen ================= */
-.promo .ap-dart-hero { position: relative; width: min(1100px, 100%); height: clamp(340px, 46vw, 560px); margin: 8px auto 30px; }
-.promo .hc { position: absolute; inset: 0; pointer-events: none; }
-.promo .hc-p { position: absolute; filter: blur(1.6px); opacity: .55; transform-origin: center; }
-.promo .hc-p > div { border-radius: 14px; background: linear-gradient(180deg, #141417, #0b0b0d); border: 1px solid rgba(255,255,255,.14); box-shadow: 0 16px 40px rgba(0,0,0,.6); color: #f5f5f7; }
-/* Positionen (in % der Bühne), leicht gedreht */
-.promo .c501 { left: 3%; top: 4%; transform: rotate(-6deg); }
-.promo .cparty { left: 6%; top: 46%; transform: rotate(4deg); }
-.promo .cavg { left: 29%; top: 2%; transform: rotate(3deg) scale(.95); }
-.promo .cdbl { left: 30%; top: 72%; transform: rotate(-4deg); }
-.promo .cheat { left: 46%; top: -2%; transform: rotate(-3deg) scale(.9); }
-.promo .cbars { left: 58%; top: 64%; transform: rotate(3deg) scale(.85); }
-.promo .cscore { right: 4%; top: 6%; transform: rotate(5deg); }
-.promo .ctiles { right: 2%; top: 44%; transform: rotate(-3deg) scale(.95); }
-.promo .ctabs { left: 40%; top: 86%; transform: rotate(1deg); }
-.promo .c180 { left: 15%; top: 24%; transform: rotate(-9deg) scale(.85); }
-.promo .chist { right: 18%; top: 30%; transform: rotate(7deg) scale(.85); }
-.promo .cbot { left: 1%; top: 76%; transform: rotate(6deg) scale(.9); }
-/* Inhalte der Mini-Teile */
-.promo .hc-501 { padding: 14px 26px; text-align: center; }
-.promo .hc-501 b { display: block; font-family: 'Playfair Display', serif !important; font-size: 46px; font-weight: 500; line-height: 1; }
-.promo .hc-501 small, .promo .hc-stat small, .promo .hc-180 small { font-size: 10px; letter-spacing: .2em; color: #9da3ab; }
-.promo .hc-party { padding: 12px 22px; font-family: 'Playfair Display', serif !important; font-size: 22px; letter-spacing: .2em; }
-.promo .hc-stat { padding: 12px 18px; display: flex; flex-direction: column; gap: 4px; }
-.promo .hc-stat b { font-family: 'League Gothic', sans-serif !important; font-weight: 400; font-size: 40px; line-height: 1; }
-.promo .hc-heat { width: 170px; padding: 10px; }
-.promo .hc-heat svg { width: 100%; height: auto; display: block; }
-.promo .hc-bars { width: 240px; padding: 10px; }
-.promo .hc-bars .ap-co-leg { display: none; }
-.promo .hc-score { padding: 14px 24px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
-.promo .hc-score span { font-size: 10px; letter-spacing: .2em; color: #9da3ab; }
-.promo .hc-score b, .promo .hc-180 b { font-weight: 800; font-size: 54px; line-height: 1; letter-spacing: -.03em; }
-.promo .hc-score i { font-style: normal; font-size: 11px; padding: 3px 8px; border-radius: 999px; background: rgba(179,36,63,.25); }
-.promo .hc-tiles { display: grid; grid-template-columns: repeat(2, 72px); gap: 8px; padding: 10px; background: none !important; border: 0 !important; box-shadow: none !important; }
-.promo .hc-ptile { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 4px; border-radius: 12px; border: 1px solid rgba(255,255,255,.14); background: #0d0d10; }
-.promo .hc-ptile b { font-size: 9px; font-weight: 600; color: #c9ced5; }
-.promo .hc-tabs { display: flex; gap: 18px; padding: 10px 22px; border-radius: 999px !important; font-family: 'Cinzel', serif !important; font-size: 12px; letter-spacing: .16em; }
-.promo .hc-tabs span { color: #8d939b; }
-.promo .hc-180 { padding: 12px 20px; display: flex; flex-direction: column; align-items: center; gap: 2px; }
-.promo .hc-hist { padding: 6px 14px; width: 210px; }
-.promo .hc-hist p { margin: 0 !important; display: flex; gap: 10px; padding: 6px 0; font-size: 12px !important; color: #e6e9ee !important; border-top: 1px solid rgba(255,255,255,.08); }
-.promo .hc-hist p:first-child { border-top: 0; }
-.promo .hc-hist i { font-style: normal; font-weight: 700; } .promo .hc-hist i.w { color: #3fdc8a; } .promo .hc-hist i.l { color: #ff5a64; }
-.promo .hc-hist em { margin-left: auto; font-style: normal; color: #8d939b; }
-/* der Pfeil: groß, mittig, nach rechts, gestochen scharf über allem */
-.promo .ap-hero-dart { position: absolute; left: 50%; top: 50%; width: min(860px, 92%); transform: translate(-50%, -50%) rotate(-4deg); z-index: 2;
-  filter: drop-shadow(0 24px 30px rgba(0,0,0,.85)) drop-shadow(0 0 40px rgba(0,0,0,.6)); animation: hdFloat 6s ease-in-out infinite; }
-.promo .ap-hero-dart svg { display: block; width: 100%; height: auto; }
-@keyframes hdFloat { 0%, 100% { transform: translate(-50%, -50%) rotate(-4deg); } 50% { transform: translate(-50%, calc(-50% - 8px)) rotate(-3.4deg); } }
-html.no-motion .promo .ap-hero-dart { animation: none; }
-@media (prefers-reduced-motion: reduce) { .promo .ap-hero-dart { animation: none; } }
-/* Bühne nach unten weich ins Schwarz, damit die Headline frei steht */
-.promo .ap-dart-hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 30%; background: linear-gradient(to bottom, transparent, #000); z-index: 1; pointer-events: none; }
-@media (max-width: 700px) {
-  .promo .ap-dart-hero { height: 300px; }
-  .promo .hc-p { opacity: .45; filter: blur(1.4px); }
-  .promo .cheat, .promo .cbars, .promo .chist, .promo .cbot, .promo .ctabs { display: none; }
-  .promo .c501 { left: -6%; } .promo .cscore { right: -6%; } .promo .ctiles { right: -10%; }
-}
-
-/* ================= Startseite-Hero wie apple.com (Feiertags-Mosaik): farbige Kacheln mit je einem App-Teil, Mitte Headline + Knopf ================= */
-.promo .ap-dart-hero { display: none !important; }
-.promo .ap-bento { display: grid; grid-template-columns: 1.1fr .7fr 1fr 1.4fr; grid-template-rows: clamp(220px, 26vw, 360px) clamp(240px, 24vw, 340px); gap: 0; margin: 0 0 12px; overflow: hidden; }
-.promo .bt { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
-.promo .bt-501 { background: #2a0811; }
-.promo .bt-heat { background: #161619; }
-.promo .bt-heat .ap-hm-svg { width: 150%; max-width: none; transform: translateX(18%); }
-.promo .bt-score { background: #e9ecf0; color: #0b0b0d; }
-.promo .bt-tiles { background: #b3243f; }
-.promo .bt-180 { background: #0f0f12; }
-.promo .bt-main { grid-column: span 2; background: #5c0f22; flex-direction: column; text-align: center; padding: 24px; }
-.promo .bt-avg { background: #1c1c20; }
-.promo .bt-main .ap-t-h { font-size: clamp(34px, 4.6vw, 64px) !important; color: #fff !important; -webkit-text-fill-color: #fff !important; }
-.promo .bt-sub { margin: 10px 0 0 !important; font-size: clamp(16px, 1.8vw, 22px) !important; color: rgba(255,255,255,.82) !important; }
-.promo .bt-main .ap-pill { background: #fff; color: #5c0f22; font-weight: 600 !important; }
-.promo .bk-501 { text-align: center; color: #f5f5f7; }
-.promo .bk-501 b { display: block; font-family: 'Playfair Display', serif !important; font-weight: 500; font-size: clamp(70px, 9vw, 130px); line-height: .95; background: linear-gradient(180deg, #fff, #c9cdd3 55%, #f5f5f7); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.promo .bk-501 small { letter-spacing: .4em; font-size: 12px; color: #e6c9cf; }
-.promo .bk-score { display: flex; flex-direction: column; align-items: center; gap: 8px; }
-.promo .bk-score span { font-size: 12px; font-weight: 700; letter-spacing: .2em; color: #6b7078; }
-.promo .bk-score b { font-weight: 800; font-size: clamp(90px, 11vw, 160px); line-height: .9; letter-spacing: -.04em; }
-.promo .bk-score i { font-style: normal; font-size: 13px; font-weight: 600; padding: 5px 12px; border-radius: 999px; background: #b3243f; color: #fff; }
-.promo .bk-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: 80%; }
-.promo .bk-pt { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 6px; border-radius: 18px; background: rgba(0,0,0,.28); }
-.promo .bk-pt b { font-size: 12px; font-weight: 600; color: #fff; }
-.promo .bk-180 { text-align: center; }
-.promo .bk-180 small { font-size: 11px; letter-spacing: .2em; color: #8d939b; }
-.promo .bk-180 b { display: block; font-weight: 800; font-size: clamp(80px, 10vw, 140px); line-height: .9; letter-spacing: -.04em; color: #f5f5f7; }
-.promo .bk-avg { text-align: center; display: flex; flex-direction: column; gap: 6px; }
-.promo .bk-avg small { font-size: 11px; letter-spacing: .2em; color: #9da3ab; }
-.promo .bk-avg b { font-family: 'League Gothic', sans-serif !important; font-weight: 400; font-size: clamp(80px, 9vw, 130px); line-height: .9; color: #fff; }
-.promo .bk-avg em { font-style: normal; font-size: 13px; color: #c9ced5; }
-@media (max-width: 760px) {
-  .promo .ap-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: 190px; }
-  .promo .bt-main { grid-column: 1 / -1; grid-row: 1; min-height: 260px; }
-  .promo .bt-tiles .bk-tiles { width: 92%; gap: 8px; } .promo .bk-pt { padding: 8px 4px; }
-}
-
-/* ================= Startseite-Hero: Gefühl statt Statistik – Momente am Board in großen, ruhigen Kacheln ================= */
-.promo .ap-bento.feel { grid-template-columns: 1.15fr .85fr 1fr 1.2fr; }
-.promo .feel .bt { padding: 22px; flex-direction: column; text-align: center; gap: 10px; }
-.promo .feel .bt small { font-size: 14px; color: rgba(255,255,255,.72); letter-spacing: .01em; }
-/* Board im Spotlight, drei Darts in der T20 */
-.promo .f-board { background: radial-gradient(70% 70% at 50% 35%, #2a0b14 0%, #0b0507 70%); padding: 0 !important; }
-.promo .f-board .realboard { width: 135%; max-width: none; transform: translateY(8%); filter: saturate(.9) brightness(.92); }
-.promo .fb-light { position: absolute; inset: -20% -10% auto; height: 70%; background: radial-gradient(50% 60% at 50% 0%, rgba(255,240,230,.28), transparent 70%); z-index: 1; pointer-events: none; }
-/* Freitagabend */
-.promo .f-night { background: linear-gradient(160deg, #1a1a2e 0%, #0d0d14 100%); }
-.promo .f-night p { margin: 0 !important; display: flex; flex-direction: column; gap: 6px; }
-.promo .f-night b { font-family: 'Playfair Display', serif !important; font-weight: 500; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; color: #fff; }
-/* 180 */
-.promo .f-180 { background: #f5f5f7; }
-.promo .f-180 b { font-weight: 800; font-size: clamp(80px, 10vw, 150px); line-height: .9; letter-spacing: -.05em; color: #b3243f; }
-.promo .f-180 small { color: #3a3a40 !important; font-size: 16px !important; font-weight: 500; }
-/* Game shot */
-.promo .f-shot { background: radial-gradient(80% 80% at 50% 40%, #c42a4b 0%, #7a1430 60%, #3a0a18 100%); }
-.promo .f-shot em { font-family: 'Playfair Display', serif !important; font-style: italic; font-size: clamp(44px, 5.4vw, 76px); line-height: 1; color: #fff; }
-/* Duell */
-.promo .f-duel { background: #111114; }
-.promo .f-duel p { margin: 0 !important; display: flex; align-items: center; gap: 14px; }
-.promo .f-duel span { font-family: 'Playfair Display', serif !important; font-size: clamp(30px, 3.4vw, 44px); color: #fff; }
-.promo .f-duel i { width: 54px; height: 2px; background: linear-gradient(90deg, #fff, #d93256, #fff); border-radius: 2px; }
-/* Mitte */
-.promo .feel .bt-main { background: radial-gradient(90% 90% at 50% 30%, #6b1226 0%, #3d0714 75%); }
-.promo .feel .bt-main .ap-t-h { font-size: clamp(38px, 5vw, 70px) !important; }
-/* Morgen besser */
-.promo .f-better { background: linear-gradient(180deg, #2b2d33 0%, #15161a 100%); }
-.promo .f-better b { font-family: 'Playfair Display', serif !important; font-weight: 500; font-size: clamp(40px, 4.6vw, 64px); line-height: 1; background: linear-gradient(180deg, #ffffff, #b9bec6); -webkit-background-clip: text; background-clip: text; color: transparent; }
-@media (max-width: 760px) { .promo .ap-bento.feel { grid-template-columns: repeat(2, minmax(0, 1fr)); } .promo .feel .bt { padding: 14px; } }
-
-/* Startseite › Statistiken: zwei Laufbänder mit allen Kennzahlen – zeigt die Bandbreite des Statistik-Reiters */
-.promo .ap-wall-h { margin: 44px 0 18px !important; font-size: clamp(24px, 3vw, 34px) !important; font-weight: 500 !important; color: #f5f5f7; }
-.promo .ap-wall { width: 100vw; max-width: 100%; display: flex; flex-direction: column; gap: 12px; padding-bottom: 48px;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); overflow: hidden; }
-.promo .ap-wall-row { overflow: hidden; }
-.promo .ap-wall-track { display: flex; gap: 12px; width: max-content; animation: apWall 60s linear infinite; }
-.promo .ap-wall-row.rev .ap-wall-track { animation-direction: reverse; animation-duration: 70s; }
-@keyframes apWall { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-.promo .ap-chip { display: inline-flex; align-items: baseline; gap: 10px; padding: 14px 20px; border-radius: 16px; white-space: nowrap; font-size: 15px; color: #c9ced5;
-  background: linear-gradient(180deg, #17171b, #0e0e11); border: 1px solid rgba(255,255,255,.1); }
-.promo .ap-chip b { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif !important; font-weight: 800; font-size: 24px; letter-spacing: -.02em; color: #fff; }
-.promo .ap-wall-row:nth-child(1) .ap-chip:nth-child(3n) b { color: #ff6b85; }
-.promo .ap-wall-row:nth-child(2) .ap-chip:nth-child(4n+1) b { color: #ff6b85; }
-html.no-motion .promo .ap-wall-track { animation: none; }
-@media (prefers-reduced-motion: reduce) { .promo .ap-wall-track { animation: none; } .promo .ap-wall-row { overflow-x: auto; } }
-
-/* ================= Startseite-Hero: nur Hand + Handy (freigestellt auf Schwarz), darunter Satz + Anmelden ================= */
-.promo .ap-bento { display: none !important; }
-.promo .ap-hand { background: #000 !important; padding-top: 8px !important; }
-.promo .ap-hand-img { position: relative; width: min(440px, 78vw); margin: 0 auto -40px; }
-.promo .ap-hand-img img { display: block; width: 100%; height: auto; -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 100%); mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
-  animation: handIn 1.2s cubic-bezier(.2,.8,.2,1) both; }
-@keyframes handIn { from { opacity: 0; transform: translateY(40px) scale(.98); } to { opacity: 1; transform: none; } }
-html.no-motion .promo .ap-hand-img img { animation: none; }
-@media (prefers-reduced-motion: reduce) { .promo .ap-hand-img img { animation: none; } }
-.promo .ap-hand .ap-t-h { position: relative; z-index: 1; font-size: clamp(40px, 6.4vw, 80px) !important; }
-
-/* ================= Startseite-Hero: Hand mit iPhone, im Bildschirm der Play-Reiter (gezeichnet, scharf) ================= */
-.promo .ap-hand-img { display: none !important; }
-.promo .ap-hand2 { position: relative; width: min(560px, 96vw); margin: -10px auto -60px; container-type: inline-size; }
-.promo .ap-hand2-img { display: block; width: 100%; height: auto; -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 98%); mask-image: linear-gradient(to bottom, #000 72%, transparent 98%); }
-/* Bildschirmfläche aus dem Foto gemessen: links 38,84 %, oben 13,05 %, Breite 29,91 %, Höhe 39,56 % */
-.promo .ap-hand2-scr { position: absolute; left: 38.84%; top: 13.05%; width: 29.91%; height: 39.56%; border-radius: 9% / 4.4%; overflow: hidden;
-  background: #0a0a0c; display: flex; flex-direction: column; align-items: center; padding: 14% 6% 6%; gap: 4%; box-sizing: border-box; }
-.promo .ps-status { position: absolute; top: 2.2%; left: 9%; right: 9%; display: flex; justify-content: space-between; align-items: center; }
-.promo .ps-status b { font-size: 2.1cqw; font-weight: 600; color: #fff; }
-.promo .ps-status span { width: 4cqw; height: 1.3cqw; border-radius: 3px; border: 1px solid rgba(255,255,255,.8); }
-.promo .ps-island { position: absolute; top: 1.3%; left: 34.5%; width: 31%; height: 4.6%; border-radius: 999px; background: #000; }
-.promo .ps-501 { width: 100%; aspect-ratio: 1 / .78; border-radius: 6cqw; display: flex; align-items: center; justify-content: center; border: 1.5px solid transparent;
-  background: linear-gradient(#050505, #050505) padding-box, conic-gradient(from var(--bmA), #ffffff 0deg, #9aa0a8 40deg, #e9ecf0 80deg, #6b1226 130deg, #e05a78 165deg, #3d0714 195deg, #c42a4b 225deg, #f2f4f7 270deg, #7d838d 310deg, #dfe3e8 360deg) border-box;
-  animation: bmSpin 7s linear infinite; }
-.promo .ps-501 .m501 { width: 78%; }
-.promo .ps-party { width: 100%; padding: 3.2cqw 0; border-radius: 3cqw; text-align: center; border: 1.5px solid transparent;
-  background: linear-gradient(#050505, #050505) padding-box, conic-gradient(from var(--bmA), #ffffff 0deg, #9aa0a8 40deg, #e9ecf0 80deg, #6b1226 130deg, #e05a78 165deg, #3d0714 195deg, #c42a4b 225deg, #f2f4f7 270deg, #7d838d 310deg, #dfe3e8 360deg) border-box;
-  animation: bmSpin 7s linear infinite; animation-delay: -3.5s;
-  font-family: 'Playfair Display', serif !important; font-size: 3.6cqw; letter-spacing: .18em; text-transform: uppercase;
-  background-clip: padding-box, border-box; color: #eef0f3; }
-.promo .ps-tabs { position: absolute; bottom: 4%; left: 50%; transform: translateX(-50%); display: flex; gap: 3.2cqw; padding: 1.6cqw 3.4cqw; border-radius: 999px; border: 1px solid rgba(255,255,255,.22); background: #050505;
-  font-family: 'Cinzel', serif !important; font-size: 1.7cqw; letter-spacing: .14em; white-space: nowrap; }
-.promo .ps-tabs b { color: #fff; text-shadow: 0 0 6px rgba(255,255,255,.8); font-weight: 700; } .promo .ps-tabs span { color: rgba(235,238,242,.6); }
-html.no-motion .promo .ps-501, html.no-motion .promo .ps-party { animation: none; }
-.promo .ap-hand .ap-t-h { margin-top: 0 !important; }
-@media (max-width: 600px) { .promo .ap-hand2 { width: 112vw; margin-left: -12vw; } }
-
-/* ================= Startseite-Hero: nur das iPhone (ohne Hand), komplett gezeichnet ================= */
-.promo .ap-iph { position: relative; width: min(300px, 64vw); aspect-ratio: 9 / 19.3; margin: 10px auto 44px; padding: 3.2%; border-radius: 15% / 7%; container-type: inline-size;
-  background: linear-gradient(145deg, #4a4b50 0%, #1d1e22 22%, #2c2d32 50%, #141518 78%, #3b3c41 100%);
-  box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.18), inset 0 0 0 5px #08080a, 0 40px 80px rgba(0,0,0,.8), 0 0 120px rgba(179,36,63,.18);
-  animation: iphIn 1.1s cubic-bezier(.2,.8,.2,1) both; }
-@keyframes iphIn { from { opacity: 0; transform: translateY(36px) scale(.97); } to { opacity: 1; transform: none; } }
-html.no-motion .promo .ap-iph { animation: none; }
-@media (prefers-reduced-motion: reduce) { .promo .ap-iph { animation: none; } }
-.promo .ap-iph::after { content: ""; position: absolute; left: 8%; right: 8%; bottom: -46px; height: 30px; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(255,255,255,.08), transparent 70%); filter: blur(6px); }
-.promo .ap-iph .ap-hand2-scr { position: relative; left: auto; top: auto; width: 100%; height: 100%; border-radius: 12.5% / 5.8%; }
-.promo .ap-iph-btn { position: absolute; width: 1.2%; border-radius: 2px; background: linear-gradient(90deg, #2a2b30, #55565c); }
-.promo .ap-iph-btn.l1 { left: -1%; top: 18%; height: 6%; } .promo .ap-iph-btn.l2 { left: -1%; top: 26%; height: 10%; } .promo .ap-iph-btn.r1 { right: -1%; top: 24%; height: 14%; }
-/* Schriftgrößen im Bildschirm auf die neue Breite (Container = Handy) abgestimmt */
-.promo .ap-iph .ps-status b { font-size: 4.2cqw; } .promo .ap-iph .ps-status span { width: 8cqw; height: 2.8cqw; }
-.promo .ap-iph .ps-island { top: 1.6%; left: 33%; width: 34%; height: 3.6%; }
-.promo .ap-iph .ps-party { font-size: 7cqw; padding: 5.5cqw 0; border-radius: 5cqw; }
-.promo .ap-iph .ps-501 { border-radius: 9cqw; }
-.promo .ap-iph .ps-tabs { font-size: 3.4cqw; gap: 6cqw; padding: 3cqw 6cqw; bottom: 3.5%; }
-.promo .ap-hand2 { display: none !important; }
-/* Startseite › Statistiken rechts: Average-Verlauf (steigende Linie) statt Balken */
-.promo .ap-avgline .ap-line-svg { display: block; width: 100%; height: auto; }
-.promo .ap-line-v { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif !important; font-weight: 800; font-size: 20px; fill: #fff; }
-
-/* ================= Startseite-Hero: großer Satz in zwei Teilen, dazwischen schräg das iPhone ================= */
-.promo .ap-dc { padding-top: 10px !important; padding-bottom: 60px !important; overflow: hidden; }
-.promo .dc-stage { position: relative; width: min(1180px, 100%); height: clamp(560px, 62vw, 760px); margin: 0 auto; }
-.promo .dc-h { margin: 0; position: absolute; inset: 0; pointer-events: none; }
-.promo .dc-l, .promo .dc-r { position: absolute; display: block; font-family: 'League Gothic', 'Arial Narrow', sans-serif !important; font-weight: 400; text-transform: uppercase;
-  font-size: clamp(84px, 15vw, 200px); line-height: .86; letter-spacing: .005em; color: #f5f5f7; text-align: left; }
-.promo .dc-l { left: 2%; top: 4%; z-index: 1; }
-.promo .dc-r { right: 2%; bottom: 2%; text-align: right; z-index: 3;
-  background: linear-gradient(180deg, #ffffff 0%, #e4e7ec 40%, #9aa0a8 70%, #f2f4f7 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.promo .dc-phone { position: absolute; left: 50%; top: 50%; z-index: 2; transform: translate(-50%, -50%) perspective(1600px) rotateY(-14deg) rotateX(8deg) rotateZ(-16deg);
-  filter: drop-shadow(0 50px 60px rgba(0,0,0,.85)); }
-.promo .dc-phone .ap-iph { width: clamp(220px, 24vw, 310px); margin: 0; animation: none; }
-.promo .dc-phone::before { content: ""; position: absolute; left: -40%; right: -40%; top: 10%; bottom: 10%; z-index: -1; background: radial-gradient(ellipse at center, rgba(179,36,63,.35), transparent 65%); filter: blur(30px); }
-.promo .ap-dc .ap-t-links { margin-top: 10px; }
-@media (max-width: 760px) {
-  .promo .dc-stage { height: 640px; }
-  .promo .dc-l { left: 4%; top: 0; font-size: 96px; }
-  .promo .dc-r { right: 4%; bottom: 0; font-size: 96px; }
-  .promo .dc-phone .ap-iph { width: 200px; }
-}
 
 /* Spiel-Scoreboard: sauber zentrierter Ziffern-Roller + Boden-Spiegelung (Pushr-Stil) */
 body .game .sbp-rem > span.od-wrap {
@@ -5313,34 +4718,8 @@ html.no-motion .game .sbp-rem .od-old { display: none; }
 html.no-motion .game .sbp-rem .od-new { animation: none !important; }
 @media (prefers-reduced-motion: reduce) { .game .sbp-rem .od-old { display: none; } .game .sbp-rem .od-new { animation: none !important; } }
 
-/* Startseite › Kamera: echtes Board-Foto im Handy (Kamerabild), Erkennungsrahmen + Treffer, keine Schritt-Nummern */
-.promo .ap-dev-cam { padding: 6px !important; overflow: hidden; }
-.promo .ap-dev-cam img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; border-radius: 20px; display: block; }
-.promo .ap-dev-cam .ap-dev-lens { z-index: 2; }
-.promo .ap-cam-frame { position: absolute; left: 21%; right: 6%; top: 20%; bottom: 19%; z-index: 1; pointer-events: none;
-  background:
-    linear-gradient(#3fdc8a, #3fdc8a) left top / 16px 2px no-repeat, linear-gradient(#3fdc8a, #3fdc8a) left top / 2px 16px no-repeat,
-    linear-gradient(#3fdc8a, #3fdc8a) right top / 16px 2px no-repeat, linear-gradient(#3fdc8a, #3fdc8a) right top / 2px 16px no-repeat,
-    linear-gradient(#3fdc8a, #3fdc8a) left bottom / 16px 2px no-repeat, linear-gradient(#3fdc8a, #3fdc8a) left bottom / 2px 16px no-repeat,
-    linear-gradient(#3fdc8a, #3fdc8a) right bottom / 16px 2px no-repeat, linear-gradient(#3fdc8a, #3fdc8a) right bottom / 2px 16px no-repeat; }
-.promo .ap-cam-hit { position: absolute; left: 47%; top: 37.5%; width: 16px; height: 16px; margin: -8px 0 0 -8px; z-index: 1; border-radius: 50%;
-  border: 2px solid #ff3b5c; box-shadow: 0 0 0 3px rgba(255,59,92,.25), 0 0 12px rgba(255,59,92,.7); animation: apCamHit 2.4s ease-in-out infinite; }
-@keyframes apCamHit { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.35); opacity: .7; } }
-.promo .ap-cam-rec { position: absolute; top: 34px; right: 16px; z-index: 2; font-style: normal; font-size: 9px; font-weight: 700; letter-spacing: .1em; color: #fff;
-  padding: 2px 6px 2px 14px; border-radius: 999px; background: rgba(0,0,0,.55); }
-.promo .ap-cam-rec::before { content: ''; position: absolute; left: 5px; top: 50%; width: 5px; height: 5px; margin-top: -2.5px; border-radius: 50%; background: #ff3b30; }
-html.no-motion .promo .ap-cam-hit { animation: none; }
-
-/* ================= Startseite-Hero (neu): links groß „Throw like a pro.“, rechts frontal das iPhone ================= */
-
-
 /* Demo-Modus: der feste Knopf „‹ Startseite“ oben rechts darf im Spiel das Zahnrad nicht verdecken */
 html.is-demo .game header.gbar { padding-right: 148px; }
-
-/* Farb-Designs: das Seiden-Foto (CSS-Ersatz fürs Intro, falls noch genutzt) im Farbton der Akzentfarbe – ohne Filter:
-   Mischmodus „luminosity“ = Helligkeit aus dem Foto, Farbton/Sättigung aus der Akzentfarbe darunter. Bordeaux/Weiß: Foto unverändert.
-   Der WebGL-Stoff im Intro dreht selbst (silkgl.js, uHue). */
-html[data-design]:not([data-design="bordeaux"]):not([data-design="weiss"]) :is(.silk-img, .silk-css-l) { background-color: var(--accent); background-blend-mode: luminosity; }
 
 /* ================= Turniere (Play › Turniere, js/ui/tourney.js) =================
    Fünf eigenständige Obsidian-Kästen mit Silber-/Bordeaux-Kante; Turniernamen in Bodoni (wie „Partyspiele“),
@@ -5369,12 +4748,9 @@ html[data-design]:not([data-design="bordeaux"]):not([data-design="weiss"]) :is(.
    darunter wischbare quadratische Rauchglas-Kästen (501, Cricket, Double In, 301, Master Out) wie bei Partyspiele */
 .t-lobby { display: flex; flex-direction: column; align-items: stretch; }
 .tavg-drum-wrap { position: relative; width: min(340px, 100%); height: 186px; margin: 4px auto 26px; }
-/* Apple-Wecker Auswahlband in der Mitte mit kräftigem Bordeaux-Rot-Akzent */
-.tavg-band { position: absolute; left: 0; right: 0; top: 50%; height: 58px; transform: translateY(-50%); pointer-events: none; border-radius: 12px;
-  background: radial-gradient(85% 90% at 50% 50%, hsl(calc(347.14deg + var(--acc-dh)) 64.71% 46.67% / 0.18), rgba(255,255,255,.03));
-  border-top: 1.5px solid hsl(calc(347.14deg + var(--acc-dh)) 64.71% 46.67% / 0.65);
-  border-bottom: 1.5px solid hsl(calc(347.14deg + var(--acc-dh)) 64.71% 46.67% / 0.65);
-  box-shadow: 0 0 22px hsl(calc(347.14deg + var(--acc-dh)) 64.71% 46.67% / 0.22); }
+/* Auswahlband in der Mitte wie beim Apple-Wecker: neutral, feine Silberlinien, kein Rot */
+.tavg-band { position: absolute; left: 50%; right: auto; width: min(240px, 100%); margin-left: calc(min(240px, 100%) / -2); top: 50%; height: 58px; transform: translateY(-50%); pointer-events: none; border-radius: 12px;
+  background: rgba(255,255,255,.055); border-top: 1px solid rgba(222,226,231,.28); border-bottom: 1px solid rgba(222,226,231,.28); }
 .tavg-drum { position: relative; height: 100%; overflow-y: auto; overflow-x: hidden; scroll-snap-type: y mandatory; scrollbar-width: none; overscroll-behavior-y: contain;
   -webkit-overflow-scrolling: touch; cursor: grab; user-select: none; -webkit-user-select: none; outline: none;
   -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.55) 14%, #000 30%, #000 70%, rgba(0,0,0,.55) 86%, transparent 100%);
@@ -5384,13 +4760,11 @@ html[data-design]:not([data-design="bordeaux"]):not([data-design="weiss"]) :is(.
 .tavg-track { display: flex; flex-direction: column; padding: 64px 0; } /* (186 - 58) / 2 = 64px */
 .tavg-i { all: unset; box-sizing: border-box; flex: none; height: 58px; scroll-snap-align: center; scroll-snap-stop: always;
   display: flex; align-items: baseline; justify-content: center; gap: 6px; cursor: pointer; transform-origin: 50% 50%; will-change: transform, opacity; -webkit-tap-highlight-color: transparent; }
-.tavg-n { font-family: 'Bodoni Moda', 'Bodoni 72', Didot, serif; font-weight: 600; font-variation-settings: 'opsz' 96;
-  font-size: 48px; line-height: 1; letter-spacing: .01em;
-  background: linear-gradient(180deg, #ffffff 0%, #f8f9fb 36%, #e4e8ee 66%, #ffffff 100%);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-  filter: drop-shadow(0 4px 10px rgba(0,0,0,.9)) drop-shadow(0 0 12px hsl(calc(347.14deg + var(--acc-dh)) 64.71% 46.67% / 0.28)); }
-.tavg-u { font-family: 'Bodoni Moda', 'Bodoni 72', Didot, serif; font-weight: 500; font-variation-settings: 'opsz' 28;
-  font-size: 22px; line-height: 1; letter-spacing: .04em; color: #e2e6ec; }
+/* Zahl in kräftiger Systemschrift (SF) – Bodoni hatte Haarlinien, die 4 war kaum zu sehen */
+.tavg-n { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif; font-weight: 600;
+  font-size: 44px; line-height: 1; letter-spacing: -.01em; font-variant-numeric: tabular-nums; color: #f5f5f7; }
+.tavg-u { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif; font-weight: 500;
+  font-size: 19px; line-height: 1; letter-spacing: .01em; color: #a7adb5; }
 .tmode-wrap { position: relative; }
 .tmode-car { position: relative; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain;
   -webkit-overflow-scrolling: touch; margin: 0 -16px; cursor: grab; user-select: none; -webkit-user-select: none; outline: none; }
@@ -5399,24 +4773,19 @@ html[data-design]:not([data-design="bordeaux"]):not([data-design="weiss"]) :is(.
 .tmode-track { display: flex; width: max-content; padding: 8px calc(50% - 125px) 16px; }
 .tmode-i { all: unset; box-sizing: border-box; flex: none; width: 250px; scroll-snap-align: center; scroll-snap-stop: always;
   display: flex; flex-direction: column; align-items: center; gap: 16px; cursor: pointer; transform-origin: 50% 42%; will-change: transform, opacity; -webkit-tap-highlight-color: transparent; }
-.tmode-tile { position: relative; width: 222px; height: 222px; border-radius: 22px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
-  overflow: hidden; isolation: isolate; border: 1.6px solid transparent; -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
-  background:
-    linear-gradient(138deg, rgba(255,255,255,.1) 0%, rgba(255,255,255,.025) 34%, transparent 36%, transparent 74%, rgba(255,255,255,.04) 100%) padding-box,
-    radial-gradient(85% 60% at 50% 6%, hsl(calc(347.14deg + var(--acc-dh)) 64.71% 46.67% / 0.18), transparent 62%) padding-box,
-    linear-gradient(#050507, #050507) padding-box,
+.tmode-tile { position: relative; width: 222px; height: 222px; border-radius: 36px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  overflow: hidden; isolation: isolate; border: 1.6px solid transparent;
+  background: radial-gradient(90% 70% at 50% 0%, rgba(255,255,255,.05), transparent 60%) padding-box, linear-gradient(#050505, #050505) padding-box,
     conic-gradient(from var(--bmA), #ffffff 0deg, #9aa0a8 40deg, #e9ecf0 80deg, var(--accent-d) 130deg, hsl(calc(346.57deg + var(--acc-dh)) 68.37% 61.57%) 165deg, hsl(calc(345.56deg + var(--acc-dh)) 79.41% 13.33%) 195deg, var(--accent-b) 225deg, #f2f4f7 270deg, #7d838d 310deg, #dfe3e8 360deg) border-box;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.26), 0 0 22px hsl(calc(347.14deg + var(--acc-dh)) 64.71% 46.67% / 0.22), 0 22px 52px rgba(0,0,0,.82);
-  animation: bmSpin 8s linear infinite;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 14px 34px rgba(0,0,0,.55);
+  animation: bmSpin 7s linear infinite;
   transition: box-shadow .25s ease, transform .18s ease; }
-.tmode-tile::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 2;
-  background: linear-gradient(118deg, transparent 32%, rgba(255,255,255,.16) 47%, rgba(255,255,255,.05) 54%, transparent 64%) 220% 0 / 260% 100% no-repeat;
-  animation: dvmGloss 8s ease-in-out infinite; }
-.tmode-i.on .tmode-tile { border-color: rgba(255,255,255,.55); }
-.tmode-i.ask .tmode-tile { border-color: var(--accent-l); box-shadow: inset 0 1px 0 rgba(255,255,255,.32), 0 0 26px hsl(calc(347.14deg + var(--acc-dh)) 64.71% 46.67% / 0.35), 0 22px 52px rgba(0,0,0,.85); }
+.tmode-i:nth-child(3n+1) .tmode-tile { animation-delay: -2.3s; }
+.tmode-i:nth-child(3n+2) .tmode-tile { animation-delay: -4.6s; }
+.tmode-i.ask .tmode-tile { box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 0 0 1.5px rgba(255,255,255,.7), 0 14px 34px rgba(0,0,0,.6); }
 .tmode-i:active .tmode-tile { transform: scale(.975); }
 @media (hover: hover) and (pointer: fine) {
-  .tmode-i.on:hover .tmode-tile { border-color: rgba(255,255,255,.88); box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 0 26px rgba(255,255,255,.22), 0 24px 56px rgba(0,0,0,.85); }
+  .tmode-i.on:hover .tmode-tile { box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 0 0 1.5px rgba(255,255,255,.9), 0 0 18px 2px rgba(255,255,255,.4), 0 18px 40px rgba(0,0,0,.6); }
 }
 .tm-num { position: relative; z-index: 1; font-family: 'Bodoni Moda', 'Bodoni 72', Didot, serif; font-weight: 500; font-variation-settings: 'opsz' 96;
   font-size: 84px; line-height: .9; letter-spacing: -.01em;
@@ -5425,7 +4794,7 @@ html[data-design]:not([data-design="bordeaux"]):not([data-design="weiss"]) :is(.
   filter: drop-shadow(0 8px 14px rgba(0,0,0,.88)) drop-shadow(0 0 14px rgba(240,244,250,.22)); }
 .tm-tag { position: relative; z-index: 1; font-family: 'Bodoni Moda', 'Bodoni 72', Didot, serif; font-weight: 500; font-size: 13px; letter-spacing: .28em; text-transform: uppercase; color: #d5d9df; }
 .tm-art { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; width: 126px; height: 126px; }
-.tm-art.tm-crk { filter: saturate(0) brightness(1.18) contrast(1.12) drop-shadow(0 8px 14px rgba(0,0,0,.85)); }
+.tm-art svg { width: 100%; height: 100%; filter: drop-shadow(0 12px 16px rgba(0,0,0,.55)); } /* Titan wie die 501 (titanart.js) */
 .tmode-name { font-family: 'Bodoni Moda', 'Bodoni 72', Didot, serif; font-weight: 500; font-size: 26px; line-height: 1.15; color: #f2f4f7; text-align: center; }
 .t-cls-ask { font-style: normal; font-family: system-ui, -apple-system, 'Helvetica Neue', sans-serif; font-size: 13.5px; color: var(--accent-l); font-weight: 500; margin-top: -6px; }
 .tcar-arrow { all: unset; display: none; position: absolute; top: 50%; transform: translateY(-50%); z-index: 4; width: 42px; height: 42px; border-radius: 50%;
@@ -5436,41 +4805,83 @@ html[data-design]:not([data-design="bordeaux"]):not([data-design="weiss"]) :is(.
   .tcar-arrow { display: inline-flex; }
   .tcar-arrow:hover { border-color: rgba(255,255,255,.65); color: #fff; }
 }
-/* Split-Ansicht im laufenden Turnier: links aktueller Turnierbaum (fadet nach rechts weg), rechts Match-Karte mit Metall-Rot „Start“ */
-.t-split { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 18px; align-items: start; margin-top: 6px; }
-.t-split-tree { position: relative; max-height: 64svh; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; padding-right: 12px;
-  -webkit-mask-image: linear-gradient(to right, #000 56%, transparent 100%); mask-image: linear-gradient(to right, #000 56%, transparent 100%); }
-.t-split-tree::-webkit-scrollbar { display: none; }
-.tb-focus { --gap: 24px; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(156px, 1fr); gap: var(--gap); min-width: min-content; }
-.tb-focus .tb-col.fade-next { opacity: .42; pointer-events: none; }
-.t-split-card { position: sticky; top: 12px; }
-.t-next-play { border-color: hsl(calc(347.14deg + var(--acc-dh)) 64.71% 46.67% / 0.45);
-  background: radial-gradient(90% 70% at 50% 0%, hsl(calc(347.14deg + var(--acc-dh)) 64.71% 46.67% / 0.14), transparent 64%), #050505;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 0 22px hsl(calc(347.14deg + var(--acc-dh)) 64.71% 46.67% / 0.16), 0 12px 30px rgba(0,0,0,.6); }
-/* Metall-Rot „Start“-Button im gleichen Stil wie Play-Tab & Setup */
-.t-start-btn { all: unset; box-sizing: border-box; position: relative; display: flex; align-items: center; justify-content: center; width: 100%; min-height: 62px; padding: 14px 24px;
-  border-radius: 14px; cursor: pointer; overflow: hidden; isolation: isolate; -webkit-tap-highlight-color: transparent;
-  background: radial-gradient(90% 75% at 50% 0%, hsl(calc(347.14deg + var(--acc-dh)) 64.71% 46.67% / 0.34), transparent 65%), #090507;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 0 20px hsl(calc(347.14deg + var(--acc-dh)) 64.71% 46.67% / 0.32), 0 10px 24px rgba(0,0,0,.6); }
-.t-start-btn::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.6px; pointer-events: none;
+/* Laufendes Turnier (11.12.2026): nur der eigene Ausschnitt des Baums – Fortschritt je Runde, eigenes Match + Nachbar-Match → Paarung
+   der nächsten Runde –, darunter der Start-Kasten im Stil der Play-Kästen (schwarz, drehender Bordeaux/Silber-Metallrand). */
+.page.t-run.t-mine { max-width: 760px; display: flex; flex-direction: column; gap: 0; padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 28px); }
+.t-steps { list-style: none; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin: 6px 0 26px; padding: 0; }
+.t-steps li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 0; }
+.t-steps li::before { content: ""; position: absolute; top: 5px; left: -50%; width: 100%; height: 1px; background: rgba(222,226,231,.16); z-index: 0; }
+.t-steps li:first-child::before { display: none; }
+.t-steps li.done::before, .t-steps li.now::before, .t-steps li.out::before { background: rgba(242,244,247,.55); }
+.t-steps i { position: relative; z-index: 1; width: 11px; height: 11px; border-radius: 50%; background: #050505; border: 1px solid rgba(222,226,231,.3); box-sizing: border-box; }
+.t-steps li.done i { background: #e9ecf0; border-color: #e9ecf0; }
+.t-steps li.now i { width: 13px; height: 13px; margin-top: -1px; background: var(--accent); border-color: #f2f4f7; box-shadow: 0 0 10px hsl(calc(347.14deg + var(--acc-dh)) 64.71% 46.67% / .7); }
+.t-steps li.out i { background: #050505; border-color: var(--accent-l); }
+.t-steps span { max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-family: var(--f-num); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #6b7077; }
+.t-steps li.done span { color: #9da3ab; } .t-steps li.now span { color: #f4f5f7; } .t-steps li.out span { color: var(--accent-l); }
+
+.t-mb { --bh: 76px; --bg: 14px; display: grid; grid-template-columns: minmax(0, 1fr) 22px minmax(0, 1fr); align-items: start; margin: 0 0 26px; }
+.t-mb.one { display: block; width: min(100%, 360px); margin-inline: auto; }
+.t-mb-h { height: 30px; margin: 0 0 8px; display: flex; align-items: baseline; gap: 8px; font-family: var(--f-num); font-weight: 400; font-size: 15px; letter-spacing: .16em; text-transform: uppercase; color: #f4f5f7; }
+.t-mb-h small { font-size: 11px; letter-spacing: .14em; color: #8d939b; }
+.t-mb-c.nx .t-mb-h { color: #9da3ab; }
+.t-mb-l { display: flex; flex-direction: column; gap: var(--bg); }
+.t-mb-r { height: calc(var(--bh) * 2 + var(--bg)); display: flex; align-items: center; }
+.t-mb-r .tm-box { width: 100%; }
+/* Klammer: von der Mitte des oberen zur Mitte des unteren Matches, dann waagerecht zur nächsten Runde */
+.t-mb-k { position: relative; height: calc(var(--bh) * 2 + var(--bg)); margin-top: 38px; }
+.t-mb-k::before { content: ""; position: absolute; left: 0; right: 50%; top: calc(var(--bh) / 2); bottom: calc(var(--bh) / 2); border: 1px solid rgba(222,226,231,.32); border-left: 0; border-radius: 0 6px 6px 0; }
+.t-mb-k::after { content: ""; position: absolute; left: 50%; right: 0; top: 50%; border-top: 1px solid rgba(222,226,231,.32); }
+.tm-box { box-sizing: border-box; height: var(--bh); display: flex; flex-direction: column; border: 1px solid rgba(222,226,231,.2); border-radius: 10px; background: #050505; overflow: hidden; }
+.tm-box.has-me { border-color: rgba(242,244,247,.7); box-shadow: 0 0 0 1px hsl(calc(347.14deg + var(--acc-dh)) 64.71% 46.67% / .55), 0 0 18px hsl(calc(347.14deg + var(--acc-dh)) 64.71% 46.67% / .22); }
+.tm-box.sib, .tm-box.tm-next { opacity: .7; }
+.tm-p { flex: 1 1 0; min-height: 0; display: flex; align-items: center; gap: 10px; padding: 0 12px 0 10px; }
+.tm-p + .tm-p { border-top: 1px solid rgba(222,226,231,.1); }
+.tm-s { flex: none; width: 18px; font-style: normal; font-family: var(--f-num); font-size: 14px; color: #6b7077; text-align: right; }
+.tm-n { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif; font-size: 15px; font-weight: 500; color: #d5d9df; }
+.tm-n em { font-style: normal; color: #5f646b; padding: 0 2px; }
+.tm-p.is-me .tm-n { color: #fff; font-weight: 650; }
+.tm-sc { flex: none; font-family: var(--f-num); font-weight: 400; font-size: 20px; color: #9da3ab; }
+.tm-sc small { font-size: 15px; letter-spacing: .04em; color: #7d838b; }
+.tm-p.win .tm-n, .tm-p.win .tm-sc { color: #fff; } .tm-p.lose .tm-n, .tm-p.lose .tm-sc { color: #6b7077; }
+.tm-pre .tm-n { font-size: 13.5px; font-weight: 450; color: #aab0b8; }
+
+/* Start-Kasten wie die Play-Kästen */
+.t-card { position: relative; box-sizing: border-box; width: min(100%, 560px); margin: 0 auto; padding: 22px 22px 14px; display: flex; flex-direction: column; align-items: center; gap: 14px;
+  border-radius: 18px; isolation: isolate; background: radial-gradient(90% 70% at 50% 0%, rgba(255,255,255,.05), transparent 60%), #050505;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 0 16px hsl(calc(347.14deg + var(--acc-dh)) 64.71% 46.67% / 0.2), 0 10px 26px rgba(0,0,0,.55); }
+.t-card::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; padding: 1.6px; z-index: 2;
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  background: conic-gradient(from var(--bmA), #ffffff 0deg, #9aa0a8 40deg, #e9ecf0 80deg, var(--accent-d) 130deg, hsl(calc(346.57deg + var(--acc-dh)) 68.37% 61.57%) 165deg, hsl(calc(345.56deg + var(--acc-dh)) 79.41% 13.33%) 195deg, var(--accent-b) 225deg, #f2f4f7 270deg, #7d838d 310deg, #dfe3e8 360deg);
-  animation: bmSpin 6.5s linear infinite; }
-.t-start-btn:active { transform: translateY(1px) scale(.985); }
-.t-start-t { font-family: 'Bodoni Moda', 'Bodoni 72', Didot, serif; font-weight: 600; font-size: 26px; letter-spacing: .2em; text-transform: uppercase;
-  background: linear-gradient(180deg, #ffffff 0%, #f2f4f7 32%, #c9ced5 68%, #ffffff 100%);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-  filter: drop-shadow(0 3px 8px rgba(0,0,0,.85)); }
-@media (max-width: 680px) {
-  .t-split { grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: 10px; }
-  .tb-focus { grid-auto-columns: minmax(134px, 1fr); --gap: 16px; }
-  .t-next-play { padding: 14px 12px 16px; gap: 12px; }
-  .t-next-play .t-vs { grid-template-columns: minmax(0, 1fr); gap: 4px; }
-  .t-start-btn { min-height: 52px; padding: 10px 14px; }
-  .t-start-t { font-size: 22px; }
-}
-html.no-motion :is(.tmode-tile, .t-start-btn::before) { animation: none !important; }
-html.no-motion .tmode-tile::after { animation: none !important; }
+  background: conic-gradient(from var(--bmA), #ffffff 0deg, #9aa0a8 40deg, #e9ecf0 80deg, var(--accent-d) 130deg, hsl(calc(346.57deg + var(--acc-dh)) 68.37% 61.57%) 165deg, hsl(calc(345.56deg + var(--acc-dh)) 79.41% 13.33%) 195deg, var(--accent-b) 225deg, #f2f4f7 270deg, #7d838d 310deg, #dfe3e8 360deg); animation: bmSpin 7s linear infinite; animation-delay: -2.4s; }
+.t-card-h { font-family: var(--f-num); font-size: 13px; letter-spacing: .24em; text-transform: uppercase; color: #9da3ab; }
+.t-card-h.out { color: var(--accent-l); }
+.t-duel { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 12px; }
+.t-dp { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; text-align: center; }
+.t-dp b { max-width: 100%; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow-wrap: anywhere; font-family: 'Bodoni Moda', 'Bodoni 72', Didot, serif; font-weight: 600; font-variation-settings: 'opsz' 11;
+  font-size: clamp(21px, 6vw, 28px); line-height: 1.2; padding-top: .08em; background: linear-gradient(180deg, #ffffff 0%, #e9ecf0 45%, #a9afb8 62%, #eef1f5 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.t-dp i { font-style: normal; font-family: var(--f-num); font-size: 18px; letter-spacing: .06em; color: #9da3ab; }
+.t-dp.t-dpme i { color: #c9ced5; }
+.t-dv { font-family: 'Bodoni Moda', 'Bodoni 72', Didot, serif; font-style: italic; font-size: 18px; color: #6b7076; }
+.t-card .start-go.t-go { width: 100%; height: 60px; margin-top: 4px; }
+.t-card .t-quit, .t-card .t-link { margin: 0 auto; padding: 4px 12px; font-size: 13px; }
+.t-card .t-out-p { margin: 0; }
+@media (max-width: 420px) { .t-mb { --bh: 70px; grid-template-columns: minmax(0, 1fr) 16px minmax(0, 1fr); } .tm-n { font-size: 14px; } .tm-pre .tm-n { font-size: 12.5px; } .tm-p { gap: 7px; padding: 0 8px 0 6px; } .tm-sc small { font-size: 13px; } .t-steps span { font-size: 10.5px; letter-spacing: .06em; } }
+html.no-motion .t-card::before { animation: none; }
+/* Start: Titan-Taste im Apple-Stil – Pille aus gebürstetem Silber, dunkle Schrift, ab und zu ein leiser Lichtstreif */
+.t-start-btn { all: unset; box-sizing: border-box; position: relative; display: flex; align-items: center; justify-content: center; width: min(100%, 420px); height: 54px;
+  border-radius: 999px; cursor: pointer; overflow: hidden; isolation: isolate; -webkit-tap-highlight-color: transparent;
+  background: linear-gradient(180deg, #ffffff 0%, #eef0f3 18%, #cfd3d9 46%, #aab0b8 52%, #c9ced5 70%, #f2f4f7 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(0,0,0,.28), 0 0 0 1px rgba(255,255,255,.1), 0 12px 32px rgba(0,0,0,.65);
+  transition: transform .15s ease, filter .2s ease; }
+.t-start-btn::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(105deg, transparent 38%, rgba(255,255,255,.85) 50%, transparent 62%) 220% 0 / 260% 100% no-repeat;
+  mix-blend-mode: soft-light; animation: dvmGloss 6s ease-in-out 1.2s infinite; }
+@keyframes dvmGloss { 0%, 60% { background-position: 220% 0; } 100% { background-position: -110% 0; } }
+.t-start-btn:active { transform: scale(.98); filter: brightness(.95); }
+@media (hover: hover) and (pointer: fine) { .t-start-btn:hover { filter: brightness(1.06); } }
+.t-start-t { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif; font-weight: 600; font-size: 18px; letter-spacing: .01em; color: #0b0b0d; }
+.t-start-btn:focus-visible { outline: 2px solid rgba(238,240,243,.75); outline-offset: 3px; }
+html.no-motion :is(.tmode-tile, .t-start-btn::after) { animation: none !important; }
 
 /* Laufendes Turnier */
 .t-meta { margin: 2px 0 12px; text-align: center; font-family: var(--f-num); font-size: 15px; letter-spacing: .14em; text-transform: uppercase; color: #9da3ab; }
@@ -5575,127 +4986,6 @@ html body svg.chart, html body .stats svg.chart, html body .page svg.chart { box
 .game .sbp { container-type: inline-size; }
 .game .sbp-rem > span { font-size: min(1em, 40cqw); }
 
-/* ================= Startseite: Plakat-Hero + „Wähl dein Spiel“ (11.12.2026) =================
-   Hero füllt den ersten Bildschirm: „THROW LIKE A PRO.“ in Chrom (Verlauf mit Horizont wie die Titan-501, ab und zu ein Lichtstreif),
-   dazwischen ein 3D-Chromstern (Lagen hintereinander = Tiefe, dreht langsam, schwebt), dahinter feine Dartboard-Ringe in Silber und ein leiser Bordeaux-Schein.
-   „Wähl dein Spiel.“: drei quadratische Karten mit drehendem Bordeaux/Silber-Rand wie in der App, Chrom-Symbol + Name unten; schweben im Raum,
-   neigen sich langsam (eigener Takt je Karte) und folgen am Mac leicht der Maus (--mx/--my, promo.js). Eigene Schriften: body .stage.promo … !important. */
-.promo .dvh { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: calc(100svh - 52px);
-  padding: 20px 0 110px; overflow: hidden; isolation: isolate; background: #000; }
-/* Dartboard-Ringe: groß (am PC bis an den Rand), fein und blass, drehen sehr langsam */
-.promo .dvh-rings { position: absolute; left: 50%; top: 50%; width: max(104vw, 104svh); aspect-ratio: 1; translate: -50% -50%; z-index: -1; opacity: .09; pointer-events: none; }
-.promo .dvh-rings svg { width: 100%; height: 100%; animation: dvhRings 120s linear infinite; }
-.promo .dvh-rings svg g { stroke-width: .7; }
-@keyframes dvhRings { to { transform: rotate(360deg); } }
-.promo .dvh-mid { position: relative; width: 100%; }
-body .stage.promo .dvh-word { margin: 0 !important; display: flex; flex-direction: column; align-items: center; gap: clamp(60px, 9vw, 150px); text-align: center !important; width: 100%; }
-body .stage.promo .dvh-ln { display: block; overflow: hidden; padding: .04em 0 0; }
-body .stage.promo .dvh-ln > span { display: block; font-family: 'League Gothic', 'Arial Narrow', sans-serif !important; font-weight: 400 !important; text-transform: uppercase;
-  font-size: clamp(110px, 21.5vw, 360px) !important; line-height: .84 !important; letter-spacing: .005em !important; white-space: nowrap;
-  background: linear-gradient(100deg, transparent 40%, rgba(255,255,255,.9) 50%, transparent 60%) 220% 0 / 250% 100% no-repeat,
-    repeating-linear-gradient(0deg, rgba(255,255,255,.04) 0 1px, rgba(0,0,0,.035) 1px 2px, transparent 2px 3px),
-    linear-gradient(180deg, #ffffff 0%, #f2f3f5 16%, #d6d9de 36%, #aab0b7 50%, #c6cad0 62%, #8b9097 80%, #5d6269 91%, #d4d7dc 100%);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-  animation: dvhUp 1s cubic-bezier(.19, 1, .22, 1) backwards, dvhSweep 7s ease-in-out 1.6s infinite; animation-delay: calc(var(--i) * 120ms + 100ms), calc(var(--i) * .4s + 1.6s); }
-@keyframes dvhUp { from { transform: translateY(100%); } }
-@keyframes dvhSweep { 0%, 70% { background-position: 220% 0, 0 0, 0 0; } 100% { background-position: -120% 0, 0 0, 0 0; } }
-.promo .dvh-icon { position: absolute; left: 50%; top: 50%; width: clamp(170px, 21vw, 320px); translate: -50% -50%; z-index: 2;
-  animation: dvhDrop 1.3s cubic-bezier(.34, 1.4, .5, 1) .5s backwards; }
-@keyframes dvhDrop { from { opacity: 0; translate: -50% -150%; scale: .7; } }
-.promo .dvh-bob { animation: dvhBob 4.2s ease-in-out infinite; }
-@keyframes dvhBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-16px); } }
-.promo .st3 { position: relative; aspect-ratio: 1; perspective: 700px; }
-.promo .st3-defs { position: absolute; }
-.promo .st3-spin { position: absolute; inset: 0; transform-style: preserve-3d; animation: st3Spin 9s ease-in-out infinite; }
-@keyframes st3Spin { 0%, 100% { transform: rotateX(10deg) rotateY(-32deg) rotateZ(-3deg); } 50% { transform: rotateX(-6deg) rotateY(32deg) rotateZ(3deg); } } /* pendelt: meist von vorn, Tiefe an der Seite sichtbar */
-.promo .st3-l { position: absolute; inset: 0; width: 100%; height: 100%; backface-visibility: visible; }
-.promo .st3-l.front { filter: drop-shadow(0 0 10px rgba(255,255,255,.35)); }
-.promo .st3-glow { position: absolute; inset: 22%; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.55), transparent 70%); filter: blur(14px); z-index: -1; animation: st3Glow 4.2s ease-in-out infinite; }
-@keyframes st3Glow { 0%, 100% { opacity: .55; } 50% { opacity: .9; } }
-.promo .dvh-shadow { position: absolute; left: 22%; right: 22%; bottom: -14%; height: 8%; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.9), transparent);
-  animation: dvhShadow 4.2s ease-in-out infinite; }
-@keyframes dvhShadow { 0%, 100% { transform: scale(1); opacity: .9; } 50% { transform: scale(.75); opacity: .5; } }
-.promo .dvh-foot { position: absolute; left: 0; right: 0; bottom: 96px; display: flex; justify-content: center; animation: dcFade .7s ease 1.2s backwards; }
-@keyframes dcFade { from { opacity: 0; transform: translateY(10px); } }
-
-
-.promo .dvm { position: relative; display: flex; flex-direction: column; justify-content: center; padding: clamp(44px, 6vw, 80px) 0 clamp(48px, 6vw, 84px); overflow: hidden; }
-body .stage.promo .dvm-h { margin: 0 0 clamp(32px, 5vw, 60px) !important; text-align: center !important; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif !important;
-  font-weight: 300 !important; text-transform: uppercase; font-size: clamp(30px, 5vw, 70px) !important; line-height: 1 !important; letter-spacing: .14em !important;
-  background: linear-gradient(100deg, transparent 40%, rgba(255,255,255,.9) 50%, transparent 60%) 220% 0 / 250% 100% no-repeat,
-    repeating-linear-gradient(0deg, rgba(255,255,255,.04) 0 1px, rgba(0,0,0,.035) 1px 2px, transparent 2px 3px),
-    linear-gradient(180deg, #ffffff 0%, #f2f3f5 16%, #d6d9de 36%, #aab0b7 50%, #c6cad0 62%, #8b9097 80%, #5d6269 91%, #d4d7dc 100%);
-  -webkit-background-clip: text; background-clip: text; color: transparent; }
-.promo .dvm-stage { --mx: 0; --my: 0; position: relative; width: min(1120px, 100%); margin: 0 auto; padding: 0 16px; display: flex; justify-content: center; align-items: center;
-  gap: clamp(12px, 3vw, 44px); perspective: 1400px; }
-.promo .dvm-stage::before { content: ""; position: absolute; left: 50%; top: 50%; width: 68%; height: 110%; translate: -50% -50%; z-index: 0; border-radius: 50%;
-  background: radial-gradient(ellipse, rgba(255,255,255,.07), transparent 64%); filter: blur(34px); pointer-events: none; }
-.promo .dvm-p { all: unset; box-sizing: border-box; position: relative; z-index: 2; display: block; width: clamp(100px, 26vw, 300px); cursor: pointer;
-  transform-style: preserve-3d; -webkit-tap-highlight-color: transparent;
-  transform: rotateY(calc(var(--ry, 0deg) + var(--mx) * 14deg)) rotateX(calc(var(--my) * -10deg)); transition: transform .5s cubic-bezier(.16, 1, .3, 1); }
-.promo .dvm-c { width: clamp(124px, 31vw, 350px); }
-.promo .dvm-l { --ry: -26deg; } .promo .dvm-r { --ry: 26deg; } /* drehen sich nach außen, weg von der 501 */
-.promo .dvm-float { position: relative; display: block; transform-style: preserve-3d; animation: dvmSway 9s ease-in-out infinite; }
-.promo .dvm-c .dvm-float { animation-duration: 11s; animation-delay: -4s; } .promo .dvm-r .dvm-float { animation-duration: 10s; animation-delay: -2s; }
-.promo .dvm-slab, .promo .dvm-slab i { position: absolute; inset: 0; border-radius: 18px; }
-.promo .dvm-slab { transform-style: preserve-3d; }
-.promo .dvm-slab i { transform: translateZ(calc(var(--z) * -2.2px)); background: linear-gradient(120deg, rgba(255,255,255,.16), #0d0e11 28%, #1d2026 52%, #090a0c 78%, rgba(255,255,255,.12)); }
-.promo .dvm-slab i:last-child { box-shadow: 0 36px 76px rgba(0,0,0,.88); }
-.promo .dvm-p:focus-visible .dvm-card { outline: 2px solid rgba(238,240,243,.8); outline-offset: 4px; }
-/* Dunkles Rauchglas mit harter Glas-Kante, diagonalem Glas-Reflex und ruhigem Lichtschimmer; darin gebürstete Metall-Zeichen */
-.promo .dvm-card { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; aspect-ratio: 1; border-radius: 18px; container-type: inline-size;
-  border: 1px solid rgba(255,255,255,.22); isolation: isolate; overflow: hidden;
-  -webkit-backdrop-filter: blur(18px) saturate(110%); backdrop-filter: blur(18px) saturate(110%);
-  background:
-    linear-gradient(138deg, rgba(255,255,255,.11) 0%, rgba(255,255,255,.035) 33%, transparent 35%, transparent 74%, rgba(255,255,255,.045) 100%),
-    radial-gradient(85% 60% at 24% 8%, rgba(255,255,255,.1), transparent 60%),
-    rgba(3, 3, 5, .92);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.34), inset 1px 0 0 rgba(255,255,255,.14), inset 0 -1px 0 rgba(0,0,0,.9), 0 26px 60px rgba(0,0,0,.85); }
-/* Schweben im Raum: heben/senken + leichte Eigenneigung (wie Tafeln, die im Raum hängen) */
-@keyframes dvmSway { 0%, 100% { translate: 0 0; rotate: 0deg; } 25% { translate: 0 -14px; rotate: .8deg; } 50% { translate: 0 -6px; rotate: 0deg; } 75% { translate: 0 -16px; rotate: -.8deg; } }
-/* Glanz wandert weich über die Glasfläche */
-.promo .dvm-card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 3;
-  background: linear-gradient(118deg, transparent 32%, rgba(255,255,255,.18) 47%, rgba(255,255,255,.06) 54%, transparent 64%) 220% 0 / 260% 100% no-repeat; animation: dvmGloss 7.5s ease-in-out infinite; }
-.promo .dvm-c .dvm-card::after { animation-delay: 2.5s; } .promo .dvm-r .dvm-card::after { animation-delay: 5s; }
-@keyframes dvmGloss { 0%, 60% { background-position: 220% 0; } 100% { background-position: -110% 0; } }
-.promo .dvm-501 .m501 { width: 86%; }
-.promo .dvm-501 .m501-sub { display: none; }
-.promo .dvm-art { display: block; width: 64cqw; margin: 0; filter: drop-shadow(0 8px 14px rgba(0,0,0,.85)) drop-shadow(0 0 10px rgba(255,255,255,.18)); }
-.promo .dvm-art .badge-mode.metal { width: 100% !important; height: 100% !important; max-width: 100%; }
-.promo .dvm-art.dvm-cricket { width: 64cqw; height: 64cqw; display: flex; align-items: center; justify-content: center; filter: saturate(0) brightness(1.18) contrast(1.12) drop-shadow(0 8px 14px rgba(0,0,0,.85)) drop-shadow(0 0 10px rgba(255,255,255,.18)); }
-body .stage.promo .dvm-sub { margin: clamp(28px, 4.5vw, 48px) auto 0 !important; padding: 0 24px; max-width: 54ch; text-align: center !important;
-  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif !important;
-  font-size: clamp(15px, 1.6vw, 19px) !important; line-height: 1.5 !important; color: #a7adb5 !important; }
-.promo .dvm-art svg { display: block; width: 100%; height: auto; }
-body .stage.promo .dvm-name { position: absolute; left: 0; right: 0; bottom: 9cqw; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif !important; font-weight: 400;
-  font-size: 8.4cqw; line-height: 1.1; text-align: center; text-transform: uppercase; letter-spacing: .2em;
-  background: linear-gradient(100deg, transparent 40%, rgba(255,255,255,.9) 50%, transparent 60%) 220% 0 / 250% 100% no-repeat,
-    repeating-linear-gradient(0deg, rgba(255,255,255,.04) 0 1px, rgba(0,0,0,.035) 1px 2px, transparent 2px 3px),
-    linear-gradient(180deg, #ffffff 0%, #f2f3f5 16%, #d6d9de 36%, #aab0b7 50%, #c6cad0 62%, #8b9097 80%, #5d6269 91%, #d4d7dc 100%);
-  -webkit-background-clip: text; background-clip: text; color: transparent; }
-.promo .dvm:not(.in) .dvm-p { opacity: 0; translate: 0 70px; filter: blur(12px); }
-.promo .dvm .dvm-p { transition: transform .5s cubic-bezier(.16, 1, .3, 1), opacity 1s ease, translate 1.3s cubic-bezier(.16, 1, .3, 1), filter 1s ease; }
-.promo .dvm .dvm-c { transition-delay: 0s, .12s, .12s, .12s; } .promo .dvm .dvm-r { transition-delay: 0s, .24s, .24s, .24s; }
-@media (hover: hover) { .promo .dvm-p:hover .dvm-card { box-shadow: 0 40px 80px rgba(0,0,0,.7), 0 0 50px rgba(255,255,255,.14); } }
-@media (max-width: 600px) {
-  .promo .dvh { min-height: calc(100svh - 52px); }
-  body .stage.promo .dvh-ln > span { font-size: 27vw !important; }
-  body .stage.promo .dvh-word { gap: 22vw; }
-  .promo .dvh-icon { width: 40vw; }
-  .promo .dvh-foot { display: none; }
-  .promo .dvm-stage { gap: 6px; padding: 0 8px; }
-  .promo .dvm-p { width: 29vw; } .promo .dvm-c { width: 35vw; }
-  .promo .dvm-l { --ry: -16deg; } .promo .dvm-r { --ry: 16deg; }
-  .promo .dvm-card, .promo .dvm-slab, .promo .dvm-slab i { border-radius: 12px; }
-  .promo .dvm-slab i { transform: translateZ(calc(var(--z) * -1.4px)); }
-}
-@media (prefers-reduced-motion: reduce) {
-  body .stage.promo .dvh-ln > span, .promo .dvh-icon, .promo .dvh-bob, .promo .st3-spin, .promo .st3-glow, .promo .dvh-shadow, .promo .dvh-foot, .promo .dvh-rings svg,
-  .promo .dvm-card, .promo .dvm-card::after, .promo .dvm-float, .promo .dvh-scroll::after, .promo .dvm-scroll::after { animation: none !important; }
-  .promo .dvm:not(.in) .dvm-p { opacity: 1; translate: none; filter: none; }
-}
-html.no-motion .promo :is(.dvh-bob, .st3-spin, .st3-glow, .dvh-shadow, .dvh-rings svg, .dvm-card, .dvm-card::after, .dvm-float) { animation: none !important; }
-
 /* ================= Demo-Tour (erster Demo-Start, main.js › tourView/tourApply/tourZoomIn/tourNext) =================
    Ablauf je Reiter: Seite steht normal → zieht sich zurück (Zoom, --tz) und wird weiß leuchtend umrandet, der Reiter unten bekommt einen Ring,
    unten mittig ein kurzer Satz (nach 5 s „Tippe zum Weiterfahren“). Antippen: Rahmen weg, Seite fährt wieder ran, Reiter wechselt, nächste Seite zieht sich zurück. */
@@ -5764,104 +5054,6 @@ html.tour #app main.page.tour-back { animation: tourBack .32s cubic-bezier(.33, 
    (CSS-Animationen verlieren gegen die Intro-Animation der 501-Kachel). */
 @media (prefers-reduced-motion: reduce) { html.tour #app main.page.tour-back { animation: none !important; } }
 
-/* ================= Startseite: Statistik (11.12.2026, ersetzt Kamera + alte Statistik-Kacheln) =================
-   Links die Doppel-Heatmap der App (heatBoard mit Beispielwerten eines erfahrenen Spielers) als dicke Scheibe im Raum – schräg wie ein schwebendes iPhone,
-   etwas zum Betrachter gedreht, Metallkante (10 Lagen dahinter), schwebt. Rechts groß „Deine Quote für jedes Doppel.“ in derselben Metallschrift wie oben.
-   Darunter nur „Und viele mehr.“, dann das Viererpack. */
-.promo .dvs { position: relative; display: flex; flex-direction: column; justify-content: center; padding: clamp(40px, 6vw, 76px) 0 clamp(44px, 6vw, 76px); overflow: hidden; }
-.promo .dvs-stage { width: min(1180px, 100%); margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; gap: clamp(24px, 5vw, 80px); }
-.promo .dvs-board { position: relative; perspective: 1300px; width: min(100%, 480px); justify-self: center; }
-.promo .dvs-float { position: relative; aspect-ratio: 1; transform-style: preserve-3d; transform: rotateY(14deg); animation: dvsFloat 8s ease-in-out infinite; }
-@keyframes dvsFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -16px; } }
-.promo .dvs-slab, .promo .dvs-slab i { position: absolute; inset: 0; border-radius: 50%; }
-.promo .dvs-slab { transform-style: preserve-3d; }
-.promo .dvs-slab i { transform: translateZ(calc(var(--z) * -2.6px)); background: linear-gradient(90deg, #26282c, #c9ced5 18%, #6b7076 50%, #dfe3e8 82%, #26282c); }
-.promo .dvs-face { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; background: #0c0c0c; box-shadow: inset 0 0 0 2px rgba(255,255,255,.28), inset 0 0 40px rgba(0,0,0,.6); }
-.promo .dvs-face::after { content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none; background: linear-gradient(125deg, rgba(255,255,255,.14), transparent 35%, transparent 70%, rgba(255,255,255,.05)); }
-.promo .dvs-face svg { display: block; width: 100%; height: 100%; }
-body .stage.promo .dvs-face .hn { font-family: 'League Gothic', 'Arial Narrow', sans-serif !important; }
-.promo .dvs-shadow { position: absolute; left: 18%; right: 18%; bottom: -10%; height: 7%; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.9), transparent); animation: dvhShadow 8s ease-in-out infinite; }
-body .stage.promo .dvs-h { display: flex; flex-direction: column; margin: 0 !important; text-align: left !important; }
-body .stage.promo .dvs-h span { display: block; font-family: 'League Gothic', 'Arial Narrow', sans-serif !important; font-weight: 400 !important; text-transform: uppercase;
-  font-size: clamp(64px, 8.6vw, 150px) !important; line-height: .88 !important; letter-spacing: .005em !important; white-space: nowrap;
-  padding-top: .16em; margin-top: -.16em; /* Platz für Umlaut-Punkte (Metall malt nur in der Zeilenbox) */
-  background: repeating-linear-gradient(0deg, rgba(255,255,255,.04) 0 1px, rgba(0,0,0,.035) 1px 2px, transparent 2px 3px),
-    linear-gradient(180deg, #ffffff 0%, #f2f3f5 16%, #d6d9de 36%, #aab0b7 50%, #c6cad0 62%, #8b9097 80%, #5d6269 91%, #d4d7dc 100%);
-  -webkit-background-clip: text; background-clip: text; color: transparent; }
-body .stage.promo .dvs-h .dvs-red { font-style: normal;
-  background: repeating-linear-gradient(0deg, rgba(255,255,255,.04) 0 1px, rgba(0,0,0,.05) 1px 2px, transparent 2px 3px),
-    linear-gradient(180deg, hsl(calc(348deg + var(--acc-dh)) 82% 76%) 0%, var(--accent-l) 26%, var(--accent) 52%, var(--accent-d) 78%, hsl(calc(347deg + var(--acc-dh)) 66% 52%) 100%);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-  filter: drop-shadow(0 0 18px hsl(calc(347.14deg + var(--acc-dh)) 64.71% 46.67% / 0.55)); }
-body .stage.promo .dvs-more { margin: clamp(32px, 5vw, 56px) 0 0 !important; text-align: center !important; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif !important;
-  font-weight: 300 !important; text-transform: uppercase; font-size: clamp(24px, 3.6vw, 46px) !important; letter-spacing: .16em !important; line-height: 1 !important;
-  background: repeating-linear-gradient(0deg, rgba(255,255,255,.04) 0 1px, rgba(0,0,0,.035) 1px 2px, transparent 2px 3px),
-    linear-gradient(180deg, #ffffff 0%, #f2f3f5 16%, #d6d9de 36%, #aab0b7 50%, #c6cad0 62%, #8b9097 80%, #5d6269 91%, #d4d7dc 100%);
-  -webkit-background-clip: text; background-clip: text; color: transparent; }
-
-/* Startseite: fließende Feature-Sektion (30+ Partyspiele · Eigener Caller · Spiel gegen Freunde) in Bodoni Moda Metallschrift */
-.promo .dvf { width: min(1120px, 100%); margin: 0 auto; padding: clamp(32px, 5vw, 64px) 24px clamp(40px, 6vw, 72px); display: flex; flex-direction: column; gap: clamp(36px, 5vw, 64px); }
-.promo .dvf-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: center; gap: clamp(20px, 4vw, 56px);
-  padding: clamp(22px, 3.5vw, 36px); border-radius: 18px; border: 1px solid rgba(222,226,231,.16);
-  background: radial-gradient(90% 80% at 50% 0%, rgba(255,255,255,.045), transparent 65%), #050505; }
-.promo .dvf-row.rev .dvf-copy { order: 2; }
-.promo .dvf-row.rev .dvf-vis { order: 1; }
-body .stage.promo .dvf-h { margin: 0 0 10px !important; font-family: 'League Gothic', 'Arial Narrow', sans-serif !important; font-weight: 400 !important;
-  font-size: clamp(40px, 5.2vw, 72px) !important; line-height: .92 !important; letter-spacing: .02em !important; text-transform: uppercase;
-  background: linear-gradient(180deg, #ffffff 0%, #d6d9de 55%, #8b9097 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-body .stage.promo .dvf-p { margin: 0 !important; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif !important;
-  font-size: clamp(15px, 1.5vw, 18px) !important; line-height: 1.5 !important; color: #9da3ab !important; max-width: 38ch; }
-.promo .dvf-party { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-.promo .dvf-pt { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 14px 8px; border-radius: 12px;
-  border: 1px solid rgba(222,226,231,.14); background: rgba(255,255,255,.025); text-align: center; }
-.promo .dvf-pt span { font-family: var(--f-num); font-size: 14px; letter-spacing: .1em; text-transform: uppercase; color: #d5d9df; }
-.promo .dvf-caller, .promo .dvf-friends { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 26px 20px;
-  border-radius: 16px; border: 1px solid rgba(255,255,255,.18);
-  background: linear-gradient(140deg, rgba(255,255,255,.06) 0%, transparent 45%), radial-gradient(80% 70% at 50% 35%, hsl(calc(347.14deg + var(--acc-dh)) 64.71% 46.67% / 0.14), transparent 72%), #050507;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.18); }
-.promo .dvf-mic-ring { width: 68px; height: 68px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #f4f5f7;
-  border: 1.5px solid hsl(calc(347.14deg + var(--acc-dh)) 64.71% 46.67% / 0.55);
-  background: radial-gradient(circle, hsl(calc(347.14deg + var(--acc-dh)) 64.71% 46.67% / 0.24), rgba(5,5,7,.9));
-  box-shadow: 0 0 22px hsl(calc(347.14deg + var(--acc-dh)) 64.71% 46.67% / 0.28); }
-.promo .dvf-wave { display: flex; align-items: center; gap: 5px; height: 24px; }
-.promo .dvf-wave i { display: block; width: 3px; border-radius: 3px; background: var(--accent-l); height: 8px; }
-.promo .dvf-wave i:nth-child(2n) { height: 18px; } .promo .dvf-wave i:nth-child(3n) { height: 24px; } .promo .dvf-wave i:nth-child(5n) { height: 12px; }
-.promo .dvf-big { font-family: 'League Gothic', 'Arial Narrow', sans-serif; font-weight: 400; font-size: clamp(46px, 6vw, 72px); line-height: .95; letter-spacing: .04em;
-  background: linear-gradient(180deg, #ffffff 0%, #d5d9df 50%, #8d939b 85%, #eef0f3 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.promo .dvf-live { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.04);
-  font-family: var(--f-num); font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: #d5d9df; }
-.promo .dvf-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-l); box-shadow: 0 0 8px var(--accent-l); }
-.promo .dvf-board2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%; }
-.promo .dvf-pl { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 16px 10px; border-radius: 12px;
-  border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.03); }
-.promo .dvf-pl.on { border-color: hsl(calc(347.14deg + var(--acc-dh)) 64.71% 46.67% / 0.55);
-  background: radial-gradient(90% 70% at 50% 0%, hsl(calc(347.14deg + var(--acc-dh)) 64.71% 46.67% / 0.16), transparent 70%), #070709; }
-.promo .dvf-pn { font-family: 'Cinzel', serif; font-weight: 700; font-size: 16px; letter-spacing: .12em; color: #c9ced5; }
-.promo .dvf-pl.on .dvf-pn { color: #ffffff; }
-.promo .dvf-pr { font-family: 'Bodoni Moda', 'Bodoni 72', Didot, serif; font-weight: 500; font-size: clamp(42px, 5vw, 58px); line-height: 1;
-  background: linear-gradient(180deg, #ffffff 0%, #d5d9df 52%, #8d939b 86%, #eef0f3 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.promo .dvf-plg { font-family: var(--f-num); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: #9da3ab; }
-.promo .dvf-sub { font-family: var(--f-num); font-size: 13.5px; letter-spacing: .14em; text-transform: uppercase; color: #9da3ab; white-space: nowrap; }
-@media (max-width: 720px) {
-  .promo .dvf-row { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-  .promo .dvf-row.rev .dvf-copy, .promo .dvf-row.rev .dvf-vis { order: initial; }
-  body .stage.promo .dvf-h, body .stage.promo .dvf-p { text-align: center !important; margin-left: auto !important; margin-right: auto !important; }
-  .promo .dvf-party { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-.promo .dvs:not(.in) .dvs-board { opacity: 0; translate: -60px 0; filter: blur(10px); }
-.promo .dvs:not(.in) .dvs-h { opacity: 0; translate: 40px 0; }
-.promo .dvs .dvs-board, .promo .dvs .dvs-h { transition: opacity 1s ease, translate 1.3s cubic-bezier(.16, 1, .3, 1), filter 1s ease; }
-.promo .dvs .dvs-h { transition-delay: .15s; }
-@media (max-width: 700px) {
-  .promo .dvs-stage { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 40px; }
-  .promo .dvs-board { width: 78vw; }
-  body .stage.promo .dvs-h { text-align: center !important; align-items: center; }
-  body .stage.promo .dvs-h span { font-size: 17vw !important; }
-  .promo .dvs-slab i { transform: translateZ(calc(var(--z) * -1.6px)); }
-}
-@media (prefers-reduced-motion: reduce) { .promo .dvs-float, .promo .dvs-shadow { animation: none !important; } .promo .dvs:not(.in) .dvs-board, .promo .dvs:not(.in) .dvs-h { opacity: 1; translate: none; filter: none; } }
-html.no-motion .promo :is(.dvs-float, .dvs-shadow) { animation: none !important; }
-
 /* ================= More aufgeräumt (11.12.2026) =================
    Oben nur der Name, dann „Deine Freunde“ als Tafel (eine Umrandung, Haarlinien, nur Namen in Cinzel wie die Spielernamen der App),
    Anfragen/Suche schlicht darunter, unten ein großer Knopf „Einstellungen“ mit Zahnrad. Kein Dart, kein Average, keine Kacheln. */
@@ -5912,63 +5104,34 @@ html.no-motion .promo :is(.dvs-float, .dvs-shadow) { animation: none !important;
   filter: drop-shadow(0 4px 8px rgba(0,0,0,.75)) drop-shadow(0 0 12px rgba(240,244,250,.22)); }
 html.no-motion .more-clean .mc-playbtn::before { animation: none !important; }
 
-/* ================= Spielende: GEWONNEN (prismatisches Kristall-Licht & Diamant-Strahlen) · VERLOREN (metallisches Bordeaux-Rot) ================= */
-@property --vhA { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
-.vic-hero { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
-  margin: 8px 0 22px; padding: clamp(36px, 8vw, 56px) 20px clamp(28px, 6vw, 42px); border-radius: 18px; overflow: hidden; isolation: isolate; text-align: center;
-  background: #050507; border: 1px solid rgba(255,255,255,.16); box-shadow: 0 20px 52px rgba(0,0,0,.78); }
-.vic-hero.is-win { border-color: transparent;
-  background: radial-gradient(80% 70% at 50% 44%, rgba(235,244,255,.16), rgba(210,196,255,.06) 45%, transparent 74%), #050507;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.32), 0 0 34px rgba(220,236,255,.16), 0 22px 56px rgba(0,0,0,.85); }
-/* Umlaufender prismatischer Kristall-Lichtring um den Sieger-Kasten */
-.vh-ring { position: absolute; inset: 0; border-radius: inherit; padding: 1.8px; pointer-events: none; z-index: 2;
-  background: conic-gradient(from var(--vhA),
-    rgba(255,255,255,.95) 0deg, #cfe8ff 42deg, #f3d4ff 86deg, rgba(255,255,255,.16) 140deg,
-    rgba(255,255,255,.98) 195deg, #ffe8c8 238deg, #d0f4ff 282deg, rgba(255,255,255,.18) 330deg, rgba(255,255,255,.95) 360deg);
+/* ================= Spielende (11.12.2026): Kasten wie die Play-Kästen – fast schwarz, drehender Bordeaux/Silber-Metallrand,
+   Wort im Titan der 501 (Bodoni, ruhiger Metallverlauf, kein Schein, keine Strahlen/Funken). Verloren: Wort in Bordeaux-Metall. ================= */
+.vic-hero { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+  margin: 8px 0 26px; padding: clamp(34px, 7vw, 48px) 20px clamp(26px, 5vw, 36px); border-radius: 18px; overflow: hidden; isolation: isolate; text-align: center;
+  background: radial-gradient(90% 70% at 50% 0%, rgba(255,255,255,.05), transparent 60%), #050505;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 0 16px hsl(calc(347.14deg + var(--acc-dh)) 64.71% 46.67% / 0.2), 0 10px 26px rgba(0,0,0,.55); }
+.vh-ring { position: absolute; inset: 0; border-radius: inherit; padding: 1.6px; pointer-events: none; z-index: 2;
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  filter: drop-shadow(0 0 8px rgba(230,242,255,.55)); animation: vhSpin 5.5s linear infinite; }
-@keyframes vhSpin { to { --vhA: 360deg; } }
-/* Zarte prismatische Lichtbrechung im Glas (wie Licht durch Kristall) */
-.vh-prism { position: absolute; inset: -20%; pointer-events: none; z-index: 0; opacity: .55; mix-blend-mode: screen;
-  background:
-    linear-gradient(122deg, transparent 28%, rgba(190,232,255,.18) 42%, rgba(255,255,255,.26) 48%, rgba(244,196,255,.18) 54%, rgba(255,236,196,.12) 60%, transparent 72%) 200% 0 / 260% 100% no-repeat;
-  animation: vhPrism 5.2s ease-in-out infinite; }
-@keyframes vhPrism { 0%, 25% { background-position: 200% 0; } 100% { background-position: -110% 0; } }
-.vh-burst { position: absolute; left: 50%; top: 46%; width: min(340px, 92%); height: auto; transform: translate(-50%, -50%); pointer-events: none; z-index: 0;
-  opacity: .88; animation: vhPulse 3.6s ease-in-out infinite; }
-@keyframes vhPulse { 0%, 100% { opacity: .72; transform: translate(-50%, -50%) scale(.96); } 50% { opacity: 1; transform: translate(-50%, -50%) scale(1.04); } }
-.vh-sp { position: absolute; pointer-events: none; z-index: 2; color: #ffffff; filter: drop-shadow(0 0 6px #fff) drop-shadow(0 0 14px rgba(210,232,255,.85));
-  animation: vhTwinkle 2.8s ease-in-out infinite; }
-.vh-sp svg { display: block; width: 100%; height: 100%; }
-.vh-sp.s1 { width: 18px; height: 18px; left: 14%; top: 24%; animation-delay: 0s; }
-.vh-sp.s2 { width: 14px; height: 14px; right: 15%; top: 22%; animation-delay: -.9s; }
-.vh-sp.s3 { width: 12px; height: 12px; right: 22%; bottom: 26%; animation-delay: -1.7s; }
-@keyframes vhTwinkle { 0%, 100% { opacity: .25; transform: scale(.7); } 50% { opacity: 1; transform: scale(1.18); } }
-
-.vh-word { position: relative; z-index: 3; margin: 0; font-family: 'Bodoni Moda', 'Bodoni 72', Didot, serif; font-weight: 600; font-variation-settings: 'opsz' 96;
-  font-size: clamp(42px, 11.5vw, 72px); line-height: 1; letter-spacing: .08em; text-transform: uppercase; }
-.vic-hero.is-win .vh-word {
-  background: linear-gradient(108deg, transparent 36%, rgba(255,255,255,.98) 49%, rgba(214,238,255,.9) 54%, transparent 64%) 210% 0 / 250% 100% no-repeat,
-    linear-gradient(180deg, #ffffff 0%, #f4f7fc 24%, #dce4f2 48%, #a6b0c0 68%, #f7f2ff 86%, #ffffff 100%);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-  filter: drop-shadow(0 0 18px rgba(235,244,255,.65)) drop-shadow(0 0 40px rgba(210,226,255,.32)) drop-shadow(0 6px 14px rgba(0,0,0,.9));
-  animation: vhWordIn .65s cubic-bezier(.16, 1, .3, 1) both, vhWordSweep 4.8s ease-in-out .6s infinite; }
-@keyframes vhWordIn { from { opacity: 0; transform: scale(.88); } }
-@keyframes vhWordSweep { 0%, 45% { background-position: 210% 0, 0 0; } 100% { background-position: -110% 0, 0 0; } }
-
-/* VERLOREN: ruhig, nur gebürstetes metallisches Bordeaux-Rot auf tiefem Schwarz */
-.vic-hero.is-loss { background: #050505; border: 1px solid hsl(calc(347.14deg + var(--acc-dh)) 64.71% 46.67% / 0.3); box-shadow: 0 16px 40px rgba(0,0,0,.72); }
+  background: conic-gradient(from var(--bmA), #ffffff 0deg, #9aa0a8 40deg, #e9ecf0 80deg, var(--accent-d) 130deg, hsl(calc(346.57deg + var(--acc-dh)) 68.37% 61.57%) 165deg, hsl(calc(345.56deg + var(--acc-dh)) 79.41% 13.33%) 195deg, var(--accent-b) 225deg, #f2f4f7 270deg, #7d838d 310deg, #dfe3e8 360deg); animation: bmSpin 7s linear infinite; }
+.vh-word { position: relative; z-index: 3; margin: 0; padding-top: .06em; font-family: 'Bodoni Moda', 'Bodoni 72', Didot, serif; font-weight: 600; font-variation-settings: 'opsz' 11;
+  font-size: clamp(40px, 10.5vw, 66px); line-height: 1.05; letter-spacing: .1em; text-transform: uppercase;
+  background: linear-gradient(180deg, #ffffff 0%, #eef1f5 30%, #b9bfc8 52%, #7d838d 60%, #d9dde3 78%, #ffffff 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 3px 4px rgba(0,0,0,.85)); }
 .vic-hero.is-loss .vh-word {
-  background: linear-gradient(180deg, hsl(calc(348deg + var(--acc-dh)) 90% 76%) 0%, var(--accent-l) 26%, var(--accent) 56%, var(--accent-d) 86%, hsl(calc(347deg + var(--acc-dh)) 68% 44%) 100%);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-  filter: drop-shadow(0 6px 14px rgba(0,0,0,.9)) drop-shadow(0 0 14px hsl(calc(347.14deg + var(--acc-dh)) 64.71% 46.67% / 0.28)); }
-
-.vic-hero.is-solo .vh-word, .vic-hero.is-draw .vh-word {
-  background: linear-gradient(180deg, #ffffff 0%, #d5d9df 50%, #8d939b 100%);
+  background: linear-gradient(180deg, hsl(calc(348deg + var(--acc-dh)) 90% 78%) 0%, var(--accent-l) 30%, var(--accent) 56%, var(--accent-d) 72%, hsl(calc(347deg + var(--acc-dh)) 68% 50%) 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent; }
-.vh-who { position: relative; z-index: 3; margin: 2px 0 0; font-family: system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif; font-size: 14px; color: #9da3ab; }
+.vic-hero.is-solo .vh-word, .vic-hero.is-draw .vh-word { background: linear-gradient(180deg, #ffffff 0%, #d5d9df 50%, #8d939b 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.vh-who { position: relative; z-index: 3; margin: 0; font-family: system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif; font-size: 14px; color: #9da3ab; }
 .vh-who b { color: #eef0f3; font-weight: 600; }
-.vh-score { position: relative; z-index: 3; margin-top: 4px; font-family: var(--f-num); font-size: 24px; letter-spacing: .16em; text-transform: uppercase; color: #d5d9df; }
+.vh-score { position: relative; z-index: 3; font-family: var(--f-num); font-size: 22px; letter-spacing: .22em; text-transform: uppercase; color: #c9ced5; }
+/* Statistik-Tabelle (Spielende, Match-Fenster): ruhig wie die Tafeln – ein Rahmen, Haarlinien, keine Streifen, keine Farbbalken über den Namen */
+.sbtable-wrap:has(> .sbtable:not(.dbl)) { border: 1px solid rgba(222,226,231,.24) !important; border-radius: var(--r-panel, 10px) !important; background: #050505 !important; box-shadow: none !important; }
+.sbtable:not(.dbl) th div { border-top: 0 !important; background: none !important; padding: 14px 16px 10px; font-family: 'Cinzel', serif; font-weight: 700; font-size: 14px; letter-spacing: .04em; text-transform: none; color: #d5d9df; }
+.sbtable:not(.dbl) th.win div { color: #fff; }
+.sbtable:not(.dbl) tr td, .sbtable:not(.dbl) tr:nth-child(even) td { background: none !important; border-top: 1px solid rgba(222,226,231,.1); padding: 11px 16px; }
+.sbtable:not(.dbl) td:first-child { font-family: var(--f-num); font-weight: 400; font-size: 14px; letter-spacing: .12em; color: #9da3ab; }
+.sbtable:not(.dbl) td { font-family: var(--f-num); font-weight: 400; font-size: 21px; color: #eef0f3; }
+.sbtable:not(.dbl) td.best { color: #fff; }
 /* Mobile-Feinschliff: keine Pfeil-Überlappungen am Handy, Demo-Badge überlappt nichts, Turnier-Kopfzeile einzeilig */
 @media (max-width: 640px) {
   .tcar-arrow, .ch-nav { display: none !important; }
@@ -5978,30 +5141,125 @@ html.tour .demo-back-pill { opacity: 0; pointer-events: none; }
 .t-bar .bar-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .t-vs { align-items: start; }
 .t-vs .t-v { align-self: center; }
-@media (prefers-reduced-motion: reduce) { .vh-ring, .vh-prism, .vh-burst, .vh-sp, .vic-hero.is-win .vh-word { animation: none !important; } }
-html.no-motion :is(.vh-ring, .vh-prism, .vh-burst, .vh-sp, .vic-hero.is-win .vh-word) { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .vh-ring { animation: none !important; } }
 
-/* Startseite › Fußzeile: weniger Kontrast, ruhiger (Wunsch 11.12.2026) */
-.promo .ap-foot { color: rgba(245,245,247,.34) !important; border-top-color: rgba(255,255,255,.06) !important; }
-body .stage.promo .ap-foot h4 { color: rgba(245,245,247,.42) !important; font-weight: 500 !important; }
-body .stage.promo .ap-foot :is(button, a, p, span) { color: rgba(245,245,247,.34) !important; }
-.promo .ap-foot .ap-foot-logo b { color: rgba(245,245,247,.5) !important; font-weight: 500 !important; }
-.promo .ap-foot .ap-foot-logo svg, .promo .ap-foot .ap-insta svg { opacity: .45; }
-@media (hover: hover) { body .stage.promo .ap-foot :is(button, a):hover { color: rgba(245,245,247,.7) !important; } }
-/* Startseite › „Sei dein eigener Caller“: links ein großes Chrom-Mikrofon im Stil der App-Symbole (statt Kreis, Welle und 180) */
-.promo .dvf-micbig { display: block; width: clamp(110px, 13vw, 170px); filter: drop-shadow(0 0 18px rgba(255,255,255,.16)) drop-shadow(0 22px 34px rgba(0,0,0,.7)); }
-.promo .dvf-micbig svg { display: block; width: 100%; height: auto; }
 /* More: „Eigener Caller“ und „Einstellungen“ nebeneinander, oben ein Chrom-Symbol (Mikrofon bzw. Zahnrad), darunter der Name */
 .more-clean .mc-actions { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px !important; }
 .more-clean .mc-actions .mc-playbtn { flex-direction: column; gap: 12px; min-height: 132px; padding: 18px 10px; }
 .more-clean .mc-ic { display: block; width: 46px; height: 46px; filter: drop-shadow(0 0 10px rgba(255,255,255,.22)) drop-shadow(0 4px 8px rgba(0,0,0,.7)); }
 .more-clean .mc-ic svg { display: block; width: 100%; height: 100%; }
 .more-clean .mc-actions .mc-playbtn-t { font-size: clamp(13px, 3.6vw, 17px) !important; letter-spacing: .08em !important; text-align: center; }
-/* Startseite › Spiel gegen Freunde: Restzahlen wie im Spiel – fette Systemschrift, weiß, mit weicher Spiegelung darunter */
-body .stage.promo .dvf-pr { position: relative; display: inline-block; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif !important;
-  font-weight: 800 !important; letter-spacing: -.03em !important; background: none !important; -webkit-background-clip: border-box !important; background-clip: border-box !important;
-  -webkit-text-fill-color: currentColor !important; color: #f5f5f7 !important; margin-bottom: .45em; }
-.promo .dvf-pl:not(.on) .dvf-pr { color: rgba(245,245,247,.55) !important; }
-body .stage.promo .dvf-pr.rn::after { content: attr(data-n); position: absolute; left: 0; right: 0; top: 100%; margin-top: -.06em; text-align: center; transform: scaleY(-1);
-  opacity: .22; filter: blur(3px); pointer-events: none; color: inherit; -webkit-text-fill-color: currentColor;
-  -webkit-mask-image: linear-gradient(to top, #000 0%, rgba(0,0,0,.45) 35%, transparent 75%); mask-image: linear-gradient(to top, #000 0%, rgba(0,0,0,.45) 35%, transparent 75%); }
+
+
+/* Play: unter den Kästen links ein schlichter Zurück-Knopf zur Startseite (wie die Zurück-Pfeile: ohne Kasten, Silber) */
+.page .pl-home { display: inline-flex; align-items: center; gap: 6px; margin: 18px 0 0 -4px; padding: 8px 10px 8px 4px; min-height: 44px; box-sizing: border-box;
+  color: #c8ccd2; text-decoration: none; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif; font-size: 16px; font-weight: 500; letter-spacing: .01em;
+  -webkit-tap-highlight-color: transparent; transition: color .2s, filter .2s; }
+.page .pl-home svg { width: 18px; height: 18px; }
+.page .pl-home:hover, .page .pl-home:active { color: #fff; filter: drop-shadow(0 0 10px rgba(255,255,255,.4)); }
+
+
+/* More: „Eigener Caller“ und „Einstellungen“ – Rand nur Weiß/Silber (kein Bordeaux), kein roter Schein, Beschriftung klar lesbar */
+.more-clean .mc-playbtn { box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 10px 26px rgba(0,0,0,.55); }
+.more-clean .mc-playbtn::before { background: conic-gradient(from var(--bmA), #ffffff 0deg, #9aa0a8 60deg, #eef0f3 120deg, #6f747c 190deg, #ffffff 250deg, #a9aeb5 310deg, #ffffff 360deg); }
+.more-clean .mc-actions .mc-playbtn-t { font-family: var(--f-num); font-weight: 400;
+  font-size: 22px !important; letter-spacing: .08em !important; text-transform: uppercase; color: #f5f5f7; background: none; -webkit-background-clip: border-box; background-clip: border-box;
+  filter: none; }
+
+/* Turniere: Modus-Kacheln mit der Titan-501 der Play-Kachel („Double Out“/„Double In“ darunter), Name unter der Kachel */
+.tmode-tile .m501.tm-501 { width: 80%; }
+.tmode-tile .m501.tm-501 .m501-sub { display: none; } /* 501 mittig, Modus steht darunter */
+.tmode-tile .m501.tm-501 .m501-glint { display: none; }
+.tmode-tile .m501.tm-501 :is(.m501-digits, .m501-sub) { filter: brightness(1.12) contrast(1.08) drop-shadow(0 0 14px rgba(240,244,250,.28)) drop-shadow(0 0 34px rgba(240,244,250,.14)); }
+
+/* Statistik-Pille über der Reiter-Leiste: derselbe tiefe Hintergrund wie die Leiste (#050505) */
+body .subpop { background: #050505 !important; }
+/* More: Caller/Einstellungen schlicht statt metallisch – ruhiger heller Rand ohne drehenden Metallring, Symbole einfach weiß */
+.more-clean .mc-playbtn { background: #0a0a0a; border: 1px solid rgba(255,255,255,.55); }
+.more-clean .mc-playbtn::before { display: none; }
+.more-clean .mc-ic { color: #f5f5f7; filter: none; }
+
+/* Zahlen an der Doppel-Scheibe (Statistik) in der Systemschrift – wie gewünscht so lassen */
+.heatboard .hn { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif; font-weight: 600; }
+
+
+/* Turnier: Average-Auswahl ruhig wie das Drehrad im Setup – keine Pille, nur zwei feine Linien; Zahlen in League Gothic (App-Zahlenschrift, verbreitert) */
+.tavg-drum-wrap { width: min(260px, 100%); }
+.tavg-band { width: 168px; margin-left: -84px; border-radius: 0; background: none; border: 0; }
+.tavg-band::before, .tavg-band::after { content: ""; position: absolute; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(222,226,231,.55) 22%, rgba(255,255,255,.8) 50%, rgba(222,226,231,.55) 78%, transparent); }
+.tavg-band::before { top: 0; } .tavg-band::after { bottom: 0; }
+.tavg-i { align-items: center; gap: 8px; }
+.tavg-n { font-family: var(--f-num); font-weight: 400; font-size: 48px; letter-spacing: .01em; transform: scaleX(var(--num-w, 1.16)); color: #f5f5f7; }
+.tavg-i.on .tavg-n { text-shadow: 0 0 14px rgba(255,255,255,.28); }
+.tavg-u { font-family: var(--f-num); font-weight: 400; font-size: 15px; letter-spacing: .16em; text-transform: uppercase; color: #8d939b; }
+
+/* Heatmap-Scheibe im Stil der Startseite (metalBoard in titanart.js): geprägte Metall-Zahlen, schwarzer Grund, Silberdrähte */
+.heatboard .hn { font-size: 12px; font-weight: 700; letter-spacing: 0; }
+.heatboard .hn.hn-sh { fill: #000; opacity: .9; }
+.heatboard .hn.hn-m { fill: url(#hbN); stroke: rgba(0,0,0,.35); stroke-width: .3; paint-order: stroke; }
+.heatboard .hrim { fill: #000; stroke: none; }
+.heatboard .hwire { stroke-opacity: .42; stroke-width: .55; }
+
+/* ================= DESIGN GRAPHIT (Einstellungen › Design, html.theme-graphit) =================
+   Bordeaux bleibt: nur der Grund wird angehoben (Schwarz → dunkles Graphit), Sättigung gleicht den Kontrastverlust aus.
+   Filter wie beim hellen Modus nur auf Bereiche, nie auf #app (fixe Elemente). */
+html.theme-graphit, html.theme-graphit body { background: #1d1e21 !important; background-image: none !important; }
+html.theme-graphit .page, html.theme-graphit .game, html.theme-graphit .tabs, html.theme-graphit .subpop, html.theme-graphit .sheet, html.theme-graphit .bar,
+html.theme-graphit .dock, html.theme-graphit .dspot-ask, html.theme-graphit .splash, html.theme-graphit .stage, html.theme-graphit .loupe, html.theme-graphit .kbd-buf {
+  filter: contrast(.86) brightness(1.17) saturate(1.22); }
+html.theme-graphit .tabs, html.theme-graphit .subpop, html.theme-graphit .sheet, html.theme-graphit .dock, html.theme-graphit .bar, html.theme-graphit .loupe { -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+/* ================= EINSTELLUNGEN im Stil der App =================
+   Schalter als Pille: aus = dunkel mit feiner Silberkante, an = Bordeaux wie die OK-Taste; Zeilen mit Haarlinien, Unterzeile in Systemschrift. */
+.tog { width: 50px; height: 30px; border-radius: 999px; border: 1px solid rgba(222,226,231,.28); background: #141416; transition: background .2s, border-color .2s, box-shadow .2s; }
+.tog::after { top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: linear-gradient(180deg, #f4f6f8, #b9bec5); box-shadow: 0 2px 5px rgba(0,0,0,.6); transition: transform .2s cubic-bezier(.3,1.3,.5,1); }
+.tog.on { border-color: hsl(calc(348.67deg + var(--acc-dh)) 66.51% 42.16% / .9); background: linear-gradient(180deg, hsl(calc(346.78deg + var(--acc-dh)) 71.08% 32.55%), var(--accent-d));
+  box-shadow: 0 0 12px hsl(calc(346.78deg + var(--acc-dh)) 71% 30% / .45); }
+.tog.on::after { transform: translateX(20px); background: linear-gradient(180deg, #ffffff, #dfe2e6); }
+.slist.sets { border: 1px solid rgba(222,226,231,.16); border-radius: 16px; overflow: hidden; background: #070708; }
+.slist.sets .srow { border-color: rgba(222,226,231,.09); padding-top: 14px; padding-bottom: 14px; }
+.slist.sets .lbl { font-family: var(--f-num); font-size: 19px; letter-spacing: .04em; color: #f4f5f7; }
+.slist.sets .lbl small { margin-top: 3px; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif; font-size: 12.5px; letter-spacing: 0; line-height: 1.35; color: #8d939b; }
+/* Design: drei Vorschau-Kacheln (Grund + Bordeaux-Punkt + zwei Linien) */
+.slist.sets .design-pick { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+.slist.sets .design-pick button { flex-direction: column; align-items: stretch; gap: 8px; padding: 8px 8px 10px; border-radius: 14px; text-align: center;
+  font-family: var(--f-num); font-size: 15px; letter-spacing: .1em; text-transform: uppercase; color: #9da3ab; border: 1px solid rgba(222,226,231,.14); }
+.slist.sets .design-pick button.on { color: #fff; border-color: rgba(255,255,255,.8); box-shadow: 0 0 0 1px rgba(255,255,255,.5), 0 0 14px rgba(255,255,255,.18); }
+.dp-prev { position: relative; display: block; height: 54px; border-radius: 9px; border: 1px solid rgba(222,226,231,.18); overflow: hidden; }
+.dp-prev i { position: absolute; left: 10px; top: 10px; width: 14px; height: 14px; border-radius: 50%; box-shadow: 0 0 8px rgba(179,36,63,.6); }
+.dp-prev b { position: absolute; left: 10px; right: 12px; height: 4px; border-radius: 2px; background: rgba(222,226,231,.4); }
+.dp-prev b:nth-of-type(1) { top: 32px; right: 30%; } .dp-prev b:nth-of-type(2) { top: 41px; right: 50%; opacity: .6; }
+.dp-weiss b { background: rgba(30,32,36,.35); }
+html.theme-light .dp-prev { filter: invert(1) hue-rotate(180deg); } /* Vorschau zeigt im hellen Modus die echten Farben */
+
+/* ================= PROFIL / FENSTER im Stil der App (ruhig, ein Rahmen, Bordeaux-Taste wie OK) ================= */
+.sheet.vipsheet { border: 1px solid rgba(222,226,231,.22) !important; border-radius: 24px !important; background: #0a0a0b !important;
+  box-shadow: 0 24px 60px rgba(0,0,0,.75), inset 0 1px 0 rgba(255,255,255,.06) !important; }
+.sheet.vipsheet h3 { font-size: 22px; letter-spacing: .16em; }
+.sheet.vipsheet h3::after { width: 44px; height: 1px; margin-top: 12px; background: linear-gradient(90deg, transparent, var(--accent-l), transparent); box-shadow: none; }
+.sheet.vipsheet .slist.sets { border: 1px solid rgba(222,226,231,.16); border-radius: 16px; background: #070708; }
+.sheet.vipsheet .slist.sets .srow + .srow { border-top-color: rgba(222,226,231,.09); }
+.slist.sets .srow .val { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif; font-size: 15px; font-weight: 500; letter-spacing: 0; color: #dfe2e6; }
+.slist.sets .srow .val.mail { font-size: 14px; color: #b9bec5; }
+.slist.sets .srow svg { color: #8d939b; }
+.sheet.vipsheet .acct-btns .btn { height: 48px; background: #0e0e10; border: 1px solid rgba(222,226,231,.3); font-size: 16px; letter-spacing: .12em; }
+.sheet.vipsheet .btn.textonly { display: block; margin: 6px auto 0; height: 34px; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 13.5px; font-weight: 500; letter-spacing: 0; text-transform: none; color: #8d939b; }
+.sheet.vipsheet .btn.textonly.del-acct { color: hsl(calc(348deg + var(--acc-dh)) 55% 62%); }
+.sheet.vipsheet .dart-edit .dart-btns .btn { height: 46px; background: #0e0e10; border: 1px solid rgba(222,226,231,.3); border-radius: 999px; }
+/* „Fertig“, „Sichern“ … in allen Fenstern: Bordeaux wie die OK-Taste im Spiel */
+.sheet .sbtns .btn.red, .sheet.vipsheet .btn.red { background: linear-gradient(180deg, hsl(calc(346.78deg + var(--acc-dh)) 71.08% 32.55%), var(--accent-d)) !important;
+  border: 1px solid hsl(calc(348.67deg + var(--acc-dh)) 66.51% 42.16% / .9) !important; color: #fff !important; box-shadow: 0 8px 22px rgba(0,0,0,.5) !important; }
+.sheet .sbtns .btn.red::before, .sheet .sbtns .btn.red::after { display: none !important; }
+
+/* Schalter im Stil der App statt iOS: kantige Schiene (wie die Tasten), Schieber aus gebürstetem Titan (Verlauf mit dunklem Band wie die 501),
+   an = Bordeaux-Metall wie die OK-Taste */
+.tog { width: 52px; height: 28px; border-radius: 7px; border: 1px solid rgba(222,226,231,.32); background: linear-gradient(180deg, #0b0b0c, #161618); box-shadow: inset 0 1px 3px rgba(0,0,0,.8); }
+.tog::after { top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 4px;
+  background: linear-gradient(180deg, #dde1e6 0%, #ffffff 22%, #b2b7be 44%, #5b6068 52%, #8c9199 60%, #e9ecf0 80%, #a7adb5 100%);
+  box-shadow: 0 1px 4px rgba(0,0,0,.7), inset 0 0 0 .5px rgba(255,255,255,.5); }
+.tog.on { border-color: hsl(calc(348.67deg + var(--acc-dh)) 66.51% 46% / .95); box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 0 10px hsl(calc(346.78deg + var(--acc-dh)) 71% 30% / .4);
+  background: linear-gradient(180deg, hsl(calc(348deg + var(--acc-dh)) 62% 42%) 0%, hsl(calc(346.78deg + var(--acc-dh)) 71% 30%) 45%, hsl(calc(346deg + var(--acc-dh)) 74% 20%) 55%, hsl(calc(347deg + var(--acc-dh)) 66% 32%) 100%); }
+.tog.on::after { transform: translateX(24px); background: linear-gradient(180deg, #e9ecf0 0%, #ffffff 22%, #c6cad0 44%, #6c7078 52%, #9aa0a8 60%, #f2f4f7 80%, #bcc1c8 100%); }
+

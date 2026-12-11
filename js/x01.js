@@ -1,5 +1,5 @@
 /* X01-Engine: Legs/Sets, Summen- und Einzeldart-Eingabe, Teams, Undo. Reine Logik ohne DOM. */
-import { POSS, val, label, targetFor, route, isDoubleAttempt, attemptField, hitsField } from './checkout.js';
+import { POSS, val, label, targetFor, route, isDoubleAttempt, attemptField, hitsField } from '../shared/checkout.js';
 import { throwerOf } from './match.js';
 
 export const LEGS_PER_SET = 3;

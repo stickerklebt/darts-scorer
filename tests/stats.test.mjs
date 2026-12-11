@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { createMatch } from '../js/match.js';
 import * as X from '../js/x01.js';
-import { overview, doubleAttempts, matchesOf, legDetail, doubleMisses, finishOdds, isSetUp } from '../js/stats.js';
+import { overview, doubleAttempts, matchesOf, legDetail, doubleMisses, finishOdds, isSetUp } from '../shared/stats.js';
 
 const dart = (m, n, mult) => X.throwDart(m, n, mult);
 
@@ -58,7 +58,7 @@ test('Team: Statistik pro Werfer, Sieg für alle Mitglieder', () => {
   assert.equal(t1.wins, 1); assert.equal(t2.wins, 1); assert.equal(solo.wins, 0);
 });
 
-import { fullStats, movingAvg } from '../js/stats.js';
+import { fullStats, movingAvg } from '../shared/stats.js';
 
 /* Zwei handgerechnete 501-Matches für 'a' gegen 'b' (je 1 Leg):
    M1 (a gewinnt): a 180,180, Checkout 141 = T20 T19 D12 (9 Darter); b 60,60
@@ -97,7 +97,7 @@ test('movingAvg überspringt Lücken', () => {
   assert.deepEqual(movingAvg([10, null, 20, 30], 2), [10, 10, 20, 25]);
 });
 
-import { doubleTier, doubleRating } from '../js/stats.js';
+import { doubleTier, doubleRating } from '../shared/stats.js';
 test('Doppelfarben relativ zur eigenen Gesamtquote', () => {
   // Gesamtquote 5 %, D4 mit 8 % (2/25) → deutlich besser (grün)
   assert.equal(doubleTier(6, 75, 0.05), 'great');
@@ -121,7 +121,7 @@ test('Doppel: die 3 besten werden markiert, zu wenige Versuche nie', () => {
   assert.equal(r.D5.top, null); assert.equal(r.D5.tier, null); // 29 Versuche: noch nicht bewertet
 });
 
-import { quickScores } from '../js/stats.js';
+import { quickScores } from '../shared/stats.js';
 test('Schnellwahl: erst ab 30 Summen-Aufnahmen, dann 8 häufigste nach Wert sortiert', () => {
   const mk = (scores, extra = {}) => ({ id: 'q' + Math.random(), game: 'x01', legs: [{ turns: scores.map((sc) => ({ pid: 'a', input: 'sum', score: sc, ...extra })) }] });
   const few = mk(Array(29).fill(60));
@@ -188,13 +188,13 @@ test('Doppel antippen: häufigste Fehlwürfe, auch Busts (S1/D20 auf D1)', () =>
 });
 
 test('Doppel: Fehlwürfe inside (ins Board) gegen outside (daneben)', async () => {
-  const { doubleSides } = await import('../js/stats.js');
+  const { doubleSides } = await import('../shared/stats.js');
   const d = { fields: { D16: { attempts: 10, hits: 2 } }, outcomes: { D16: { D16: 2, S16: 4, S8: 1, Miss: 3 } } };
   assert.deepEqual(doubleSides(d, 'D16'), { misses: 8, inside: 5, outside: 3, insideRate: 5 / 8, outsideRate: 3 / 8 });
 });
 
 test('Statistik-Modi: Standard nur 501, weitere X01-Modi zuschaltbar', async () => {
-  const S = await import('../js/stats.js');
+  const S = await import('../shared/stats.js');
   const mk = (start, extra = {}) => ({ game: 'x01', done: true, playerIds: ['p'], endedAt: Date.now(), opts: { start, out: 'double', ...extra }, legs: [] });
   const ms = [mk(501), mk(301), mk(301, { in: 'double' }), { game: 'cricket', done: true, playerIds: ['p'], opts: {} }];
   S.setStatsModes(null);
@@ -231,7 +231,7 @@ test('2-Dart-Finish: ab Rest 61, 1. Dart getroffen wenn mit einem Dart noch chec
 });
 
 test('Break, zuerst im Finish, Comeback, Triple im Finish, Versuche bis zum Doppel', async () => {
-  const { finishExtras, doubleTriesToHit } = await import('../js/stats.js');
+  const { finishExtras, doubleTriesToHit } = await import('../shared/stats.js');
   const m = createMatch('x01', [['a'], ['b']], { start: 301, out: 'double', mode: 'legs', target: 2 }, 1); // b fängt an
   X.submitSum(m, 60); X.submitSum(m, 140);                 // b 241 · a 161 → a zuerst im Finish
   X.submitSum(m, 60);                                       // b 181

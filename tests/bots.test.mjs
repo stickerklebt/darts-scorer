@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { createMatch } from '../js/match.js';
 import * as X from '../js/x01.js';
 import * as G from '../js/party.js';
-import { BOTS, bot, planLines } from '../js/bots.js';
+import { BOTS, bot, planLines } from '../shared/bots.js';
 import { rng, throwAt, x01Aim, x01BotDart, partyValue, partyTurnDone, partyBotDart } from '../js/botsim.js';
 import { simStats, dblTarget } from '../tools/calibrate-bots.mjs';
 

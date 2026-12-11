@@ -64,12 +64,23 @@ export function cookie(name, value, { maxAge, secure, httpOnly = true, sameSite 
   return c;
 }
 
+const stripV4 = (ip) => ip.replace(/^::ffff:/i, '');
+const isLoopback = (ip) => ip === '::1' || ip.startsWith('127.');
+const isPrivateIp = (ip) => isLoopback(ip) || /^10\.|^192\.168\.|^172\.(1[6-9]|2\d|3[01])\.|^169\.254\.|^f[cd]/i.test(ip);
+const validIp = (ip) => ip.length > 0 && ip.length <= 64 && /^[0-9a-fA-F:.]+$/.test(ip);
+
+/** Echte Client-IP: bei Proxy-Kette (X-Forwarded-For) von RECHTS die erste nicht-private IP nehmen –
+    so kann ein Client das Rate-Limit nicht durch Voranstellen gefälschter X-Forwarded-For-Werte umgehen. */
 export function clientIp(req, trustProxy) {
   if (trustProxy) {
-    const xf = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
-    if (xf) return xf;
+    const parts = String(req.headers['x-forwarded-for'] || '').split(',').map((s) => stripV4(s.trim())).filter(validIp);
+    if (parts.length) {
+      for (let i = parts.length - 1; i >= 0; i--) if (!isPrivateIp(parts[i])) return parts[i];
+      for (let i = parts.length - 1; i >= 0; i--) if (!isLoopback(parts[i])) return parts[i];
+      return parts[parts.length - 1];
+    }
   }
-  return req.socket.remoteAddress || 'unknown';
+  return stripV4(req.socket.remoteAddress || 'unknown');
 }
 
 export function isHttps(req, trustProxy) {

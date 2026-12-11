@@ -27,36 +27,42 @@ export function createApp({ config, db, log }) {
   const sessions = createSessions(db, config);
   const limits = {
     auth: createLimiter({ limit: config.authRatePerMin, windowMs: 60e3 }),
-    login: createLimiter({ limit: 10, windowMs: 15 * 60e3 }),      // Fehlversuche je IP + E-Mail
+    login: createLimiter({ limit: 10, windowMs: 15 * 60e3 }),      // Fehlversuche je IP + Konto
+    loginAccount: createLimiter({ limit: 20, windowMs: 15 * 60e3 }), // Fehlversuche je Konto über alle IPs
+    account: createLimiter({ limit: 15, windowMs: 15 * 60e3 }),    // Passwort ändern, Löschen, Umbenennen, Logout-All
+    reset: createLimiter({ limit: 10, windowMs: 15 * 60e3 }),      // Passwort-Reset-Versuche je IP
     sync: createLimiter({ limit: 240, windowMs: 60e3 }),
     search: createLimiter({ limit: 90, windowMs: 60e3 }),
     clientLog: createLimiter({ limit: 20, windowMs: 60e3 }),       // Fehlermeldungen aus der App je IP
     camlink: createLimiter({ limit: 900, windowMs: 60e3 }),        // Kamera-Kopplung: beide Geräte fragen oft nach
-    forgot: createLimiter({ limit: 3, windowMs: 60 * 60e3 }),
-    dartscan: createLimiter({ limit: 30, windowMs: 60 * 60e3 }),   // Dart-Fotos fürs Protokoll je Konto und Stunde      // Passwort-vergessen-Mails je Konto und Stunde
+    forgot: createLimiter({ limit: 3, windowMs: 60 * 60e3 }),      // Passwort-vergessen-Mails je Konto und Stunde
+    dartscan: createLimiter({ limit: 30, windowMs: 60 * 60e3 }),   // Dart-Fotos fürs Protokoll je Konto und Stunde
   };
   const router = createRouter();
   const deps = { db, sessions, config, limits, log };
+  const camlink = camlinkRoutes(router, deps);
   authRoutes(router, deps);
-  accountRoutes(router, deps);
+  accountRoutes(router, { ...deps, camlink });
   syncRoutes(router, deps);
   friendRoutes(router, deps);
   callerRoutes(router, deps);
   clientLogRoutes(router, deps);
   gameRoutes(router, deps);
-  camlinkRoutes(router, deps);
   dartscanRoutes(router, deps);
   router.get('/healthz', () => { db.prepare('SELECT 1').get(); return { ok: true }; }, { public: true });
   const serveStatic = createStatic(config.appDir);
 
-  function securityHeaders(req, res) {
+  function securityHeaders(req, res, pathname) {
+    const isApp = pathname === '/play' || pathname.startsWith('/play/') || pathname.startsWith('/api/');
     res.setHeader('Content-Security-Policy', CSP);
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('X-Frame-Options', 'DENY');
     res.setHeader('Referrer-Policy', 'same-origin');
     res.setHeader('Cross-Origin-Opener-Policy', 'same-origin');
     res.setHeader('Cross-Origin-Resource-Policy', 'same-origin');
-    res.setHeader('Permissions-Policy', 'camera=(self), microphone=(self), geolocation=(), payment=()');
+    res.setHeader('Permissions-Policy', isApp
+      ? 'camera=(self), microphone=(self), geolocation=(), payment=()'
+      : 'camera=(), microphone=(), geolocation=(), payment=()');
     if (isHttps(req, config.trustProxy)) res.setHeader('Strict-Transport-Security', 'max-age=31536000');
   }
 
@@ -102,7 +108,8 @@ export function createApp({ config, db, log }) {
   function logRequest(req, res, url, ms) {
     if (!config.logRequests || url.pathname === '/healthz') return;
     const api = url.pathname.startsWith('/api/'), s = res.statusCode, L = res.locals;
-    if (!api && s < 400 && url.pathname !== '/' && url.pathname !== '/index.html') return;
+    const page = url.pathname === '/' || url.pathname === '/index.html' || url.pathname === '/play/' || url.pathname === '/play/index.html';
+    if (!api && s < 400 && !page) return;
     if (L.quiet && s < 400 && ms <= SLOW_MS) return; // regelmäßige Abfragen (laufendes Online-Spiel, Einladungen) nicht protokollieren
     const expected = s === 401 && url.pathname === '/api/me'; // App fragt beim Start, ob jemand angemeldet ist
     let level = s >= 500 ? 'error' : s >= 400 && !expected && s !== 404 ? 'warn' : 'info';
@@ -122,10 +129,25 @@ export function createApp({ config, db, log }) {
     try { url = new URL(req.url, 'http://localhost'); } catch { res.writeHead(400).end(); return; }
     res.on('finish', () => logRequest(req, res, url, performance.now() - t0));
     res.on('close', () => { if (!res.writableFinished) res.locals.log.warn('req_aborted', { m: req.method, p: url.pathname, ms: Math.round(performance.now() - t0) }); });
-    securityHeaders(req, res);
+    securityHeaders(req, res, url.pathname);
     try {
       if (url.pathname.startsWith('/api/') || url.pathname === '/healthz') return await api(req, res, url);
       if (req.method !== 'GET' && req.method !== 'HEAD') throw new HttpError(405, 'method', 'Methode nicht erlaubt.');
+      if (/^\/(de|en|nl)$/.test(url.pathname)) { // Sprach-URLs der Startseite immer mit Schrägstrich
+        res.writeHead(301, { Location: `${url.pathname}/${url.search}`, 'Cache-Control': 'no-cache' });
+        res.end();
+        return;
+      }
+      if (url.pathname === '/play') {
+        res.writeHead(301, { Location: `/play/${url.search}`, 'Cache-Control': 'no-cache' });
+        res.end();
+        return;
+      }
+      if ((url.pathname === '/' || url.pathname === '/index.html') && (url.searchParams.has('reset') || url.searchParams.has('join'))) {
+        res.writeHead(302, { Location: `/play/${url.search}`, 'Cache-Control': 'no-store' });
+        res.end();
+        return;
+      }
       if (!(await serveStatic(req, res, url.pathname))) { res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }); res.end('Nicht gefunden'); }
     } catch (e) {
       if (res.headersSent) { res.locals.log.error('response_failed', { p: url.pathname, e }); res.destroy(); return; }
@@ -144,6 +166,6 @@ export function createApp({ config, db, log }) {
 
   return {
     handler, sessions,
-    close() { Object.values(limits).forEach((l) => l.stop()); },
+    close() { Object.values(limits).forEach((l) => l.stop()); camlink.stop(); },
   };
 }

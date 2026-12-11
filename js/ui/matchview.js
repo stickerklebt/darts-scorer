@@ -9,7 +9,7 @@ import * as X from '../x01.js';
 import * as G from '../party.js';
 import * as C from '../cricket.js';
 import { dartEngine } from '../engines.js';
-import { legDetail } from '../stats.js';
+import { legDetail } from '../../shared/stats.js';
 import { GAMES } from '../games.js';
 import { unitOf } from '../history.js';
 import { esc, fmt } from './common.js';

@@ -5,10 +5,10 @@ import * as X from '../x01.js';
 import * as G from '../party.js';
 import * as F from '../football.js';
 import { GAMES, MAX_PLAYERS } from '../games.js';
-import { BOTS, isBot } from '../bots.js';
+import { BOTS, isBot } from '../../shared/bots.js';
 import { esc, pcVars, seg, optRow } from './common.js';
 import { badge, divider, icon, fuse, metalBadge } from './svg.js';
-import { camReady } from './camstation.js';
+import { camReady } from '../cam-lazy.js';
 import { wheelHTML } from './wheel.js';
 import { metal501 } from './metal501.js';
 

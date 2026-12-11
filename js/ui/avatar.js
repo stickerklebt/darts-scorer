@@ -1,5 +1,5 @@
 /* Bot-Bilder: bots/<bot-id>.png bzw. .jpg, eingetragen in bots/bilder.json – sonst gestalteter Platzhalter. */
-import { BOTS, bot } from '../bots.js';
+import { BOTS, bot } from '../../shared/bots.js';
 import { COLORS, sparkPath } from './svg.js';
 
 const found = new Map(); // id → URL oder null
@@ -7,13 +7,13 @@ const found = new Map(); // id → URL oder null
 /** Einmal beim Start die Bilderliste bots/bilder.json lesen (keine 404-Fehler für fehlende Bilder). */
 export async function probeBotImages(onDone) {
   try {
-    const r = await fetch('bots/bilder.json', { cache: 'no-cache' });
+    const r = await fetch('/bots/bilder.json', { cache: 'no-cache' });
     if (!r.ok) return;
     const list = await r.json();
     let changed = false;
     for (const b of BOTS) {
       const file = list[b.id];
-      if (typeof file === 'string' && /^[\w.-]+\.(png|jpe?g)$/i.test(file)) { found.set(b.id, `bots/${file}`); changed = true; }
+      if (typeof file === 'string' && /^[\w.-]+\.(png|jpe?g)$/i.test(file)) { found.set(b.id, `/bots/${file}`); changed = true; }
     }
     if (changed) onDone?.();
   } catch (e) { /* offline oder keine Liste: Platzhalter */ }

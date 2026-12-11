@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spotXY, spotSVG } from '../js/ui/dblspot.js';
-import { fullStats } from '../js/stats.js';
+import { fullStats } from '../shared/stats.js';
 
 test('Doppel-Stelle: Mitte innen/außen liegt auf der Achse, Punkte werden gezeichnet', () => {
   const [x0, y0] = spotXY({ a: 0, r: 0 }), [x1, y1] = spotXY({ a: 0, r: 1 });

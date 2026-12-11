@@ -1,7 +1,7 @@
 /* Screen „Eigener Caller“: Zahl wählen, einsprechen, anhören, speichern. Nur die Zahlen, die man will.
    Oben der Rekorder für die gewählte Zahl, darunter beliebte Zahlen und alle möglichen Aufnahmen 0–180. */
 import { S, ui } from '../store.js';
-import { POSS } from '../checkout.js';
+import { POSS } from '../../shared/checkout.js';
 import { hasCall, callScores, callInfo, wavDuration } from '../caller.js';
 import { esc, fmt } from './common.js';
 import { icon } from './svg.js';

@@ -2,7 +2,7 @@
    Zeiten in Sekunden (bei ?intro=slow werden sie mit 4 multipliziert). Verzerrung in Bild-UV-Einheiten (0,1 = 10 % der Bildbreite).
    Das Bild austauschen: Datei nach assets/intro/ legen, `silkUrl` ändern, Version in sw.js hochzählen. */
 export const TUNE = {
-  silkUrl: './assets/intro/silk.webp',
+  silkUrl: '/assets/intro/silk.webp',
   fontCheck: '500 100px "Bodoni Moda"',
   waitMax: 1.5,                     // höchstens so lange schwarz auf Bild + Schrift warten
 

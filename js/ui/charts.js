@@ -122,7 +122,7 @@ export function legCurveChart(points) {
   let g = '';
   for (let k = 0; k <= 4; k++) {
     const v = lo + ((hi - lo) * k) / 4, yy = y(v);
-    g += `<path d="M${pad.l} ${yy}H${W - pad.r}" stroke="${k ? COLORS.gold : COLORS.cream2}" stroke-opacity="${k ? 0.22 : 0.6}" stroke-width="1" ${k ? 'stroke-dasharray="2 3"' : ''}/>`;
+    if (k) g += `<path d="M${pad.l} ${yy}H${W - pad.r}" stroke="${COLORS.gold}" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="2 3"/>`; // keine Grundlinie unten
     g += `<text x="${pad.l - 6}" y="${yy}" class="ax" text-anchor="end" dominant-baseline="central">${Math.round(v)}</text>`;
   }
   const d = points.map((p, i) => `${i ? 'L' : 'M'}${x(i)} ${y(p.avg)}`).join('');

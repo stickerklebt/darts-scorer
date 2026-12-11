@@ -1,8 +1,10 @@
 /* Turniere (Play › Turniere): oben wischbare Average-Walze (< 30 … < 80 · ALL) in Metallschrift,
-   darunter wischbare quadratische Rauchglas-Kästen für die Turnier-Modi (501, Cricket, Double In, 301, Master Out).
+   darunter wischbare quadratische Rauchglas-Kästen für die Turnier-Modi (501 Double Out, Cricket, 501 Double In).
    Logik in js/tourney.js. Screens: 'tourney' (Übersicht), 'tourneyRun' (Turnier). */
 import { S, ui } from '../store.js';
-import { icon, metalBadge } from './svg.js';
+import { icon } from './svg.js';
+import { cricketArt } from './titanart.js';
+import { metal501 } from './metal501.js';
 import { esc, fmt } from './common.js';
 import { CLASSES, MODES, classOf, modeOf, capLabel, roundName, legsFor, myMatch, myPath, myStatus, outRound, meIndex } from '../tourney.js';
 
@@ -12,12 +14,10 @@ const CUP_IC = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stro
 const AVG_ITEM = 58;   // Zeilenhöhe im vertikalen Apple-Wecker-Zahlenrad (muss zu .tavg-i in CSS passen)
 const MODE_ITEM = 250; // Breite einer Modus-Karte in .tmode-car (wie Partyspiele .pcar)
 
-/** Metall-Artwork in der quadratischen Rauchglas-Kachel je Turnier-Modus */
+/** Artwork je Turnier-Modus: Cricket-Zeichen bzw. die Titan-501 der Play-Kachel mit „Double Out“/„Double In“ */
 function modeArt(m) {
-  if (m.id === 'cricket') return `<span class="tm-art tm-crk">${metalBadge('cricket', 120)}</span>`;
-  if (m.id === 'doublein') return `<span class="tm-num">501</span><span class="tm-tag">Double In</span>`;
-  if (m.id === '301') return `<span class="tm-num">301</span>`;
-  return `<span class="tm-num">501</span>`;
+  if (m.id === 'cricket') return `<span class="tm-art">${cricketArt('tmCr')}</span>`;
+  return metal501('', 'tm-501'); // Titan-501 wie auf Play, ohne Untertitel – der Modus steht als Name darunter
 }
 
 /** Übersicht: ggf. „Turnier fortsetzen“ mit Löschknopf, oben Average-Walze (< 30 … < 80 · ALL), darunter Modus-Walze */
@@ -41,7 +41,7 @@ export function tourneyLobbyView() {
     const ask = ui.tConfirm === `${cls.id}:${m.id}`;
     return `<button class="tmode-i ${k === mi ? 'on' : ''} ${ask ? 'ask' : ''}" data-act="tModeTap" data-v="${m.id}" data-i="${k}" aria-label="${esc(m.name)}">
       <span class="tmode-tile">${modeArt(m)}</span>
-      <b class="tmode-name">${esc(m.name)}</b>
+      <b class="tmode-name">${esc(m.label || m.name)}</b>
       ${ask ? '<em class="t-cls-ask">Laufendes Turnier ersetzen?</em>' : ''}
     </button>`;
   }).join('');
@@ -248,48 +248,72 @@ function lastLine(t) {
   return `<p class="t-last ${x.won ? 'won' : 'lost'}"><b>${x.won ? 'Gewonnen' : 'Verloren'}</b> <span class="t-last-sc">${x.my}:${x.their}</span> <span>gegen</span> <span>${esc(x.opp.name)}</span><span class="t-last-avg"><span>Dein Ø</span> <span>${fmt(x.avg)}</span></span></p>`;
 }
 
-/** Fokussierter Turnierbaum für das Split-Layout links: zeigt die laufende Runde (+ nächste leicht ausfadend nach rechts) */
-function focusBracket(t) {
-  const me = meIndex(t), R = t.rounds.length;
-  const start = Math.max(0, Math.min(R - 1, t.cur));
-  const slice = t.rounds.slice(start, Math.min(R, start + 2));
-  const cols = slice.map((ms, idx) => {
-    const r = start + idx;
-    const pairs = [];
-    for (let i = 0; i < ms.length; i += 2) pairs.push(`<div class="tb-pair ${ms.length === 1 ? 'one' : ''}">${ms.slice(i, i + 2).map((m) => matchBox(t, m, me)).join('')}</div>`);
-    return `<div class="tb-col ${idx === 0 ? 'now' : 'fade-next'}" data-r="${r}"><h3 class="tb-h"><span>${roundName(r, R)}</span><small><span>First to</span> <span>${legsFor(r, R)}</span></small></h3><div class="tb-body">${pairs.join('')}</div></div>`;
-  }).join('');
-  return `<div class="t-split-tree"><div class="tb-focus" style="--m:${slice[0].length}">${cols}</div></div>`;
+/** Kurzname für die Vorschau der nächsten Runde */
+const nm = (t, pi, me) => (pi === null ? '–' : pi === me ? '<span>Du</span>' : `<span translate="no">${esc(t.players[pi].name)}</span>`);
+
+/** Ein Match im eigenen Ausschnitt: Setzplatz · Name · Ø · Stand, Sieger hell */
+function myBox(t, m, me, cls = '') {
+  const row = (pi, sc, side) => {
+    if (pi === null) return '<div class="tm-p tbd"><i class="tm-s"></i><span class="tm-n">–</span><b class="tm-sc"></b></div>';
+    const p = t.players[pi], st = m.w === null ? '' : m.w === side ? 'win' : 'lose';
+    return `<div class="tm-p ${st} ${pi === me ? 'is-me' : ''}"><i class="tm-s">${p.seed}</i><span class="tm-n"${pi === me ? '' : ' translate="no"'}>${pi === me ? 'Du' : esc(p.name)}</span><b class="tm-sc">${m.w === null ? (p.avg !== null ? `<small>Ø ${fmt(p.avg)}</small>` : '') : sc}</b></div>`;
+  };
+  return `<div class="tm-box ${cls} ${m.a === me || m.b === me ? 'has-me' : ''}">${row(m.a, m.sa, 0)}${row(m.b, m.sb, 1)}</div>`;
+}
+/** Nächste Runde als Vorschau: je Zeile die beiden möglichen Gegner aus der Vorrunde („Du / X“, „Y / Z“) */
+function nextBox(t, r, i, me) {
+  const feed = (k) => { const m = t.rounds[r][k]; return `<div class="tm-p tm-pre ${m.a === me || m.b === me ? 'is-me' : ''}"><span class="tm-n">${nm(t, m.a, me)} <em>/</em> ${nm(t, m.b, me)}</span></div>`; };
+  const a = i & ~1;
+  return `<div class="tm-box tm-next">${feed(a)}${feed(a + 1)}</div>`;
+}
+/** Fortschritt: ein Punkt je Runde (geschafft · jetzt · später) */
+function steps(t, r0, out) {
+  const R = t.rounds.length;
+  return `<ol class="t-steps" aria-hidden="true">${t.rounds.map((_, r) => `<li class="${r < r0 ? 'done' : r === r0 ? (out ? 'out' : 'now') : ''}"><i></i><span>${roundName(r, R)}</span></li>`).join('')}</ol>`;
+}
+/** Nur der eigene Ausschnitt des Baums: eigenes Match + das Nachbar-Match, daraus die Paarung der nächsten Runde */
+function myBracket(t) {
+  const me = meIndex(t), R = t.rounds.length, st = myStatus(t);
+  if (st === 'alive') {
+    const r = t.cur, ms = t.rounds[r], i = ms.findIndex((m) => m.a === me || m.b === me);
+    const head = `<h3 class="t-mb-h"><span>${roundName(r, R)}</span> <small><span>First to</span> <span>${legsFor(r, R)}</span></small></h3>`;
+    if (r === R - 1) return `${steps(t, r)}<section class="t-mb one">${head}<div class="t-mb-l">${myBox(t, ms[i], me)}</div></section>`;
+    const top = i & ~1, sib = (k) => myBox(t, ms[k], me, k === i ? 'mine' : 'sib');
+    return `${steps(t, r)}<section class="t-mb">
+      <div class="t-mb-c">${head}<div class="t-mb-l">${sib(top)}${sib(top + 1)}</div></div>
+      <i class="t-mb-k" aria-hidden="true"></i>
+      <div class="t-mb-c nx"><h3 class="t-mb-h"><span>${roundName(r + 1, R)}</span> <small><span>First to</span> <span>${legsFor(r + 1, R)}</span></small></h3><div class="t-mb-r">${nextBox(t, r, i, me)}</div></div>
+    </section>`;
+  }
+  const lost = myPath(t).find((x) => !x.won);
+  const r = lost ? lost.r : t.cur, m = t.rounds[r].find((x) => x.a === me || x.b === me);
+  return `${steps(t, r, true)}<section class="t-mb one"><h3 class="t-mb-h"><span>${roundName(r, R)}</span></h3><div class="t-mb-l">${m ? myBox(t, m, me) : ''}</div></section>`;
 }
 
-/** Laufendes Turnier: links aktueller Turnierbaum (fadet nach rechts weg), rechts Match-Karte mit Metall-Rot „Start“-Button */
+/** Laufendes Turnier: oben nur der eigene Ausschnitt des Baums, darunter der Start-Kasten im Stil der Play-Kästen */
 export function tourneyRunView() {
   const t = S.tourney;
   if (!t) return tourneyLobbyView();
   if (t.done) return tourneyDoneView(t);
   const c = classOf(t.cls), md = modeOf(t.mode), R = t.rounds.length, st = myStatus(t), me = meIndex(t);
+  const quit = `<button class="t-quit ${ui.tQuit ? 'ask' : ''}" data-act="tQuit">${ui.tQuit ? 'Wirklich aufgeben? Nochmal tippen' : 'Turnier aufgeben'}</button>`;
   let card;
   if (st === 'alive') {
     const m = myMatch(t), opp = t.players[m.a === me ? m.b : m.a], mine = t.players[me];
-    card = `<section class="t-next t-next-play">
-      <small class="t-next-h"><span>${roundName(t.cur, R)}</span> · <span>First to</span> <span>${legsFor(t.cur, R)}</span> <span>Legs</span></small>
-      <div class="t-vs"><span class="t-side t-me"><b>Du</b><i>${mine.avg !== null ? `<span>Ø</span> ${fmt(mine.avg)}` : '<span>ohne Ø</span>'}</i></span><span class="t-v">vs</span>
-        <span class="t-side"><b>${esc(opp.name)}</b><i><span>Ø</span> ${fmt(opp.avg)}</i></span></div>
-      <button class="t-start-btn" data-act="tPlay"><span class="t-start-t">Start</span></button></section>`;
+    card = `<small class="t-card-h"><span>Dein Match</span></small>
+      <div class="t-duel"><span class="t-dp t-dpme"><b>Du</b><i>${mine.avg !== null ? `<span>Ø</span> ${fmt(mine.avg)}` : '<span>ohne Ø</span>'}</i></span><span class="t-dv">vs</span>
+        <span class="t-dp"><b translate="no">${esc(opp.name)}</b><i><span>Ø</span> ${fmt(opp.avg)}</i></span></div>
+      <button class="start-go t-go" data-act="tPlay"><span class="sg-bg" aria-hidden="true"></span><span class="sg-t">Start</span></button>${quit}`;
   } else {
-    card = `<section class="t-next out">
-      <small class="t-next-h"><span>Ausgeschieden</span> · <span>${outRound(t)}</span></small>
+    card = `<small class="t-card-h out"><span>Ausgeschieden</span> · <span>${outRound(t)}</span></small>
       <p class="t-out-p"><span>Das Turnier läuft ohne dich weiter.</span></p>
-      <button class="t-start-btn" data-act="tPlay"><span class="t-start-t">Weiter</span></button>
-      <button class="t-link" data-act="tSimAll">Bis zum Sieger</button></section>`;
+      <button class="start-go t-go" data-act="tPlay"><span class="sg-bg" aria-hidden="true"></span><span class="sg-t">Weiter</span></button>
+      <button class="t-link" data-act="tSimAll">Bis zum Sieger</button>`;
   }
-  return `${bar('tourney', `${md.name} · ${c.short}`)}<main class="page t-page t-run">
+  return `${bar('tourney', `${md.name} · ${c.short}`)}<main class="page t-page t-run t-mine">
     ${lastLine(t)}
-    <div class="t-split">
-      ${focusBracket(t)}
-      <div class="t-split-card">${card}</div>
-    </div>
-    <button class="t-quit ${ui.tQuit ? 'ask' : ''}" data-act="tQuit">${ui.tQuit ? 'Wirklich aufgeben? Nochmal tippen' : 'Turnier aufgeben'}</button>
+    ${myBracket(t)}
+    <section class="t-card">${card}</section>
   </main>`;
 }
 

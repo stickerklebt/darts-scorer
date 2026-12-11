@@ -1,9 +1,8 @@
 /* Freunde: über den eindeutigen Namen suchen, Anfrage schicken, annehmen/ablehnen, entfernen, Profil mit Statistik.
-   Statistik nur für bestätigte Freunde. Gemeinsam spielen: routes/games.js. */
+   Statistik nur für bestätigte Freunde (vorberechnet in SQLite user_state.friend_summary). Gemeinsam spielen: routes/games.js. */
 import { HttpError, bad } from '../http.js';
 import { isId, usernameKey } from '../validate.js';
-import { friendStats } from '../friend-stats.js';
-import { cleanSpec } from '../../../js/dartspec.js';
+import { getFriendSummary, getFriendDartPng } from '../friend-stats.js';
 
 const MAX_PENDING = 50;
 
@@ -25,35 +24,7 @@ export function friendRoutes(r, { db, limits }) {
     accept: db.prepare(`UPDATE friendships SET status = 'accepted', responded_at = ? WHERE requester_id = ? AND addressee_id = ? AND status = 'pending'`),
     remove: db.prepare('DELETE FROM friendships WHERE (requester_id = ? AND addressee_id = ?) OR (requester_id = ? AND addressee_id = ?)'),
     search: db.prepare(`SELECT id, username FROM users WHERE username_key LIKE ? ESCAPE '\\' AND id <> ? ORDER BY length(username_key), username_key LIMIT 10`),
-    stateRow: db.prepare('SELECT rev, state FROM user_state WHERE user_id = ?'),
-    matchData: db.prepare('SELECT data FROM matches WHERE user_id = ? AND deleted = 0'),
   };
-
-  /* Statistik-Cache je Nutzer, gültig solange sich seine Daten (rev) nicht ändern */
-  const cache = new Map();
-  function statsFor(userId) {
-    const row = q.stateRow.get(userId);
-    if (!row) return null;
-    return entryFor(userId, row).stats;
-  }
-  function entryFor(userId, row = q.stateRow.get(userId)) {
-    if (!row) return null;
-    const hit = cache.get(userId);
-    if (hit && hit.rev === row.rev) return hit;
-    const matches = q.matchData.all(userId).map((x) => { try { return JSON.parse(x.data); } catch { return null; } }).filter(Boolean);
-    let state = null;
-    try { state = row.state ? JSON.parse(row.state) : null; } catch { /* */ }
-    const stats = friendStats(state, matches);
-    // Eigener Dart (VIP › Profil › Dart fotografieren): neu als Steckbrief (Objekt, geprüft) – alte Geräte: PNG als data-URL, nur die Bytes werden gemerkt
-    const spec = cleanSpec(state?.prefs?.myDart);
-    const m = /^data:image\/png;base64,([A-Za-z0-9+/=]+)$/.exec(typeof state?.prefs?.myDart === 'string' ? state.prefs.myDart : '');
-    const dart = m ? Buffer.from(m[1], 'base64') : null;
-    const e = { rev: row.rev, stats, spec, dart: !spec && dart && dart.length > 8 && dart.length < 3e6 ? dart : null };
-    cache.delete(userId);
-    cache.set(userId, e);
-    if (cache.size > 500) cache.delete(cache.keys().next().value);
-    return e;
-  }
 
   const relation = (me, other) => {
     const row = q.rel.get(me, other, other, me);
@@ -72,8 +43,8 @@ export function friendRoutes(r, { db, limits }) {
   r.get('/api/friends', (c) => {
     const me = c.user.id;
     const friends = q.friends.all(me, me, me).map((f) => {
-      const e = entryFor(f.id), s = e?.stats;
-      return { id: f.id, username: f.username, since: f.since, pid: s?.pid ?? null, avg: s?.x501?.avg ?? null, matches: s?.total ?? 0, lastPlayed: s?.lastPlayed ?? null, dart: e?.dart ? e.rev : null, dartSpec: e?.spec ?? null };
+      const e = getFriendSummary(db, f.id), s = e?.stats;
+      return { id: f.id, username: f.username, since: f.since, pid: s?.pid ?? null, avg: s?.x501?.avg ?? null, matches: s?.total ?? 0, lastPlayed: s?.lastPlayed ?? null, dart: e?.hasDart ? e.rev : null, dartSpec: e?.spec ?? null };
     });
     return { friends, incoming: q.incoming.all(me), outgoing: q.outgoing.all(me) };
   });
@@ -121,8 +92,8 @@ export function friendRoutes(r, { db, limits }) {
     const u = target(c);
     const row = q.rel.get(c.user.id, u.id, u.id, c.user.id);
     if (!row || row.status !== 'accepted') throw new HttpError(403, 'not_friends', 'Nur Freunde können die Statistik sehen.');
-    const e = entryFor(u.id);
-    return { user: { id: u.id, username: u.username, friendsSince: row.responded_at, dart: e?.dart ? e.rev : null, dartSpec: e?.spec ?? null }, stats: e?.stats ?? null };
+    const e = getFriendSummary(db, u.id);
+    return { user: { id: u.id, username: u.username, friendsSince: row.responded_at, dart: e?.hasDart ? e.rev : null, dartSpec: e?.spec ?? null }, stats: e?.stats ?? null };
   });
 
   /** Eingescannter Dart eines Freundes als Bild (nur für Freunde). ?v=rev im Link sorgt für frisches Bild nach einer Änderung. */
@@ -130,9 +101,9 @@ export function friendRoutes(r, { db, limits }) {
     const u = target(c);
     const row = q.rel.get(c.user.id, u.id, u.id, c.user.id);
     if (!row || row.status !== 'accepted') throw new HttpError(403, 'not_friends', 'Nur Freunde können den Dart sehen.');
-    const e = entryFor(u.id);
-    if (!e?.dart) throw new HttpError(404, 'not_found', 'Kein eigener Dart.');
-    c.res.writeHead(200, { 'Content-Type': 'image/png', 'Content-Length': e.dart.length, 'Cache-Control': 'private, max-age=86400', ETag: `"${e.rev}"` });
-    c.res.end(e.dart);
+    const dart = getFriendDartPng(db, u.id);
+    if (!dart) throw new HttpError(404, 'not_found', 'Kein eigener Dart.');
+    c.res.writeHead(200, { 'Content-Type': 'image/png', 'Content-Length': dart.data.length, 'Cache-Control': 'private, max-age=86400', ETag: `"${dart.rev}"` });
+    c.res.end(dart.data);
   });
 }

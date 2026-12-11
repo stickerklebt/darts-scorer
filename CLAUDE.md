@@ -59,7 +59,7 @@ GitHub Pages reicht nicht mehr (kein Server → keine Anmeldung). Betrieb/Backup
   `TUNE.light.fps` (30) mal pro Sekunde neu (jedes Setzen rastert den SVG-Filter neu, auf dem iPhone in Software); Finger/Sweep voll flüssig.
   Teuer bleiben: SVG-Filter `#mtlF` der Titan-501, Rahmen mit drehendem conic-gradient über `@property` (Hauptthread), `pcDrift`.
 - Logik-Tests: `node tests/run.mjs` (ohne Abhängigkeiten). Vor jedem Commit grün. Neue Logik bekommt eigene Tests. `syntax.test.mjs` parst jede App-Datei (`node --check`) – ein Syntaxfehler in einem Modul macht sonst die ganze App schwarz (25.11.2026 passiert). Das Intro hat ein Sicherheitsnetz: nach spätestens 8 s oder bei Fehler wird die App freigegeben.
-- App-Icon (Tab, Home-Bildschirm, Favicon) = Start-Logo: symmetrischer Chrom-Stern auf fast Schwarz mit leichtem Schein. Erzeugt ohne Grafikprogramm mit `node tools/mkstar-icon.mjs` → `dartvader-180.png`, `dartvader-512.png`, `dartvader.svg`, `favicon.ico` (danach Version in sw.js hochzählen). Das alte `tools/mkicon.mjs` (Zielscheibe) wird nicht mehr benutzt.
+- App-Icon (Tab, Home-Bildschirm, Favicon) = **Titan-Stern der Startseite** (gebürstetes Titan wie die 501, Kanten, Glanzlicht, leichte Tiefe nach unten, auf Schwarz mit leisem Schein). Erzeugt mit `node tools/mkhero-icon.mjs` (Server muss laufen; rendert mit vorhandenem Chrome, nur Entwickler) → `dartvader-180.png`, `dartvader-512.png`, `dartvader.svg`, `favicon.ico`; danach `?v=` in site/index.html, play/index.html, play/manifest.webmanifest und `CACHE` in play/sw.js hochzählen. `tools/mkstar-icon.mjs` (alter Chrom-Stern) und `tools/mkicon.mjs` werden nicht mehr benutzt.
 - Service Worker nur unter HTTPS (nicht auf localhost), damit lokale Tests frische Dateien sehen. `/api/` wird nie gecacht.
   Neue Version (`controllerchange`) → App lädt sich einmal selbst neu, aber nie mitten im laufenden Spiel und nie in der Demo (die lebt nur bis zum Neuladen); beim Zurückholen
   der App (`visibilitychange`) wird nach Updates gesucht.
@@ -724,3 +724,85 @@ Offen: E-Mail-Bestätigung.
   Bodoni hat kein „+“), „Wähle dein Spiel.“/„Und viele mehr“ wieder Systemschrift. „Sei dein eigener Caller“: links großes Chrom-Mikrofon (`micArt`, Specular wie `metalBadge`).
   „Spiel gegen Freunde“: Restzahlen wie im Spiel (SF 800, weiß, Spiegelung `.dvf-pr.rn::after`). More: „Eigener Caller“ und „Einstellungen“ nebeneinander mit Chrom-Symbol (`metalIcon` in friends.js).
   Beim Zurückdrehen einzelner Regeln aus einem Commit nie ganze Diff-Blöcke ersetzen – darin stecken oft neue Regeln (hier ging kurz das Layout des Freunde-Kastens verloren).
+- **Startseite (11.12.2026, Nachtrag)**: Knöpfe heißen „Jetzt spielen“ (Leiste: „Spielen“) und führen alle nach `/play/` – kein „Anmelden“, keine Demo-Links mehr auf der Startseite.
+  Die Demo gibt es erst danach: Anmeldeseite › „Erst mal reinschauen“ (`.auth-try`, Aktion `simUser`). `?demo=1` funktioniert weiter.
+  „Alle Modi. Sofort spielbar.“ statt „Wähle dein Spiel.“ (Handy zweizeilig). Cricket-Zeichen, Turnierbaum und Caller-Mikrofon im **selben Titan wie die 501**
+  (`titanDefs` in site/site.js: METAL_STOPS + gebürsteter Filter, eigene ids, festes Licht – nie `#mtlF`/`#mtlLight` doppelt). Mikro ohne Kasten/Hintergrund.
+  „Deine Quote für jedes Doppel“ ohne Punkt, „Jedes Doppel“ als klares Bordeaux-Metall (kein Schein, keine Scanlines), darunter Untertitel „Dazu Average, First 9 …“.
+  „Spiel gegen Freunde“ ohne Rot im Kasten (Spielerkarten wie die Partyspiel-Kacheln, nur der Live-Punkt bleibt rot). Handy: Hero-Schrift 22vw (vorher 27vw, „PROFI-NIVEAU.“ lief raus).
+- **Titan-Logos überall gleich (11.12.2026)**: `js/ui/titanart.js` (`titanDefs`, `cricketArt`, `bracketArt`, `micArt`, je eigene id) – Startseite, Play-Kästen und Turnier-Kachel Cricket nutzen dieselben Grafiken.
+  Play: „Partyspiele“ und „Turniere“ wieder flache Kästen (92 px) mit Titan-Logo links und dem Wort im Titan der 501 (`titanWord`, Filter `#mtlF`).
+  Startseite: Heatmap innen tieferes Schwarz (Farben nur in site.js ersetzt, App unverändert), „Spiel gegen Freunde“ ohne Live-Zeile, kürzerer Text.
+- **Turniere (11.12.2026)**: Average-Rad in Systemschrift (SF 600, weiß) mit neutralem Band – kein Rot, Bodoni-Haarlinien waren unlesbar.
+  Modus-Kacheln wie die Partyspiele-Walze (schwarz, nur drehender Metallrand, kein roter Schein). Laufendes Turnier: KEIN Scrollen (`html:has(.t-run)`),
+  Baum (`.t-tree`, Container, `--slot` aus cqh) füllt alles über der Leiste `.t-dock` (Runde · Paarung · Start · Aufgeben); Handy laufende + nächste Runde, breit alle Runden bis zum Finale.
+  Start = Titan-Pille im Apple-Stil (Silber, dunkle Systemschrift, leiser Lichtstreif).
+- **Startseite-Schrift (11.12.2026, gilt vor älteren Notizen zu League Gothic/Bodoni auf der Startseite)**: alle Metall-Überschriften (Hero, „Alle Modi“, „Deine Quote …“, Funktionen) in der
+  Apple-Systemschrift fett (`--ap-hd`, SF Pro Display 700, Satzschreibung, enge Sperrung −.03em) mit glattem Titan-Verlauf `--ap-ti` – keine Streifen, keine League Gothic.
+  „jedes Doppel“ als glattes Bordeaux-Metall. Hero füllt die Fläche: `fitHero` (site.js) setzt `--hfs` aus Breite und Höhe; Handy vier Zeilen „Darts / auf / Profi- / Niveau.“.
+  Knöpfe immer tiefes Bordeaux (`--ap-bx`). Nie zwei „Spielen“ gleichzeitig: kein fester Knopf unten mehr, der Knopf in der Leiste blendet aus, solange „Jetzt spielen“ sichtbar ist (`initCtaGuard`, `.cta-vis`).
+- Statistik › „Aufnahmen im Leg“ ohne Grundlinie unten (nur gestrichelte Rasterlinien).
+- **Startseite mehrsprachig + SEO (11.12.2026)**: `site/index.html` ist eine **Vorlage** mit `{{schlüssel}}` – der Node-Server füllt sie je Sprache (`shared/site-i18n.js`: `T` mit de/en/nl,
+  `renderSite`, `pickLang`, `cookieLang`) und liefert fertiges HTML (Crawler sehen alle Texte, kein Umschalten im Browser). `/` und `/index.html`: Cookie `dv_lang`, sonst
+  Accept-Language, sonst Englisch (`Vary: Accept-Language, Cookie`, `Content-Language`); `/de/` `/en/` `/nl/` fest, `/de` → 301 `/de/`; `/site/index.html` (Vorlage) gibt 404.
+  Kopf je Sprache: title/description/og/twitter übersetzt (Suchbegriffe „kostenloser Darts-Scorer“, „free darts scorer app“, „camera dart detection“), canonical = Sprach-URL,
+  hreflang de/en/nl + x-default `/`, og:locale, JSON-LD (WebApplication mit Preis 0 + FAQPage). nginx gibt diese Pfade an Node weiter (`location ~ ^/(index\.html|de/?|en/?|nl/?)?$`).
+  Fußzeile: echte Links Deutsch · English · Nederlands (setzen Cookie + `localStorage darts.lang`). Die App startet beim ersten Mal in dieser Sprache (`startLang` in store.js; nl → en).
+  **Neue Texte auf der Startseite: Platzhalter in der Vorlage + Eintrag in `T` in allen drei Sprachen** (Test `site-i18n.test.mjs` prüft, dass nichts fehlt und EN/NL kein Deutsch enthalten).
+  Zielgruppen nur als kleine Bordeaux-Zeile über Überschriften (`.ap-kick`): „Vereine & Turniere“ über „Alle Modi. Sofort spielbar.“, „Zuhause & Party“ über „30+ Partyspiele.“
+  (eigener Abschnitt „Für alle, die werfen.“ mit drei Kästen wurde auf Wunsch wieder entfernt, „Ambitioniertes Training“ entfällt; `targetArt` in titanart.js ist ungenutzt).
+  „Kurz gefragt.“ (`.dvq`, 4 Fragen, gleiche Texte wie im FAQ-JSON-LD) vor „Kostenlos. Werbefrei.“.
+- **Startseite Handy: „Jetzt spielen“ auf Daumenhöhe** – der Knopf aus dem Hero ist am Handy `position: fixed` (startet genau an seiner Stelle im Hero und bleibt beim
+  Scrollen unten stehen, größer, dunkler Hof), `.dvh` hat dafür `z-index: 40`. Dafür am Handy kein „Spielen“ in der Leiste und keiner im Schluss-Kasten; Fußzeile unten mit Platz.
+- More: „Eigener Caller“/„Einstellungen“ mit rein weiß-silbernem Rand (kein Bordeaux), Beschriftung League Gothic 22 px weiß (ohne Metallverlauf).
+  (Ein Versuch, die App-Zahlenschrift auf die Systemschrift umzustellen, wurde auf Wunsch zurückgenommen – League Gothic bleibt.)
+- Statistik-Pille (`.subpop`) mit demselben Hintergrund #050505 wie die Reiter-Leiste.
+- **Startseite Handy: immer nur ein Abschnitt sichtbar** (site.js `initRevealAndTilt`): der Abschnitt, der die Bildschirmmitte kreuzt, bekommt `in`, alle anderen blenden aus;
+  der Hero-Schriftzug (`.dvh-mid.ap-out` → `.gone`) zählt mit. Die drei Funktions-Kästen (`.dvf-row`) sind einzelne Abschnitte.
+- **Turniere: nur noch 501 Double Out · Cricket · 501 Double In** (301 entfernt). Die 501-Kacheln zeigen die Titan-501 der Play-Kachel (`metal501(m.sub, 'tm-501')`) mit „Double Out“/„Double In“,
+  unter jeder Kachel der Modus („501 Double Out“, „Cricket“, „501 Double In“); das Licht folgt dem gewählten Modus (`.tmode-i.on` in `metalLight`).
+- Startseite-Hero: Stern vorne im Titan der 501 (`titanDefs('st3T')` in site.js: gebürstet, Kanten, Glanzlicht), kein Schatten mehr darunter (`.dvh-shadow` entfernt).
+- **Startseite Funktionen (`.dvf`) offen im Apple-Stil:** keine Kästen mehr um die drei Zeilen, große Überschrift, eine Zeile Text, großes Bild (Handy mittig, je ~¾ Bildschirm).
+  Partyspiele als **Walze wie in der App** (`.dvf-car`, `initPartyCar` in site.js): mittlere Kachel groß (schwarz, Silberrand, Chrom-Symbol `metalBadge`), Nachbarn klein/blass,
+  dreht alle 2,6 s weiter, Name (SF 600) nur unter der mittleren; still bei reduzierter Bewegung. Mikrofon größer; Freunde-Karten mit Namen/Zeile in SF statt Cinzel/League Gothic.
+- Startseite „Spiel gegen Freunde“: neben jeder Restzahl ein Standard-Avatar (Kopf + Schultern im Kreis) in Titan (`personArt` in titanart.js), beim Gegner gedämpft.
+- Startseite-Heatmap als Instrument (`glassBoard` in site.js, nur Startseite): Titan-Rahmen außen + Titan-Linie um die Doppel (`titanDefs('hbT')`), Silberdrähte mit Verlauf,
+  Glas darüber (leichte Tiefe zum Rand, Glanz oben links, Spiegelbogen) unter Bestwert-Leuchten und Zahlen; Zahlen in SF 600 statt League Gothic.
+- **Startseite (11.12.2026, Nachmittag)**: Hero-Schrift mit Tiefe (gestaffelte `drop-shadow` an `.dvh-t` als dunkle Seitenwand), ruhiger Titan-Verlauf ohne Rillen/Kontur (zu viel Metall war unerwünscht).
+  Modus-Karten: Rand als Metallkante mit wechselndem Licht (`.dvm-card::before`, conic, je Karte anderer Winkel `--ea`), Seitenwand dunkles gebürstetes Metall – kein gleichmäßig weißer Strich.
+  Mikrofon in 3D wie der Stern (`micLive` in site.js: 13 Silhouetten-Lagen + Titan vorne), schwebt und dreht sich leicht (`micSway`), Licht gleitet über den Korb; keine Schallbögen.
+  „Spiel gegen Freunde“: beide starten bei 501, abwechselnd zählt die Zahl runter, DU checkt 116 aus, dann von vorn (`initDuel`, nur sichtbar, still bei reduzierter Bewegung).
+  Heatmap (`glassBoard`): Doppel/Bull als Metall (Licht-Bänder + Drehrillen per overlay/soft-light), Zahlenring dunkles gebürstetes Metall, Innenfelder fast schwarz, kein Glanz/Spiegelbogen mehr,
+  Zahlen entlang des Rings gedreht und geprägt (dunkle Kante + Titan-Verlauf). „Kurz gefragt“ zentriert (760 px, Texte mittig).
+- Startseite: Rot sparsam im Text – nur das letzte Wort von „Sei dein eigener Caller.“ und „Spiel gegen Freunde.“ in Bordeaux-Metall (`data-red="last"` in der Vorlage, `.ap-red`, site.js umschließt das Wort; Punkt bleibt Titan).
+- Startseite Funktionen: drei verschiedene Aufbauten (Desktop) – Partyspiele als Bühne (Überschrift groß mittig, Walze breit mit 5 Kacheln, `.dvf-row.stage`), Caller geteilt (Mikro | Text), Freunde: Anzeigetafel groß oben, Text mittig darunter (`.dvf-row.duel`). Handy wie gehabt untereinander.
+- Turniere: 501-Kacheln zeigen nur die Titan-501 (kein „Double Out/In“ in der Kachel), der Modus steht nur einmal als Name darunter. Average-Rad: Auswahlband schmal (240 px) statt über die ganze Breite.
+- **Designs neu (11.12.2026, ersetzt die Farb-Designs Blaubeere/Smaragd/…):** Bordeaux bleibt in jedem Design – Einstellungen › Design hat nur noch drei Vorschau-Kacheln
+  **Schwarz** (Standard, id `bordeaux`) · **Graphit** (`html.theme-graphit`: Filter `contrast(.86) brightness(1.17) saturate(1.22)` auf denselben Bereichen wie der helle Modus) · **Weiß** (`theme-light` wie gehabt).
+  Alte Werte (blaubeere, smaragd …) fallen in `designOf` auf Schwarz zurück; die `--acc-dh`-Technik in tokens.css bleibt, wird aber nicht mehr angeboten.
+- Einstellungen im App-Stil: Schalter (`.tog`, überall) als Pille – aus dunkel mit Silberkante, an Bordeaux wie die OK-Taste; Liste `.slist.sets` mit Rahmen + Haarlinien, Unterzeilen in Systemschrift.
+- Spiel: Leiste ganz oben (`.turnbar`) glattes Bordeaux wie die OK-Taste (kein Punktraster). Turnier: Leiste unten (`.t-dock`) als abgerundeter Kasten; Average-Rad nur mit zwei feinen Linien, Zahlen in League Gothic.
+- Statistik › Doppel: dieselbe Metall-Scheibe wie auf der Startseite (`metalBoard` in titanart.js um `heatBoard`; Zahlen-Drehung an einer `<g>`, weil die Einfall-Animation `transform` am `<text>` setzt).
+- More: „Freund hinzufügen“ ist ein `<label for="friendSearch">` – Tipp aufs Plus setzt den Cursor ins Feld.
+- Metall-Scheibe (`metalBoard`): Zahlenring im selben Schwarz wie die Scheibe (nur feine Rillen), äußerer Doppel-Draht dünn wie die anderen – nur EIN Titan-Rahmen außen, damit alles wie eine Scheibe wirkt.
+- **Nur noch EIN Design (11.12.2026):** Schwarz mit Bordeaux. Graphit und Weiß auf Wunsch entfernt, Einstellungen ohne Design-Zeile; `designOf()` liefert immer `bordeaux` (alte gespeicherte Werte fallen darauf zurück). CSS für `theme-light`/`theme-graphit` ist ungenutzt.
+- Am Aussehen lässt sich in der App nichts einstellen: keine Design-Wahl, kein Schalter „Bewegung in den Kästen“ mehr (`html.no-motion` wird nie gesetzt; `prefers-reduced-motion` des Systems gilt weiter).
+- Profil (`profile`-Fenster) im Stil der Einstellungen: ein ruhiger Rahmen, Liste `.slist.sets`, Werte in Systemschrift, „Fertig“/„Sichern“ in allen Fenstern Bordeaux wie die OK-Taste. **„Dart fotografieren“ vorerst entfernt** (Block im Profil raus; `dartTune`, dartscan.js, Server-Route bleiben im Code).
+- Schalter (`.tog`) im App-Stil statt iOS: kantige Schiene (7 px Ecken), Schieber aus gebürstetem Titan (Verlauf mit dunklem Band wie die 501), an = Bordeaux-Metall. Startseite: Knopf oben rechts heißt immer „Spielen“ (kein „App öffnen“ mehr für Angemeldete).
+- **Sprache per Flagge (11.12.2026):** Startseite oben rechts zwei Flaggen Deutsch · English (`{{flags}}` → `langFlags` in shared/site-i18n.js, eigene SVGs; Niederländisch nur in der Fußzeile).
+  Wahl setzt Cookie `dv_lang` + `localStorage darts.lang` + Zeitstempel `darts.langPick`; die App übernimmt eine neue Wahl beim Start (`siteLang` in store.js, gesehen = `darts.langPickSeen`, nur lokal).
+  Umgekehrt setzt Einstellungen › Sprache in der App dieselben Werte – Startseite und App sprechen immer dieselbe Sprache. Server-Neustart nötig, wenn sich shared/site-i18n.js ändert.
+- Play: „Partyspiele“/„Turniere“ im Titan-Wort je Sprache mit eigener Breite (`PB_WORDS` in play.js) – textLength stauchte „Tournaments“.
+- Turnier: Kasten unten kompakt (max. 520 px, mittig: Runde · Du vs Gegner · Start · aufgeben), Start-Knopf = `.start-go` wie im Setup von 501 Klassisch.
+- **Startseite Englisch: Hero „Throw like a pro.“** (Deutsch bleibt „Darts auf Profi-Niveau.“): `hero.big` = '1' nur bei en → `data-big` am h1; `fitHero` gibt der letzten Zeile „pro.“ eine eigene, viel größere Schrift (`--hfs2`, füllt die Breite, Höhe gemeinsam begrenzt) und setzt den Stern genau in die Lücke davor (`--stary`). Handy „Throw / like a / pro.“, breit „Throw like a / pro.“.
+- **Startseite ohne Kamera (11.12.2026):** Kamera-Erkennung wird auf der Startseite vorerst nirgends erwähnt (Titel, Beschreibung, og, FAQ, Fußzeile; FAQ-Frage 2 jetzt „Wie trage ich meine Würfe ein?“). Englisch in Darts-Sprache (PDC/Fachbegriffe): „Your hit rate on every double“, „3-dart average“, „first 9“, „checkout percentage“, „checkout suggestions“, „visit“, „Take on your friends.“, „Good to know.“, „Free. No ads.“.
+- Englischer Hero als Schriftblock: „Throw like a“ (SF 600) und „pro.“ (SF 800, eng) exakt gleich breit (`fitHero`), Stern in der sichtbaren Lücke zwischen Grundlinie und x-Höhe.
+- Startseite Handy, Abschnittswechsel: sichtbar ist der Abschnitt mit dem größten sichtbaren Anteil am Bildschirm (kleine Hysterese) – nicht mehr erst, wenn er die Mitte kreuzt (sonst stand beim Weiterscrollen kurz ein leerer Bildschirm da).
+- Startseite-Schluss „Kostenlos. Werbefrei.“ bewusst schlicht: kein Einblenden (`ap-rev` entfernt, immer sichtbar), kein Stern/Schein, Überschrift klein in SF 600, feine Linie darüber.
+- **Demo nie ins Konto (11.12.2026):** `exitDemo` entsperrt das Speichern nicht mehr (Demo endet immer mit Neuladen/Seitenwechsel) – vorher schrieb das nächste Speichern die Demo-Spiele aufs Gerät, die Anmeldung trug sie ins Konto (passiert am 10.12., 184 Spiele). `dropDemoMatches` (sync.js) entfernt Spiele mit id `m_sim_…` bei jedem Abgleich lokal und löscht sie im Konto (Grabstein); der Server übergeht Uploads mit `m_sim_…` (`sync_demo_skipped`).
+- **Turnier läuft (11.12.2026, ersetzt „Baum füllt den Bildschirm“):** kein ganzer Baum mehr – oben Fortschritt je Runde (`.t-steps`: Punkt geschafft · jetzt bordeaux · später), darunter nur der eigene Ausschnitt (`myBracket` in ui/tourney.js: eigenes Match + Nachbar-Match → Paarung der nächsten Runde „Du / X“ · „Y / Z“), darunter der Start-Kasten `.t-card` im Stil der Play-Kästen (fast schwarz, drehender Bordeaux/Silber-Rand `bmSpin`, „Dein Match“, Namen in Bodoni-Titan, `.start-go`). Seite scrollt normal. Nach dem Turnier (Sieger-Screen) bleibt der ganze Baum.
+- Turnier-Average auf Englisch: „40 average“ (Rad: `er Average` → `average`, Titel „… · 40 avg“ über PATTERNS in i18n.js).
+- Play: „Partyspiele“/„Turniere“ lesbarer – Bodoni 700, opsz 11 (kräftige Haarstriche), etwas größer, kein weißer Schein ums Wort.
+- **Spielende + Match-Details im Play-Stil (11.12.2026):** „Gewonnen/Verloren“-Kasten (`.vic-hero`) wie die Play-Kästen (schwarz, drehender Bordeaux/Silber-Rand, Wort im Titan-Verlauf, kein Diamant/Strahlen/Funken); Statistik-Tabelle (`.sbtable:not(.dbl)`) wie die Tafeln (ein Rahmen, Haarlinien, keine Streifen/Farbbalken, Namen in Cinzel). Match-Karte (`.md-card`) ebenso mit drehendem Rand; Ausgang nur als Wort mit farbigem Punkt (kein grüner/roter Rahmen, kein Kasten), Namen in Bodoni.
+- **`morph` + `data-live`:** Attribute bleiben nur stehen, wenn ALTES und NEUES Element `data-live` tragen. Vorher übernahm der Spielende-Kasten Klassen und `data-act="pick"` der 501-Kachel (460 px hoch, Antippen startete ein neues 501).
+- Screenshot-Werkzeug kennt `tourney`, `tourney-run`, `tourney-run-r2`.

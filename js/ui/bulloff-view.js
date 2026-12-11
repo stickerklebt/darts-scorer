@@ -1,9 +1,9 @@
 /* Ausbullen-Screen: ganze Scheibe, Finger halten → Lupe, loslassen setzt den Dart. */
 import { S, ui, nameOf, isTeam } from '../store.js';
 import { bullNext, segmentAt, MM } from '../bulloff.js';
-import { label } from '../checkout.js';
+import { label } from '../../shared/checkout.js';
 import { esc, fmt, pcVars } from './common.js';
-import { isBot } from '../bots.js';
+import { isBot } from '../../shared/bots.js';
 import { PLAYER_COLORS, icon } from './svg.js';
 import { realBoard } from './board.js';
 

@@ -112,7 +112,7 @@ export function sweep(dur = 600) {
 /** Licht-Steuerung starten (nach jedem Zeichnen aufrufen – bindet sich nur einmal an die aktuelle Kachel). still: kein Dauerlicht */
 export function metalLight(still = false) {
   state.still = still;
-  const el = document.querySelector('.silk-hero, .su-501'); // 501-Kachel und die 501 oben im Setup
+  const el = document.querySelector('.silk-hero, .su-501, .tmode-i.on'); // 501-Kachel, die 501 oben im Setup, gewählter Turnier-Modus
   if (!el) { // Kachel weg (anderer Bildschirm): Beobachter, Listener und Lichtschleife sauber beenden
     state.io?.disconnect(); state.io = null; state.ac?.abort(); state.ac = null; state.el = null;
     if (state.raf) { cancelAnimationFrame(state.raf); state.raf = 0; }

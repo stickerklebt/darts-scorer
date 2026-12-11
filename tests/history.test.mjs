@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { createMatch } from '../js/match.js';
 import * as X from '../js/x01.js';
 import * as G from '../js/party.js';
-import { overview, fullStats } from '../js/stats.js';
+import { overview, fullStats } from '../shared/stats.js';
 import { historyRows, deleteMatch, resultText } from '../js/history.js';
 
 /* a gegen b, 501, 1 Leg: a 180, 180, T20 T19 D12 → a gewinnt (Ø 167) */

@@ -13,21 +13,15 @@ export function seg(act, key, opts, cur, cls = 'seg') {
 }
 export const optRow = (title, control) => `<div class="optrow"><span>${title}</span>${control}</div>`;
 
-/** Name einer Seite als HTML (Teams mit TEAM-Marke). */
-export const sideLabel = (side) => (isTeam(side) ? `<span class="tt">TEAM</span>${side.map((id) => esc(nameOf(id))).join(' · ')}` : esc(nameOf(side[0])));
+/** Name einer Seite als HTML (Teams mit TEAM-Marke; Namen vor Übersetzung geschützt). */
+export const sideLabel = (side) => (isTeam(side) ? `<span class="tt">TEAM</span>${side.map((id) => `<span translate="no">${esc(nameOf(id))}</span>`).join(' · ')}` : `<span translate="no">${esc(nameOf(side[0]))}</span>`);
 export function matchSummary(m) {
   const name = m.game === 'x01' ? String(m.opts.start) : GAMES[m.game].title;
-  return `${name} · ${m.sides.map((s) => esc(sideName(s))).join(' vs. ')}`;
+  return `${name} · ${m.sides.map((s) => `<span translate="no">${esc(sideName(s))}</span>`).join(' vs. ')}`;
 }
 
 /** Farb-Designs (Einstellungen › Design): id, Name, Farbe fürs Farbfeld. Die Akzentfarbe selbst setzt CSS (html[data-design=…] dreht
     --acc-dh in tokens.css); 'weiss' = heller Modus (html.theme-light). */
-export const DESIGNS = [
-  ['bordeaux', 'Bordeaux', '#b3243f'], ['blaubeere', 'Blaubeere', '#3d52c4'], ['smaragd', 'Smaragd', '#1f9a63'],
-  ['amethyst', 'Amethyst', '#8a3fc4'], ['kupfer', 'Kupfer', '#c8662b'], ['tuerkis', 'Türkis', '#1fa3a8'], ['weiss', 'Weiß', '#f2f4f7'],
-];
-/** gespeicherte Wahl → id (alte Werte: '1' Bordeaux, '2' Blaubeere, '3' Weiß, prefs.neon) */
-export function designOf(prefs) {
-  const d = prefs.design || (prefs.neon ? '2' : '1');
-  return { 1: 'bordeaux', 2: 'blaubeere', 3: 'weiss' }[d] || (DESIGNS.some(([k]) => k === d) ? d : 'bordeaux');
-}
+export const DESIGNS = [['bordeaux', 'Schwarz', '#050505', '#b3243f']]; // nur noch ein Design (Schwarz + Bordeaux); Graphit/Weiß/Farben entfernt
+/** gespeicherte Wahl → id: alle alten Werte (Weiß, Graphit, Blaubeere …) landen auf Schwarz mit Bordeaux */
+export function designOf() { return 'bordeaux'; }

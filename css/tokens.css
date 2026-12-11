@@ -14,6 +14,9 @@
 @font-face { font-family: 'IM Fell English'; src: url(../fonts/fell.woff2) format('woff2'); font-weight: 400; font-display: swap; }
 @font-face { font-family: 'IM Fell English'; src: url(../fonts/fell-i.woff2) format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
 
+@layer tokens, base, screens;
+
+@layer tokens {
 :root {
   /* Grundtöne */
   --ink: #090909; --coal: #0f0f0f; --panel: #171717; --panel2: #202020; --panel3: #292929;
@@ -66,3 +69,4 @@ html[data-design="smaragd"] { --acc-dh: 164deg; }
 html[data-design="amethyst"] { --acc-dh: -75deg; }
 html[data-design="kupfer"] { --acc-dh: 33deg; }
 html[data-design="tuerkis"] { --acc-dh: -167deg; }
+}

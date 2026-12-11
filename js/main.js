@@ -1,18 +1,19 @@
 /* Einstieg: Rendering, Aktionen, Events. */
-import { S, ui, save, flushSave, resetAll, ensureProfile, findProfile, profile, nameOf, sideName, nameTaken, uid, markRemoved, unmarkRemoved } from './store.js';
-import { initOnline, invite, syncIfChanged, abortOnline, acceptInvite, declineInvite, queueConfirms, flushOutbox, loadConfirms, answerConfirm, startOnlineLoops } from './online.js';
-import { myBannerData } from './ui/friends.js';
-import { overview, setStatsModes, availableModes } from './stats.js';
+import { S, ui, save, flushSave, resetAll, ensureProfile, findProfile, profile, nameOf, sideName, nameTaken, uid, markRemoved, unmarkRemoved, setStorageErrorHook } from './store.js';
+import { morph } from './morph.js';
+import { reducedTour, tourView, tourApply, tourZoomIn, tourNext as runTourNext } from './tour.js';
+import { createBotController, botsInMatch, sideOfId, goodTurn as good } from './bot-ctrl.js';
+import { initGestures } from './gestures.js';
+import { initOnline, invite, syncIfChanged, abortOnline, acceptInvite, declineInvite, queueConfirms, flushOutbox, loadConfirms, answerConfirm, startOnlineLoops, pollInbox } from './online.js';
+import { overview, setStatsModes, availableModes } from '../shared/stats.js';
 import { onlineWaitView } from './ui/versus.js';
 import { bruchView, bruchResult, clock } from './ui/bruch.js';
 import * as BR from './bruch.js';
 import { link, onLink, joinAsController, disconnect as camUnlink, resumeLink, send as camSend, readyCams } from './camera-link.js';
-import { fuseThrows } from './camfuse.js';
+import { openRemoteSetup, setupMessage, openStation, closeStation, stationMessage, stationMode, stationTakeout, stationLinkChanged, stationDebug, camReady, fuseThrowsLazy } from './cam-lazy.js';
 import { labelOf } from './board-geometry.js';
-import { openRemoteSetup, setupMessage, setupOpen } from './ui/camsetup.js';
 import { camFrame, paintCamViews, keepPreview, camBigView } from './ui/camview.js';
 import { parseScores, parseDarts, startVoice, stopVoice, voiceOn, voiceSupported } from './voice.js';
-import { openStation, closeStation, stationMessage, stationMode, stationTakeout, stationLinkChanged, stationDebug, camReady } from './ui/camstation.js';
 import { createMatch } from './match.js';
 import * as X from './x01.js';
 import * as G from './party.js';
@@ -27,75 +28,37 @@ import { tourneyLobbyView, tourneyRunView, tourneyAfterRender, initTourneyWheels
 import { newTourney, playRound, playToEnd, recordMyMatch, myMatch, myPath, meIndex, classOf, modeOf, roundName, legsFor } from './tourney.js';
 import { addTile, removeTile, partyTiles } from './partygames.js';
 import { authView, landingView } from './ui/auth.js';
-import { initPromoReveal } from './ui/promo.js';
 import { friendsView, friendView } from './ui/friends.js';
 import { historyView } from './ui/history.js';
 import { restoreMatch, purgeMatch, historyRows, deleteMatch } from './history.js';
 import { api } from './api.js';
-import { auth, bootAuth, login, logout, forget, setUser, setOnChange, ensureMainProfile, syncNow, startDemo, exitDemo } from './sync.js';
+import { auth, bootAuth, login, logout, forget, setUser, setOnChange, ensureMainProfile, syncNow, startDemo, exitDemo, storedAccount } from './sync.js';
 import { statsView, SUBTABS, statsForShare } from './ui/stats-view.js';
-import { shareStats } from './ui/sharecard.js';
 import { initWheels } from './ui/wheel.js';
-import { dartFromFile } from './dartscan.js';
-import { cleanSpec, MAX_RINGS } from './dartspec.js';
-import { compareView, comparePair } from './ui/compare.js';
+import { cleanSpec, MAX_RINGS } from '../shared/dartspec.js';
 import { setupView } from './ui/setup.js';
 import { gameView } from './ui/game.js';
 import { resultView } from './ui/result.js';
-import { momentView } from './ui/moments.js';
-import { fxRunning, stopFx } from './ui/fx.js';
-import { isBot, bot, BOTS, planLines, registerTourneyBot } from './bots.js';
+import { isBot, bot, BOTS, registerTourneyBot } from '../shared/bots.js';
 import { dartEngine, TWO_SIDES, MIN_TWO } from './engines.js';
-import { x01BotDart, partyBotDart, partyValue, partyTurnDone, throwBull, throwAt, sigmaFor } from './botsim.js';
 import { probeBotImages } from './ui/avatar.js';
-import { seedDemo, removeDemo, generateSimUser } from './demo.js';
-import { demoFriends, demoFriend } from './demofriends.js';
 import { sheetView } from './ui/sheets.js';
 import { crestLine, fuseReset } from './ui/svg.js';
 import { translate } from './i18n.js';
-import { introPrepare, runIntro, heroLeave, introBusy, introMode } from './intro.js';
+import { introPrepare, runIntro, introBusy, introMode } from './intro.js';
 import { metalLight } from './ui/metal501.js';
-import { entryDone, entryPossible, label, setFavDouble } from './checkout.js';
-import { USERNAME_MAX } from './limits.js';
-import { createBulloff, bullThrow, bullUndo, bullNext, MM } from './bulloff.js';
-import { bulloffView, loupeShow, loupeHide } from './ui/bulloff-view.js';
-import { fieldAt, aimLoupe, aimLoupeHide, aimHover, AR, mmToAim, aimCenter } from './ui/aimboard.js';
+import { entryDone, entryPossible, label, setFavDouble } from '../shared/checkout.js';
+import { USERNAME_MAX } from '../shared/limits.js';
+import { createBulloff, bullThrow, bullUndo } from './bulloff.js';
+import { bulloffView } from './ui/bulloff-view.js';
+import { fieldAt, mmToAim, aimCenter } from './ui/aimboard.js';
 import { callerView } from './ui/caller.js';
-import { spotAskView, spotFromEvent } from './ui/dblspot.js';
+import { spotAskView } from './ui/dblspot.js';
 import { loadCalls, clearCalls, playCall, warmCalls, startRecording, stopRecording, cancelRecording, isRecording, saveCall, deleteCall, playBuffer, callInfo } from './caller.js';
 
 const $ = (s) => document.querySelector(s);
 
-/* ---------------- Rendering ---------------- */
-/* Statt den ganzen Bildschirm neu zu setzen (flackert, Animationen starten neu), wird nur angepasst,
-   was sich wirklich geändert hat: gleiche Elemente bleiben stehen, nur Text/Attribute/Kinder werden aktualisiert. */
-function morph(parent, html) {
-  const t = document.createElement('template');
-  t.innerHTML = html;
-  patchChildren(parent, t.content);
-}
-function patchChildren(a, b) {
-  const an = [...a.childNodes], bn = [...b.childNodes];
-  for (let i = 0; i < bn.length; i++) {
-    if (i < an.length) patchNode(an[i], bn[i]);
-    else a.appendChild(bn[i]);
-  }
-  for (let i = an.length - 1; i >= bn.length; i--) an[i].remove();
-}
-function patchNode(x, y) {
-  if (x.nodeType !== y.nodeType || x.nodeName !== y.nodeName || (x.nodeType === 1 && (x.namespaceURI !== y.namespaceURI || x.getAttribute('data-key') !== y.getAttribute('data-key')))) { x.replaceWith(y); return; }
-  if (x.nodeType !== 1) { if (x.nodeValue !== y.nodeValue) x.nodeValue = y.nodeValue; return; }
-  // Vom Nutzer eingeblendete Zahlen (reveal.js) überleben ein Neuzeichnen: Klassen rv-on/end und der gezoomte Diagramm-Ausschnitt bleiben
-  if (x.classList.contains('rv-on') && (y.classList.contains('has-tg') || y.classList.contains('has-rv'))) y.classList.add('rv-on');
-  if (x.classList.contains('end') && (y.classList.contains('dbl-scroll') || y.classList.contains('fl-scroll'))) y.classList.add('end');
-  if (x.dataset?.crop && x.dataset.crop === y.getAttribute('data-crop')) y.setAttribute('viewBox', x.getAttribute('viewBox'));
-  // data-live: Attribute setzt JS laufend selbst (Licht der 501, Klassen der Kachel) – beim Neuzeichnen nicht zurücksetzen, sonst springt es
-  if (x.hasAttribute('data-live')) { patchChildren(x, y); return; }
-  for (const at of [...x.attributes]) if (!y.hasAttribute(at.name)) x.removeAttribute(at.name);
-  for (const at of [...y.attributes]) if (x.getAttribute(at.name) !== at.value) x.setAttribute(at.name, at.value);
-  if (x.tagName === 'INPUT' && y.hasAttribute('value') && x !== document.activeElement) x.value = y.getAttribute('value');
-  patchChildren(x, y);
-}
+/* ---------------- Layout-Anpassungen (DOM-Morphing liegt in js/morph.js) ---------------- */
 /** Doppel-Reiter (breit): Liste rechts genau so hoch wie die Scheibe links */
 function fitDblList() {
   const dl = document.querySelector('.dbl-layout');
@@ -171,66 +134,7 @@ addEventListener('popstate', (e) => {
   } finally { navRestoring = false; }
 });
 
-/* Demo-Tour (erster Demo-Start): je Reiter wird sein ganzer Bereich herausgezoomt und hell umrandet, der Reiter unten leuchtet,
-   die anderen werden dunkler; darüber ein kurzer Satz mit Pfeil zum Reiter. Antippen = weiter. */
-const reducedTour = () => S.prefs.motion === false || matchMedia('(prefers-reduced-motion: reduce)').matches;
-const TOUR = [
-  { tab: 'play', text: 'Hier wählst du deinen Spielmodus.' },
-  { tab: 'stats', text: 'Hier siehst du deine Statistiken.' },
-  { tab: 'friends', text: 'Hier findest du Freunde und Einstellungen.' },
-];
-/* Lichtkreide: Strich mit echt kreidiger, rauher Kante; großzügiger Filterbereich (kein abgeschnittenes Rechteck beim Schein) */
-const CHALK = '<svg class="tour-defs" width="0" height="0" aria-hidden="true"><filter id="tourChalk" x="-40%" y="-40%" width="180%" height="180%"><feTurbulence type="fractalNoise" baseFrequency=".88" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4.2" xChannelSelector="R" yChannelSelector="G"/></filter></svg>';
-const tourView = () => {
-  const st = TOUR[ui.tour - 1];
-  return `<div class="tour-layer" data-act="tourNext" role="dialog" aria-label="Kurze Einführung"><div class="tour-cap"><b>${st.text}</b><small>Tippe zum Weiterfahren</small></div><i class="tour-arrow" aria-hidden="true"></i><i class="tour-frame" aria-hidden="true"></i><i class="tour-ring" aria-hidden="true"></i>${CHALK}</div>`;
-};
-/** Klassen am <html>: tour (Schritt läuft) · tour-zoom (Bereich herausgezoomt + Rahmen + Ring + Satz) · tour-hint (nach 5 s „Tippe zum Weiterfahren“) */
-function tourApply() {
-  const root = document.documentElement;
-  if (!ui.tour || S.screen !== 'home') { root.classList.remove('tour', 'tour-zoom', 'tour-hint', 'tour-exit'); return; }
-  root.classList.add('tour');
-  root.classList.toggle('tour-zoom', !!ui.tourZoom);
-  root.classList.toggle('tour-hint', !!ui.tourHint);
-  root.classList.toggle('tour-exit', !!ui.tourExit);
-  requestAnimationFrame(tourMeasure);
-  // Reiter-Leiste fährt beim ersten Öffnen noch herein, Statistik baut sich noch auf → kurz danach nochmal messen
-  clearTimeout(tourT1); clearTimeout(tourT2);
-  tourT1 = setTimeout(tourMeasure, 350); tourT2 = setTimeout(tourMeasure, 900);
-}
-let tourT1 = 0, tourT2 = 0, tourHintT = 0;
-/** Bereich herauszoomen, umranden, Ring um den Reiter; nach 5 s den Hinweis zum Weitertippen */
-function tourZoomIn(delay = 0) {
-  setTimeout(() => {
-    if (!ui.tour) return;
-    ui.tourZoom = true; ui.tourBusy = false; tourApply();
-    clearTimeout(tourHintT);
-    tourHintT = setTimeout(() => { if (ui.tour && ui.tourZoom) { ui.tourHint = true; tourApply(); } }, 5000);
-  }, delay);
-}
-function tourMeasure() {
-  if (!ui.tour) return;
-  const root = document.documentElement;
-  const page = document.querySelector('#app main.page'), tab = document.querySelector(`.tabs .tab[data-v="${TOUR[ui.tour - 1].tab}"]`);
-  if (page) {
-    const avail = innerHeight - 340; // oben Luft, unten Satz, Pfeil und Reiter
-    // Tatsächliche Höhe der Kästen messen (ohne unnötigen Leerraum unten in der Seite)
-    const kids = [...page.children].filter((c) => c.offsetHeight > 0);
-    const contentH = kids.length ? Math.max(...kids.map((c) => c.offsetTop + c.offsetHeight)) + 12 : page.scrollHeight;
-    const tz = Math.max(0.46, Math.min(0.84, avail / Math.max(1, contentH)));
-    root.style.setProperty('--tz', String(tz));
-    root.style.setProperty('--th', `${Math.round(avail / tz)}px`); // lange Seiten (Statistik): oben anschneiden statt winzig
-    // Kreiderahmen genau um die verkleinerten Kästen (aus den unskalierten Maßen berechnet)
-    const app = document.getElementById('app')?.getBoundingClientRect() || { left: 0, top: 0 };
-    const w = page.offsetWidth, h = Math.min(contentH, avail / tz);
-    for (const [k, v] of [['--fx', app.left + page.offsetLeft + (w - w * tz) / 2], ['--fy', app.top + page.offsetTop + 18], ['--fw', w * tz], ['--fh', h * tz]]) root.style.setProperty(k, `${Math.round(v)}px`);
-  }
-  if (tab) { // Ring genau um den Reiter, Pfeil über seiner Mitte
-    const r = tab.getBoundingClientRect();
-    root.style.setProperty('--ax', `${Math.round(r.left + r.width / 2)}px`);
-    for (const [k, v] of [['--rx', r.left], ['--ry', r.top], ['--rw', r.width], ['--rh', r.height]]) root.style.setProperty(k, `${Math.round(v)}px`);
-  }
-}
+/* Demo-Tour liegt ausgelagert in js/tour.js */
 
 /** Überblick beim Öffnen: Average oben, Doppelquote/Checkout und alle Tafel-Zahlen zählen sauber von 0 hoch */
 function ovCountUp() {
@@ -270,13 +174,12 @@ function render() {
   let html;
   if (!auth.user || ui.auth?.step === 'reset') html = authView();
   else if (ui.landing) html = landingView(auth.user.username);
-  else if (S.screen === 'game' && m && !m.done) html = m.online && m.online.status !== 'active' ? onlineWaitView(m) : inBulloff() ? bulloffView() : gameView() + momentView();
+  else if (S.screen === 'game' && m && !m.done) html = m.online && m.online.status !== 'active' ? onlineWaitView(m) : inBulloff() ? bulloffView() : gameView();
   else if (S.screen === 'result' && m && m.done) html = tabsBar() + resultView();
   else if (S.screen === 'setup' && GAMES[S.game]) html = setupView(); // alle Partyspiele sind über die Galerie spielbar
   else if (S.screen === 'partyBrowse') html = partyBrowseView();
   else if (S.screen === 'tourney') html = tourneyLobbyView(myAvg501());
   else if (S.screen === 'tourneyRun' && S.tourney) html = tourneyRunView();
-  else if (S.screen === 'compare' && S.profiles.length) html = compareView();
   else if (S.screen === 'friend' && ui.friend) html = friendView();
   else if (S.screen === 'history') html = historyView();
   else if (S.screen === 'bruch') html = bruchView();
@@ -290,18 +193,19 @@ function render() {
   // Einstellungen: Sprache (nur Oberfläche, per Übersetzung des fertigen HTML) und Bewegung in den Kästen
   const root = document.documentElement, lang = S.prefs.lang === 'en' ? 'en' : 'de';
   if (root.lang !== lang) root.lang = lang;
-  root.classList.toggle('no-motion', S.prefs.motion === false);
+  if (S.prefs.motion === false) S.prefs.motion = true; // alter Schalter: nicht mehr einstellbar
+  root.classList.toggle('no-motion', false); // „Bewegung in den Kästen“ nicht mehr einstellbar (am Aussehen lässt sich nichts ändern); reduzierte Bewegung des Systems gilt weiter per CSS
   root.classList.toggle('is-demo', !!auth.user?.demo); // Demo: Platz für den Zurück-Knopf oben rechts
-  // Einstellungen › Design: Bordeaux (Standard), eine andere Akzentfarbe (html[data-design] dreht --acc-dh, tokens.css) oder Weiß (heller Modus)
+  // Einstellungen › Design: Schwarz (Standard), Graphit (Grund angehoben) oder Weiß (heller Modus) – Bordeaux bleibt immer
   const design = designOf(S.prefs);
   if (root.dataset.design !== design) root.dataset.design = design;
   root.classList.toggle('theme-light', design === 'weiss');
+  root.classList.toggle('theme-graphit', design === 'graphit');
   html = translate(html, lang);
   const app = $('#app');
   morph(app, html);
   animPauseScan(); // Daueranimationen nur im Bild und im Vordergrund
   metalLight(S.prefs.motion === false || matchMedia('(prefers-reduced-motion: reduce)').matches); // Licht auf der Titan-501 (pausiert, wenn unsichtbar)
-  initPromoReveal(S.prefs.motion === false || matchMedia('(prefers-reduced-motion: reduce)').matches);
   syncHistory();
   const key = `${S.screen}:${S.tab}`;
   if (ui.lastKey && ui.lastKey !== key) { app.classList.remove('enter'); void app.offsetWidth; app.classList.add('enter'); }
@@ -342,12 +246,6 @@ function render() {
 
 let toastTimer = null, autoTimer = null, gbarTimer = null;
 function toast(msg) { ui.toast = msg; clearTimeout(toastTimer); toastTimer = setTimeout(() => { ui.toast = null; render(); }, 1800); }
-let momentTimer = null;
-function moment(mo, autoClose = 0) {
-  ui.moment = mo;
-  clearTimeout(momentTimer);
-  if (autoClose) momentTimer = setTimeout(() => { if (ui.moment === mo) { ui.moment = null; render(); } }, autoClose);
-}
 
 /* ---------------- Ansage & Display an ---------------- */
 let sayAfter = 0; // nach einer eigenen Ansage spricht die Computerstimme erst, wenn diese fertig ist
@@ -384,7 +282,7 @@ function finish() {
   queueConfirms(m);
   say(`${sideName(m.sides[m.winners[0]])} gewinnt`);
   ui.endLines = S.prefs.botTalk !== true ? null : botsInMatch(m).filter((id) => !bot(id).random).map((id) => ({ id, text: line(m, id, m.winners.includes(sideOfId(m, id)) ? 'win' : 'lose', 'end') })).filter((x) => x.text);
-  ui.modal = null; ui.moment = null; ui.entry = ''; ui.mult = 1;
+  ui.modal = null; ui.entry = ''; ui.mult = 1;
   S.screen = 'result';
   releaseWakeLock();
   render();
@@ -395,10 +293,8 @@ function handle(res, spotAsked = false) {
   const m = S.current;
   if (res.type === 'error') { toast(res.msg); return render(); }
   const t = res.turn;
-  // Checkout auf ein Doppel: zuerst groß „Wo hast du genau getroffen?“, erst danach Animation, Ansage, Leg-Info/Ergebnis
+  // Checkout auf ein Doppel: zuerst groß „Wo hast du genau getroffen?“, erst danach Ansage, Leg-Info/Ergebnis
   if (!spotAsked) { const sp = spotNeeded(m, t, res); if (sp) { askSpot(sp, () => handle(res, true)); return; } }
-  // Keine Wurf-Animationen mehr (auf Wunsch entfernt – dort kommt später etwas anderes hin)
-  const anim = null;
   if (t && isBot(t.pid)) { if (bot(t.pid).random) randomLine(m, t.pid); else if (good(m, t)) speak(m, t.pid, 'good', 0.7); }
   if (t && !isBot(t.pid)) {
     const opp = botsInMatch(m).filter((id) => sideOfId(m, id) !== t.s && !bot(id).random);
@@ -411,7 +307,7 @@ function handle(res, spotAsked = false) {
     own = playCall(m.game === 'x01' ? t.score : t.v);
     if (own) sayAfter = Date.now() + own * 1000 + 250;
   }
-  if (res.type === 'match') { if (anim) { render(); anim.then(finish); } else finish(); return; }
+  if (res.type === 'match') { finish(); return; }
   if (m.game === 'x01') {
     if (res.type === 'bust') { toast('Überworfen'); say('Überworfen'); }
     else if (res.type === 'turn' && !own) say(t.score === 0 ? 'Kein Score' : t.score === 180 ? 'Einhundertachtzig!' : String(t.score));
@@ -430,7 +326,6 @@ function handle(res, spotAsked = false) {
   else if (res.type === 'bust') { toast('Zu viel – zählt nicht'); say('Zu viel'); }
   else if (res.type === 'century') { toast('Century – genau 100!'); say('Century'); }
   else if (res.type === 'turn' && !own && t && Number.isFinite(t.v)) say(String(t.v));
-  if (anim && res.type !== 'leg' && res.type !== 'set') anim.then(() => { if (S.current === m && !m.done) render(); });
   render();
 }
 
@@ -444,37 +339,6 @@ function spotNeeded(m, t, res) {
 let spotNext = null;
 function askSpot(sp, next) { spotNext = next; ui.dblSpot = { n: sp.n, dart: sp.dart, picked: null }; render(); }
 function spotDone() { const next = spotNext; spotNext = null; ui.dblSpot = null; render(); next?.(); }
-/* Gedrückt halten: der Dartvader-Stern folgt dem Finger/der Maus, loslassen wählt die Stelle */
-const DS_STAR = 'M0 -1C.1 -.23 .23 -.1 1 0 .23 .1 .1 .23 0 1 -.1 .23 -.23 .1 -1 0 -.23 -.1 -.1 -.23 0 -1Z';
-function dsStar(svg, e) {
-  const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY;
-  const q = p.matrixTransform(svg.getScreenCTM().inverse());
-  const vb = svg.viewBox.baseVal, k = Math.max(vb.width, vb.height) * 0.06;
-  let g = svg.querySelector('.ds-aim');
-  if (!g) { g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.setAttribute('class', 'ds-aim'); g.innerHTML = `<circle r=".7" fill="#fff" opacity=".22"/><path d="${DS_STAR}" fill="#f4f6f9" stroke="#111" stroke-width=".06"/><circle r=".12" fill="#fff"/>`; svg.appendChild(g); }
-  g.setAttribute('transform', `translate(${q.x.toFixed(1)} ${q.y.toFixed(1)}) scale(${k.toFixed(1)})`);
-}
-let dsDrag = null;
-document.addEventListener('pointerdown', (e) => {
-  const svg = e.target.closest?.('svg[data-dspot]');
-  if (!svg || !ui.dblSpot || ui.dblSpot.picked) return;
-  e.preventDefault(); try { svg.setPointerCapture(e.pointerId); } catch (err) { /* */ }
-  dsDrag = svg; dsStar(svg, e);
-});
-document.addEventListener('pointermove', (e) => {
-  if (!dsDrag || !ui.dblSpot || ui.dblSpot.picked || !dsDrag.isConnected) return;
-  e.preventDefault(); dsStar(dsDrag, e);
-}, { passive: false });
-document.addEventListener('pointercancel', () => { dsDrag = null; });
-document.addEventListener('pointerup', (e) => {
-  const svg = dsDrag && dsDrag.isConnected ? dsDrag : e.target.closest?.('svg[data-dspot]');
-  dsDrag = null;
-  if (!svg || !ui.dblSpot || ui.dblSpot.picked) return;
-  const p = spotFromEvent(svg, e);
-  ui.dblSpot.picked = p; ui.dblSpot.dart.spot = p;
-  navigator.vibrate?.(10); render();
-  setTimeout(spotDone, 550);
-});
 
 /** Wer hat die letzte Eingabe gemacht? (für Undo mit Bots) */
 function lastEntryPid(m) {
@@ -491,8 +355,8 @@ function undo() {
   const m = S.current;
   if (!m) return;
   if (m.online && (m.done || lastEntryPid(m) !== S.mainId)) { toast('Rückgängig geht nur für deine eigene letzte Eingabe'); return render(); }
-  clearTimeout(botTimer); botTimer = null;
-  ui.modal = null; ui.moment = null; ui.entry = ''; ui.botTurn = null;
+  clearBot();
+  ui.modal = null; ui.entry = ''; ui.botTurn = null;
   if (m.done) { unarchive(m); m.endedAt = undefined; S.screen = 'game'; ui.endLines = null; requestWakeLock(); }
   for (let guard = 0; guard < 400; guard++) {
     const pid = lastEntryPid(m);
@@ -504,119 +368,15 @@ function undo() {
   render();
 }
 
-/* ---------------- Bots: werfen selbst, Dart für Dart ---------------- */
+/* ---------------- Bots (ausgelagert in js/bot-ctrl.js) ---------------- */
 const curThrowerOf = (m) => (m.game === 'x01' ? X.curThrower(m) : dartEngine(m) ? dartEngine(m).curThrower(m) : G.curThrower(m));
-const botsInMatch = (m) => m.playerIds.filter(isBot);
-const sideOfId = (m, id) => m.sides.findIndex((side) => side.includes(id));
-const good = (m, t) => !t.bust && ((m.game === 'x01' ? t.score : t.v) >= 100 || (t.out && t.score >= 60));
-let botTimer = null;
-function scheduleBot() {
-  const m = S.current;
-  let who = null;
-  if (S.screen === 'game' && m && !m.done && !ui.modal && !ui.moment && !ui.vs && !ui.dblSpot && !fxRunning()) {
-    if (inBulloff()) { const s = bullNext(m.bull); if (!ui.boResult && s !== null && isBot(m.sides[s][0]) && !ui.boPending) who = 'bull'; }
-    else if (isBot(curThrowerOf(m))) who = 'turn';
-  }
-  if (!who) { if (!ui.boPending || !inBulloff()) { clearTimeout(botTimer); botTimer = null; } return; }
-  if (botTimer) return;
-  const fresh = m.game === 'x01' || dartEngine(m) ? !m.pending.length : !(ui.botTurn?.darts?.length);
-  botTimer = setTimeout(() => { botTimer = null; botStep(); }, who === 'bull' ? 900 : fresh ? 850 : 620);
-}
-function botStep() {
-  const m = S.current;
-  if (!m || m.done || S.screen !== 'game') return;
-  if (inBulloff()) {
-    const s = bullNext(m.bull);
-    if (s === null || !isBot(m.sides[s][0])) return;
-    ui.boPending = { ...throwBull(bot(m.sides[s][0]).sigma), fly: true };
-    botTimer = setTimeout(() => { botTimer = null; if (ui.boPending && inBulloff()) bullPlace(ui.boPending.x, ui.boPending.y); }, 1100);
-    render();
-    return;
-  }
-  const pid = curThrowerOf(m);
-  if (!isBot(pid)) return;
-  const b = bot(pid);
-  ui.botMarks ??= {};
-  const E = dartEngine(m);
-  if (E) { // Dart für Dart (Cricket, Mickey Mouse, Fußball, Killer, Tic Tac Toe, Scram)
-    const s = E.curSide(m);
-    if (!m.pending.length) ui.botMarks[s] = [];
-    const aim = E.aim(m), d = throwAt(aim, sigmaFor(aim, b.sigma, b.dsigma));
-    ui.botMarks[s] = [...(ui.botMarks[s] || []), { x: d.x, y: d.y, at: Date.now() }];
-    handle(E.throwDart(m, d.n, d.m));
-    return;
-  }
-  if (m.game === 'x01') {
-    const s = X.curSide(m);
-    if (!m.pending.length) ui.botMarks[s] = [];
-    const d = x01BotDart(m, b.sigma, Math.random, b.dsigma);
-    ui.botMarks[s] = [...(ui.botMarks[s] || []), { x: d.x, y: d.y, at: Date.now() }];
-    handle(X.throwDart(m, d.n, d.m, { any: true }));
-  } else {
-    const s = G.curSide(m);
-    if (!ui.botTurn || ui.botTurn.s !== s || ui.botTurn.mid !== m.id || ui.botTurn.n !== m.turns.length) { ui.botTurn = { s, mid: m.id, n: m.turns.length, darts: [] }; ui.botMarks[s] = []; }
-    const d = partyBotDart(m, s, ui.botTurn.darts, b.sigma, Math.random, b.dsigma);
-    ui.botTurn.darts.push(d);
-    ui.botMarks[s] = [...ui.botMarks[s], { x: d.x, y: d.y, at: Date.now() }];
-    if (partyTurnDone(m, s, ui.botTurn.darts)) {
-      const darts = ui.botTurn.darts;
-      ui.botTurn = null;
-      handle(G.submit(m, partyValue(m, s, darts), darts.map((x) => ({ n: x.n, m: x.m, before: null, target: null }))));
-    } else render();
-  }
-}
-
-/* ---------------- Bot-Sprüche: max. 3 pro Spiel und Bot (Start · ein Moment · Ende) ---------------- */
-function line(m, id, kind, slot) {
-  const b = bot(id);
-  ui.lines ??= {};
-  const k = `${m.id}:${id}`, used = (ui.lines[k] ??= { slots: [], said: [] });
-  if (used.slots.includes(slot) || used.slots.length >= 3) return null;
-  const pool = (b.lines[kind] || []).filter((x) => !used.said.includes(x));
-  if (!pool.length) return null;
-  const text = pool[Math.floor(Math.random() * pool.length)];
-  used.slots.push(slot); used.said.push(text);
-  return text;
-}
-function speak(m, id, kind, chance = 1, slot = kind === 'start' ? 'start' : 'mid') {
-  if (S.prefs.botTalk !== true) return; // Bot-Sprüche standardmäßig aus (Einstellungen › Bot-Sprüche)
-  if (Math.random() > chance) return;
-  const text = line(m, id, kind, slot);
-  if (!text) return;
-  ui.speech ??= {};
-  ui.speech[id] = { text, until: Date.now() + 3800 };
-  setTimeout(() => { if (S.screen === 'game') render(); }, 3900);
-}
-function greet(m) {
-  botsInMatch(m).forEach((id, i) => setTimeout(() => {
-    if (S.current !== m) return;
-    const b = bot(id);
-    if (!b.random) speak(m, id, 'start');
-    else if (b.startLine) say1(id, b.startLine);
-    render();
-  }, 400 + i * 700));
-}
-/** Spruch direkt anzeigen (gleiche Sprechblase und Dauer wie bei den anderen Bots) */
-function say1(id, text) {
-  if (S.prefs.botTalk !== true) return;
-  ui.speech ??= {};
-  ui.speech[id] = { text, until: Date.now() + 3800 };
-  setTimeout(() => { if (S.screen === 'game') render(); }, 3900);
-}
-/** Zufallssprüche: zu Spielbeginn ausgelost (Sprüche + Aufnahmen 2–8), hier nach der passenden eigenen Aufnahme gesagt */
-function planBots(m) {
-  ui.botPlans ??= {};
-  ui.botPlans[m.id] = Object.fromEntries(botsInMatch(m).filter((id) => bot(id).random).map((id) => [id, { ...planLines(bot(id)), said: [] }]));
-}
-function randomLine(m, id) {
-  const plan = ui.botPlans?.[m.id]?.[id];
-  if (!plan) return;
-  const n = m.game === 'x01' ? m.legs.reduce((a, l) => a + l.turns.filter((t) => t.pid === id).length, 0) : m.turns.filter((t) => t.pid === id).length;
-  const k = plan.turns.indexOf(n);
-  if (k < 0 || plan.said.includes(n)) return;
-  plan.said.push(n);
-  say1(id, plan.lines[k]);
-}
+const { scheduleBot, clearBot, line, speak, greet, planBots, randomLine } = createBotController({
+  inBulloff: () => inBulloff(),
+  bullPlace: (x, y) => bullPlace(x, y),
+  handle: (res) => handle(res),
+  render: () => render(),
+  curThrowerOf,
+});
 
 /* ---------------- Ausbullen ---------------- */
 const inBulloff = () => !!(S.current?.bull && !S.current.bull.done);
@@ -676,46 +436,25 @@ function startGame() {
   if (guests.length) S.current.names = { ...(S.current.names || {}), ...Object.fromEntries(guests.map((e) => [e.id, e.name])) };
   S.lineup = S.lineup.filter((e) => !e.guest); // Gäste gibt es nur für dieses Spiel – beim nächsten Mal neu eingeben
   if (fr.length) {
-    const m = S.current, me = myBannerData();
+    const m = S.current;
     m.names = { ...(m.names || {}), [S.mainId]: nameOf(S.mainId), ...Object.fromEntries(fr.map((e) => [e.id, e.name])) };
     m.friends = fr.map((e) => ({ pid: e.id, uid: e.friend.uid, name: e.name, mode: e.friend.mode }));
-    m.banners = { [S.mainId]: me, ...Object.fromEntries(fr.map((e) => [e.id, { name: e.name, avg: e.banner?.avg ?? null }])) };
   }
   if (CAM_GAMES.has(S.game) && S.prefs.camPlay === false) S.current.camera = false;
-  addBanners(S.current);
   if (remote.length) {
     const m = S.current, f = remote[0];
     m.online = { gid: m.id, role: 'host', rev: 0, status: 'invited', other: f.name };
-    S.screen = 'game'; ui.entry = ''; ui.modal = null; ui.moment = null; ui.mult = 1;
+    S.screen = 'game'; ui.entry = ''; ui.modal = null; ui.mult = 1;
     render();
     invite(m, { uid: f.friend.uid, name: f.name }).then(render).catch((e) => { if (S.current === m) S.current = null; S.screen = 'setup'; toast(errMsg(e)); render(); });
     return;
   }
-  showVs(S.current);
   warmCalls();
   S.screen = 'game';
-  ui.entry = ''; ui.modal = null; ui.moment = null; ui.mult = 1;
+  ui.entry = ''; ui.modal = null; ui.mult = 1;
   requestWakeLock();
   render();
 }
-
-/** Banner aller Seiten fürs VS-Intro (je Seite der Erste): ich mit Ø und Pokalen, Freunde wie vom Server, Bots mit ihrem Ø */
-function addBanners(m) {
-  if (m.sides.length < 2) return;
-  const b = { ...(m.banners || {}) };
-  for (const side of m.sides) {
-    const id = side[0];
-    if (b[id]) continue;
-    b[id] = id === S.mainId ? myBannerData()
-      : isBot(id) ? { name: bot(id).name, avg: bot(id).avg, bot: id }
-      : profile(id) ? { name: nameOf(id), avg: overview(S.matches, id).avg }
-      : { name: nameOf(id), avg: null };
-  }
-  m.banners = b;
-}
-
-/** VS-Intro mit Bannern gibt es nicht mehr (auf Wunsch komplett entfernt) – das Spiel beginnt sofort. */
-function showVs() { ui.vs = null; }
 
 function addToLineup(id) {
   if (!id) return;
@@ -744,7 +483,11 @@ const errMsg = (e) => e?.message || 'Unbekannter Fehler';
 async function loadFriends() {
   if (!auth.user) return;
   ui.friends ??= {};
-  if (auth.user.demo) { ui.friends.data = demoFriends(); ui.friends.error = null; render(); return; } // Demo: erfundene Freunde, kein Server
+  if (auth.user.demo) {
+    const { demoFriends } = await import('./demofriends.js');
+    if (auth.user?.demo) { ui.friends.data = demoFriends(); ui.friends.error = null; render(); }
+    return;
+  } // Demo: erfundene Freunde, kein Server (lazy geladen)
   try { ui.friends.data = await api('GET', 'api/friends'); ui.friends.error = null; }
   catch (e) { ui.friends.error = errMsg(e); }
   render();
@@ -767,7 +510,7 @@ function checkAuthName(v) {
   clearTimeout(nameTimer);
   if (!a || !hint) return;
   const n = v.trim();
-  if (!n) { a.nameOk = false; a.nameHint = ''; hint.textContent = 'Freunde finden dich darüber · ohne Leerzeichen'; hint.className = 'name-hint'; return; }
+  if (!n) { a.nameOk = false; a.nameHint = ''; hint.textContent = ''; hint.className = 'name-hint'; return; }
   // Zu lang: sofort melden (ohne Server-Anfrage) – die Grenze steht nur hier, nicht schon vorher im Hinweis
   if (n.length > USERNAME_MAX) { a.nameOk = false; a.nameHint = `Benutzername zu lang – höchstens ${USERNAME_MAX} Zeichen.`; hint.textContent = a.nameHint; hint.className = 'name-hint bad'; return; }
   nameTimer = setTimeout(async () => {
@@ -795,7 +538,11 @@ async function openFriend(id) {
   const f = ui.friends?.data?.friends?.find((x) => x.id === id);
   ui.friend = { id, name: f?.username, data: null };
   S.screen = 'friend'; render(); window.scrollTo(0, 0);
-  if (auth.user?.demo) { ui.friend.data = demoFriend(id); if (!ui.friend.data) ui.friend.error = 'Freund nicht gefunden'; render(); return; }
+  if (auth.user?.demo) {
+    const { demoFriend } = await import('./demofriends.js');
+    if (ui.friend?.id === id) { ui.friend.data = demoFriend(id); if (!ui.friend.data) ui.friend.error = 'Freund nicht gefunden'; render(); }
+    return;
+  }
   try { const d = await api('GET', `api/friends/${encodeURIComponent(id)}`); if (ui.friend?.id === id) ui.friend.data = d; }
   catch (e) { if (ui.friend?.id === id) ui.friend.error = errMsg(e); }
   render();
@@ -839,34 +586,33 @@ const field = (id) => ($(`#${id}`)?.value || '').trim();
 const X01_OTHER = [101, 301, 701, 1001];
 
 const actions = {
-  /* Anmeldung: E-Mail oder Name → Passwort bzw. (nur mit E-Mail) Registrierung */
-  authEmail() {
-    const email = field('authEmail');
-    if (!email) return $('#authEmail')?.focus();
-    ui.auth.email = email;
-    authCall(async () => {
-      const r = await api('POST', 'api/auth/email', { email });
-      // Mit Namen nur anmelden – ein neues Konto braucht eine E-Mail
-      if (r.byName && !r.exists) { ui.auth.error = `Kein Konto mit dem Namen „${email}“. Neu hier? Dann mit deiner E-Mail registrieren.`; return; }
-      ui.auth.step = r.exists ? 'login' : 'register';
-      ui.auth.nameHint = ''; ui.auth.nameOk = false;
-      setTimeout(() => $(r.exists ? '#authPw' : '#authName')?.focus(), 60);
-    });
+  /* Anmeldung: Login · Konto anlegen · Passwort vergessen (ohne E-Mail-Existenzabfrage) */
+  authMode(el) {
+    const email = field('authEmail') || ui.auth?.email || '';
+    ui.auth = { step: el.dataset.v || 'login', email, nameHint: '', nameOk: false };
+    render();
+    setTimeout(() => $(ui.auth.step === 'register' && email.includes('@') ? '#authName' : '#authEmail')?.focus(), 60);
   },
   pwShow() { if (ui.auth) { ui.auth.show = !ui.auth.show; render(); } },
-  authBack() { ui.auth = { step: 'email', email: ui.auth?.email || '' }; render(); setTimeout(() => $('#authEmail')?.focus(), 60); },
+  authBack() { ui.auth = { step: 'login', email: ui.auth?.email || '' }; render(); setTimeout(() => $('#authEmail')?.focus(), 60); },
   authLogin() {
+    const email = field('authEmail') || ui.auth?.email || '';
     const password = $('#authPw')?.value || '';
+    if (!email) return $('#authEmail')?.focus();
     if (!password) return $('#authPw')?.focus();
+    ui.auth = { ...(ui.auth || { step: 'login' }), email };
     authCall(async () => {
-      const r = await api('POST', 'api/auth/login', { email: ui.auth.email, password });
+      const r = await api('POST', 'api/auth/login', { email, password });
       ui.auth = null; S.screen = 'home'; S.tab = 'play';
       await login(r.user);
       loadFriends(); loadCalls(r.user.id);
     });
   },
   authForgot() {
-    authCall(async () => { await api('POST', 'api/auth/forgot', { email: ui.auth.email }); ui.auth.step = 'sent'; });
+    const email = field('authEmail') || ui.auth?.email || '';
+    if (!email) return $('#authEmail')?.focus();
+    ui.auth = { ...(ui.auth || { step: 'forgot' }), email };
+    authCall(async () => { await api('POST', 'api/auth/forgot', { email }); ui.auth.step = 'sent'; });
   },
   authReset() {
     const password = $('#authPw')?.value || '', pw2 = $('#authPw2')?.value || '';
@@ -881,18 +627,23 @@ const actions = {
     });
   },
   authRegister() {
+    const email = field('authEmail') || ui.auth?.email || '';
     const username = field('authName'), password = $('#authPw')?.value || '', pw2 = $('#authPw2')?.value || '';
+    if (!email) return $('#authEmail')?.focus();
     if (!username) return $('#authName')?.focus();
+    if (!password) return $('#authPw')?.focus();
     if (password !== pw2) { ui.auth.error = 'Die beiden Passwörter sind nicht gleich.'; return render(); }
+    ui.auth = { ...(ui.auth || { step: 'register' }), email };
     authCall(async () => {
-      const r = await api('POST', 'api/auth/register', { email: ui.auth.email, password, username });
+      const r = await api('POST', 'api/auth/register', { email, password, username });
       ui.auth = null; S.screen = 'home'; S.tab = 'play';
       await login(r.user);
       loadFriends(); loadCalls(r.user.id);
     });
   },
-  /** Anmeldung / Startseite › Demo starten: episches Apple-Intro (Stern + DARTVADER Metallschrift), dahinter lädt sofort die Demo */
-  simUser() {
+  /** Anmeldung / Startseite › Demo starten: lädt demo.js lazy, startet 100 % im RAM */
+  async simUser() {
+    const { generateSimUser } = await import('./demo.js');
     if (!startDemo('Demo-Spieler', (pid) => generateSimUser({ mainId: pid }))) { toast('Erst mit deinem Konto anmelden'); return; }
     ui.friends = null; loadFriends(); // Demo: erfundene Freunde gleich bereit
     ui.auth = null; S.screen = 'home'; S.tab = 'play';
@@ -917,45 +668,28 @@ const actions = {
       };
       sp.addEventListener('click', done);
       document.body.appendChild(sp);
-      setTimeout(done, 2050);
+      setTimeout(done, 1400);
     }
     render(); window.scrollTo(0, 0);
   },
-  /* Demo-Tour: Antippen irgendwo → nächster Schritt (Play → Stats → More → los geht's auf Play) */
-  tourNext() {
-    if (!ui.tour || ui.tourBusy) return;
-    ui.tourBusy = true; ui.tourHint = false; clearTimeout(tourHintT);
-    const next = ui.tour + 1;
-    if (next > 3) { // Ende: sauber ausblenden, zurück zu Play und in einer ruhigen Bewegung auf volle Größe fahren
-      ui.tourExit = true; tourApply();
-      setTimeout(() => {
-        ui.tour = 1; S.tab = 'play'; S.screen = 'home';
-        render(); window.scrollTo(0, 0);
-        requestAnimationFrame(() => {
-          ui.tourZoom = false; tourApply();
-          setTimeout(() => { ui.tour = null; ui.tourExit = false; ui.tourBusy = false; tourApply(); render(); }, 650);
-        });
-      }, 260);
-      return;
-    }
-    // Rahmen und Zoom bleiben: oben gleitet die nächste Seite von rechts herein, unten wandert der Ring zum nächsten Reiter
-    ui.tour = next; S.tab = TOUR[next - 1].tab; S.screen = 'home';
-    if (S.tab === 'stats') { S.statsPeriod = 'all'; S.statsSub = 'more'; } // Statistik: der rechte Unter-Reiter (Verläufe)
-    render(); window.scrollTo(0, 0);
-    const page = document.querySelector('#app main.page');
-    if (page) { page.classList.remove('tour-slide'); void page.offsetWidth; page.classList.add('tour-slide'); }
-    tourZoomIn(700);
-  },
+  tourNext() { runTourNext(render); },
   demoExit() {
-    ui.modal = null; ui.showLogin = false; ui.auth = null; ui.toast = null;
-    exitDemo(); render(); window.scrollTo(0, 0);
+    ui.modal = null; ui.auth = null; ui.toast = null;
+    exitDemo(); location.assign('/');
   },
   async logout() {
-    ui.modal = null; ui.showLogin = true; toast('Wird gesichert …'); render();
+    ui.modal = null; toast('Wird gesichert …'); render();
     if (!(await logout())) { ui.modal = { type: 'logoutUnsynced' }; render(); return; }
     ui.friends = null; ui.fsearch = null; ui.friend = null; ui.toast = null; clearCalls(); render();
   },
-  async logoutForce() { ui.modal = null; ui.showLogin = true; await logout(true); clearCalls(); ui.friends = null; ui.fsearch = null; ui.friend = null; render(); },
+  async logoutForce() { ui.modal = null; await logout(true); clearCalls(); ui.friends = null; ui.fsearch = null; ui.friend = null; render(); },
+  async logoutOthers() {
+    try {
+      const r = await api('POST', 'api/me/logout-all', {});
+      toast(r.revoked ? 'Andere Geräte abgemeldet' : 'Keine anderen Geräte angemeldet');
+    } catch (e) { toast(errMsg(e)); }
+    render();
+  },
   pwOpen() { ui.modal = { type: 'password' }; render(); setTimeout(() => $('#pwOld')?.focus(), 60); },
   async pwSave() {
     const current = $('#pwOld')?.value || '', next = $('#pwNew')?.value || '';
@@ -1082,7 +816,7 @@ const actions = {
       [...(pg?.children || [])].forEach((k, i) => k.animate([{ opacity: 0, transform: 'translateY(14px) scale(.97)', filter: 'blur(4px)' }, { opacity: 1, transform: 'none', filter: 'none' }],
         { duration: 340, delay: i * 50, easing: 'cubic-bezier(.16, 1, .3, 1)', fill: 'backwards' }));
     }
-    if (S.tab === 'friends') { loadFriends(); loadConfirms(); }
+    if (S.tab === 'friends') { loadFriends(); loadConfirms(); checkCamMine(); pollInbox(); }
   },
   rename() { ui.modal = { type: 'rename' }; render(); setTimeout(() => $('#nameField')?.focus(), 50); },
   async saveName() {
@@ -1121,7 +855,6 @@ const actions = {
     document.querySelector('.sheet')?.scrollTo(0, 0);
   },
   statsWho() { S.statsPid = S.mainId; render(); }, // keine Spielerwahl mehr – immer der Hauptspieler
-  statsPick(el) { S.statsPid = el.dataset.v; ui.modal = null; ui.heatSel = null; render(); },
   period(el) { S.statsPeriod = el.dataset.v; if (ui.modal?.type === 'period') ui.modal = null; render(); },
   periodPick() { ui.modal = { type: 'period' }; render(); },
   statsMode(el) { // Modus für die Statistik an/aus; mindestens einer bleibt (sonst wieder 501)
@@ -1146,10 +879,6 @@ const actions = {
   statsSub(el) { ui.ovAnim = el.dataset.v === 'overview'; S.statsSub = el.dataset.v; ui.heatSel = null; ui.kvPage = 0; render(); window.scrollTo(0, 0); },
   heat(el) { ui.heatSel = ui.heatSel === el.dataset.v ? null : el.dataset.v; ui.dblCurve = null; render(); },
   openMatch(el) { ui.openMatch = ui.openMatch === el.dataset.v ? null : el.dataset.v; render(); },
-  compare() { const [a, b] = comparePair(); S.cmpA = a; S.cmpB = b; S.screen = 'compare'; render(); window.scrollTo(0, 0); },
-  backStats() { S.screen = 'home'; S.tab = 'stats'; render(); window.scrollTo(0, 0); },
-  cmpWho(el) { ui.modal = { type: 'pickCmp', k: el.dataset.k }; render(); },
-  cmpPick(el) { if (el.dataset.k === 'a') S.cmpA = el.dataset.v; else S.cmpB = el.dataset.v; ui.modal = null; render(); },
   play501() {
     const pid = S.statsPid && profile(S.statsPid) ? S.statsPid : S.mainId;
     S.game = 'x01'; S.opts.x01.start = 501;
@@ -1159,10 +888,10 @@ const actions = {
   },
   wipe() { ui.modal = { type: 'wipe' }; render(); },
   demoWipe() { ui.modal = { type: 'demoWipe' }; render(); },
-  demoWipeForce() { removeDemo(S); ui.modal = null; toast('Testdaten entfernt'); render(); },
+  async demoWipeForce() { const { removeDemo } = await import('./demo.js'); removeDemo(S); ui.modal = null; toast('Testdaten entfernt'); render(); },
   wipeForce() { resetAll(); ui.modal = null; releaseWakeLock(); render(); },
   home() {
-    ui.modal = null; ui.moment = null; ui.entry = '';
+    ui.modal = null; ui.entry = '';
     if (S.current && S.current.done) S.current = null;
     S.screen = 'home'; S.tab = 'play'; releaseWakeLock(); render();
   },
@@ -1202,7 +931,7 @@ const actions = {
       if (i < 0) return render();
       const [m] = S.parked.splice(i, 1);
       parkCurrent();
-      S.current = m; ui.entry = ''; ui.modal = null; ui.moment = null; ui.mult = 1; ui.botMarks = {}; ui.botTurn = null; ui.swapKey = undefined; ui.aimPos = null;
+      S.current = m; ui.entry = ''; ui.modal = null; ui.mult = 1; ui.botMarks = {}; ui.botTurn = null; ui.swapKey = undefined; ui.aimPos = null;
     }
     if (!S.current || S.current.done) return render();
     S.screen = 'game'; requestWakeLock(); render();
@@ -1241,7 +970,7 @@ const actions = {
     } else S.lineup = S.lineup.filter((e) => e.friend?.mode !== 'remote');
     const teams = S.lineup.map((e) => e.team);
     const team = teams.filter((t) => t === 'A').length <= teams.filter((t) => t === 'B').length ? 'A' : 'B';
-    S.lineup.push({ id: f.pid, team, name: f.username, friend: { uid: f.id, mode }, banner: { avg: f.avg } });
+    S.lineup.push({ id: f.pid, team, name: f.username, friend: { uid: f.id, mode } });
     ui.modal = null; ui.addFriend = null;
     toast(mode === 'remote' ? `${f.username} spielt auf seinem Gerät` : `${f.username} spielt hier mit`);
     render();
@@ -1251,8 +980,8 @@ const actions = {
     if (S.current && !S.current.done && !S.current.online && (S.parked || []).length < MAX_OPEN - 1) parkCurrent(); // eigenes Spiel nicht verlieren
     try {
       await acceptInvite(el.dataset.v);
-      S.screen = 'game'; ui.entry = ''; ui.moment = null; ui.mult = 1;
-      warmCalls(); requestWakeLock(); showVs(S.current);
+      S.screen = 'game'; ui.entry = ''; ui.mult = 1;
+      warmCalls(); requestWakeLock();
     } catch (e) { toast(errMsg(e)); }
     render();
   },
@@ -1262,7 +991,6 @@ const actions = {
     catch (e) { toast(errMsg(e)); }
     render();
   },
-  vsClose() { ui.vs = null; render(); },
   /* Kamera (Beta): an/aus, Vorschlag übernehmen (Einzeldart/Cricket) oder verwerfen */
   /* Kamera: Menü (Kamera-Gerät · Nur dieses Gerät · Kamera-Gerät verbinden), Korrektur, Aufnahme beenden, Darts gezogen */
   cam() { ui.modal = { type: 'camMenu' }; render(); },
@@ -1491,22 +1219,13 @@ const actions = {
   partyBrowse(el) { S.screen = 'partyBrowse'; ui.partyEdit = false; ui.pbHi = el?.dataset?.hi || null; render(); window.scrollTo(0, 0); }, // data-hi: diesen Modus hervorheben (z. B. X01 aus dem Setup)
   partyAdd(el) { addTile(S.prefs, el.dataset.v); toast('Auf deinem Play-Reiter'); render(); },
   partyDel(el) { removeTile(S.prefs, el.dataset.v); render(); },
-  async shareStats() { // Statistik › Überblick ganz unten: wichtigste Zahlen als Bild teilen
-    try { const { st, name } = statsForShare(); const r = await shareStats(st, name, S.prefs.lang === 'en'); if (r === 'downloaded') toast('Bild gespeichert'); }
+  async shareStats() { // Statistik › Überblick ganz unten: wichtigste Zahlen als Bild teilen (lazy geladen)
+    try { const [{ shareStats }, { st, name }] = await Promise.all([import('./ui/sharecard.js'), Promise.resolve(statsForShare())]); const r = await shareStats(st, name, S.prefs.lang === 'en'); if (r === 'downloaded') toast('Bild gespeichert'); }
     catch (e) { toast('Teilen hat nicht geklappt'); }
   },
   trashOpen() { ui.modal = { type: 'trash' }; render(); },
   trashRestore(el) { if (restoreMatch(S, el.dataset.v)) { toast('Spiel zurückgeholt'); } render(); },
   trashPurge(el) { purgeMatch(S, el.dataset.v); render(); },
-  promoLogin() { ui.showLogin = true; render(); window.scrollTo(0, 0); setTimeout(() => document.getElementById('authEmail')?.focus(), 60); }, // Landingpage → Anmeldung
-  promoBack() { ui.showLogin = false; render(); window.scrollTo(0, 0); },
-  promoTab(el) { ui.promoTab = el.dataset.v; render(); },
-  promoJump(el) {
-    const t = document.getElementById(el.dataset.v);
-    if (!t) return;
-    const y = t.getBoundingClientRect().top + window.scrollY - 64;
-    window.scrollTo({ top: Math.max(0, y), behavior: S.prefs.motion === false ? 'auto' : 'smooth' });
-  },
   legal(el) { ui.modal = { type: 'legal', k: el.dataset.v }; render(); document.querySelector('.sheet')?.scrollTo(0, 0); }, // Impressum · Datenschutz
   pcarStep(el) { const w = document.querySelector('.pcar'); w?.scrollBy({ left: Number(el.dataset.v) * 250, behavior: 'smooth' }); },
   pbGrid() { ui.pbGrid = !ui.pbGrid; ui.pbQ = ''; render(); window.scrollTo(0, 0); if (ui.pbGrid) setTimeout(() => document.getElementById('pbSearch')?.focus(), 60); }, // Partyspiele: Walze <-> alle Spiele (Raster + Suche)
@@ -1518,7 +1237,15 @@ const actions = {
   spotSkip() { if (ui.dblSpot) spotDone(); },
   chKind(el) { if (el.dataset.m === 'dist') ui.distKind = el.dataset.v; else ui.avgKind = el.dataset.v; ui.chMenu = null; render(); },
   favDbl(el) { S.prefs.favDbl = Number(el.dataset.v); setFavDouble(S.prefs.favDbl); render(); },
-  lang(el) { S.prefs.lang = el.dataset.v === 'en' ? 'en' : 'de'; render(); },
+  lang(el) {
+    S.prefs.lang = el.dataset.v === 'en' ? 'en' : 'de';
+    try { // Startseite folgt der Wahl in der App (Cookie für /, localStorage für die Flaggen)
+      const now = String(Date.now());
+      localStorage.setItem('darts.lang', S.prefs.lang); localStorage.setItem('darts.langPick', now); localStorage.setItem('darts.langPickSeen', now);
+      document.cookie = `dv_lang=${S.prefs.lang}; Max-Age=31536000; Path=/; SameSite=Lax${location.protocol === 'https:' ? '; Secure' : ''}`;
+    } catch (e) { /* */ }
+    render();
+  },
   /* Cricket-Tafel: Zahl antippen = Dart (Single/Double/Triple), Daneben, Weiter = restliche Darts als daneben */
   ckHit(el) { handle(C.throwDart(S.current, Number(el.dataset.n), Number(el.dataset.m))); },
   dHit(el) { const m = S.current; handle(dartEngine(m).throwDart(m, Number(el.dataset.n), Number(el.dataset.m || 1))); }, // Killer · Tic Tac Toe · Scram
@@ -1549,7 +1276,6 @@ const actions = {
   },
   /* Spiel: Kamera und Mikrofon erscheinen erst nach Tipp auf den leeren Bereich oben (blenden ein, nach 6 s wieder aus) */
   gbarTap() { ui.gbarOpen = Date.now(); render(); clearTimeout(gbarTimer); gbarTimer = setTimeout(() => { ui.gbarOpen = 0; render(); }, 6000); },
-  momentClose() { ui.moment = null; clearTimeout(momentTimer); render(); },
   undo() { undo(); },
   gear() { ui.modal = { type: 'gear' }; render(); },
   pref(el) { const k = el.dataset.k; S.prefs[k] = !S.prefs[k]; if (k === 'camDebug') { stationHooks.debug = S.prefs.camDebug; stationDebug(S.prefs.camDebug); } if (k === 'voice' && !S.prefs.voice) try { speechSynthesis.cancel(); } catch (e) { /* */ } render(); },
@@ -1562,12 +1288,12 @@ const actions = {
   },
   discardForce() {
     const id = ui.modal?.id; ui.modal = null;
-    if (S.current && !S.current.done && (!id || S.current.id === id)) { if (S.current.online) abortOnline(); S.current = null; ui.moment = null; }
+    if (S.current && !S.current.done && (!id || S.current.id === id)) { if (S.current.online) abortOnline(); S.current = null; }
     else if (id && S.parked?.some((x) => x.id === id)) S.parked = S.parked.filter((x) => x.id !== id);
     else return render();
     toast('Spiel gelöscht'); render();
   },
-  abortForce() { if (S.current?.online) abortOnline(); S.current = null; ui.modal = null; ui.moment = null; S.screen = 'home'; releaseWakeLock(); render(); },
+  abortForce() { if (S.current?.online) abortOnline(); S.current = null; ui.modal = null; S.screen = 'home'; releaseWakeLock(); render(); },
   closeModal() { ui.modal = null; render(); },
   scrim() { ui.modal = null; render(); },
   rematch() {
@@ -1576,8 +1302,7 @@ const actions = {
     S.current = newMatch(m.game, m.sides, m.opts, m.first + 1, !!m.bull);
     if (m.names) S.current.names = m.names;
     if (m.friends) S.current.friends = m.friends;
-    if (m.banners) { S.current.banners = m.banners; showVs(S.current); }
-    S.screen = 'game'; ui.entry = ''; ui.modal = null; ui.moment = null; ui.mult = 1;
+    S.screen = 'game'; ui.entry = ''; ui.modal = null; ui.mult = 1;
     requestWakeLock(); render();
   },
 };
@@ -1623,7 +1348,7 @@ document.addEventListener('change', async (e) => {
   if (e.target.id !== 'dartFile' || !e.target.files?.[0]) return;
   const file = e.target.files[0];
   ui.dartBusy = true; render();
-  try { S.prefs.myDart = await dartFromFile(file); toast('Dein Dart ist da'); }
+  try { const { dartFromFile } = await import('./dartscan.js'); S.prefs.myDart = await dartFromFile(file); toast('Dein Dart ist da'); }
   catch (err) { toast(err.message || 'Dart nicht erkannt'); }
   finally { ui.dartBusy = false; render(); }
 });
@@ -1632,19 +1357,19 @@ document.addEventListener('keydown', (e) => {
     if (e.key !== 'Enter') return;
     if (e.target.id === 'newPlayer') actions.addNew();
     else if (e.target.id === 'nameField') actions.saveName();
-    else if (e.target.id === 'authEmail') actions.authEmail();
-    else if (e.target.id === 'authPw' && ui.auth?.step === 'login') actions.authLogin();
-    else if (e.target.id === 'authName' || (e.target.id === 'authPw' && ui.auth?.step === 'register')) (e.target.id === 'authName' ? $('#authPw') : $('#authPw2'))?.focus();
-    else if (e.target.id === 'authPw2') actions.authRegister();
+    else if (e.target.id === 'authEmail') {
+      if (ui.auth?.step === 'forgot') actions.authForgot();
+      else (ui.auth?.step === 'register' ? $('#authName') : $('#authPw'))?.focus();
+    } else if (e.target.id === 'authPw' && (!ui.auth?.step || ui.auth.step === 'login')) actions.authLogin();
+    else if (e.target.id === 'authName' || (e.target.id === 'authPw' && (ui.auth?.step === 'register' || ui.auth?.step === 'reset'))) (e.target.id === 'authName' ? $('#authPw') : $('#authPw2'))?.focus();
+    else if (e.target.id === 'authPw2') (ui.auth?.step === 'reset' ? actions.authReset() : actions.authRegister());
     else if (e.target.id === 'pwNew') actions.pwSave();
     else if (e.target.id === 'delPw') actions.delAcctForce();
     else if (e.target.id === 'camCode') actions.camJoin();
     return;
   }
   const m = S.current;
-  if (fxRunning()) { if (e.key === 'Enter' || e.key === 'Escape' || e.key === ' ') stopFx(); return; }
   if (S.screen !== 'game' || ui.modal || !m || m.done || m.game === 'atc' || inBulloff() || isBot(curThrowerOf(m)) || notMyTurn()) return;
-  if (ui.moment) { if (e.key === 'Enter' || e.key === 'Escape') actions.momentClose(); return; }
   if (m.game === 'x01' && X.inputMode(m) === 'darts') { if (!e.metaKey && !e.ctrlKey && !e.altKey) kbDartKey(e); return; }
   if (dartEngine(m)) { if (e.key === 'Backspace') undo(); return; }
   if (/^\d$/.test(e.key)) actions.key({ dataset: { v: e.key } });
@@ -1698,7 +1423,7 @@ function camLiveFor(m) {
 }
 function camAdd(d) {
   const m = S.current;
-  if (S.screen !== 'game' || !camLiveFor(m) || inBulloff() || ui.vs || isBot(curThrowerOf(m)) || notMyTurn()) return;
+  if (S.screen !== 'game' || !camLiveFor(m) || inBulloff() || isBot(curThrowerOf(m)) || notMyTurn()) return;
   ui.ct ??= { darts: [] };
   if (ui.ct.darts.length >= 3) return;
   ui.ct.darts.push(d);
@@ -1735,7 +1460,7 @@ function camThrow(msg, code = null) {
   if (fuse) flushFuse();
   fuse = { list: [{ ...msg, code }], timer: setTimeout(flushFuse, 1200) };
 }
-function flushFuse() { if (!fuse) return; clearTimeout(fuse.timer); const list = fuse.list; fuse = null; const f = fuseThrows(list); addThrow(f, f.code); }
+async function flushFuse() { if (!fuse) return; clearTimeout(fuse.timer); const list = fuse.list; fuse = null; const f = await fuseThrowsLazy(list); addThrow(f, f.code); }
 function addThrow(msg, code) {
   camAdd({ id: msg.id, code, n: msg.segment, m: msg.multiplier || 1, label: msg.label, conf: msg.confidence ?? 1, snapshot: msg.snapshot || null, x: msg.boardX, y: msg.boardY, ...camThrowPos(msg) });
 }
@@ -1784,16 +1509,19 @@ function camPill() {
 }
 
 
-/* Läuft im selben Konto ein Kamera-Gerät? Dann zeigt der Startbildschirm die Kamera zum Einrichten (alle 5 s nachsehen). */
-setInterval(async () => {
-  if (!auth.user || link.role === 'cam' || document.hidden || S.screen !== 'home') return;
+/* Läuft im selben Konto ein Kamera-Gerät? Nur abfragen, wenn es wirklich relevant ist (Regie aktiv oder im Backstage-Reiter) –
+   spart Leerlauf-Polling für alle Nutzer ohne Kamera. */
+async function checkCamMine() {
+  if (!auth.user || auth.user.demo || link.role === 'cam' || document.hidden) return;
+  const relevant = link.role === 'ctl' || (S.screen === 'home' && S.tab === 'friends');
+  if (!relevant) return;
   try {
     const r = await api('GET', 'api/camlink/mine'), codes = r.codes || [];
-    // Regie: neue Kamera im Konto gleich mitverbinden
     if (link.role === 'ctl') for (const c of codes) if (!link.cams.some((x) => x.code === c)) { await joinAsController(c).catch(() => {}); toast('Weitere Kamera verbunden – bitte einrichten'); }
     if (codes.join() !== (ui.camMine || []).join()) { ui.camMine = codes; render(); }
   } catch { /* offline */ }
-}, 5000);
+}
+setInterval(checkCamMine, 12000);
 
 /* Statistik › Doppel: offenes Doppel-Fenster schließt, sobald man irgendwo daneben tippt */
 document.addEventListener('click', (e) => {
@@ -1807,7 +1535,7 @@ function onVoice(text) {
   if (window.speechSynthesis?.speaking) return; // nur falls doch gerade etwas gesprochen wird
   const m = S.current;
   // Checkout-Modus (Rest ≤ 170): Dart für Dart ansagen – „Triple 20, Single 5, Double 16“ – jeder Dart landet auf der Scheibe rechts
-  if (m && !m.done && m.game === 'x01' && X.inputMode(m) === 'darts' && S.screen === 'game' && !ui.modal && !ui.vs && !inBulloff()) {
+  if (m && !m.done && m.game === 'x01' && X.inputMode(m) === 'darts' && S.screen === 'game' && !ui.modal && !inBulloff()) {
     const darts = parseDarts(text);
     ui.micHeard = darts.length ? `Gehört: ${darts.map((d) => (d.n === 0 ? '0' : label(d))).join(' · ')}` : `„${String(text).trim().slice(0, 30)}“`;
     for (const d of darts) {
@@ -1819,7 +1547,7 @@ function onVoice(text) {
   }
   const scores = parseScores(text);
   ui.micHeard = scores.length ? `Gehört: ${scores.map((v) => (v === 0 ? '0' : v)).join(' · ')}` : `„${String(text).trim().slice(0, 30)}“`;
-  if (!scores.length || S.screen !== 'game' || !m || m.done || m.game !== 'x01' || ui.modal || ui.vs || inBulloff()) return render();
+  if (!scores.length || S.screen !== 'game' || !m || m.done || m.game !== 'x01' || ui.modal || inBulloff()) return render();
   for (const v of scores) {
     const who = curThrowerOf(m);
     if (isBot(who) || notMyTurn() || m.done) break;
@@ -1846,75 +1574,9 @@ setInterval(() => {
   if (el) el.textContent = clock(BR.left(b));
 }, 1000);
 
-/* ---------------- Ausbullen: Finger halten, Lupe, loslassen setzt ---------------- */
-let drag = null;
-function boardPoint(svg, e) {
-  const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY;
-  const q = p.matrixTransform(svg.getScreenCTM().inverse());
-  const r = Math.hypot(q.x, q.y), k = r > MM.edge ? MM.edge / r : 1; // nicht außerhalb der Scheibe
-  return { x: q.x * k, y: q.y * k };
-}
-document.addEventListener('pointerdown', (e) => {
-  const svg = e.target.closest?.('#boBoard .realboard');
-  if (!svg || !inBulloff() || ui.boResult || ui.modal) return;
-  const bs = bullNext(S.current.bull);
-  if (bs === null || isBot(S.current.sides[bs][0])) return;
-  e.preventDefault();
-  drag = { svg, id: e.pointerId };
-  try { svg.setPointerCapture(e.pointerId); } catch (err) { /* */ }
-  const p = boardPoint(svg, e);
-  loupeShow(svg, p.x, p.y, e.clientX, e.clientY);
-});
-document.addEventListener('pointermove', (e) => {
-  if (!drag || e.pointerId !== drag.id) return;
-  e.preventDefault();
-  const p = boardPoint(drag.svg, e);
-  loupeShow(drag.svg, p.x, p.y, e.clientX, e.clientY);
-}, { passive: false });
-function endDrag(e, place) {
-  if (!drag || e.pointerId !== drag.id) return;
-  const p = boardPoint(drag.svg, e);
-  drag = null; loupeHide();
-  if (place) { ui.boPending = p; render(); }
-}
-document.addEventListener('pointerup', (e) => endDrag(e, true));
-document.addEventListener('pointercancel', (e) => endDrag(e, false));
-
-/* ---------------- Eingabe-Scheibe: halten → Lupe, loslassen setzt den Dart ---------------- */
-let aim = null;
-function aimPoint(svg, e) {
-  const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY;
-  const q = p.matrixTransform(svg.getScreenCTM().inverse());
-  const r = Math.hypot(q.x, q.y), k = r > AR.edge ? AR.edge / r : 1;
-  return { x: q.x * k, y: q.y * k };
-}
-document.addEventListener('pointerdown', (e) => {
-  const svg = e.target.closest?.('#dartBoard .aimboard');
-  if (!svg || ui.modal || ui.moment || fxRunning() || S.screen !== 'game') return;
-  e.preventDefault();
-  const p = aimPoint(svg, e);
-  aim = { svg, id: e.pointerId, p, cx: e.clientX, cy: e.clientY, shown: false };
-  try { svg.setPointerCapture(e.pointerId); } catch (err) { /* */ }
-  aimHover(svg, fieldAt(p.x, p.y));
-  // Lupe erst nach kurzem Halten – ein schneller Tipp setzt direkt
-  aim.timer = setTimeout(() => { if (aim) { aim.shown = true; aimLoupe(svg, aim.p.x, aim.p.y, aim.cx, aim.cy); } }, 140);
-});
-document.addEventListener('pointermove', (e) => {
-  if (!aim || e.pointerId !== aim.id) return;
-  e.preventDefault();
-  aim.p = aimPoint(aim.svg, e); aim.cx = e.clientX; aim.cy = e.clientY;
-  aimHover(aim.svg, fieldAt(aim.p.x, aim.p.y));
-  if (!aim.shown) { aim.shown = true; clearTimeout(aim.timer); }
-  aimLoupe(aim.svg, aim.p.x, aim.p.y, aim.cx, aim.cy);
-}, { passive: false });
-function aimEnd(e, place) {
-  if (!aim || e.pointerId !== aim.id) return;
-  const { p, svg, timer } = aim;
-  aim = null; clearTimeout(timer); aimLoupeHide(); aimHover(svg, null);
-  if (place) actions.aimDart(p.x, p.y);
-}
-document.addEventListener('pointerup', (e) => aimEnd(e, true));
-document.addEventListener('pointercancel', (e) => aimEnd(e, false));
+/* ---------------- Pointer-Gesten (ausgelagert in js/gestures.js) ---------------- */
+initGestures({ inBulloff, render, onAimDart: (x, y) => actions.aimDart(x, y), onSpotDone: spotDone });
+setStorageErrorHook((msg) => { toast(msg); render(); });
 
 /* ---------------- Start ---------------- */
 /* Einmaliger Neustart der Daten (Wunsch nach Update 3): alle Matches/Statistiken und alle Spieler außer dem
@@ -1934,37 +1596,38 @@ if (!S.cleanV) {
   S.demoSeeded = true; S.cleanV = 1;
   save();
 }
-seedDemo(S);   // Testdaten einmalig (Kennzeichen demo: true, in den Einstellungen entfernbar)
 setOnChange(() => render());
-if (S.screen === 'friend') S.screen = 'home';
-S.statsPeriod = 'all';
-S.statsSub = 'doubles'; // beim Start immer der mittlere Reiter (Doppel)
-S.tab = 'play'; // beim Öffnen der App immer im Reiter „Spielen“ (ein laufendes Spiel bleibt offen)
-render();
-initOnline({
-  render, toast, loggedIn: () => !!auth.user,
-  finished: () => finish(),
-  ended: (status) => {
-    const other = S.current?.online?.other || 'Dein Freund';
-    toast(status === 'declined' ? `${other} hat abgelehnt` : 'Das Online-Spiel wurde beendet');
-    S.current = null; S.screen = status === 'declined' ? 'setup' : 'home'; ui.vs = null; releaseWakeLock(); render();
-  },
-  updated: (prev, cur, started) => {
-    if (started) { requestWakeLock(); warmCalls(); showVs(cur); toast(`${cur.online.other} ist dabei – los geht's`); }
-  },
-});
-startOnlineLoops();
-// Link aus der Passwort-Mail: ?reset=TOKEN → Schritt „Neues Passwort“ (Token sofort aus der Adresszeile nehmen)
-{
-  const reset = new URLSearchParams(location.search).get('reset');
-  if (reset) { history.replaceState(null, '', location.pathname); ui.auth = { step: 'reset', token: reset, email: '' }; }
-}
-const bootP = bootAuth(); // setzt auth.user sofort aus dem gespeicherten Stand
-// Intro (Seide & Titan) beim Öffnen auf dem Reiter Play: voll beim ersten Mal, danach kurz; nicht überspringbar
-// Beim Öffnen immer auf Play (außer ein Spiel läuft gerade) – sonst blieb z. B. das Setup vom letzten Mal offen und das Intro fiel aus
-if (!(S.screen === 'game' && S.current && !S.current.done) && !ui.auth) { S.screen = 'home'; S.tab = 'play'; }
-const introOn = !!auth.user && S.screen === 'home' && S.tab === 'play' && !ui.auth && introMode().kind !== 'off';
-if (introOn) { introPrepare(); render(); requestAnimationFrame(() => runIntro()); }
+  if (S.screen === 'friend') S.screen = 'home';
+  S.statsPeriod = 'all';
+  S.statsSub = 'doubles'; // beim Start immer der mittlere Reiter (Doppel)
+  S.tab = 'play'; // beim Öffnen der App immer im Reiter „Spielen“ (ein laufendes Spiel bleibt offen)
+  initOnline({
+    render, toast, loggedIn: () => !!auth.user && !auth.user.demo,
+    finished: () => finish(),
+    ended: (status) => {
+      const other = S.current?.online?.other || 'Dein Freund';
+      toast(status === 'declined' ? `${other} hat abgelehnt` : 'Das Online-Spiel wurde beendet');
+      S.current = null; S.screen = status === 'declined' ? 'setup' : 'home'; releaseWakeLock(); render();
+    },
+    updated: (prev, cur, started) => {
+      if (started) { requestWakeLock(); warmCalls(); toast(`${cur.online.other} ist dabei – los geht's`); }
+    },
+  });
+  startOnlineLoops();
+  // Link aus der Passwort-Mail (?reset=TOKEN) oder Website-Demo (?demo=1) – Parameter sofort sauber aus der Adresszeile nehmen
+  let wantDemo = false;
+  {
+    const sp = new URLSearchParams(location.search);
+    const reset = sp.get('reset');
+    if (reset) { history.replaceState(null, '', location.pathname); ui.auth = { step: 'reset', token: reset, email: '' }; }
+    if (sp.get('demo') === '1') { wantDemo = true; history.replaceState(null, '', location.pathname); }
+  }
+  const bootP = wantDemo ? Promise.resolve() : bootAuth(); // setzt auth.user synchron (kein Login-Flackern); bei ?demo=1 direkt in die Demo!
+  if (!(S.screen === 'game' && S.current && !S.current.done) && !ui.auth) { S.screen = 'home'; S.tab = 'play'; }
+  if (wantDemo) actions.simUser();
+  const introOn = !wantDemo && !!auth.user && S.screen === 'home' && S.tab === 'play' && !ui.auth && introMode().kind !== 'off';
+  if (introOn) { introPrepare(); render(); requestAnimationFrame(() => runIntro()); }
+  else if (!wantDemo) render();
 // Zurück in die App nach ≥ 30 s im Hintergrund (Home-Screen-App wird oft nicht neu geladen) → Kurzversion erneut
 let hiddenAt = 0;
 document.addEventListener('visibilitychange', () => {
@@ -1974,7 +1637,7 @@ document.addEventListener('visibilitychange', () => {
   introPrepare(); render(); requestAnimationFrame(() => runIntro({ kind: 'short' }));
 });
 bootP.then(async () => {
-  if (!auth.user) return;
+  if (!auth.user || auth.user.demo) return;
   loadFriends(); loadCalls(auth.user.id); loadConfirms(); flushOutbox();
   // QR/Link vom Kamera-Gerät: ?join=CODE → als Steuer-Gerät verbinden
   const join = new URLSearchParams(location.search).get('join');
@@ -2012,7 +1675,7 @@ const splash = document.createElement('div');
 splash.className = 'splash';
 splash.innerHTML = crestLine({ size: 220 });
 // Startseite (nicht angemeldet): kein Vollbild-Splash – der Hero ist sofort sichtbar
-if (!introOn && auth.user) {
+if (!introOn && !wantDemo && auth.user) {
   document.body.appendChild(splash);
   setTimeout(() => { splash.classList.add('out'); setTimeout(() => splash.remove(), 500); }, 900);
 }
@@ -2029,7 +1692,7 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
     reloading = true; save(); flushSave(); location.reload();
   };
   navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadController) reloadWhenIdle(); });
-  navigator.serviceWorker.register('sw.js').then((r) => {
+  navigator.serviceWorker.register('/play/sw.js', { scope: '/play/' }).then((r) => {
     r.update().catch(() => {});
     document.addEventListener('visibilitychange', () => { if (!document.hidden) r.update().catch(() => {}); });
   }).catch(() => {});

@@ -1,4 +1,4 @@
-/* Verbindung zum Darts-Server (server/). Relative Pfade, damit die App auch unter einem Unterpfad läuft.
+/* Verbindung zum Darts-Server (server/). Root-absolute Pfade, damit die App unter /play/ immer /api/... erreicht.
    Fehler kommen als ApiError mit deutscher Meldung; status 0 = keine Verbindung. */
 
 export class ApiError extends Error {
@@ -12,7 +12,7 @@ export async function api(method, path, body) {
   if (apiGate.demo) throw new ApiError(0, 'demo', 'Im Demo-Modus nicht verfügbar – melde dich mit einem Konto an.');
   let res;
   try {
-    res = await fetch(path.replace(/^\/+/, ''), {
+    res = await fetch('/' + path.replace(/^\/+/, ''), {
       method,
       headers: body !== undefined ? { 'Content-Type': 'application/json' } : {},
       body: body !== undefined ? JSON.stringify(body) : undefined,

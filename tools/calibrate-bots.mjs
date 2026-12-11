@@ -8,8 +8,8 @@
 import { createMatch } from '../js/match.js';
 import * as X from '../js/x01.js';
 import { x01BotDart, rng } from '../js/botsim.js';
-import { isDoubleAttempt } from '../js/checkout.js';
-import { BOTS } from '../js/bots.js';
+import { isDoubleAttempt } from '../shared/checkout.js';
+import { BOTS } from '../shared/bots.js';
 
 /** Ziel-Doppelquote (Treffer pro Dart aufs Doppel) zu einem Average: Ø 40 → 15 %, Ø 60 → 24 %, Ø 100 → 42 %. */
 export const dblTarget = (avg) => 0.15 + (avg - 40) * 0.0045;

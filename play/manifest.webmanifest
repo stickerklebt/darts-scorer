@@ -1,0 +1,15 @@
+{
+  "name": "Dartvader",
+  "short_name": "Dartvader",
+  "id": "/play/",
+  "start_url": "/play/",
+  "scope": "/play/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#08080a",
+  "theme_color": "#08080a",
+  "icons": [
+    { "src": "/dartvader-180.png?v=t7", "sizes": "180x180", "type": "image/png" },
+    { "src": "/dartvader-512.png?v=t7", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

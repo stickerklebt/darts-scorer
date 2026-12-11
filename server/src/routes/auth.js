@@ -1,6 +1,7 @@
 /* Anmeldung: E-Mail oder Namen prüfen → Anmelden (Passwort) oder Registrieren (nur mit E-Mail: Passwort festlegen + eindeutiger Name). */
 import { randomUUID, randomBytes, createHash } from 'node:crypto';
 import { createMailer } from '../mail.js';
+import { passwordResetMail } from '../mail-templates.js';
 import { HttpError } from '../http.js';
 import { tx } from '../db.js';
 import { hashPassword, verifyPassword, needsRehash } from '../passwords.js';
@@ -32,18 +33,6 @@ export function authRoutes(r, { db, sessions, config, limits }) {
   const isName = (v) => typeof v === 'string' && !v.includes('@');
   const nameKey = (v) => String(v || '').trim().toLowerCase().slice(0, 40);
 
-  /** Schritt 1: Gibt es zu dieser E-Mail (bzw. diesem Namen) schon ein Konto? (→ Anmelden oder Registrieren) */
-  r.post('/api/auth/email', async (c) => {
-    limits.auth.hit(c.ip);
-    const v = (await c.json()).email;
-    if (isName(v)) {
-      if (!nameKey(v)) throw new HttpError(400, 'login_empty', 'Bitte E-Mail oder Namen eingeben.');
-      return { exists: !!q.byName.get(nameKey(v)), byName: true };
-    }
-    const email = normEmail(v);
-    return { exists: !!q.byEmail.get(email) };
-  }, { public: true });
-
   /** Live-Prüfung eines Namens beim Tippen (frei? gültig?). Eigener Name gilt als frei. */
   r.get('/api/auth/username', (c) => {
     limits.auth.hit(c.ip);
@@ -62,8 +51,8 @@ export function authRoutes(r, { db, sessions, config, limits }) {
     limits.auth.hit(c.ip);
     const b = await c.json();
     const email = normEmail(b.email);
-    const password = checkPassword(b.password, email);
     const { name, key } = checkUsername(b.username);
+    const password = checkPassword(b.password, email, name);
     if (q.byEmail.get(email)) throw new HttpError(409, 'email_taken', 'Zu dieser E-Mail gibt es schon ein Konto. Bitte anmelden.');
     if (q.byKey.get(key)) throw new HttpError(409, 'username_taken', `„${name}“ ist schon vergeben.`);
     const hash = await hashPassword(password, config.scryptLogN);
@@ -88,6 +77,7 @@ export function authRoutes(r, { db, sessions, config, limits }) {
     const email = byName ? nameKey(b.email) : normEmail(b.email); // bei Namen: der kleingeschriebene Name als Schlüssel
     const password = typeof b.password === 'string' ? b.password.slice(0, 256) : '';
     limits.login.hit(`${c.ip}|${email}`);
+    limits.loginAccount.hit(email);
     const u = byName ? q.byName.get(email) : q.byEmail.get(email);
     const ok = u ? await verifyPassword(password, u.pw_hash) : (await verifyPassword(password, await dummy), false);
     if (!ok) {
@@ -95,26 +85,33 @@ export function authRoutes(r, { db, sessions, config, limits }) {
       throw new HttpError(401, 'bad_credentials', byName ? 'Name oder Passwort ist falsch.' : 'E-Mail oder Passwort ist falsch.');
     }
     limits.login.reset(`${c.ip}|${email}`);
+    limits.loginAccount.reset(email);
     if (needsRehash(u.pw_hash, config.scryptLogN)) q.setHash.run(await hashPassword(password, config.scryptLogN), Date.now(), u.id);
     sessions.start(c.req, c.res, u.id);
     c.log.info('login', { u: u.id });
     return { user: publicUser(u) };
   }, { public: true });
 
-  /** Passwort vergessen: Mail mit Einmal-Link (1 h). Antwort immer gleich – verrät nicht, ob es das Konto gibt. */
+  /** Passwort vergessen: Mail mit Einmal-Link (1 h). Antwort immer gleich – kein 429-/Existenz-Orakel. */
   r.post('/api/auth/forgot', async (c) => {
     limits.auth.hit(c.ip);
     const v = (await c.json()).email;
-    const u = isName(v) ? q.byName.get(nameKey(v)) : q.byEmail.get(normEmail(v));
+    const u = isName(v) ? (nameKey(v) ? q.byName.get(nameKey(v)) : null) : q.byEmail.get(normEmail(v));
     if (u) {
-      limits.forgot.hit(u.id); // höchstens 3 Mails je Konto und Stunde
-      q.resetSweep.run(Date.now());
+      if (!limits.forgot.tryHit(u.id)) {
+        c.log.warn('forgot_rate_limited', { target: u.id });
+        return { ok: true };
+      }
       const token = randomBytes(32).toString('base64url'), now = Date.now();
-      q.resetIns.run(sha(token), u.id, now, now + config.resetMinutes * 60e3);
-      const link = `${config.publicUrl}/?reset=${token}`;
+      tx(db, () => {
+        q.resetSweep.run(now);
+        q.resetDelUser.run(u.id); // immer nur der neueste Reset-Link bleibt gültig
+        q.resetIns.run(sha(token), u.id, now, now + config.resetMinutes * 60e3);
+      });
+      const link = `${config.publicUrl}/play/?reset=${token}`;
+      const mail = passwordResetMail({ username: u.username, link, minutes: config.resetMinutes, publicUrl: config.publicUrl });
       try {
-        await sendMail({ to: u.email, subject: 'Dartvader: Passwort zurücksetzen',
-          text: `Hallo ${u.username},\n\nüber diesen Link legst du ein neues Passwort fest (gilt ${config.resetMinutes} Minuten, nur einmal):\n\n${link}\n\nDu hast das nicht angefordert? Dann ignoriere diese Mail einfach – dein Passwort bleibt, wie es ist.\n\nDartvader` });
+        await sendMail({ to: u.email, ...mail });
         c.log.info('password_reset_mail', { target: u.id });
       } catch (e) {
         c.log.error('password_reset_mail_failed', { target: u.id, err: e.message });
@@ -127,12 +124,13 @@ export function authRoutes(r, { db, sessions, config, limits }) {
   /** Neues Passwort über den Link aus der Mail: Link gilt einmal, alle Sitzungen enden, dieses Gerät ist danach angemeldet. */
   r.post('/api/auth/reset', async (c) => {
     limits.auth.hit(c.ip);
+    limits.reset.hit(c.ip);
     const b = await c.json();
     const token = typeof b.token === 'string' ? b.token.slice(0, 100) : '';
     const row = token ? q.resetGet.get(sha(token), Date.now()) : null;
     if (!row) throw new HttpError(400, 'reset_invalid', 'Der Link ist abgelaufen oder wurde schon benutzt. Fordere einfach einen neuen an.');
     const u = q.byId.get(row.user_id);
-    const password = checkPassword(b.password, u.email);
+    const password = checkPassword(b.password, u.email, u.username);
     const hash = await hashPassword(password, config.scryptLogN);
     tx(db, () => { q.setHash.run(hash, Date.now(), u.id); q.resetDelUser.run(u.id); q.endAll.run(u.id); });
     sessions.start(c.req, c.res, u.id);

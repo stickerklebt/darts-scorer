@@ -34,6 +34,14 @@ export const DICT = {
   'name@beispiel.de oder Name': 'name@example.com or name', 'Anmelden': 'Sign in', 'Konto anlegen': 'Create account', 'Moment …': 'One moment …',
   'Passwort speichern': 'Save password', 'Freunde finden dich darüber · ohne Leerzeichen': 'Friends find you by it · no spaces',
   'Die beiden Passwörter sind nicht gleich.': 'The two passwords do not match.', 'Neues Passwort gespeichert': 'New password saved',
+  'Passwort vergessen': 'Forgot password', 'Link senden': 'Send link',
+  'Gib deine E-Mail oder deinen Namen ein – wir schicken dir einen Einmal-Link.': 'Enter your email or name – we will send you a one-time link.',
+  'Falls es ein Konto zu dieser Angabe gibt, haben wir dir eine E-Mail geschickt. Über den Link darin legst du ein neues Passwort fest – er gilt eine Stunde.': 'If an account matches this input, we have sent you an email. Use the link inside to set a new password – it is valid for one hour.',
+  'Neu hier? Konto anlegen': 'New here? Create account', 'Schon ein Konto? Anmelden': 'Already have an account? Sign in',
+  'Registrieren': 'Sign up', 'Postfach prüfen': 'Check your inbox', 'Spielername': 'Username', 'Demo ansehen': 'Try demo', 'Startseite': 'Home',
+  'Falls ein Konto existiert, ist ein Einmal-Link unterwegs (60 Min. gültig).': 'If an account exists, a one-time link is on its way (valid for 60 min).',
+  'Passwort (mind. 8 Zeichen)': 'Password (at least 8 chars)', 'Neues Passwort (mind. 8 Zeichen)': 'New password (at least 8 chars)',
+  'Andere Geräte abmelden': 'Sign out other devices', 'Andere Geräte abgemeldet': 'Other devices signed out', 'Keine anderen Geräte angemeldet': 'No other devices signed in',
 
   // Play
   'Partyspiele': 'Party games', 'Partyspiel': 'Party game', 'Spiel fortsetzen': 'Resume game', 'Laufendes Spiel löschen': 'Delete running game',
@@ -60,7 +68,7 @@ export const DICT = {
   'Runden je Hälfte': 'Rounds per half', 'Scram spielt man mit genau zwei Seiten.': 'Scram is played by exactly two sides.', 'Tic Tac Toe spielt man mit genau zwei Seiten.': 'Tic Tac Toe is played by exactly two sides.',
   'Seitenwechsel – jetzt sind die Rollen getauscht': 'Switch – the roles are swapped now', 'Killer braucht mindestens zwei Seiten': 'Killer needs at least two sides', 'Treffer aufs Doppel?': 'Hits on the double?', 'Treffer der Reihe nach? (0 = ein Leben weg)': 'Hits in order? (0 = lose a life)',
   'Schläge (letzter Dart zählt)': 'Strokes (last dart counts)', 'Geschafft? Darts gebraucht': 'Checked? Darts needed', 'Nein': 'No', '1 · Doppel': '1 · Double', '2 · Triple': '2 · Treble',
-  '3 · Innen': '3 · Inner', '4 · Außen': '4 · Outer', '5 · Daneben': '5 · Miss', 'Löcher': 'Holes', 'Versuche': 'Attempts', 'Bestes': 'Best', 'Leben': 'Lives', 'Bot-Sprüche': 'Bot lines', 'Bots sagen ab und zu etwas im Spiel': 'Bots say something now and then', 'Blaubeere': 'Blueberry', 'Smaragd': 'Emerald', 'Amethyst': 'Amethyst', 'Kupfer': 'Copper', 'Türkis': 'Turquoise', 'Weiß': 'White', 'Bordeaux': 'Bordeaux', 'Freund · Gast · Bot': 'Friend · Guest · Bot', 'Spieler antippen zum Verschieben oder Entfernen': 'Tap a player to move or remove', 'Double In, Single Out, 301 …?': 'Double In, Single Out, 301 …?', 'Modus X01': 'X01 mode', 'Double In · Single Out · 101 – 1001': 'Double In · Single Out · 101 – 1001', 'Schön, dass du da bist.': 'Good to see you.', 'Neu hier? Einfach mit deiner E-Mail starten.': 'New here? Just start with your e-mail.', 'Erst mal reinschauen – Nutzer simulieren': 'Just look around – simulate a player', 'Design 1': 'Design 1', 'Design 2': 'Design 2', 'Design 3': 'Design 3', '1: Standard (Bordeaux) · 2: Blaubeere · 3: Hell (White Mode)': '1: standard (bordeaux) · 2: blueberry · 3: light (white mode)', 'Weniger': 'Less', 'Doppel gestellt': 'Double set up', 'Zuerst im Finish': 'First in the finish', 'Comeback': 'Comeback', 'Break': 'Break', 'Triple im Finish': 'Triple in the finish', 'Partyspiele mitzählen': 'Include party games', 'Noch keine X01-Partyspiele gespielt': 'No X01 party games played yet',
+  '3 · Innen': '3 · Inner', '4 · Außen': '4 · Outer', '5 · Daneben': '5 · Miss', 'Löcher': 'Holes', 'Versuche': 'Attempts', 'Bestes': 'Best', 'Leben': 'Lives', 'Bot-Sprüche': 'Bot lines', 'Bots sagen ab und zu etwas im Spiel': 'Bots say something now and then', 'Graphit': 'Graphite', 'Blaubeere': 'Blueberry', 'Smaragd': 'Emerald', 'Amethyst': 'Amethyst', 'Kupfer': 'Copper', 'Türkis': 'Turquoise', 'Weiß': 'White', 'Bordeaux': 'Bordeaux', 'Freund · Gast · Bot': 'Friend · Guest · Bot', 'Spieler antippen zum Verschieben oder Entfernen': 'Tap a player to move or remove', 'Double In, Single Out, 301 …?': 'Double In, Single Out, 301 …?', 'Modus X01': 'X01 mode', 'Double In · Single Out · 101 – 1001': 'Double In · Single Out · 101 – 1001', 'Schön, dass du da bist.': 'Good to see you.', 'Neu hier? Einfach mit deiner E-Mail starten.': 'New here? Just start with your e-mail.', 'Erst mal reinschauen – Nutzer simulieren': 'Just look around – simulate a player', 'Design 1': 'Design 1', 'Design 2': 'Design 2', 'Design 3': 'Design 3', '1: Standard (Bordeaux) · 2: Blaubeere · 3: Hell (White Mode)': '1: standard (bordeaux) · 2: blueberry · 3: light (white mode)', 'Weniger': 'Less', 'Doppel gestellt': 'Double set up', 'Zuerst im Finish': 'First in the finish', 'Comeback': 'Comeback', 'Break': 'Break', 'Triple im Finish': 'Triple in the finish', 'Partyspiele mitzählen': 'Include party games', 'Noch keine X01-Partyspiele gespielt': 'No X01 party games played yet',
   'X01-Varianten aus den Partyspielen (z. B. 301, Double In) zusätzlich zu 501': 'X01 variants from the party games (e.g. 301, Double In) in addition to 501', 'Antippen zum Umschalten': 'Tap to switch', 'Mikrofon': 'Microphone', 'Punkte ansagen statt tippen': 'Call scores instead of typing', 'an – Punkte ansagen': 'on – call your scores',
   'Darts per Kamera erkennen': 'Detect darts by camera', 'erkennt die Darts': 'detecting darts', 'An': 'On', 'Aus': 'Off', 'Mikrofon aus': 'Microphone off', 'Nutzer simulieren': 'Simulate a player', 'Zahlen selbst einsprechen': 'Record your own calls',
   'Ein Spieler mit einem Jahr Spielen und Ø 70 – so siehst du, was die App alles kann. Nur auf diesem Gerät, ohne Konto.': 'A player with a year of games and a 70 average – see everything the app can do. Only on this device, no account.',
@@ -429,11 +437,13 @@ export const DICT = {
   'Cricket, Shanghai, Killer, Fußball, Bob’s 27 und mehr – alles direkt spielbar.': 'Cricket, Shanghai, Killer, Football, Bob’s 27 and more – ready to play.',
   'Cricket in der Demo ansehen': 'See Cricket in the demo',
   'Freund hinzufügen …': 'Add friend …', 'In der Demo nicht verfügbar – melde dich an, um Freunde zu suchen.': 'Not available in the demo – sign in to search for friends.',
-  'Geschafft': 'Finished', 'Sieger:': 'Winner:', 'Zurück zum Turnier': 'Back to tournament',
+  'er Average': 'average', 'All Average': 'All averages', 'Sieger aus': 'Winner of', 'Dein Weg': 'Your path', 'Dein Match': 'Your match', 'Danach': 'Next', 'Ausgeschieden in': 'Knocked out in', 'Turnier läuft': 'Tournament in progress', 'Geschafft': 'Finished', 'Sieger:': 'Winner:', 'Zurück zum Turnier': 'Back to tournament',
 };
 
 /** Texte mit Zahlen/Namen */
 const PATTERNS = [
+  [/^(\d+)er Average$/, (m, n) => `${n} average`],
+  [/^(.+) · (\d+)er$/, (m, a, n) => `${tr(a)} · ${n} avg`],
   [/^Ø unter (\d+)$/, (m, n) => `Avg under ${n}`],
   [/^(\d+)\. Runde$/, (m, n) => `Round ${n}`],
   [/^Schritte auf die (\d+) \(Single 1 · Double 2 · Triple 3\)$/, (m, n) => `Steps on ${n} (single 1 · double 2 · treble 3)`],
@@ -494,10 +504,34 @@ function trSeg(seg) {
   return t === m[2].replace(/\s+/g, ' ') ? seg : m[1] + t + m[3];
 }
 
-/** Ganzes HTML übersetzen (nur wenn Englisch gewählt ist) */
+/** Direkte Übersetzung für Einzeltexte (z. B. Toasts / dynamische Meldungen) */
+export const t = (s, lang) => (lang === 'en' ? tr(s) : s);
+
+/** Ganzes HTML übersetzen (nur wenn Englisch gewählt ist). Elemente mit translate="no" (z. B. Nutzernamen) bleiben unberührt. */
 export function translate(html, lang) {
   if (lang !== 'en' || !html) return html;
-  return html
-    .replace(/>([^<>]+)</g, (all, txt) => `>${trSeg(txt)}<`)
-    .replace(/\b(placeholder|aria-label|title|data-t)="([^"]*)"/g, (all, a, v) => `${a}="${trSeg(v)}"`);
+  let out = '', depth = 0, i = 0;
+  const re = /<[^>]*>/g;
+  let m;
+  while ((m = re.exec(html))) {
+    const txt = html.slice(i, m.index);
+    if (txt) out += depth > 0 ? txt : trSeg(txt);
+    const tag = m[0];
+    const isClose = tag.startsWith('</');
+    const isVoid = tag.endsWith('/>') || /^<(?:area|base|br|col|embed|hr|img|input|link|meta|param|source|track|wbr|!|\?)\b/i.test(tag);
+    if (isClose) {
+      if (depth > 0) depth--;
+      out += tag;
+    } else {
+      const skip = /\btranslate="no"(?=[\s/>])/i.test(tag);
+      out += depth > 0 || skip ? tag : tag.replace(/\b(placeholder|aria-label|title|data-t)="([^"]*)"/g, (all, a, v) => `${a}="${trSeg(v)}"`);
+      if (!isVoid && (depth > 0 || skip)) depth++;
+    }
+    i = re.lastIndex;
+  }
+  if (i < html.length) {
+    const tail = html.slice(i);
+    out += depth > 0 ? tail : trSeg(tail);
+  }
+  return out;
 }

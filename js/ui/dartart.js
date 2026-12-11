@@ -1,7 +1,7 @@
 /* Dart zeichnen aus dem Steckbrief (js/dartspec.js): immer derselbe Stil – waagerecht, Flight links, gleiche Umrisslinie,
    gleicher Chrom-Glanz und Lichtstreif; übernommen werden nur die echten Merkmale (Längen, Barrel-Form, Rillen, Metall, Farben, Flight-Form).
    Ergebnis: SVG-Text, viewBox 600 × 90 wie der frühere Standard-Dart. */
-import { cleanSpec, DEFAULT_SPEC, FLIGHT_TPL } from '../dartspec.js';
+import { cleanSpec, DEFAULT_SPEC, FLIGHT_TPL } from '../../shared/dartspec.js';
 
 const X0 = 8, X1 = 592, SPAN = X1 - X0, CY = 45;
 const OUT = 'stroke="#eef0f3" stroke-opacity=".45" stroke-width="1.3" stroke-linejoin="round"';

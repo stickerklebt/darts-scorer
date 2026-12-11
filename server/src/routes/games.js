@@ -7,6 +7,7 @@ import { randomUUID } from 'node:crypto';
 import { HttpError, bad } from '../http.js';
 import { tx } from '../db.js';
 import { isId, isPlainObject } from '../validate.js';
+import { refreshFriendSummary } from '../friend-stats.js';
 
 const MAX_MATCH = 512 * 1024;
 const INVITE_TTL = 10 * 60e3;     // Einladungen verfallen nach 10 Minuten
@@ -170,6 +171,7 @@ export function gameRoutes(r, { db, limits }) {
       q.confirmDel.run(row.id);
       return next;
     });
+    refreshFriendSummary(db, c.user.id); // außerhalb der Schreibsperre
     c.log.info('confirm_accepted', { other: row.from_id, rev });
     return { ok: true, match: m };
   });

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
-import { generateDemo, seedDemo, removeDemo } from '../js/demo.js';
-import { overview, doubleAttempts, fullStats } from '../js/stats.js';
-import { val } from '../js/checkout.js';
+import { generateDemo, generateSimUser, seedDemo, removeDemo } from '../js/demo.js';
+import { overview, doubleAttempts, fullStats } from '../shared/stats.js';
+import { val } from '../shared/checkout.js';
 
 const NOW = Date.UTC(2026, 10, 16, 12);
 const demo = generateDemo({ mainId: 'me', now: NOW });
@@ -65,4 +65,16 @@ test('Testdaten: einmalig einfügen, gezielt entfernen (echte Daten bleiben)', (
   assert.deepEqual(S.matches.map((m) => m.id), ['real']);
   assert.deepEqual(S.profiles.map((p) => p.id), ['me']);
   assert.equal(seedDemo(S, NOW), false, 'nach dem Entfernen nicht wieder einfügen');
+});
+
+test('Demo-Spieler (generateSimUser): 180+ Matches mit Ø ~70, 180ern, High Finishes und Doppel-Spots', () => {
+  const matches = generateSimUser({ mainId: 'sim1', now: NOW });
+  assert.ok(matches.length >= 180);
+  const st = fullStats(matches, 'sim1', 'all', NOW);
+  assert.equal(st.matches, 180);
+  assert.ok(st.avg >= 62 && st.avg <= 78, `Demo-Ø unerwartet: ${st.avg}`);
+  assert.ok(st.counts.t180 > 0, 'Demo hat 180er');
+  assert.ok(st.highestCo >= 100, `Demo hat High Finish (${st.highestCo})`);
+  assert.ok(st.doubles.attempts > 300, 'Demo hat viele Doppelversuche');
+  assert.ok(st.favourite?.field, 'Demo hat Lieblingsdoppel');
 });

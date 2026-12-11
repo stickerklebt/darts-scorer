@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://dartvader.pro/de/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dartvader.pro/de/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dartvader.pro/en/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://dartvader.pro/nl/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dartvader.pro/"/>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://dartvader.pro/en/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dartvader.pro/de/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dartvader.pro/en/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://dartvader.pro/nl/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dartvader.pro/"/>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://dartvader.pro/nl/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dartvader.pro/de/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dartvader.pro/en/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://dartvader.pro/nl/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dartvader.pro/"/>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://dartvader.pro/play/</loc>
+    <priority>0.6</priority>
+  </url>
+</urlset>

@@ -1,6 +1,6 @@
 /* Mikrofon: Punktzahlen ansagen („37“, „hundertvierzig“, „Bust“, „nichts“, „null“). Spracherkennung des Browsers (Web Speech API,
    Deutsch, keine Bibliothek). Es zählen nur Zahlen 0–180 und die Wörter für „keine Punkte“ – alles andere wird ignoriert. */
-import { POSS } from './checkout.js';
+import { POSS } from '../shared/checkout.js';
 
 const ZERO = new Set(['bust', 'büst', 'bast', 'nichts', 'null', 'überworfen', 'ueberworfen', 'zero']);
 const UNITS = { ein: 1, eins: 1, eine: 1, zwei: 2, drei: 3, vier: 4, fünf: 5, fuenf: 5, sechs: 6, sieben: 7, acht: 8, neun: 9 };

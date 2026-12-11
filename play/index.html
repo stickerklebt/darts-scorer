@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Dartvader">
+<meta name="theme-color" content="#08080a">
+<link rel="canonical" href="https://dartvader.pro/play/">
+<link rel="manifest" href="/play/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/dartvader-180.png?v=t7">
+<link rel="icon" type="image/png" sizes="180x180" href="/dartvader-180.png?v=t7">
+<link rel="icon" href="/dartvader.svg?v=t7" type="image/svg+xml">
+<link rel="shortcut icon" href="/favicon.ico?v=t7">
+
+<link rel="preload" href="/fonts/league-gothic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/cinzel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/screens.css">
+<title>Dartvader – Spielen</title>
+<meta name="description" content="Dartvader Darts-Scorer im Browser: 501, Bots, Turniere, 30+ Partyspiele, Kamera-Wurferkennung und detaillierte Statistiken.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dartvader">
+<meta property="og:url" content="https://dartvader.pro/play/">
+<meta property="og:title" content="Dartvader – Spielen">
+<meta property="og:description" content="501, Bots, Turniere, 30+ Partyspiele, Kamera-Wurferkennung und Statistiken direkt im Browser.">
+<meta property="og:image" content="https://dartvader.pro/dartvader-512.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Dartvader – Spielen">
+<meta name="twitter:description" content="501, Bots, Turniere, 30+ Partyspiele und Statistiken direkt im Browser.">
+<meta name="twitter:image" content="https://dartvader.pro/dartvader-512.png">
+</head>
+<body>
+<div id="app"></div>
+<!-- Handgemacht: Filter für gezeichnete Linien (Feder wackelt leicht) und gedruckte Schrift (Bleisatz-Rauheit) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="rough"><feOffset dx="0" dy="0"/></filter>
+  <filter id="rough-s"><feOffset dx="0" dy="0"/></filter>
+  <filter id="ink"><feOffset dx="0" dy="0"/></filter>
+</svg>
+<script src="/js/errlog.js"></script>
+<script type="module" src="/js/main.js"></script>
+<script src="/js/filehint.js"></script>
+</body>
+</html>

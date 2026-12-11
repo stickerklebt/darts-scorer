@@ -333,7 +333,7 @@ export function stylize(st) {
 }
 
 /* ---------- Im Browser: Foto → fertiges PNG (data-URL) ---------- */
-import { features, flightTexture, cleanSpec, matchFlight } from './dartspec.js';
+import { features, flightTexture, cleanSpec, matchFlight } from '../shared/dartspec.js';
 import { apiGate } from './api.js';
 
 /** Foto → Dart-Steckbrief (Merkmale, kein Bild). Jeder Versuch geht mit Foto + Zwischenergebnissen ans Scan-Protokoll (Server). */
@@ -405,7 +405,7 @@ async function reportScan(file, cv, meta) {
   try {
     const blob = cv ? await new Promise((ok) => cv.toBlob(ok, 'image/jpeg', 0.9)) : file;
     if (!blob) return;
-    await fetch('api/dartscan', { method: 'POST', credentials: 'same-origin', body: blob,
+    await fetch('/api/dartscan', { method: 'POST', credentials: 'same-origin', body: blob,
       headers: { 'Content-Type': blob.type || 'image/jpeg', 'X-Scan-Meta': encodeURIComponent(JSON.stringify(meta)) } });
   } catch { /* Protokoll ist nur Beiwerk */ }
 }
