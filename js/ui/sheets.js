@@ -55,14 +55,22 @@ export function sheetView() {
   let inner = '';
   if (md.type === 'micDenied') {
     // Safari/Chrome haben die Spracherkennung abgelehnt → erklären und nochmal fragen (der Knopf startet direkt aus dem Tipp)
-    const siri = md.why === 'nosiri';
-    inner = `<h3>${siri ? 'Diktieren ist aus' : 'Mikrofon blockiert'}</h3>
-      <p>${siri ? 'Das iPhone erlaubt die Spracherkennung nur mit eingeschaltetem Diktieren.' : 'Der Browser hat das Mikrofon für diese Seite gerade abgelehnt.'}</p>
-      <div class="slist mic-help">${siri
-        ? '<div class="srow"><span class="lbl">iPhone-Einstellungen › Allgemein › Tastatur<small>„Diktierfunktion“ einschalten, dann hier nochmal versuchen</small></span></div>'
-        : `<div class="srow"><span class="lbl">Safari: „aA“ in der Adressleiste<small>Website-Einstellungen › Mikrofon › Erlauben</small></span></div>
-          <div class="srow"><span class="lbl">Oder: iPhone-Einstellungen › Apps › Safari<small>Mikrofon › Fragen oder Erlauben</small></span></div>
-          <div class="srow"><span class="lbl">Chrome: Schloss links neben der Adresse<small>Mikrofon › Zulassen</small></span></div>`}</div>
+    const row = (t, d) => `<div class="srow"><span class="lbl">${t}<small>${d}</small></span></div>`;
+    const [title, text, rows] = {
+      nosiri: ['Spracherkennung nicht verfügbar', 'Das iPhone stellt die Spracherkennung gerade nicht bereit.', [
+        ['iPhone-Einstellungen › Allgemein › Tastatur', '„Diktierfunktion“ einschalten – schon an? Einmal aus und wieder an'],
+        ['Internetverbindung prüfen', 'Ohne Internet ist die Spracherkennung oft nicht verfügbar']]],
+      noperm: ['Safari darf nicht zuhören', 'Das iPhone erlaubt Safari die Spracherkennung nicht.', [
+        ['iPhone-Einstellungen › Datenschutz &amp; Sicherheit', 'Spracherkennung › Safari einschalten'],
+        ['Oder: iPhone-Einstellungen › Bildschirmzeit', 'Beschränkungen › Siri &amp; Diktieren erlauben']]],
+    }[md.why] || ['Mikrofon blockiert', 'Der Browser hat das Mikrofon für diese Seite gerade abgelehnt.', [
+      ['Safari: „aA“ in der Adressleiste', 'Website-Einstellungen › Mikrofon › Erlauben'],
+      ['Oder: iPhone-Einstellungen › Apps › Safari', 'Mikrofon › Fragen oder Erlauben'],
+      ['Chrome: Schloss links neben der Adresse', 'Mikrofon › Zulassen']]];
+    inner = `<h3>${title}</h3>
+      <p>${text}</p>
+      <div class="slist mic-help">${rows.map(([t, d]) => row(t, d)).join('')}</div>
+      ${md.err ? `<p class="mic-err">${esc(md.err)}</p>` : ''}
       <div class="sbtns"><button class="btn line" data-act="closeModal">Schließen</button><button class="btn red" data-act="mic">Nochmal fragen</button></div>`;
   } else if (md.type === 'gear') {
     const o = m.opts;

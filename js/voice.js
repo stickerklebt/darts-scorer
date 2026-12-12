@@ -43,10 +43,11 @@ export function parseScores(text) {
    - „not-allowed“ bei einem automatischen Neustart = nicht blockiert → still noch zweimal versuchen, sonst 'paused' (ein Tipp hört weiter zu).
    - „service-not-allowed“ heißt NICHT sicher „Diktieren aus“: Safari meldet es auch, wenn der Dienst kurz oder für diese Sprache nicht
      verfügbar ist. Beim automatischen Neustart → wie „not-allowed“ behandeln; nach einem Tipp → nochmal in der Sprache des Geräts
-     (`voiceLangs`) versuchen, erst wenn alle scheitern 'nosiri'.
+     (`voiceLangs`) versuchen, erst wenn alle scheitern 'nosiri'. WebKit unterscheidet nur im Text (`e.message`): „… permission check has
+     failed“ = Safari darf die Spracherkennung nicht nutzen ('noperm', andere Sprache hilft nicht), „… is not available“ = Dienst fehlt.
    - Seite im Hintergrund → nichts versuchen, beim Zurückkommen neu starten. */
 let rec = null, want = false, running = false, byUser = false, fails = 0, retryT = 0, onText = () => {}, onState = () => {};
-let state = 'off', langI = 0, nextLang = false;
+let state = 'off', langI = 0, nextLang = false, why = '';
 /** Sprachen der Erkennung: Deutsch zuerst, dann die Gerätesprachen (nur Deutsch/Englisch – andere versteht die Auswertung nicht) */
 export function voiceLangs(nav = globalThis.navigator) {
   const own = nav?.languages?.length ? nav.languages : [nav?.language];
@@ -54,8 +55,10 @@ export function voiceLangs(nav = globalThis.navigator) {
 }
 export const voiceSupported = () => !!(window.SpeechRecognition || window.webkitSpeechRecognition);
 export const voiceOn = () => want;
-/** 'off' · 'on' (hört zu) · 'speech' (hört gerade Sprache) · 'paused' (Tipp nötig) · 'denied' · 'nosiri' (Diktieren aus) */
+/** 'off' · 'on' (hört zu) · 'speech' (hört gerade Sprache) · 'paused' (Tipp nötig) · 'denied' · 'nosiri' (Dienst nicht verfügbar) · 'noperm' (Safari ohne Erlaubnis) */
 export const voiceState = () => state;
+/** Wortlaut des letzten Fehlers (für Fenster und Server-Log), z. B. „service-not-allowed · … · de-DE“ */
+export const voiceError = () => why;
 const set = (st) => { if (st === state) return; state = st; onState(st); };
 
 function build(SR) {
@@ -81,9 +84,11 @@ function build(SR) {
   };
   r.onerror = (e) => {
     const err = e.error;
+    if (/not-allowed/.test(err)) why = [err, e.message, r.lang].filter(Boolean).join(' · ');
     if (err === 'service-not-allowed') {
       if (!want) return;
       if (!byUser) { fails++; return; }                      // automatischer Neustart: kein Alarm, onend versucht es nochmal bzw. pausiert
+      if (/permission/i.test(e.message || '')) { want = false; set('noperm'); return; }
       const langs = voiceLangs();
       if (langI + 1 < langs.length) { r.lang = langs[++langI]; nextLang = true; return; } // onend startet gleich in dieser Sprache
       langI = 0; r.lang = langs[0];                          // „Nochmal fragen“ probiert wieder alle
@@ -98,7 +103,7 @@ function build(SR) {
   r.onend = () => {
     running = false;
     timers.forEach(clearTimeout); timers = new Map();
-    if (!want) { if (state !== 'denied' && state !== 'nosiri') set('off'); return; } // „blockiert“ bleibt stehen (Fenster fragt nach)
+    if (!want) { if (!['denied', 'nosiri', 'noperm'].includes(state)) set('off'); return; } // „blockiert“ bleibt stehen (Fenster fragt nach)
     if (state === 'speech') set('on');
     clearTimeout(retryT);
     if (document.hidden) return;                    // beim Zurückkommen (visibilitychange) neu starten

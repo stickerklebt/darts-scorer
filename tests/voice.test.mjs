@@ -45,7 +45,7 @@ class FakeSR {
     this.starts++;
     const err = FakeSR.failNext.shift();
     queueMicrotask(() => {
-      if (err) { this.onerror?.({ error: err }); this.onend?.(); return; }
+      if (err) { this.onerror?.(typeof err === 'string' ? { error: err } : err); this.onend?.(); return; }
       this.onstart?.();
     });
   }
@@ -135,4 +135,18 @@ test('Mikrofon: Deutsch nicht verfügbar → Sprache des Geräts, ohne Fenster',
     assert.equal(FakeSR.all[0].lang, 'en-GB');
     assert.ok(!states.includes('nosiri'));
   } finally { V.stopVoice(); if (old) Object.defineProperty(globalThis, 'navigator', old); else delete globalThis.navigator; }
+});
+
+test('Mikrofon: Safari ohne Erlaubnis zur Spracherkennung → „noperm“ sofort, mit Wortlaut', async () => {
+  const V = await freshVoice();
+  FakeSR.failNext = [{ error: 'service-not-allowed', message: 'Speech recognition service permission check has failed' }];
+  V.startVoice({ text() {}, state() {} });
+  await tick(20);
+  assert.equal(V.voiceState(), 'noperm');
+  assert.equal(FakeSR.all[0].starts, 1);
+  assert.match(V.voiceError(), /permission check has failed · de-DE/);
+  V.startVoice({ text() {}, state() {} }); // Erlaubnis erteilt, „Nochmal fragen“
+  await tick(5);
+  assert.equal(V.voiceState(), 'on');
+  V.stopVoice();
 });

@@ -13,7 +13,7 @@ import { link, onLink, joinAsController, disconnect as camUnlink, resumeLink, se
 import { openRemoteSetup, setupMessage, openStation, closeStation, stationMessage, stationMode, stationTakeout, stationLinkChanged, stationDebug, camReady, fuseThrowsLazy } from './cam-lazy.js';
 import { labelOf } from './board-geometry.js';
 import { camFrame, paintCamViews, keepPreview, camBigView } from './ui/camview.js';
-import { parseScores, parseDarts, startVoice, stopVoice, voiceOn, voiceState, voiceSupported } from './voice.js';
+import { parseScores, parseDarts, startVoice, stopVoice, voiceOn, voiceState, voiceError, voiceSupported } from './voice.js';
 import { createMatch } from './match.js';
 import * as X from './x01.js';
 import * as G from './party.js';
@@ -1607,7 +1607,10 @@ document.addEventListener('click', (e) => {
 /* ---------------- Mikrofon: angesagte Punktzahlen eintragen ---------------- */
 /** Zustand der Spracherkennung: blockiert → Fenster mit „Nochmal fragen“ (statt nur einer Meldung), sonst nur neu zeichnen */
 function onVoiceState(st) {
-  if ((st === 'denied' || st === 'nosiri') && S.screen === 'game') { ui.micHeard = ''; ui.modal = { type: 'micDenied', why: st }; }
+  if (['denied', 'nosiri', 'noperm'].includes(st)) {
+    window.__reportError?.('voice', `${st}: ${voiceError()}`); // ins Server-Log: sonst ist die Ursache auf fremden Geräten nicht zu sehen
+    if (S.screen === 'game') { ui.micHeard = ''; ui.modal = { type: 'micDenied', why: st, err: voiceError() }; }
+  }
   render();
 }
 function onVoice(text) {
