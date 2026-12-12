@@ -5580,7 +5580,7 @@ html.theme-light .dp-prev { filter: invert(1) hue-rotate(180deg); } /* Vorschau 
 .mic-heard.paused { border-color: rgba(206,210,216,.45); box-shadow: none; }
 .mic-heard.paused::before { background: #c8ccd0; box-shadow: none; }
 .mic-help .srow { cursor: default; }
-.mic-err { margin: 10px 0 0; font: 400 11px/1.4 -apple-system, system-ui, sans-serif; opacity: .5; overflow-wrap: anywhere; }
+.sheet p.mic-err { margin: 10px 0 0; font: 400 11px/1.4 -apple-system, system-ui, sans-serif; opacity: .5; overflow-wrap: anywhere; }
 /* Bewegung bleibt auch bei „Bewegung aus“ – sie zeigt einen Zustand (hört zu), keine Deko; nur reduced-motion macht sie ruhig */
 @media (prefers-reduced-motion: reduce) { .game .gbar-r .mic-sq .mic-wave, .mic-heard::before, .game .gbar-r .mic-sq::before { animation: none !important; } }
 /* Handy: „Ich höre zu …“ / „Gehört: …“ oben im Eingabefeld statt als schwebende Pille über den Namen */
