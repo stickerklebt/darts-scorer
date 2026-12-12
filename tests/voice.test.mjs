@@ -99,8 +99,40 @@ test('Mikrofon: direkt nach dem Tipp abgelehnt → „denied“ (App fragt nach)
   assert.equal(V.voiceState(), 'denied');
   assert.ok(!V.voiceOn());
   V = await freshVoice();
-  FakeSR.failNext = ['service-not-allowed'];
+  FakeSR.failNext = V.voiceLangs().map(() => 'service-not-allowed'); // in jeder Sprache abgelehnt
   V.startVoice({ text() {}, state() {} });
   await tick(5);
   assert.equal(V.voiceState(), 'nosiri');
+});
+
+test('Mikrofon: „service-not-allowed“ beim automatischen Neustart → kein „Diktieren ist aus“, sondern Wiederholen', async () => {
+  const V = await freshVoice(); const states = [];
+  V.startVoice({ text() {}, state: (s) => states.push(s) });
+  await tick(5);
+  FakeSR.failNext = ['service-not-allowed'];
+  FakeSR.all[0].end();
+  await tick(1200);
+  assert.equal(V.voiceState(), 'on');
+  FakeSR.failNext = ['service-not-allowed', 'service-not-allowed', 'service-not-allowed'];
+  FakeSR.all[0].end();
+  await tick(2500);
+  assert.equal(V.voiceState(), 'paused');
+  assert.ok(!states.includes('nosiri'));
+  V.stopVoice();
+});
+
+test('Mikrofon: Deutsch nicht verfügbar → Sprache des Geräts, ohne Fenster', async () => {
+  const V = await freshVoice(); const states = [];
+  assert.deepEqual(V.voiceLangs({ languages: ['en-GB', 'fr-FR', 'de-DE'] }), ['de-DE', 'en-GB']);
+  assert.deepEqual(V.voiceLangs({ language: 'fr-FR' }), ['de-DE']);
+  const old = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
+  Object.defineProperty(globalThis, 'navigator', { value: { languages: ['en-GB'] }, configurable: true });
+  try {
+    FakeSR.failNext = ['service-not-allowed'];
+    V.startVoice({ text() {}, state: (s) => states.push(s) });
+    await tick(20);
+    assert.equal(V.voiceState(), 'on');
+    assert.equal(FakeSR.all[0].lang, 'en-GB');
+    assert.ok(!states.includes('nosiri'));
+  } finally { V.stopVoice(); if (old) Object.defineProperty(globalThis, 'navigator', old); else delete globalThis.navigator; }
 });

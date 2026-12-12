@@ -41,9 +41,17 @@ export function parseScores(text) {
    ein Neustart ohne Fingertipp kann dort mit „not-allowed“ scheitern, obwohl das Mikrofon erlaubt ist. Darum:
    - „not-allowed“ direkt nach einem Tipp auf das Mikrofon = wirklich blockiert → Zustand 'denied' (App fragt nach, Knopf „Nochmal fragen“).
    - „not-allowed“ bei einem automatischen Neustart = nicht blockiert → still noch zweimal versuchen, sonst 'paused' (ein Tipp hört weiter zu).
+   - „service-not-allowed“ heißt NICHT sicher „Diktieren aus“: Safari meldet es auch, wenn der Dienst kurz oder für diese Sprache nicht
+     verfügbar ist. Beim automatischen Neustart → wie „not-allowed“ behandeln; nach einem Tipp → nochmal in der Sprache des Geräts
+     (`voiceLangs`) versuchen, erst wenn alle scheitern 'nosiri'.
    - Seite im Hintergrund → nichts versuchen, beim Zurückkommen neu starten. */
 let rec = null, want = false, running = false, byUser = false, fails = 0, retryT = 0, onText = () => {}, onState = () => {};
-let state = 'off';
+let state = 'off', langI = 0, nextLang = false;
+/** Sprachen der Erkennung: Deutsch zuerst, dann die Gerätesprachen (nur Deutsch/Englisch – andere versteht die Auswertung nicht) */
+export function voiceLangs(nav = globalThis.navigator) {
+  const own = nav?.languages?.length ? nav.languages : [nav?.language];
+  return [...new Set(['de-DE', ...own.filter((l) => /^(de|en)\b/i.test(l || ''))])];
+}
 export const voiceSupported = () => !!(window.SpeechRecognition || window.webkitSpeechRecognition);
 export const voiceOn = () => want;
 /** 'off' · 'on' (hört zu) · 'speech' (hört gerade Sprache) · 'paused' (Tipp nötig) · 'denied' · 'nosiri' (Diktieren aus) */
@@ -52,7 +60,7 @@ const set = (st) => { if (st === state) return; state = st; onState(st); };
 
 function build(SR) {
   const r = new SR();
-  r.lang = 'de-DE'; r.continuous = true; r.interimResults = true; r.maxAlternatives = 1;
+  r.lang = voiceLangs()[langI] || 'de-DE'; r.continuous = true; r.interimResults = true; r.maxAlternatives = 1;
   // Sofort eintragen: eine Zahl zählt, sobald sie 0,7 s unverändert erkannt wird (nicht erst nach einer langen Pause).
   // Jedes Ergebnis wird nur einmal verarbeitet – auch wenn das Endergebnis später noch einmal kommt. Pro Sitzung neu (Index fängt bei 0 an).
   let done = new Set(), timers = new Map();
@@ -73,7 +81,14 @@ function build(SR) {
   };
   r.onerror = (e) => {
     const err = e.error;
-    if (err === 'service-not-allowed') { want = false; set('nosiri'); return; }
+    if (err === 'service-not-allowed') {
+      if (!want) return;
+      if (!byUser) { fails++; return; }                      // automatischer Neustart: kein Alarm, onend versucht es nochmal bzw. pausiert
+      const langs = voiceLangs();
+      if (langI + 1 < langs.length) { r.lang = langs[++langI]; nextLang = true; return; } // onend startet gleich in dieser Sprache
+      langI = 0; r.lang = langs[0];                          // „Nochmal fragen“ probiert wieder alle
+      want = false; set('nosiri'); return;
+    }
     if (err === 'not-allowed') {
       if (byUser) { want = false; set('denied'); return; }  // direkt nach dem Tipp: wirklich blockiert
       fails++;                                               // automatischer Neustart: Safari will einen Tipp – noch kurz probieren
@@ -87,6 +102,7 @@ function build(SR) {
     if (state === 'speech') set('on');
     clearTimeout(retryT);
     if (document.hidden) return;                    // beim Zurückkommen (visibilitychange) neu starten
+    if (nextLang) { nextLang = false; kick(true); return; } // gehört noch zum Tipp
     if (fails >= 3) { set('paused'); return; }      // Safari lässt ohne Tipp nicht mehr zu → ein Tipp reicht
     retryT = setTimeout(() => kick(false), fails ? 600 * fails : 250);
   };
@@ -113,7 +129,7 @@ export function startVoice({ text, state: st }) {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!SR) return false;
   onText = text; if (st) onState = st;
-  want = true;
+  want = true; nextLang = false;
   if (!rec) rec = build(SR);
   if (running) { set('on'); return true; }
   set('on');
