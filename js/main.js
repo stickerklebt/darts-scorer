@@ -39,7 +39,7 @@ import { cleanSpec, MAX_RINGS } from '../shared/dartspec.js';
 import { setupView } from './ui/setup.js';
 import { gameView } from './ui/game.js';
 import { resultView } from './ui/result.js';
-import { isBot, bot, BOTS, registerTourneyBot } from '../shared/bots.js';
+import { isBot, bot, BOTS, registerTourneyBot, dartbotLevel, dartbotId } from '../shared/bots.js';
 import { dartEngine, TWO_SIDES, MIN_TWO } from './engines.js';
 import { probeBotImages } from './ui/avatar.js';
 import { sheetView } from './ui/sheets.js';
@@ -566,6 +566,22 @@ document.addEventListener('input', (e) => {
     let n = 0;
     document.querySelectorAll('.pb-grid .pbg-i').forEach((r) => { const ok = r.dataset.name.includes(q); r.hidden = !ok; if (ok) n++; });
     const nr = document.querySelector('.pbg-none'); if (nr) nr.hidden = n > 0;
+  }
+  if (e.target.id === 'botLvSlider') {
+    const b = dartbotLevel(e.target.value);
+    ui.botLv = b.lv; S.prefs.botLv = b.lv;
+    e.target.style.setProperty('--pct', `${(((b.lv - 1) / 19) * 100).toFixed(2)}%`);
+    const badge = $('#botLvBadge');
+    if (badge) {
+      badge.classList.toggle('max', b.lv === 20);
+      badge.innerHTML = b.lv === 20
+        ? 'Lv. <svg class="db-max-ic" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2.5c-4.9 0-8.5 3.6-8.5 8.2 0 3.7 2.4 7.3 5.7 9.6.8.5 1.8.8 2.8.8s2-.3 2.8-.8c3.3-2.3 5.7-5.9 5.7-9.6 0-4.6-3.6-8.2-8.5-8.2zM6.8 11.2l3.8 1.5c-.5 1.2-1.8 1.7-3 1.2-1-.4-1.5-1.6-.8-2.7zm10.4 0c.7 1.1.2 2.3-.8 2.7-1.2.5-2.5 0-3-1.2l3.8-1.5zM9.2 16.6h5.6c-.7 1-1.7 1.6-2.8 1.6s-2.1-.6-2.8-1.6z"/></svg>'
+        : `Lv. ${b.lv}`;
+    }
+    const hv = $('#botHitVal'); if (hv) hv.textContent = `${b.hitMin}–${b.hitMax}%`;
+    const hb = $('#botHitBar'); if (hb) { hb.style.left = `${b.hitMin}%`; hb.style.width = `${b.hitMax - b.hitMin}%`; }
+    const mv = $('#botMprVal'); if (mv) mv.textContent = `${b.mprMin.toFixed(1).replace('.', ',')}–${b.mprMax.toFixed(1).replace('.', ',')}`;
+    const av = $('#botAvgVal'); if (av) av.textContent = `Ø ${b.avg}`;
   }
   if (e.target.id === 'pSearch') {
     const q = e.target.value.trim().toLowerCase();
@@ -1119,6 +1135,21 @@ const actions = {
     render();
   },
   addProfile(el) { if (ui.modal?.type === 'addPlayer') ui.modal = null; addToLineup(el.dataset.v); },
+  addDartBot() {
+    const lv = dartbotLevel(ui.botLv || S.prefs.botLv || 5).lv;
+    S.prefs.botLv = lv; ui.botLv = lv;
+    const id = dartbotId(lv);
+    const cur = S.lineup.find((e) => isBot(e.id));
+    if (ui.modal?.type === 'addPlayer') ui.modal = null;
+    if (cur) { cur.id = id; save(); render(); }
+    else addToLineup(id);
+  },
+  editBot(el) {
+    const entry = S.lineup[Number(el.dataset.v)];
+    ui.botLv = bot(entry?.id)?.lv || S.prefs.botLv || 5;
+    ui.addTab = 'bot'; ui.addFriend = null; ui.modal = { type: 'addPlayer' };
+    render();
+  },
   // Spieler antippen → Hoch/Entfernen ein-/ausblenden
   prowSel(el) { const i = Number(el.dataset.v); ui.prowSel = ui.prowSel === i ? null : i; render(); },
   pdel(el) { S.lineup.splice(Number(el.dataset.v), 1); ui.prowSel = null; render(); },

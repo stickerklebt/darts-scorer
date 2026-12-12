@@ -222,15 +222,18 @@ export function gameView() {
       const turns = m.turns.filter((t) => t.s === s), last = turns[turns.length - 1];
       const next = throwerOf(m, s, turns.length);
       const closed = C.targetsOf(m).filter((t) => st.marks[s][t] >= 3).length;
+      const mpr = ckMpr(m, s);
       return {
-        name: nameOf(next), team: isTeam(side) ? teamLine(side, next) : '', starter: s === m.first, right: '', rowInfo: `Zu <b>${closed}/${NT}</b>`, extra: botBox(m, s, next),
+        name: nameOf(next), team: isTeam(side) ? teamLine(side, next) : '', starter: s === m.first,
+        right: `<span class="ck-cl-badge" title="Geschlossene Felder">${s === cur ? '<i class="ck-act-dot"></i>' : ''}<b>${closed}/${NT}</b></span>`,
+        rowInfo: `Zu <b>${closed}/${NT}</b> · MPR <b>${fmt(mpr, 2)}</b>`, extra: botBox(m, s, next),
         big: pts ? st.pts[s] : `${closed}<small style="font-size:.4em;color:var(--muted)">/${NT}</small>`,
-        stats: [['Zu', `${closed}/${NT}`], ['Letzte', last ? (pts ? last.v : `${last.marks}×`) : '–'], ['Treffer', st.hits[s]]],
+        stats: [['Avg. MPR', fmt(mpr, 2)]],
       };
     });
     board = scoreboard(items, cur, swap && !isBot(thrower));
     hint = showWho(m) ? `<div class="ticker"><span class="tk-w">${esc(whoText(m, cur, thrower))}</span></div>` : '';
-    pad = ckBoard(m, st, cur, isBot(thrower)); // auch wenn der Bot wirft: Tafel bleibt (gesperrt), kein großes Dartboard
+    pad = ckBoard(m, st, cur, isBot(thrower)) + ckPcPad(m, st, cur, thrower, isBot(thrower)); // Mobil: klassische Tafel, PC/iPad: Eingabe-Spalte
   } else if (m.game === 'killer') {
     cur = K.curSide(m); thrower = K.curThrower(m);
     const st = K.state(m);
@@ -358,6 +361,7 @@ export function gameView() {
       ${mineLast ? `<button class="btn line ot-undo" data-act="undo">${icon('undo', 2.4, 18)} Meine letzte Aufnahme zurücknehmen</button>` : ''}</div>`;
   }
   const botTurn = isBot(thrower);
+  const ckTable = C.isCk(m) ? ckPcTable(m, C.state(m), cur) : '';
   return `<div class="game ${isBoard ? 'boardmode' : ''} ${C.isCk(m) ? 'cricket' : ''} ${botTurn ? 'botturn' : ''}" style="${pcVars(cur)}">
     <div class="turnbar ${swap ? 'swap' : ''}"></div>
     ${m.game === 'x01' && voiceOn() ? `<div class="mic-heard ${voiceState() === 'paused' ? 'paused' : ''}">${voiceState() === 'paused' ? 'Pausiert – Mikrofon antippen' : esc(ui.micHeard || 'Ich höre zu …')}</div>` : ''}
@@ -366,7 +370,7 @@ export function gameView() {
       <div class="gtitle one gtap">${m.game === 'x01' ? '' : `<b>${title}</b>`}</div>
       <div class="gbar-r">${m.game === 'x01' ? micBtn() : ''}<button class="sq gear-sq" data-act="gear" aria-label="Einstellungen">${icon('gear', 1.8)}</button></div>
     </header>
-    <div class="gmain"><div class="gleft">${board}${ui.camPadOn ? `<div class="cam-under">${camThumb()}</div>` : ''}${hint}</div><div class="pad ${isBoard ? 'board' : ''}">${ui.camPadOn ? '' : camBar(m, thrower)}${pad}</div></div>
+    <div class="gmain"><div class="gleft">${board}${ui.camPadOn ? `<div class="cam-under">${camThumb()}</div>` : ''}${hint}</div><div class="pad ${isBoard ? 'board' : ''}">${ui.camPadOn ? '' : camBar(m, thrower)}${pad}</div>${ckTable}</div>
   </div>`;
 }
 
@@ -520,8 +524,8 @@ const ckMark = (k) => {
     ? `<path class="ring" d="${CK_RING}"/><path class="ring2" d="M12 4.3 C16.6 4.2 19.8 7.7 19.6 12.2 C19.4 16.7 15.9 19.8 11.7 19.6 C7.3 19.4 4.4 16 4.5 11.7 C4.6 7.6 7.6 4.5 11.4 4.3"/><g class="x" transform="translate(12 12) scale(.6) translate(-12 -12)">${cross}</g>`
     : `<g class="x">${cross}</g>`}</svg>`;
 };
-/** Zahl mit kleinen Ringen drum herum: 1 Ring = Single, 2 = Double, 3 = Triple (Bull: 1 = 25, 2 = Bull) */
-const ringed = (txt, k) => `<span class="ckring">${Array.from({ length: k }, (_, i) => `<i style="--r:${i}"></i>`).join('')}<b>${txt}</b></span>`;
+/** Zahl mit 1–3 Punkten darunter: 1 Punkt = Single, 2 = Double, 3 = Triple (Bull: 1 = 25, 2 = Bull) */
+const dotted = (txt, k) => `<span class="ckring"><b>${txt}</b><span class="ckdots" aria-hidden="true">${'<i></i>'.repeat(k)}</span></span>`;
 /** Fußball-Eingabe: nur was zählt – Single Bull, Bullseye, das gegnerische Doppel (Tor) und daneben/anderes. */
 function fbPad(m, st, cur, locked = false) {
   const has = st.ball === cur, goal = F.targetOf(m, cur), p = m.pending;
@@ -566,13 +570,28 @@ function shutPad(m, st, cur, locked) {
     <div class="ttt-grid sb-grid">${SB.BOX.map(cell).join('')}</div></div>`;
 }
 
+/** Marks Per Round (MPR) für Seite s in Cricket-Varianten */
+function ckMpr(m, s) {
+  const turns = m.turns.filter((t) => t.s === s);
+  if (!turns.length) return 0;
+  const T = C.targetsOf(m);
+  let total = 0;
+  for (const t of turns) {
+    for (const d of t.throws || []) {
+      if (T.includes(d.n)) total += d.n === 25 ? Math.min(d.m, 2) : d.m;
+      else if (m.game === 'mickey' && d.n && d.n !== 25 && (d.m === 2 || d.m === 3)) total += 1;
+    }
+  }
+  return total / turns.length;
+}
+
 function ckBoard(m, st, cur, locked = false) {
   const left = m.sides.map((_, s) => s).filter((s) => s % 2 === 0), right = m.sides.map((_, s) => s).filter((s) => s % 2 === 1);
   const markCells = (list, t) => list.map((s) => `<span class="ckc ${s === cur ? 'cur' : ''}" style="${pcVars(s)}">${ckMark(st.marks[s][t])}</span>`).join('');
   const head = (list) => list.map((s) => `<span class="ckh ${s === cur ? 'cur' : ''}" style="${pcVars(s)}">${esc(nameOf(m.sides[s][0]))}</span>`).join('');
   const rows = C.targetsOf(m).map((t) => {
     const dead = st.marks.every((mk) => mk[t] >= 3);
-    const btn = (mult) => `<button class="ckn m${mult}" data-act="ckHit" data-n="${t}" data-m="${mult}" ${dead || locked ? 'disabled' : ''}>${ringed(t === 25 ? (mult === 2 ? 'Bull' : '25') : t, mult)}</button>`;
+    const btn = (mult) => `<button class="ckn m${mult}" data-act="ckHit" data-n="${t}" data-m="${mult}" ${dead || locked ? 'disabled' : ''}>${dotted(t === 25 ? (mult === 2 ? 'Bull' : '25') : t, mult)}</button>`;
     // Mickey Mouse: „Double“/„Triple“ = ein Doppel/Triple außerhalb von 12–20 (als D11/T11 eingetragen)
     const any = (mult, txt) => `<button class="ckn ckany m${mult}" data-act="ckHit" data-n="11" data-m="${mult}" ${dead || locked ? 'disabled' : ''}>${txt}</button>`;
     const mid = t === 'D' ? any(2, 'Double') : t === 'T' ? any(3, 'Triple') : t === 25 ? `${btn(1)}${btn(2)}` : `${btn(1)}${btn(2)}${btn(3)}`;
@@ -586,4 +605,67 @@ function ckBoard(m, st, cur, locked = false) {
       <button class="ckb-btn miss" data-act="ckMiss" ${locked ? 'disabled' : ''}>Daneben</button></div>
     <div class="ckb-grid"><div class="ckr ckhead"><span class="cks l">${head(left)}</span><span class="ckmid"></span><span class="cks r">${head(right)}</span></div>${rows}</div>
   </div>`;
+}
+
+/** PC-Cricket (Mitte) & iPad-Cricket (Links unten): Wer-ist-dran-Zeile, 3-Dart-Pille und 3-Spalten-Tastenfeld */
+function ckPcPad(m, st, cur, thrower, locked = false) {
+  const p = m.pending;
+  const slotsHtml = [0, 1, 2].map((i) => {
+    const d = p[i];
+    const txt = d ? (d.n === 0 ? 'MISS' : d.n === 25 ? (d.m === 2 ? 'BULL' : 'SBULL') : label(d)) : '';
+    return `<span class="ckpc-slot ${d ? 'on' : ''} ${d && d.n === 0 ? 'miss' : ''}">${txt}</span>`;
+  }).join('');
+  const rows = C.targetsOf(m).map((t) => {
+    const dead = st.marks.every((mk) => mk[t] >= 3);
+    const dis = dead || locked ? 'disabled' : '';
+    if (t === 25) {
+      return `<div class="ckpc-row bull ${dead ? 'dead' : ''}">
+        <button class="ckpc-k m1" data-act="ckHit" data-n="25" data-m="1" ${dis}>SBULL</button>
+        <button class="ckpc-k m2" data-act="ckHit" data-n="25" data-m="2" ${dis}>BULL</button>
+      </div>`;
+    }
+    if (t === 'D' || t === 'T') {
+      const mult = t === 'D' ? 2 : 3;
+      return `<div class="ckpc-row one ${dead ? 'dead' : ''}">
+        <button class="ckpc-k m${mult}" data-act="ckHit" data-n="11" data-m="${mult}" ${dis}>${t === 'D' ? 'DOUBLE' : 'TRIPLE'}</button>
+      </div>`;
+    }
+    return `<div class="ckpc-row ${dead ? 'dead' : ''}">
+      <button class="ckpc-k m1" data-act="ckHit" data-n="${t}" data-m="1" ${dis}>${t}</button>
+      <button class="ckpc-k m2" data-act="ckHit" data-n="${t}" data-m="2" ${dis}>D${t}</button>
+      <button class="ckpc-k m3" data-act="ckHit" data-n="${t}" data-m="3" ${dis}>T${t}</button>
+    </div>`;
+  }).join('');
+  const nextIcon = '<svg class="ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12h8M13 8l4 4-4 4"/></svg>';
+  return `<div class="ckpc-pad ${locked ? 'locked' : ''}">
+    <div class="ckpc-head">
+      <span class="ckpc-turn">${esc(whoText(m, cur, thrower))}</span>
+      <span class="ckpc-round">Runde ${C.round(m) + 1} / ${C.rounds(m)}</span>
+    </div>
+    <div class="ckpc-bar">
+      <div class="ckpc-slots">${slotsHtml}</div>
+      <div class="ckpc-acts">
+        <button class="ckpc-ab miss" data-act="ckMiss" title="Daneben (1 Dart)" ${locked ? 'disabled' : ''}>MISS</button>
+        <button class="ckpc-ab undo" data-act="back" aria-label="Rückgängig" title="Rückgängig">${icon('undo', 2.2, 20)}</button>
+        <button class="ckpc-ab next" data-act="ckNext" aria-label="Aufnahme beenden" title="Aufnahme beenden (restliche Darts daneben)" ${locked ? 'disabled' : ''}>${nextIcon}<span class="ckpc-next-lbl">Weiter</span></button>
+      </div>
+    </div>
+    <div class="ckpc-keys">${rows}</div>
+  </div>`;
+}
+
+/** PC-Cricket (Rechts): Treffer-Tabelle mit Spielerspalten und Ziel-Badges rechts */
+function ckPcTable(m, st, cur) {
+  const nSides = m.sides.length;
+  const cols = `repeat(${nSides}, minmax(0, 1fr)) 64px`;
+  const head = m.sides.map((side, s) => `<span class="cktb-h ${s === cur ? 'cur' : ''}" style="${pcVars(s)}">${esc(nameOf(side[0]))}</span>`).join('');
+  const rows = C.targetsOf(m).map((t) => {
+    const dead = st.marks.every((mk) => mk[t] >= 3);
+    const cells = m.sides.map((_, s) => `<span class="cktb-c ${s === cur ? 'cur' : ''}" style="${pcVars(s)}">${ckMark(st.marks[s][t])}</span>`).join('');
+    return `<div class="cktb-row ${dead ? 'dead' : ''}" style="grid-template-columns:${cols}">${cells}<span class="cktb-tgt"><i class="cktb-badge">${C.tLabel(t)}</i></span></div>`;
+  }).join('');
+  return `<aside class="ckpc-board" aria-label="Cricket-Tafel">
+    <div class="cktb-head" style="grid-template-columns:${cols}">${head}<span class="cktb-tgt-h"></span></div>
+    <div class="cktb-body">${rows}</div>
+  </aside>`;
 }

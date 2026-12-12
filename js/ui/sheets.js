@@ -3,7 +3,7 @@ import { renderDart } from './dartart.js';
 import { availableModes, statsModes, modeLabel } from '../../shared/stats.js';
 import { S, ui, nameOf } from '../store.js';
 import { classOf, modeOf, roundName } from '../tourney.js';
-import { BOTS } from '../../shared/bots.js';
+import { BOTS, dartbotLevel, isBot, bot } from '../../shared/bots.js';
 import { avatar } from './avatar.js';
 import { icon, divider } from './svg.js';
 import { pcVars } from './common.js';
@@ -250,11 +250,14 @@ export function sheetView() {
   return `<div class="scrim" data-act="scrim"><div class="sheet ${md.type === 'leg' || md.type === 'camBig' ? 'wide' : md.type === 'hist' ? 'wide pop' : ['profile', 'rename', 'password', 'logoutUnsynced', 'delAcct'].includes(md.type) ? 'vipsheet pop' : ''}">${inner}</div></div>`;
 }
 
+const BOT_IC = '<svg class="ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="16" height="11" rx="4"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16.5h5"/><circle cx="12" cy="3" r="1" fill="currentColor" stroke="none"/></svg>';
+const MAX_IC = '<svg class="db-max-ic" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2.5c-4.9 0-8.5 3.6-8.5 8.2 0 3.7 2.4 7.3 5.7 9.6.8.5 1.8.8 2.8.8s2-.3 2.8-.8c3.3-2.3 5.7-5.9 5.7-9.6 0-4.6-3.6-8.2-8.5-8.2zM6.8 11.2l3.8 1.5c-.5 1.2-1.8 1.7-3 1.2-1-.4-1.5-1.6-.8-2.7zm10.4 0c.7 1.1.2 2.3-.8 2.7-1.2.5-2.5 0-3-1.2l3.8-1.5zM9.2 16.6h5.6c-.7 1-1.7 1.6-2.8 1.6s-2.1-.6-2.8-1.6z"/></svg>';
+const fmtMpr = (x) => x.toFixed(1).replace('.', ',');
+
 /** Spieler hinzufügen: drei Wege – Freund, Gast (nur dieses Spiel), Bot */
 function addPlayerSheet() {
   const tab = ['friend', 'guest', 'bot'].includes(ui.addTab) ? ui.addTab : 'friend';
   const inLineup = new Set(S.lineup.map((e) => e.id));
-  const bots = BOTS.filter((b) => !inLineup.has(b.id));
   const tabs = [['friend', 'Freunde'], ['guest', 'Gast'], ['bot', 'Bot']];
   let body;
   if (tab === 'friend') {
@@ -277,9 +280,42 @@ function addPlayerSheet() {
       <p id="nameHint" class="name-hint" aria-live="polite"></p>
       <button class="btn red big" id="addNewBtn" data-act="addNew" disabled>Hinzufügen</button>`;
   } else {
-    body = bots.length ? `<div class="slist">${bots.map((b) => `<button class="srow botrow" data-act="addProfile" data-v="${b.id}">${avatar(b.id, 44)}
-        <span class="lbl">${esc(b.name)}<small>Ø ${b.avg}${b.desc ? ` · ${esc(b.desc)}` : ''}</small></span>${icon('plus', 2.6, 18)}</button>`).join('')}</div>`
-      : '<p class="ap-hint">Alle Bots spielen schon mit.</p>';
+    const curBotEntry = S.lineup.find((e) => isBot(e.id));
+    const curLv = ui.botLv || bot(curBotEntry?.id)?.lv || S.prefs.botLv || 5;
+    const b = dartbotLevel(curLv);
+    const pct = ((b.lv - 1) / 19) * 100;
+    const ticks = Array.from({ length: 20 }, (_, i) => {
+      const n = i + 1, maj = n === 1 || n === 5 || n === 10 || n === 15 || n === 20;
+      const lbl = n === 20 ? MAX_IC : maj ? String(n) : '';
+      return `<span class="db-tk ${maj ? 'maj' : ''}" data-lv="${n}"><i></i>${lbl ? `<em>${lbl}</em>` : ''}</span>`;
+    }).join('');
+    body = `<div class="db-wrap">
+      <div class="db-sec-h">${BOT_IC}<span>LEVEL &amp; STATS</span></div>
+      <div class="db-card">
+        <div class="db-row">
+          <span class="db-lbl">Schwierigkeitsgrad</span>
+          <span class="db-lv-pill ${b.lv === 20 ? 'max' : ''}" id="botLvBadge">${b.lv === 20 ? `Lv. ${MAX_IC}` : `Lv. ${b.lv}`}</span>
+        </div>
+        <input id="botLvSlider" class="db-slider" type="range" min="1" max="20" step="1" value="${b.lv}" style="--pct:${pct.toFixed(2)}%" aria-label="DartBot Schwierigkeitsgrad">
+        <div class="db-ticks">${ticks}</div>
+      </div>
+      <div class="db-card db-stats">
+        <div class="db-row">
+          <span class="db-lbl">Trefferchance</span>
+          <b class="db-val" id="botHitVal">${b.hitMin}–${b.hitMax}%</b>
+        </div>
+        <div class="db-meter"><i id="botHitBar" style="left:${b.hitMin}%;width:${b.hitMax - b.hitMin}%"></i></div>
+        <div class="db-row">
+          <span class="db-lbl">Geschätzte Marks / Runde</span>
+          <b class="db-val" id="botMprVal">${fmtMpr(b.mprMin)}–${fmtMpr(b.mprMax)}</b>
+        </div>
+        <div class="db-row sub">
+          <span class="db-lbl">3-Dart-Average (X01)</span>
+          <b class="db-val" id="botAvgVal">Ø ${b.avg}</b>
+        </div>
+      </div>
+      <button class="btn red big db-go" data-act="addDartBot">${curBotEntry ? 'Level übernehmen' : 'DartBot hinzufügen'}</button>
+    </div>`;
   }
   return `<div class="ap-head"><h3>Spieler hinzufügen</h3>${divider()}<p>Wer wirft heute mit?</p></div>
     <div class="seg ap-tabs">${tabs.map(([k, l]) => `<button data-act="addTab" data-v="${k}" class="${k === tab ? 'on' : ''}">${l}</button>`).join('')}</div>

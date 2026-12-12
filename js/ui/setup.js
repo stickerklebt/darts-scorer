@@ -5,7 +5,7 @@ import * as X from '../x01.js';
 import * as G from '../party.js';
 import * as F from '../football.js';
 import { GAMES, MAX_PLAYERS } from '../games.js';
-import { BOTS, isBot } from '../../shared/bots.js';
+import { BOTS, isBot, bot as getBot } from '../../shared/bots.js';
 import { esc, pcVars, seg, optRow } from './common.js';
 import { badge, divider, icon, fuse, metalBadge } from './svg.js';
 import { camReady } from '../cam-lazy.js';
@@ -105,11 +105,12 @@ export function setupView() {
   const id = S.game, g = GAMES[id], L = S.lineup, full = L.length >= MAX_PLAYERS;
   const rows = L.map((e, i) => {
     const ci = S.teamMode ? TEAM_LETTERS.indexOf(e.team) : i;
-    const bot = isBot(e.id);
+    const bot = isBot(e.id), bObj = bot ? getBot(e.id) : null;
     const open = ui.prowSel === i; // Hoch/Entfernen erst nach Antippen des Spielers
     return `<div class="prow ${bot ? 'isbot' : ''} ${open ? 'open' : ''}" style="${pcVars(ci)}" data-act="prowSel" data-v="${i}">
       <span class="pc pglow c${ci % 3}">${i + 1}</span>
-      <span class="pname">${esc(nameOf(e.id))}</span>
+      <span class="pname">${esc(bObj?.shortName || nameOf(e.id))}</span>
+      ${bObj?.lv ? `<button class="db-row-lv" data-act="editBot" data-v="${i}" title="Schwierigkeitsgrad ändern">Lv. ${bObj.lv}</button>` : ''}
       ${open ? `<button class="sq sm pfade" data-act="pup" data-v="${i}" ${i ? '' : 'disabled'} aria-label="Nach oben">${icon('up', 2.4, 18)}</button>
       <button class="sq sm del pfade" data-act="pdel" data-v="${i}" aria-label="Entfernen">${icon('minus', 2.8, 18)}</button>` : ''}
       ${S.teamMode ? `<button class="teamswap" data-act="teamSwap" data-v="${i}" aria-label="${e.team === 'A' ? 'In Team B' : 'In Team A'}">${icon(e.team === 'A' ? 'chevR' : 'chevL', 2.6, 18)}</button>` : ''}

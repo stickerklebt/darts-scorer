@@ -229,8 +229,44 @@ export function registerTourneyBot(p) {
   TBOTS.set(id, b);
   return b;
 }
-export const isBot = (id) => BOT_IDS.has(id) || TBOTS.has(id) || String(id).startsWith('tbot-');
-export const bot = (id) => BOTS.find((b) => b.id === id) || TBOTS.get(id) || null;
+/* ---------------- Einheitlicher DartBot (20 Level, Werte nach DartCounter) ----------------
+   Statt vieler Einzel-Bots gibt es im UI genau einen DartBot mit 20 Stufen (Lv. 1–20):
+   - Trefferchance: Lv. 1 = 15–25 % bis Lv. 20 = 72–82 % (+3 % je Level)
+   - Geschätzte Marks/Runde: Lv. 1 = 0,0–1,1 bis Lv. 20 = 3,9–5,0
+   - 3-Dart-Average: Ø 30 (Lv. 1) bis Ø 100 (Lv. 20), sigma/dsigma aus botParamsForAvg interpoliert. */
+export const DARTBOT_LEVELS = Array.from({ length: 20 }, (_, i) => {
+  const lv = i + 1;
+  const hitMin = 15 + i * 3;
+  const hitMax = 25 + i * 3;
+  const mprMin = +(i * (3.9 / 19)).toFixed(1);
+  const mprMax = +(mprMin + 1.1).toFixed(1);
+  const avg = Math.round(30 + i * (70 / 19));
+  const { sigma, dsigma } = botParamsForAvg(avg);
+  return {
+    id: `dartbot-${lv}`,
+    lv,
+    name: `DartBot Lv. ${lv}`,
+    shortName: 'DartBot',
+    initials: 'DB',
+    avg,
+    hitMin,
+    hitMax,
+    mprMin,
+    mprMax,
+    sigma,
+    dsigma,
+    color: '#b3243f',
+    ink: '#eef0f3',
+    desc: `Level ${lv} · Ø ${avg} · Trefferchance ${hitMin}–${hitMax} %`,
+  };
+});
+export const dartbotLevel = (lv) => DARTBOT_LEVELS[Math.max(1, Math.min(20, Math.round(Number(lv) || 1))) - 1];
+export const dartbotId = (lv) => dartbotLevel(lv).id;
+const DARTBOT_MAP = new Map(DARTBOT_LEVELS.map((b) => [b.id, b]));
+const LEGACY_BOT_MAP = new Map(BOTS.map((b) => [b.id, b]));
+
+export const isBot = (id) => BOT_IDS.has(id) || DARTBOT_MAP.has(id) || TBOTS.has(id) || String(id).startsWith('tbot-');
+export const bot = (id) => DARTBOT_MAP.get(id) || LEGACY_BOT_MAP.get(id) || TBOTS.get(id) || null;
 export const MAX_LINES = 3;
 
 /* ---------------- Zufallssprüche (nur Bots mit `random`) ---------------- */

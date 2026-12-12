@@ -111,6 +111,10 @@ export const DICT = {
   'Summe': 'Total', 'Danach': 'After', 'Aufnahme im Leg': 'Turn in leg', 'Aufnahmen': 'Turns', 'Leg!': 'Leg!', 'Set!': 'Set!', 'Kein Score': 'No score',
   'Einhundertachtzig!': 'One hundred and eighty!', 'Halbiert': 'Halved', 'Spracheingabe geht in diesem Browser nicht': 'Voice input does not work in this browser',
   'Mikrofon nicht erlaubt – in den Einstellungen des Browsers freigeben': 'Microphone not allowed – enable it in the browser settings', 'Darts gezogen': 'Darts pulled',
+  'Schwierigkeitsgrad': 'Difficulty level', 'Trefferchance': 'Hit chance', 'Geschätzte Marks / Runde': 'Estimated marks per round',
+  '3-Dart-Average (X01)': '3-dart average (X01)', 'DartBot hinzufügen': 'Add DartBot', 'Level übernehmen': 'Confirm level',
+  'Schwierigkeitsgrad ändern': 'Change difficulty level', 'Geschlossene Felder': 'Closed targets',
+  'Aufnahme beenden (restliche Darts daneben)': 'End turn (remaining darts missed)', 'Daneben (1 Dart)': 'Miss (1 dart)', 'Cricket-Tafel': 'Cricket board',
 
   // Ergebnis
   'Sieg': 'Win', 'Niederlage': 'Loss', 'Unentschieden': 'Draw', 'Training': 'Practice', 'Ø 3 Darts': 'Avg 3 darts', 'First 9 Ø': 'First 9 avg',
